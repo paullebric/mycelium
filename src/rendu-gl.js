@@ -404,9 +404,13 @@
     function majCercle() {
       var el = ctx.cercleP, ob = objs.cercle || (objs.cercle = { g: new PIXI.Graphics() });
       if (!ob.g.parent) C.cercle.addChild(ob.g);
-      var r = +el.getAttribute('r');
+      var r = +el.getAttribute('r'), rp = +(el.getAttribute('data-rp') || 0);
       if (cache(el) || !r) { ob.g.visible = false; return; }
-      if (ob.r !== r) { ob.g.clear(); cercleTirete(ob.g, r, 2, 9, 3, GRIS, 0.7, 'round'); ob.r = r; }
+      if (ob.r !== r || ob.rp !== rp) {
+        ob.g.clear(); cercleTirete(ob.g, r, 2, 9, 3, GRIS, 0.7, 'round');
+        if (rp) cercleTirete(ob.g, rp, 2, 9, 3, GRIS, 0.7, 'round'); // limite des espèces du pack
+        ob.r = r; ob.rp = rp;
+      }
       ob.g.visible = true;
     }
     function majTitre() {

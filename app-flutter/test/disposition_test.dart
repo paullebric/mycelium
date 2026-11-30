@@ -51,6 +51,8 @@ void main() {
       });
       cmp(L.bornes.w, R['bornes']['w'], 'bornes.w');
       cmp(L.rc, R['Rc'], 'Rc');
+      cmp(L.rp, R['Rp'], 'Rp');
+      cmp(L.r3, R['R3'], 'R3');
     });
   }
 

@@ -47,11 +47,17 @@ class Dessin {
     _courbesDeNiveau(L);
     _cercleP = null;
     _rc = L.rc;
-    if (L.rc > 0) {
-      final n = (2 * math.pi * L.rc / 11).round(), pts = Float32List(n * 2);
-      for (var i = 0; i < n; i++) {
-        pts[2 * i] = math.cos(i / n * 2 * math.pi) * L.rc;
-        pts[2 * i + 1] = math.sin(i / n * 2 * math.pi) * L.rc;
+    // cercles pointillés : principaux, et limite des espèces du pack
+    final rayons = [if (L.rc > 0) L.rc, if (L.rp > 0) L.rp];
+    if (rayons.isNotEmpty) {
+      final n = [for (final r in rayons) (2 * math.pi * r / 11).round()];
+      final pts = Float32List(n.fold(0, (a, b) => a + b) * 2);
+      var j = 0;
+      for (var c = 0; c < rayons.length; c++) {
+        for (var i = 0; i < n[c]; i++) {
+          pts[j++] = math.cos(i / n[c] * 2 * math.pi) * rayons[c];
+          pts[j++] = math.sin(i / n[c] * 2 * math.pi) * rayons[c];
+        }
       }
       _cercleP = pts;
     }
@@ -93,7 +99,7 @@ class Dessin {
       mx = math.max(mx, v);
       moy += v / N;
     }
-    final rm = (L.r2 > 0 ? L.r2 : L.r) * 1.65;
+    final rm = (L.r3 > 0 ? L.r3 : L.r2 > 0 ? L.r2 : L.r) * 1.65;
     const n = 20;
     final c = Path(), m = Path();
     for (var k = 1; k <= n; k++) {

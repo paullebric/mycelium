@@ -69,7 +69,7 @@
   var racine = construire(D.cle, null, null, 0);
   // Groupe de premier niveau (pour l'espacement) et étendue des feuilles
   (function etendue(nd) {
-    if (nd.sp) { nd.f0 = nd.f1 = nd.iF; nd.nF = 1; nd.profMax = nd.prof; nd.h = 0; nd.sec = nd.sp.rang === 'secondaire'; nd.aPrinc = !nd.sec; nd.hP = nd.sec ? null : 0; return; }
+    if (nd.sp) { nd.f0 = nd.f1 = nd.iF; nd.nF = 1; nd.profMax = nd.prof; nd.h = 0; nd.sec = nd.sp.rang === 'secondaire'; nd.aPrinc = !nd.sec; nd.hP = nd.sec ? null : 0; nd.pk = !!nd.sp.pack; nd.aNP = !nd.pk; nd.hS = nd.pk ? null : 0; return; }
     nd.enfants.forEach(etendue);
     nd.f0 = nd.enfants[0].f0; nd.f1 = nd.enfants[nd.enfants.length - 1].f1;
     nd.nF = nd.enfants.reduce(function (s, c) { return s + c.nF; }, 0);
@@ -77,12 +77,17 @@
     nd.h = 1 + Math.max.apply(null, nd.enfants.map(function (c) { return c.h; }));
     var hp = nd.enfants.filter(function (c) { return c.aPrinc; }).map(function (c) { return c.hP; });
     nd.aPrinc = hp.length > 0; nd.hP = nd.aPrinc ? 1 + Math.max.apply(null, hp) : null;
+    // hauteur en ne comptant que les espèces hors pack (les branches du pack vont sur un anneau extérieur)
+    var hs = nd.enfants.filter(function (c) { return c.aNP; }).map(function (c) { return c.hS; });
+    nd.aNP = hs.length > 0; nd.hS = nd.aNP ? 1 + Math.max.apply(null, hs) : null;
   })(racine);
   var PROF_MAX = racine.profMax;
   function ancetres(nd) { var a = []; while (nd) { a.unshift(nd); nd = nd.parent; } return a; }
   // Positions « u » des feuilles avec des espaces entre groupes
   // wSec : place occupée par une espèce secondaire (1 = autant qu'une principale)
-  function calculerU(wSec) {
+  function calculerU(wSec, wPack) {
+    if (wPack == null) wPack = wSec;
+    function poids(f) { return f.pk ? wPack : f.sec ? wSec : 1; }
     var U = [], u = 0;
     feuilles.forEach(function (f, i) {
       if (i > 0) {
@@ -91,7 +96,7 @@
         while (a[k] === b[k]) k++;
         var commun = k - 1; // profondeur de l'ancêtre commun
         var ecart = commun <= 0 ? 2.6 : commun === 1 ? 2.0 : (prev.parent === f.parent ? 1 : 1.45);
-        var w = ((prev.sec ? wSec : 1) + (f.sec ? wSec : 1)) / 2;
+        var w = (poids(prev) + poids(f)) / 2;
         u += ecart * w;
       }
       U.push(u);
@@ -100,6 +105,7 @@
   }
   var U0 = calculerU(1), U = U0.U, UTOT = U0.UTOT;
   var NB_SEC = feuilles.filter(function (f) { return f.sec; }).length;
+  var NB_PACK = feuilles.filter(function (f) { return f.pk; }).length; // espèces du pack « plus » : sur un 3e anneau
   var HP_RACINE = racine.hP;
   // Paires de sosies (dédoublonnées)
   var paires = [], vu = {};
@@ -123,26 +129,30 @@
   function dispositionPolaire(amin, amax, nom) {
     var etendueA = amax - amin, plein = etendueA >= Math.PI * 2 - 1e-6;
     var ECART_C = 470, ECART_S = 560; // cercle pointillé, puis cercle des secondaires (unités monde)
-    var R = 1400, Rc, R2, Uw, utot;
+    var R = 1400, Rc, R2, Rp, R3, Uw, utot;
     for (var it = 0; it < 4; it++) { // point fixe : l'espacement dépend du rapport des rayons
       Rc = R + ECART_C; R2 = Rc + ECART_S;
-      Uw = NB_SEC ? calculerU(R / R2) : U0;
+      Rp = NB_PACK ? R2 + ECART_C : R2; R3 = NB_PACK ? Rp + ECART_S : R2; // 2e cercle pointillé, puis anneau du pack
+      Uw = NB_SEC ? calculerU(R / R2, R / R3) : U0;
       utot = plein ? Uw.UTOT + 2.6 : Uw.UTOT;
       R = Math.max(1400, (utot * ESP_F) / etendueA);
     }
-    if (!NB_SEC) { Rc = R2 = R; }
+    if (!NB_SEC) { Rc = R2 = Rp = R3 = R; }
     var UU = Uw.U;
-    var hSmax = Math.max.apply(null, noeuds.map(function (n) { return n.aPrinc || n.sp ? 0 : n.h; }).concat([1]));
+    var hSmax = Math.max.apply(null, noeuds.map(function (n) { return n.aPrinc || n.sp || !n.aNP ? 0 : n.hS; }).concat([1]));
     var pasS = (R2 - Rc - 120) / (hSmax + 0.5);
+    var hPmax = Math.max.apply(null, noeuds.map(function (n) { return n.sp || n.aNP ? 0 : n.h; }).concat([1]));
+    var pasP = (R3 - Rp - 120) / (hPmax + 0.5);
     var pos = {}, aret = {};
     noeuds.forEach(function (nd) {
       var u = nd.sp ? UU[nd.iF] : (UU[nd.f0] + UU[nd.f1]) / 2;
       var a = plein ? amin + u / utot * etendueA : amin + (u / Uw.UTOT) * etendueA;
       var r;
       if (nd.prof === 0) r = 0;
-      else if (nd.sp) r = nd.sec ? R2 : R;
+      else if (nd.sp) r = nd.pk ? R3 : nd.sec ? R2 : R;
       else if (nd.aPrinc) r = R * (0.24 + 0.76 * (1 - nd.hP / HP_RACINE));
-      else r = R2 - nd.h * pasS; // question ne menant qu'à des espèces secondaires : au-delà du cercle
+      else if (nd.aNP) r = R2 - nd.hS * pasS; // question ne menant qu'à des espèces secondaires : au-delà du cercle
+      else r = R3 - nd.h * pasP; // question ne menant qu'à des espèces du pack : au-delà du 2e cercle
       var p = polaire(a, r), s;
       if (nd.sp) s = TAILLE_F;
       else if (nd.prof === 0) s = R * 0.24 / 150;
@@ -164,10 +174,10 @@
       aret[nd.id] = [P.x, P.y, c1[0], c1[1], c2[0], c2[1], C.x, C.y];
     });
     return finaliser({
-      nom: nom, pos: pos, aret: aret, R: R, Rc: NB_SEC ? Rc : 0, R2: R2, plein: plein,
+      nom: nom, pos: pos, aret: aret, R: R, Rc: NB_SEC ? Rc : 0, R2: R2, Rp: NB_PACK ? Rp : 0, R3: R3, plein: plein,
       hub: function () { return [0, 0]; },
       region: function (nd) { // étiquette de groupe : à mi-chemin entre la question et les espèces
-        var P = pos[nd.id], a = P.a, r = lerp(P.r, nd.aPrinc ? R : R2, 0.5);
+        var P = pos[nd.id], a = P.a, r = lerp(P.r, nd.aPrinc ? R : nd.aNP ? R2 : R3, 0.5);
         return polaire(a, r);
       }
     });
@@ -332,6 +342,7 @@
   var gRegions = el('g', { 'class': 'regions' }, monde);
   var gAretes = el('g', { 'class': 'aretes' }, monde);
   var cercleP = el('circle', { 'class': 'cercle-principal', r: 0 }, monde);
+  var cercleP2 = el('circle', { 'class': 'cercle-principal', r: 0 }, monde); // limite des espèces du pack
   var arcP = el('path', { id: 'arc-principal', fill: 'none', stroke: 'none' }, $('#defs-carte'));
   var titreP = el('text', { 'class': 'titre-cercle' }, monde);
   var tpP = el('textPath', { href: '#arc-principal', startOffset: '50%', 'text-anchor': 'middle' }, titreP);
@@ -494,6 +505,7 @@
     if (t >= 1) return B;
     var R = { pos: {}, aret: {}, rep: {}, reg: {}, sos: {}, bornes: B.bornes, nom: B.nom, Rc: lerp(A.Rc || 0, B.Rc || 0, t), R: B.R };
     if (!A.Rc || !B.Rc) R.Rc = t < .5 ? A.Rc : B.Rc;
+    R.Rp = A.Rp && B.Rp ? lerp(A.Rp, B.Rp, t) : t < .5 ? A.Rp : B.Rp;
     var k;
     for (k in B.pos) { var a = A.pos[k], b = B.pos[k]; var dd = Math.atan2(Math.sin(b.d - a.d), Math.cos(b.d - a.d)); R.pos[k] = { x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, t), s: lerp(a.s, b.s, t), d: a.d + dd * t }; }
     for (k in B.aret) { var ea = A.aret[k], eb = B.aret[k], e = []; for (var i = 0; i < 8; i++) e.push(lerp(ea[i], eb[i], t)); R.aret[k] = e; }
@@ -550,7 +562,9 @@
       }
     });
     paires.forEach(function (p) { poser(elSosies[p.cle], 'd', dSosie(p, L.sos[p.cle])); });
+    cercleP.setAttribute('data-rp', r1(L.Rp || 0)); // 2e cercle (rendu WebGL)
     cercleP.setAttribute('r', r1(L.Rc || 0)); cercleP.style.display = L.Rc ? '' : 'none';
+    cercleP2.setAttribute('r', r1(L.Rp || 0)); cercleP2.style.display = L.Rp ? '' : 'none';
     if (!leger) { dessinerCourbes(L); dessinerMinicarte(); }
     majLOD(!leger); placerReponses(); placerTitreCercle();
   }
@@ -575,7 +589,7 @@
       for (j = -3 * sig; j <= 3 * sig; j++) v += dens[(i + j + N) % N] * Math.exp(-j * j / (2 * sig * sig));
       lis.push(v); mx = Math.max(mx, v); moy += v / N;
     }
-    var Rm = (L.R2 || L.R) * 1.65, n = 20, h = ''; // variante « accentuée », moins de lignes, prolongée au-delà de la carte
+    var Rm = (L.R3 || L.R2 || L.R) * 1.65, n = 20, h = ''; // variante « accentuée », moins de lignes, prolongée au-delà de la carte
     for (var k = 1; k <= n; k++) {
       var tk = k / n, r0 = Rm * tk, amp = 0.04 + 1.0 * tk * tk, d = ''; // presque rond au centre, de plus en plus accidenté vers l'extérieur
       for (i = 0; i <= N; i++) {
@@ -2096,7 +2110,7 @@
       [o.g, o.gE, o.arete, o.rep].forEach(function (x) { if (!x) return; x.classList.toggle('estompe', !visible[nd.id]); x.classList.toggle('masque', !!masque[nd.id]); });
     });
     paires.forEach(function (p) { elSosies[p.cle].classList.toggle('estompe', !(visible['sp:' + p.a] && visible['sp:' + p.b])); });
-    cercleP.classList.toggle('masque', !optSec); titreP.classList.toggle('masque', !optSec);
+    cercleP.classList.toggle('masque', !optSec); cercleP2.classList.toggle('masque', !optSec); titreP.classList.toggle('masque', !optSec);
     $('#compte').innerHTML = '<b>' + nbVis + '</b> espèce' + (nbVis > 1 ? 's' : '') + ' visible' + (nbVis > 1 ? 's' : '') + ' sur ' + feuilles.length + (moisChoisi ? ' en ' + MOIS_LONG[moisChoisi - 1] : '');
     var pm = $('#pastille-mois');
     pm.textContent = (moisChoisi ? MOIS[moisChoisi - 1] : 'TOUT') + ' · ' + nbVis;
@@ -2444,7 +2458,7 @@
   window.CARTE = {
     cam: function () { return { x: cam.x, y: cam.y, k: cam.k }; },
     arc: function (id) { var L = dispositionArc(parId[id]); var o = { pos: {}, aret: {}, rep: {} }; parId[id].enfants.forEach(function (c) { if (c.sp) { o.pos[c.id] = L.pos[c.id]; o.aret[c.id] = L.aret[c.id]; o.rep[c.id] = L.rep[c.id]; } }); o.zone = zoneUtile(); return o; }, // tests de l'app Flutter
-    dispo: function (nom) { var L = dispo(nom); return { pos: L.pos, aret: L.aret, rep: L.rep, reg: L.reg, sos: L.sos, bornes: L.bornes, R: L.R || 0, Rc: L.Rc || 0, R2: L.R2 || 0 }; }, // tests de l'app Flutter
+    dispo: function (nom) { var L = dispo(nom); return { pos: L.pos, aret: L.aret, rep: L.rep, reg: L.reg, sos: L.sos, bornes: L.bornes, R: L.R || 0, Rc: L.Rc || 0, R2: L.R2 || 0, Rp: L.Rp || 0, R3: L.R3 || 0 }; }, // tests de l'app Flutter
     zoomer: function (f) { var T = taille(); zoomerEn(T.w / 2, T.h / 2, f); },
     selectionner: function (id) { selectionnerEspece(id, true); },
     question: function (id) { selectionnerQuestion(parId[id]); },

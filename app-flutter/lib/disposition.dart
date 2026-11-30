@@ -24,7 +24,7 @@ class Disposition {
   final String nom;
   final Map<String, Pos> pos;
   final Map<String, List<double>> aret; // courbe de Bézier cubique : x0 y0 x1 y1 x2 y2 x3 y3
-  final double r, rc, r2;
+  final double r, rc, r2, rp, r3; // rp : cercle pointillé du pack ; r3 : anneau de ses espèces
   final bool plein;
   final List<double> Function(List<double> a, List<double> b) hub;
   final List<double> Function(Noeud nd)? region;
@@ -32,11 +32,11 @@ class Disposition {
   final Map<String, Rep> rep = {}, reg = {};
   final Map<String, List<double>> sos = {}; // quadratique : xA yA xC yC xB yB
   String? arc; // question dont les espèces sont disposées en arc (géométrie dérivée)
-  Disposition(this.nom, this.pos, this.aret, {this.r = 0, this.rc = 0, this.r2 = 0, this.plein = false, required this.hub, this.region});
+  Disposition(this.nom, this.pos, this.aret, {this.r = 0, this.rc = 0, this.r2 = 0, this.rp = 0, this.r3 = 0, this.plein = false, required this.hub, this.region});
 
   /// Copie (les tables sont copiées, pas leurs éléments, qui ne sont jamais modifiés après le calcul).
   Disposition copie({double? rc}) {
-    final c = Disposition(nom, Map.of(pos), Map.of(aret), r: r, rc: rc ?? this.rc, r2: r2, plein: plein, hub: hub, region: region)..bornes = bornes;
+    final c = Disposition(nom, Map.of(pos), Map.of(aret), r: r, rc: rc ?? this.rc, r2: r2, rp: rp, r3: r3, plein: plein, hub: hub, region: region)..bornes = bornes;
     c.rep.addAll(rep);
     c.reg.addAll(reg);
     c.sos.addAll(sos);
@@ -50,7 +50,8 @@ Disposition interpoler(Disposition A, Disposition B, double t) {
   if (t >= 1) return B;
   var rc = lerp(A.rc, B.rc, t);
   if (A.rc == 0 || B.rc == 0) rc = t < .5 ? A.rc : B.rc;
-  final R = Disposition(B.nom, {}, {}, r: B.r, rc: rc, r2: B.r2, plein: B.plein, hub: B.hub, region: B.region)..bornes = B.bornes;
+  final rp = A.rp > 0 && B.rp > 0 ? lerp(A.rp, B.rp, t) : (t < .5 ? A.rp : B.rp);
+  final R = Disposition(B.nom, {}, {}, r: B.r, rc: rc, r2: B.r2, rp: rp, r3: B.r3, plein: B.plein, hub: B.hub, region: B.region)..bornes = B.bornes;
   R.arc = B.arc;
   B.pos.forEach((k, b) {
     final a = A.pos[k]!;
@@ -100,19 +101,23 @@ class Dispositions {
     final noeuds = d.noeuds;
     final etendueA = amax - amin, plein = etendueA >= math.pi * 2 - 1e-6;
     const ecartC = 470.0, ecartS = 560.0;
-    double R = 1400, rc = 0, r2 = 0, utot = 0;
+    double R = 1400, rc = 0, r2 = 0, rp = 0, r3 = 0, utot = 0;
     var uw = (d.u0, d.uTot0);
     for (var it = 0; it < 4; it++) {
       rc = R + ecartC;
       r2 = rc + ecartS;
-      uw = d.nbSec > 0 ? d.calculerU(R / r2) : (d.u0, d.uTot0);
+      rp = d.nbPack > 0 ? r2 + ecartC : r2; // 2e cercle pointillé, puis anneau du pack
+      r3 = d.nbPack > 0 ? rp + ecartS : r2;
+      uw = d.nbSec > 0 ? d.calculerU(R / r2, R / r3) : (d.u0, d.uTot0);
       utot = plein ? uw.$2 + 2.6 : uw.$2;
       R = math.max(1400, (utot * espF) / etendueA);
     }
-    if (d.nbSec == 0) rc = r2 = R;
+    if (d.nbSec == 0) rc = r2 = rp = r3 = R;
     final uu = uw.$1;
-    final hSmax = _max(noeuds.map((n) => (n.aPrinc || n.sp != null) ? 0.0 : n.h.toDouble()).followedBy([1.0]));
+    final hSmax = _max(noeuds.map((n) => (n.aPrinc || n.sp != null || !n.aNP) ? 0.0 : n.hS!.toDouble()).followedBy([1.0]));
     final pasS = (r2 - rc - 120) / (hSmax + 0.5);
+    final hPmax = _max(noeuds.map((n) => (n.sp != null || n.aNP) ? 0.0 : n.h.toDouble()).followedBy([1.0]));
+    final pasP = (r3 - rp - 120) / (hPmax + 0.5);
     final pos = <String, Pos>{}, aret = <String, List<double>>{};
     for (final nd in noeuds) {
       final u = nd.sp != null ? uu[nd.iF] : (uu[nd.f0] + uu[nd.f1]) / 2;
@@ -121,11 +126,11 @@ class Dispositions {
       if (nd.prof == 0) {
         r = 0;
       } else if (nd.sp != null) {
-        r = nd.sec ? r2 : R;
+        r = nd.pk ? r3 : nd.sec ? r2 : R;
       } else if (nd.aPrinc) {
         r = R * (0.24 + 0.76 * (1 - nd.hP! / d.hpRacine));
       } else {
-        r = r2 - nd.h * pasS;
+        r = nd.aNP ? r2 - nd.hS! * pasS : r3 - nd.h * pasP; // au-delà du cercle des principaux, ou de celui du pack
       }
       final p = polaire(a, r);
       double s;
@@ -154,7 +159,7 @@ class Dispositions {
       final c1 = polaire(P.a, P.r + dmin * 0.45), c2 = polaire(C.a, math.min(C.r - 1, P.r + dmin * 0.95));
       aret[nd.id] = [P.x, P.y, c1[0], c1[1], c2[0], c2[1], C.x, C.y];
     }
-    final rr = R, rr2 = r2;
+    final rr = R, rr2 = r2, rr3 = r3;
     return _finaliser(
       Disposition(
         nom,
@@ -163,11 +168,13 @@ class Dispositions {
         r: R,
         rc: d.nbSec > 0 ? rc : 0,
         r2: r2,
+        rp: d.nbPack > 0 ? rp : 0,
+        r3: r3,
         plein: plein,
         hub: (a, b) => [0, 0],
         region: (nd) {
           final P = pos[nd.id]!;
-          return polaire(P.a, lerp(P.r, nd.aPrinc ? rr : rr2, 0.5));
+          return polaire(P.a, lerp(P.r, nd.aPrinc ? rr : nd.aNP ? rr2 : rr3, 0.5));
         },
       ),
     );

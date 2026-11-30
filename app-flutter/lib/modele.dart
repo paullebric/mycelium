@@ -48,6 +48,8 @@ class Noeud {
   int f0 = 0, f1 = 0, nF = 0, profMax = 0, h = 0;
   bool sec = false, aPrinc = false;
   int? hP;
+  bool pk = false, aNP = false; // espèce du pack « plus » ; branche qui mène à une espèce hors pack
+  int? hS; // hauteur en ne comptant que les espèces hors pack
   Noeud(this.id, this.parent, this.reponse, this.court, this.prof, this.q, this.sp);
   String get question => q?['question'] ?? '';
   String? get groupe => q?['groupe'];
@@ -70,7 +72,7 @@ class Donnees {
   late final Noeud racine;
   late final List<double> u0;
   late final double uTot0;
-  late final int nbSec, hpRacine, hRacine, profMaxRacine;
+  late final int nbSec, nbPack, hpRacine, hRacine, profMaxRacine;
 
   /// Espèces des packs en option (avec ou sans le pack installé).
   final Set<String> especesPack = {};
@@ -97,6 +99,7 @@ class Donnees {
     u0 = u.$1;
     uTot0 = u.$2;
     nbSec = feuilles.where((f) => f.sec).length;
+    nbPack = feuilles.where((f) => f.pk).length;
     hpRacine = racine.hP ?? 1;
     hRacine = racine.h;
     profMaxRacine = racine.profMax;
@@ -164,6 +167,9 @@ class Donnees {
       nd.sec = nd.sp!.secondaire;
       nd.aPrinc = !nd.sec;
       nd.hP = nd.sec ? null : 0;
+      nd.pk = nd.sp!.pack != null;
+      nd.aNP = !nd.pk;
+      nd.hS = nd.pk ? null : 0;
       return;
     }
     nd.enfants.forEach(_etendue);
@@ -175,6 +181,9 @@ class Donnees {
     final hp = nd.enfants.where((c) => c.aPrinc).map((c) => c.hP!).toList();
     nd.aPrinc = hp.isNotEmpty;
     nd.hP = nd.aPrinc ? 1 + hp.reduce(math.max) : null;
+    final hs = nd.enfants.where((c) => c.aNP).map((c) => c.hS!).toList();
+    nd.aNP = hs.isNotEmpty;
+    nd.hS = nd.aNP ? 1 + hs.reduce(math.max) : null;
   }
 
   static List<Noeud> ancetres(Noeud? nd) {
@@ -187,7 +196,9 @@ class Donnees {
   }
 
   /// Positions « u » des feuilles avec des espaces entre groupes ; wSec : place d'une espèce secondaire.
-  (List<double>, double) calculerU(double wSec) {
+  (List<double>, double) calculerU(double wSec, [double? wPack]) {
+    final wp = wPack ?? wSec;
+    double poids(Noeud f) => f.pk ? wp : f.sec ? wSec : 1;
     final res = <double>[];
     double u = 0;
     for (var i = 0; i < feuilles.length; i++) {
@@ -205,7 +216,7 @@ class Donnees {
             : commun == 1
             ? 2.0
             : (prev.parent == f.parent ? 1.0 : 1.45);
-        final w = ((prev.sec ? wSec : 1) + (f.sec ? wSec : 1)) / 2;
+        final w = (poids(prev) + poids(f)) / 2;
         u += ecart * w;
       }
       res.add(u);

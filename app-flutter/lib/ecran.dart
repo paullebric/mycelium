@@ -9,6 +9,7 @@ import 'carte.dart';
 import 'chemin_svg.dart';
 import 'etat.dart';
 import 'modele.dart';
+import 'pack.dart';
 import 'style.dart';
 
 /// ActionsEcran de l'écran confiées à l'application (panneaux, fiche, aide).
@@ -1064,7 +1065,7 @@ class Vignette extends StatelessWidget {
     final ph = d.photos[sp.id];
     if (ph == null) return Container(color: sp.statut.clair);
     final hd = ph['hd'] as String?;
-    return Image.asset(hd != null ? 'assets/photos-hd/$hd' : 'assets/photos/${sp.id}.jpg', fit: BoxFit.cover, cacheWidth: 300, gaplessPlayback: true);
+    return Image(image: ResizeImage.resizeIfNeeded(300, null, SourcesPhotos.image(sp.id, hd: hd)), fit: BoxFit.cover, gaplessPlayback: true);
   }
 }
 

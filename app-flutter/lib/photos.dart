@@ -7,7 +7,7 @@ import 'dart:math' as math;
 import 'dart:ui';
 import 'dart:ui' as ui;
 
-import 'package:flutter/services.dart';
+import 'pack.dart';
 
 class Photos {
   static const cellule = 96.0, colonnes = 20;
@@ -85,8 +85,8 @@ class Photos {
 
   Future<ui.Image?> _decoder(String id, int taille) async {
     try {
-      final data = await rootBundle.load('assets/photos/$id.jpg');
-      final codec = await ui.instantiateImageCodec(data.buffer.asUint8List(), targetWidth: taille, targetHeight: taille);
+      final data = await SourcesPhotos.mini(id);
+      final codec = await ui.instantiateImageCodec(data, targetWidth: taille, targetHeight: taille);
       return (await codec.getNextFrame()).image;
     } catch (_) {
       return null;

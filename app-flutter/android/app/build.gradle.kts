@@ -17,6 +17,7 @@ val proto = (project.findProperty("proto") as String?) == "true"
 
 android {
     namespace = "fr.mycelium.carte"
+    assetPacks += listOf(":especes_plus") // pack d'espèces téléchargé à la demande
     buildFeatures { resValues = true }
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
@@ -68,4 +69,9 @@ kotlin {
 
 flutter {
     source = "../.."
+}
+
+dependencies {
+    // Téléchargement à la demande du pack d'espèces (Play Asset Delivery)
+    implementation("com.google.android.play:asset-delivery:2.3.0")
 }

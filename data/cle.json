@@ -135,6 +135,18 @@
                      "suite": {
                       "espece": "amanita-ceciliae"
                      }
+                    },
+                    {
+                     "reponse": "Brun olive à bande sombre près de la marge ; sous conifères",
+                     "suite": {
+                      "espece": "amanita-battarrae"
+                     }
+                    },
+                    {
+                     "reponse": "Olive-gris, volve gris foncé ; sous conifères de montagne",
+                     "suite": {
+                      "espece": "amanita-submembranacea"
+                     }
                     }
                    ]
                   }
@@ -207,6 +219,12 @@
                      "reponse": "Grand, blanc, couvert de larges écailles plates ; bulbe en fuseau enfoncé",
                      "suite": {
                       "espece": "amanita-strobiliformis"
+                     }
+                    },
+                    {
+                     "reponse": "Blanc couvert de verrues pointues ; sols calcaires",
+                     "suite": {
+                      "espece": "amanita-echinocephala"
                      }
                     }
                    ]
@@ -346,6 +364,51 @@
                         "suite": {
                          "espece": "lactarius-controversus"
                         }
+                       },
+                       {
+                        "reponse": "Aucune de ces descriptions (autres espèces)",
+                        "suite": {
+                         "id": "lactaires-blancs-pack",
+                         "question": "Aspect ?",
+                         "options": [
+                          {
+                           "reponse": "Ocre-orangé zoné de cercles, lait âcre ; sous chênes",
+                           "suite": {
+                            "espece": "lactarius-zonarius"
+                           }
+                          },
+                          {
+                           "reponse": "Blanc-rosé à marge barbue ; sous bouleaux",
+                           "suite": {
+                            "espece": "lactarius-pubescens"
+                           }
+                          },
+                          {
+                           "reponse": "Petit, brun-roux ; odeur de chicorée ou de curry",
+                           "suite": {
+                            "espece": "lactarius-camphoratus"
+                           }
+                          },
+                          {
+                           "reponse": "Gris-beige, lames espacées ; lait brûlant ; sous noisetiers",
+                           "suite": {
+                            "espece": "lactarius-pyrogalus"
+                           }
+                          },
+                          {
+                           "reponse": "Brun-rouge à mamelon pointu ; très âcre ; sous conifères",
+                           "suite": {
+                            "espece": "lactarius-rufus"
+                           }
+                          },
+                          {
+                           "reponse": "Brun foie ; lait qui jaunit sur un mouchoir ; sous pins",
+                           "suite": {
+                            "espece": "lactarius-hepaticus"
+                           }
+                          }
+                         ]
+                        }
                        }
                       ]
                      }
@@ -354,6 +417,12 @@
                      "reponse": "Lait orange, sur un petit champignon conique poussant sur bois",
                      "suite": {
                       "espece": "mycena-crocata"
+                     }
+                    },
+                    {
+                     "reponse": "Gros, jaune ; pied à fossettes ; lait qui jaunit ; épicéas",
+                     "suite": {
+                      "espece": "lactarius-scrobiculatus"
                      }
                     }
                    ]
@@ -442,6 +511,39 @@
                         "suite": {
                          "espece": "russula-sanguinea"
                         }
+                       },
+                       {
+                        "reponse": "Aucune de ces descriptions (autres espèces)",
+                        "suite": {
+                         "id": "russules-rouges-pack",
+                         "question": "Aspect ?",
+                         "options": [
+                          {
+                           "reponse": "Rose-rouge mat, chair dure à goût de crayon ; hêtres",
+                           "suite": {
+                            "espece": "russula-lepida"
+                           }
+                          },
+                          {
+                           "reponse": "Petite, pourpre-violacé, très fragile ; âcre",
+                           "suite": {
+                            "espece": "russula-fragilis"
+                           }
+                          },
+                          {
+                           "reponse": "Violet sombre avec un mamelon ; sous pins",
+                           "suite": {
+                            "espece": "russula-caerulea"
+                           }
+                          },
+                          {
+                           "reponse": "Pourpre brillant, ferme ; âcre ; sous pins du Midi",
+                           "suite": {
+                            "espece": "russula-torulosa"
+                           }
+                          }
+                         ]
+                        }
                        }
                       ]
                      }
@@ -468,6 +570,18 @@
                         "reponse": "Brun-ocre, visqueux, marge cannelée ; odeur rance et désagréable",
                         "suite": {
                          "espece": "russula-foetens"
+                        }
+                       },
+                       {
+                        "reponse": "Rouge-orangé doré ; lames et pied jaunes",
+                        "suite": {
+                         "espece": "russula-aurea"
+                        }
+                       },
+                       {
+                        "reponse": "Jaune vif, chair noircissant ; sous bouleaux humides",
+                        "suite": {
+                         "espece": "russula-claroflava"
                         }
                        }
                       ]
@@ -496,6 +610,18 @@
                         "suite": {
                          "espece": "russula-nigricans"
                         }
+                       },
+                       {
+                        "reponse": "Brun-gris, lames très serrées ; chair rougit puis noircit",
+                        "suite": {
+                         "espece": "russula-densifolia"
+                        }
+                       },
+                       {
+                        "reponse": "Blanc en entonnoir, lames à reflets bleu-vert",
+                        "suite": {
+                         "espece": "russula-chloroides"
+                        }
                        }
                       ]
                      }
@@ -504,6 +630,12 @@
                      "reponse": "Gris-bleu, comme poudré (pruineux) ; saveur douce",
                      "suite": {
                       "espece": "russula-parazurea"
+                     }
+                    },
+                    {
+                     "reponse": "Vert herbe lisse, lames tachées de rouille ; sous bouleaux",
+                     "suite": {
+                      "espece": "russula-aeruginea"
                      }
                     }
                    ]
@@ -567,6 +699,12 @@
                            "suite": {
                             "espece": "echinoderma-asperum"
                            }
+                          },
+                          {
+                           "reponse": "Moyenne, blanc-crème, peau qui pèle en lambeaux ; pied lisse ; prés",
+                           "suite": {
+                            "espece": "macrolepiota-excoriata"
+                           }
                           }
                          ]
                         }
@@ -629,6 +767,39 @@
                            "suite": {
                             "espece": "leucocoprinus-birnbaumii"
                            }
+                          },
+                          {
+                           "reponse": "Aucune de ces descriptions (autres espèces)",
+                           "suite": {
+                            "id": "lepiotes-pack",
+                            "question": "Aspect ?",
+                            "options": [
+                             {
+                              "reponse": "Petit gris granuleux, lames rouge vineux",
+                              "suite": {
+                               "espece": "melanophyllum-haematospermum"
+                              }
+                             },
+                             {
+                              "reponse": "Petit ocre granuleux, odeur de terre ; dans les mousses",
+                              "suite": {
+                               "espece": "cystoderma-amianthinum"
+                              }
+                             },
+                             {
+                              "reponse": "Crème à centre brun ; bas du pied orange vif",
+                              "suite": {
+                               "espece": "lepiota-ignivolvata"
+                              }
+                             },
+                             {
+                              "reponse": "Blanc strié à centre noir ; très fragile",
+                              "suite": {
+                               "espece": "leucocoprinus-brebissonii"
+                              }
+                             }
+                            ]
+                           }
                           }
                          ]
                         }
@@ -682,6 +853,12 @@
                      "reponse": "Chapeau blanc et lisse, sans écailles ; au sol",
                      "suite": {
                       "espece": "leucoagaricus-leucothites"
+                     }
+                    },
+                    {
+                     "reponse": "Crème à mèches brunes ; pied chaussé de brun sous l'anneau ; pins du Midi",
+                     "suite": {
+                      "espece": "tricholoma-caligatum"
                      }
                     }
                    ]
@@ -769,6 +946,39 @@
                               "reponse": "Crème pâle en éventail ; en été, sur feuillus",
                               "suite": {
                                "espece": "pleurotus-pulmonarius"
+                              }
+                             },
+                             {
+                              "reponse": "Aucune de ces descriptions (autres espèces)",
+                              "suite": {
+                               "id": "decurrentes-bois-pack",
+                               "question": "Aspect ?",
+                               "options": [
+                                {
+                                 "reponse": "Vert-olive visqueux, lames orangées ; en hiver",
+                                 "suite": {
+                                  "espece": "sarcomyxa-serotina"
+                                 }
+                                },
+                                {
+                                 "reponse": "Éventail orange velu, lames orange vif ; odeur forte",
+                                 "suite": {
+                                  "espece": "phyllotopsis-nidulans"
+                                 }
+                                },
+                                {
+                                 "reponse": "Blanc pur, minces éventails ; sur conifères",
+                                 "suite": {
+                                  "espece": "pleurocybella-porrigens"
+                                 }
+                                },
+                                {
+                                 "reponse": "Éventail violacé puis ocre, coriace",
+                                 "suite": {
+                                  "espece": "panus-conchatus"
+                                 }
+                                }
+                               ]
                               }
                              }
                             ]
@@ -873,6 +1083,12 @@
                                  "suite": {
                                   "espece": "cuphophyllus-virgineus"
                                  }
+                                },
+                                {
+                                 "reponse": "Petit blanc ivoire ; odeur de cuir de Russie",
+                                 "suite": {
+                                  "espece": "cuphophyllus-russocoriaceus"
+                                 }
                                 }
                                ]
                               }
@@ -911,6 +1127,12 @@
                                  "reponse": "Blanc ivoire très visqueux ; lames espacées ; sous les hêtres",
                                  "suite": {
                                   "espece": "hygrophorus-eburneus"
+                                 }
+                                },
+                                {
+                                 "reponse": "Blanc visqueux à flocons jaune d'or",
+                                 "suite": {
+                                  "espece": "hygrophorus-chrysodon"
                                  }
                                 }
                                ]
@@ -1032,6 +1254,24 @@
                                  "reponse": "Jaune vif à fines mèches brunes ; sur bois de conifères",
                                  "suite": {
                                   "espece": "tricholomopsis-decora"
+                                 }
+                                },
+                                {
+                                 "reponse": "Petit brun, au printemps ; sur cônes d'épicéa",
+                                 "suite": {
+                                  "espece": "strobilurus-esculentus"
+                                 }
+                                },
+                                {
+                                 "reponse": "Petit jaune-gris visqueux ; pied jaune gluant ; mousses",
+                                 "suite": {
+                                  "espece": "mycena-epipterygia"
+                                 }
+                                },
+                                {
+                                 "reponse": "Petit gris strié ; lait blanc au pied cassé",
+                                 "suite": {
+                                  "espece": "mycena-galopus"
                                  }
                                 }
                                ]
@@ -1177,6 +1417,39 @@
                                  "suite": {
                                   "espece": "hygrocybe-coccinea"
                                  }
+                                },
+                                {
+                                 "reponse": "Aucune de ces descriptions (autres espèces)",
+                                 "suite": {
+                                  "id": "tricho-couleurs-pack",
+                                  "question": "Aspect ?",
+                                  "options": [
+                                   {
+                                    "reponse": "Orange vif visqueux ; pied à bracelets orangés",
+                                    "suite": {
+                                     "espece": "tricholoma-aurantium"
+                                    }
+                                   },
+                                   {
+                                    "reponse": "Orange-rosé, lames roses épaisses ; base du pied lilas",
+                                    "suite": {
+                                     "espece": "laccaria-bicolor"
+                                    }
+                                   },
+                                   {
+                                    "reponse": "Petit, rose chair, lames blanches ; dans les prés",
+                                    "suite": {
+                                     "espece": "calocybe-carnea"
+                                    }
+                                   },
+                                   {
+                                    "reponse": "Rose, conique très pointu, cireux ; vieilles prairies",
+                                    "suite": {
+                                     "espece": "porpolomopsis-calyptriformis"
+                                    }
+                                   }
+                                  ]
+                                 }
                                 }
                                ]
                               }
@@ -1222,6 +1495,39 @@
                                  "suite": {
                                   "espece": "collybiopsis-peronata"
                                  }
+                                },
+                                {
+                                 "reponse": "Aucune de ces descriptions (autres espèces)",
+                                 "suite": {
+                                  "id": "tricho-bruns-pack",
+                                  "question": "Aspect ?",
+                                  "options": [
+                                   {
+                                    "reponse": "Roux à mèches laineuses, marge très velue ; sous épicéas",
+                                    "suite": {
+                                     "espece": "tricholoma-vaccinum"
+                                    }
+                                   },
+                                   {
+                                    "reponse": "Brun-fauve visqueux ; chair jaune dans le pied ; bouleaux",
+                                    "suite": {
+                                     "espece": "tricholoma-fulvum"
+                                    }
+                                   },
+                                   {
+                                    "reponse": "Brun-roux épais, lames crème ; très amer",
+                                    "suite": {
+                                     "espece": "leucopaxillus-gentianeus"
+                                    }
+                                   },
+                                   {
+                                    "reponse": "Brun velouté ; très long pied couvert de poils bruns",
+                                    "suite": {
+                                     "espece": "xerula-pudens"
+                                    }
+                                   }
+                                  ]
+                                 }
                                 }
                                ]
                               }
@@ -1257,6 +1563,18 @@
                                  }
                                 }
                                ]
+                              }
+                             },
+                             {
+                              "reponse": "Blanc mat ; odeur forte et désagréable",
+                              "suite": {
+                               "espece": "tricholoma-album"
+                              }
+                             },
+                             {
+                              "reponse": "Blanc taché de roux, lames très serrées",
+                              "suite": {
+                               "espece": "rhodocollybia-maculata"
                               }
                              }
                             ]
@@ -1343,6 +1661,39 @@
                   "suite": {
                    "espece": "rhodotus-palmatus"
                   }
+                 },
+                 {
+                  "reponse": "Aucune de ces descriptions (autres espèces)",
+                  "suite": {
+                   "id": "rose-autres-pack",
+                   "question": "Aspect ?",
+                   "options": [
+                    {
+                     "reponse": "Gris-beige à taches en cercles ; en ronds dans les prés",
+                     "suite": {
+                      "espece": "lepista-luscina"
+                     }
+                    },
+                    {
+                     "reponse": "Jaune vif velouté, lames roses ; sur bois",
+                     "suite": {
+                      "espece": "pluteus-leoninus"
+                     }
+                    },
+                    {
+                     "reponse": "Petit vert-jaune ; pied vert ; odeur de souris",
+                     "suite": {
+                      "espece": "entoloma-incanum"
+                     }
+                    },
+                    {
+                     "reponse": "Petit brun foncé ; odeur de concombre ou de poisson",
+                     "suite": {
+                      "espece": "macrocystidia-cucumis"
+                     }
+                    }
+                   ]
+                  }
                  }
                 ]
                }
@@ -1411,6 +1762,18 @@
                      "suite": {
                       "espece": "hemipholiota-populnea"
                      }
+                    },
+                    {
+                     "reponse": "Jaune pâle verdâtre visqueux ; en touffes sur souches",
+                     "suite": {
+                      "espece": "pholiota-gummosa"
+                     }
+                    },
+                    {
+                     "reponse": "Jaune soufre vif hérissé d'écailles ; sur conifères",
+                     "suite": {
+                      "espece": "pholiota-flammans"
+                     }
                     }
                    ]
                   }
@@ -1477,6 +1840,24 @@
                      "reponse": "Visqueux, brun-jaune ; pied à bracelets ; sous saules et peupliers",
                      "suite": {
                       "espece": "cortinarius-trivialis"
+                     }
+                    },
+                    {
+                     "reponse": "Entièrement rouge sang ; sous conifères",
+                     "suite": {
+                      "espece": "cortinarius-sanguineus"
+                     }
+                    },
+                    {
+                     "reponse": "Fauve visqueux, lames et pied bleutés",
+                     "suite": {
+                      "espece": "phlegmacium-glaucopus"
+                     }
+                    },
+                    {
+                     "reponse": "Brun-orange très visqueux, pied blanc gluant ; pins",
+                     "suite": {
+                      "espece": "cortinarius-mucosus"
                      }
                     }
                    ]
@@ -1589,6 +1970,24 @@
                   "reponse": "Lames décurrentes ; pied court couvert de velours noir ; sur souches de pins",
                   "suite": {
                    "espece": "tapinella-atrotomentosa"
+                  }
+                 },
+                 {
+                  "reponse": "Petit ocre-jaune ; dans les pelouses",
+                  "suite": {
+                   "espece": "agrocybe-pediades"
+                  }
+                 },
+                 {
+                  "reponse": "Cloche crème très fragile, pied blanc ; pelouses",
+                  "suite": {
+                   "espece": "conocybe-apala"
+                  }
+                 },
+                 {
+                  "reponse": "Éventail ocre sans pied, lames orangées ridées ; conifères",
+                  "suite": {
+                   "espece": "tapinella-panuoides"
                   }
                  }
                 ]
@@ -1834,6 +2233,12 @@
                      "suite": {
                       "espece": "gomphidius-glutinosus"
                      }
+                    },
+                    {
+                     "reponse": "Rose corail visqueux ; sous pins",
+                     "suite": {
+                      "espece": "gomphidius-roseus"
+                     }
                     }
                    ]
                   }
@@ -1872,6 +2277,24 @@
                      "reponse": "Conique, brun-roux pâlissant ; pied très long et fragile",
                      "suite": {
                       "espece": "parasola-conopilea"
+                     }
+                    },
+                    {
+                     "reponse": "Jaune paille en demi-sphère, visqueux ; sur crottin",
+                     "suite": {
+                      "espece": "protostropharia-semiglobata"
+                     }
+                    },
+                    {
+                     "reponse": "Grand crème en œuf, anneau ; sur crottin de cheval",
+                     "suite": {
+                      "espece": "panaeolus-semiovatus"
+                     }
+                    },
+                    {
+                     "reponse": "Petit brun pâlissant ; dans les pelouses tondues",
+                     "suite": {
+                      "espece": "panaeolus-foenisecii"
                      }
                     }
                    ]
@@ -1924,6 +2347,12 @@
             "reponse": "Brun fibrilleux, peu gluant ; pied creux ; sous les mélèzes",
             "suite": {
              "espece": "suillus-cavipes"
+            }
+           },
+           {
+            "reponse": "Orange-roux, pores orange ; sous mélèzes",
+            "suite": {
+             "espece": "suillus-tridentinus"
             }
            }
           ]
@@ -1987,6 +2416,12 @@
                   "reponse": "Orange vif ; pied blanc à mèches blanches ; sous trembles",
                   "suite": {
                    "espece": "leccinum-leucopodium"
+                  }
+                 },
+                 {
+                  "reponse": "Jaune-ocre bosselé ; sous les chênes verts du Midi",
+                  "suite": {
+                   "espece": "leccinellum-lepidum"
                   }
                  }
                 ]
@@ -2124,6 +2559,24 @@
                         "suite": {
                          "espece": "pseudoboletus-parasiticus"
                         }
+                       },
+                       {
+                        "reponse": "Petit, rose-vineux gluant ; pores jaune-rosé",
+                        "suite": {
+                         "espece": "aureoboletus-gentilis"
+                        }
+                       },
+                       {
+                        "reponse": "Petit brun-rose, pores roses ; saveur poivrée",
+                        "suite": {
+                         "espece": "chalciporus-amarellus"
+                        }
+                       },
+                       {
+                        "reponse": "Jaune-orangé très gluant ; pins du littoral",
+                        "suite": {
+                         "espece": "suillus-mediterraneensis"
+                        }
                        }
                       ]
                      }
@@ -2186,6 +2639,39 @@
                         "reponse": "Chapeau blanc rosé ; pied jaune vif à réseau rouge",
                         "suite": {
                          "espece": "rubroboletus-rhodoxanthus"
+                        }
+                       },
+                       {
+                        "reponse": "Aucune de ces descriptions (autres espèces)",
+                        "suite": {
+                         "id": "pores-rouges-pack",
+                         "question": "Aspect ?",
+                         "options": [
+                          {
+                           "reponse": "Blanc rosé, pores rouges, réseau rouge ; sous sapins",
+                           "suite": {
+                            "espece": "rubroboletus-rubrosanguineus"
+                           }
+                          },
+                          {
+                           "reponse": "Rose-chamois, odeur de chicorée ; sous chênes",
+                           "suite": {
+                            "espece": "rubroboletus-legaliae"
+                           }
+                          },
+                          {
+                           "reponse": "Jaunâtre à rosé, pied sans réseau ; sous chênes",
+                           "suite": {
+                            "espece": "rubroboletus-lupinus"
+                           }
+                          },
+                          {
+                           "reponse": "Rose-vineux bosselé, réseau rouge en relief",
+                           "suite": {
+                            "espece": "imperator-rhodopurpureus"
+                           }
+                          }
+                         ]
                         }
                        }
                       ]
@@ -2259,6 +2745,18 @@
                         "suite": {
                          "espece": "xerocomellus-pruinatus"
                         }
+                       },
+                       {
+                        "reponse": "Brun ; tout bleuit en noir-bleu dès qu'on le touche",
+                        "suite": {
+                         "espece": "cyanoboletus-pulverulentus"
+                        }
+                       },
+                       {
+                        "reponse": "Abricot à rose velouté, cuticule craquelée ; sous chênes",
+                        "suite": {
+                         "espece": "xerocomellus-armeniacus"
+                        }
                        }
                       ]
                      }
@@ -2297,6 +2795,39 @@
             "reponse": "Petit chapeau brun velouté ; pores blancs ; en hiver sur branches",
             "suite": {
              "espece": "lentinus-brumalis"
+            }
+           },
+           {
+            "reponse": "Aucune de ces descriptions (autres espèces)",
+            "suite": {
+             "id": "polypores-pied-pack",
+             "question": "Aspect ?",
+             "options": [
+              {
+               "reponse": "Petit, brun clair frangé ; pores très larges ; au printemps",
+               "suite": {
+                "espece": "lentinus-arcularius"
+               }
+              },
+              {
+               "reponse": "Bouquet de dizaines de petits chapeaux gris sur un pied ramifié",
+               "suite": {
+                "espece": "polyporus-umbellatus"
+               }
+              },
+              {
+               "reponse": "Brun écailleux, épais, au sol ; sous les conifères de montagne",
+               "suite": {
+                "espece": "scutiger-pes-caprae"
+               }
+              },
+              {
+               "reponse": "Gris-noir charnu, pores blancs ; au sol sous épicéas",
+               "suite": {
+                "espece": "boletopsis-leucomelaena"
+               }
+              }
+             ]
             }
            }
           ]
@@ -2359,6 +2890,12 @@
             "suite": {
              "espece": "hydnellum-caeruleum"
             }
+           },
+           {
+            "reponse": "Brun-roux bosselé, chair rouillée ; sous conifères",
+            "suite": {
+             "espece": "hydnellum-ferrugineum"
+            }
            }
           ]
          }
@@ -2419,6 +2956,18 @@
                "reponse": "Petite trompette gris-noir ; plis gris marqués ; odeur fruitée",
                "suite": {
                 "espece": "craterellus-cinereus"
+               }
+              },
+              {
+               "reponse": "Petite, orange-abricot à plis rosés",
+               "suite": {
+                "espece": "cantharellus-friesii"
+               }
+              },
+              {
+               "reponse": "Jaune-brun, plis lilas ; noircit en vieillissant",
+               "suite": {
+                "espece": "craterellus-melanoxeros"
                }
               }
              ]
@@ -2542,6 +3091,18 @@
          "suite": {
           "espece": "dissingia-leucomelaena"
          }
+        },
+        {
+         "reponse": "Petite coupe grise veloutée sur un long pied grêle",
+         "suite": {
+          "espece": "helvella-macropus"
+         }
+        },
+        {
+         "reponse": "Selle beige à 2 lobes sur un pied lisse et blanc",
+         "suite": {
+          "espece": "helvella-elastica"
+         }
         }
        ]
       }
@@ -2661,6 +3222,39 @@
             "suite": {
              "espece": "battarrea-phalloides"
             }
+           },
+           {
+            "reponse": "Aucune de ces descriptions (autres espèces)",
+            "suite": {
+             "id": "boules-pack",
+             "question": "Aspect ?",
+             "options": [
+              {
+               "reponse": "Grosse massue brune ; coupée, remplie de petits grains",
+               "suite": {
+                "espece": "pisolithus-arhizus"
+               }
+              },
+              {
+               "reponse": "Grosse boule ocre qui s'ouvre en étoile épaisse",
+               "suite": {
+                "espece": "scleroderma-polyrhizum"
+               }
+              },
+              {
+               "reponse": "Petite boule ocre à fines écailles en aréoles ; intérieur noir",
+               "suite": {
+                "espece": "scleroderma-areolatum"
+               }
+              },
+              {
+               "reponse": "Petite poire brun foncé à épines groupées en étoiles",
+               "suite": {
+                "espece": "lycoperdon-nigrescens"
+               }
+              }
+             ]
+            }
            }
           ]
          }
@@ -2737,6 +3331,24 @@
             "suite": {
              "espece": "clavulina-rugosa"
             }
+           },
+           {
+            "reponse": "Fins vermicelles blancs non ramifiés, en touffes ; dans l'herbe",
+            "suite": {
+             "espece": "clavaria-fragilis"
+            }
+           },
+           {
+            "reponse": "Petites massues jaune d'œuf fourchues au sommet ; dans les prés",
+            "suite": {
+             "espece": "clavulinopsis-corniculata"
+            }
+           },
+           {
+            "reponse": "Petits buissons ramifiés gris cendré ; au sol",
+            "suite": {
+             "espece": "clavulina-cinerea"
+            }
            }
           ]
          }
@@ -2754,6 +3366,12 @@
       "reponse": "Rosette de larges lames plates crème-ocre ; au pied des chênes",
       "suite": {
        "espece": "sparassis-brevipes"
+      }
+     },
+     {
+      "reponse": "Une massue ocre-orangé au sommet aplati ; sous conifères",
+      "suite": {
+       "espece": "clavariadelphus-truncatus"
       }
      }
     ]
@@ -2861,6 +3479,39 @@
                "suite": {
                 "espece": "hericium-coralloides"
                }
+              },
+              {
+               "reponse": "Aucune de ces descriptions (autres espèces)",
+               "suite": {
+                "id": "consoles-molles-pack",
+                "question": "Aspect ?",
+                "options": [
+                 {
+                  "reponse": "Coussin mou couleur cannelle ; sur branches de feuillus",
+                  "suite": {
+                   "espece": "hapalopilus-rutilans"
+                  }
+                 },
+                 {
+                  "reponse": "Brun-noir à marge blanche ; odeur balsamique ; conifères",
+                  "suite": {
+                   "espece": "ischnoderma-benzoinum"
+                  }
+                 },
+                 {
+                  "reponse": "Orange vif, mou ; sur épicéas morts",
+                  "suite": {
+                   "espece": "pycnoporellus-fulgens"
+                  }
+                 },
+                 {
+                  "reponse": "Consoles crème en étages, aiguillons pendants dessous ; hêtres",
+                  "suite": {
+                   "espece": "hericium-cirrhatum"
+                  }
+                 }
+                ]
+               }
               }
              ]
             }
@@ -2951,6 +3602,51 @@
                "suite": {
                 "espece": "ganoderma-carnosum"
                }
+              },
+              {
+               "reponse": "Aucune de ces descriptions (autres espèces)",
+               "suite": {
+                "id": "consoles-dures-pack",
+                "question": "Aspect ?",
+                "options": [
+                 {
+                  "reponse": "Brun-rouille, marge jaune veloutée ; à la base des arbres vivants",
+                  "suite": {
+                   "espece": "fuscoporia-torulosa"
+                  }
+                 },
+                 {
+                  "reponse": "Très grande, brune et épaisse ; dessus poudré de brun ; parcs",
+                  "suite": {
+                   "espece": "ganoderma-adspersum"
+                  }
+                 },
+                 {
+                  "reponse": "Brun-roux à marge jaune ; forte odeur d'anis ; souches de conifères",
+                  "suite": {
+                   "espece": "osmoporus-odoratus"
+                  }
+                 },
+                 {
+                  "reponse": "Sabot noir fendillé, très dur ; sur saules et bouleaux",
+                  "suite": {
+                   "espece": "phellinus-igniarius"
+                  }
+                 },
+                 {
+                  "reponse": "Brune ridée à marge blanche ; au pied des conifères",
+                  "suite": {
+                   "espece": "heterobasidion-annosum"
+                  }
+                 },
+                 {
+                  "reponse": "Grand bloc blanc crayeux en cylindre ; sur vieux mélèzes",
+                  "suite": {
+                   "espece": "laricifomes-officinalis"
+                  }
+                 }
+                ]
+               }
               }
              ]
             }
@@ -3028,6 +3724,51 @@
                "reponse": "Rosettes brun chocolat à bord frangé ; au sol, sous les pins",
                "suite": {
                 "espece": "thelephora-terrestris"
+               }
+              },
+              {
+               "reponse": "Aucune de ces descriptions (autres espèces)",
+               "suite": {
+                "id": "consoles-minces-pack",
+                "question": "Aspect ?",
+                "options": [
+                 {
+                  "reponse": "Blanc velu dessus, dessous orange-rosé plissé et gélatineux",
+                  "suite": {
+                   "espece": "merulius-tremellosus"
+                  }
+                 },
+                 {
+                  "reponse": "Gris velu dessus, dessous lisse violet-pourpre",
+                  "suite": {
+                   "espece": "chondrostereum-purpureum"
+                  }
+                 },
+                 {
+                  "reponse": "Petits éventails orange-brun ; dessous blanc à plis ondulés",
+                  "suite": {
+                   "espece": "plicatura-crispa"
+                  }
+                 },
+                 {
+                  "reponse": "Croûte orange-rose collée au bois, plissée en étoile",
+                  "suite": {
+                   "espece": "phlebia-radiata"
+                  }
+                 },
+                 {
+                  "reponse": "Zoné ocre et gris velouté ; dessous lisse qui jaunit au frottement",
+                  "suite": {
+                   "espece": "stereum-subtomentosum"
+                  }
+                 },
+                 {
+                  "reponse": "Gris velu verdi d'algues ; pores en labyrinthe",
+                  "suite": {
+                   "espece": "cerrena-unicolor"
+                  }
+                 }
+                ]
                }
               }
              ]
@@ -3132,6 +3873,24 @@
          "suite": {
           "espece": "favolaschia-claudopus"
          }
+        },
+        {
+         "reponse": "Minuscules coussins gélatineux orange ; sur bois mort",
+         "suite": {
+          "espece": "dacrymyces-stillatus"
+         }
+        },
+        {
+         "reponse": "Petites masses violet-rose, puis petits disques ; sur souches",
+         "suite": {
+          "espece": "ascocoryne-sarcoides"
+         }
+        },
+        {
+         "reponse": "Petites coupes gélatineuses rose pâle, serrées ; sur hêtres",
+         "suite": {
+          "espece": "neobulgaria-pura"
+         }
         }
        ]
       }
@@ -3218,6 +3977,24 @@
             "suite": {
              "espece": "sarcosphaera-coronaria"
             }
+           },
+           {
+            "reponse": "Coupe jaune d'œuf ; au sol sous conifères",
+            "suite": {
+             "espece": "sowerbyella-imperialis"
+            }
+           },
+           {
+            "reponse": "Coupe brun clair, puis étalée ; sur bois pourri",
+            "suite": {
+             "espece": "peziza-varia"
+            }
+           },
+           {
+            "reponse": "Petite coupe blanche bordée de poils bruns",
+            "suite": {
+             "espece": "humaria-hemisphaerica"
+            }
            }
           ]
          }
@@ -3241,6 +4018,12 @@
          "reponse": "Petit et fin, pointe orange",
          "suite": {
           "espece": "mutinus-caninus"
+         }
+        },
+        {
+         "reponse": "Grand, tête verte ; œuf rose-violacé ; dans les dunes",
+         "suite": {
+          "espece": "phallus-hadriani"
          }
         }
        ]
@@ -3281,6 +4064,24 @@
          "suite": {
           "espece": "astraeus-hygrometricus"
          }
+        },
+        {
+         "reponse": "Boule percée de nombreux trous, sur plusieurs petits pieds",
+         "suite": {
+          "espece": "myriostoma-coliforme"
+         }
+        },
+        {
+         "reponse": "Dressé sur 4 pointes, comme un pantin",
+         "suite": {
+          "espece": "geastrum-fornicatum"
+         }
+        },
+        {
+         "reponse": "Étoile rosée-brune épaisse ; boule sans pied",
+         "suite": {
+          "espece": "geastrum-rufescens"
+         }
         }
        ]
       }
@@ -3307,6 +4108,12 @@
          "reponse": "Petite coupe jaune-crème, œufs blancs",
          "suite": {
           "espece": "crucibulum-laeve"
+         }
+        },
+        {
+         "reponse": "Vase gris, œufs noirs ; sur fumier ou paille",
+         "suite": {
+          "espece": "cyathus-stercoreus"
          }
         }
        ]
@@ -3341,6 +4148,12 @@
          "suite": {
           "espece": "xylaria-longipes"
          }
+        },
+        {
+         "reponse": "Croûte noire cassante comme du charbon ; base des hêtres",
+         "suite": {
+          "espece": "kretzschmaria-deusta"
+         }
         }
        ]
       }
@@ -3361,6 +4174,12 @@
          "reponse": "Tête jaune-orangé sur un pied blanc ; dans l'eau des marais",
          "suite": {
           "espece": "mitrula-paludosa"
+         }
+        },
+        {
+         "reponse": "Tête ronde brun-noir sur pied jaunâtre ; sur une truffe de cerf enterrée",
+         "suite": {
+          "espece": "tolypocladium-capitatum"
          }
         }
        ]

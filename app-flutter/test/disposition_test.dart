@@ -13,7 +13,7 @@ void main() {
   final ref = jsonDecode(File('test/reference/dispositions.json').readAsStringSync()) as Map<String, dynamic>;
   final dispos = Dispositions(d);
 
-  test('arbre : 378 espèces', () {
+  test('arbre : toutes les espèces', () {
     expect(d.feuilles.length, d.esp.length);
     expect(d.noeuds.length, (ref['radial']['pos'] as Map).length);
   });

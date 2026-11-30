@@ -5,33 +5,36 @@
   "Cèpe de Bordeaux",
   "Cèpe des pins",
   "Cèpes",
+  "Amanite épineuse",
+  "Cordyceps capité",
   "Cordyceps militaire",
   "Volvaire gluante"
  ],
  "amanite": [
+  "Amanite à cocarde",
+  "Amanite à volve grise",
   "Amanite à volve rousse",
   "Amanite citrine",
   "Amanite de Franchet",
   "Amanite épaisse",
+  "Amanite épineuse",
   "Amanite fauve",
-  "Amanite impériale",
-  "Amanite jonquille",
-  "Amanite ovoïde",
-  "Amanite panthère"
+  "Amanite impériale"
  ],
  "Amanita": [
+  "Amanite à cocarde",
+  "Amanite à volve grise",
   "Amanite à volve rousse",
   "Amanite citrine",
   "Amanite de Franchet",
   "Amanite épaisse",
+  "Amanite épineuse",
   "Amanite fauve",
-  "Amanite impériale",
-  "Amanite jonquille",
-  "Amanite ovoïde",
-  "Amanite panthère"
+  "Amanite impériale"
  ],
  "girolle": [
   "Girolle",
+  "Girolle abricot",
   "Chanterelle pâle",
   "Fausse girolle"
  ],
@@ -58,28 +61,29 @@
   "Pied-violet"
  ],
  "lactaire": [
+  "Lactaire à fossettes",
   "Lactaire à lait abondant",
+  "Lactaire à lait brûlant",
   "Lactaire à lait jaunissant",
+  "Lactaire à odeur de chicorée",
   "Lactaire à toison",
   "Lactaire couleur saumon",
   "Lactaire de l'épicéa",
-  "Lactaire délicieux",
-  "Lactaire muqueux",
-  "Lactaire plombé",
-  "Lactaire poivré"
+  "Lactaire délicieux"
  ],
  "russule": [
+  "Russule à lames glauques",
   "Russule à lames inégales",
+  "Russule à lames serrées",
   "Russule charbonnière",
   "Russule comestible",
   "Russule de Maire",
-  "Russule émétique",
-  "Russule entière",
-  "Russule fétide",
-  "Russule feuille-morte",
-  "Russule fiel"
+  "Russule des pinèdes",
+  "Russule dorée",
+  "Russule émétique"
  ],
  "é": [
+  "Entolome à pied vert",
   "Entolome en bouclier",
   "Entolome livide",
   "Entolome nidoreux",
@@ -87,8 +91,7 @@
   "Exidie glanduleuse",
   "Exidie tronquée",
   "Amanite épaisse",
-  "Bolet à pied rouge",
-  "Bolet élégant"
+  "Amanite épineuse"
  ],
  "langue": [
   "Langue de chat",
@@ -101,6 +104,7 @@
   "Vesse-de-loup en sac",
   "Vesse-de-loup géante",
   "Vesse-de-loup hérisson",
+  "Vesse-de-loup noircissante",
   "Vesse-de-loup perlée",
   "Vesses-de-loup"
  ],
@@ -113,18 +117,18 @@
   "Coprin pied-de-lièvre",
   "Coprin plissé",
   "Coprins",
-  "Lépiote jaune des serres"
+  "Lépiote de Brébisson"
  ],
  "hydne": [
   "Hydne corail",
   "Hydne cure-oreille",
   "Hydne de Peck",
+  "Hydne ferrugineux",
   "Hydne hérisson",
   "Hydne imbriqué",
   "Hydne noir",
   "Hydnelle bleue",
-  "Pied-de-mouton",
-  "Pied-de-mouton roux"
+  "Pied-de-mouton"
  ],
  "xx": [],
  "chanterelle": [
@@ -132,30 +136,33 @@
   "Chanterelle cendrée",
   "Chanterelle en tube",
   "Chanterelle jaunissante",
+  "Chanterelle noircissante",
   "Chanterelle pâle",
   "Chanterelle sinueuse",
   "Chanterelle violette",
-  "Chanterelles et trompettes",
-  "Girolle"
+  "Chanterelles et trompettes"
  ],
  "pleurote": [
   "Pleurote corne d'abondance",
   "Pleurote du chêne",
   "Pleurote du panicaut",
   "Pleurote en huître",
+  "Pleurote en nid",
+  "Pleurote en oreille",
   "Pleurote pulmonaire",
+  "Pleurote tardif",
   "Clitocybe de l'olivier"
  ],
  "polypore": [
   "Polypore à sclérote",
+  "Polypore alvéolé",
+  "Polypore anisé",
   "Polypore bai",
+  "Polypore balsamique",
   "Polypore bisannuel",
+  "Polypore blanc et noir",
   "Polypore brûlé",
-  "Polypore d'hiver",
-  "Polypore du bouleau",
-  "Polypore du tamaris",
-  "Polypore écailleux",
-  "Polypore géant"
+  "Polypore d'hiver"
  ],
  "oronge": [
   "Oronge",
@@ -163,14 +170,15 @@
   "Amanite tue-mouches"
  ],
  "cortinaire": [
+  "Cortinaire à pied glauque",
   "Cortinaire couleur de rocou",
+  "Cortinaire muqueux",
   "Cortinaire remarquable",
   "Cortinaire rougeâtre",
+  "Cortinaire sanguin",
   "Cortinaire semi-sanguin",
   "Cortinaire très joli",
-  "Cortinaire trivial",
-  "Cortinaire violet",
-  "Cortinaires"
+  "Cortinaire trivial"
  ],
  "satan": [
   "Bolet Satan"
@@ -187,8 +195,10 @@
   "Clitocybe géotrope"
  ],
  "helvelle": [
+  "Helvelle à long pied",
   "Helvelle blanche et noire",
   "Helvelle crépue",
+  "Helvelle élastique",
   "Helvelle en gobelet",
   "Helvelle lacuneuse",
   "Guépinie en helvelle"
@@ -198,15 +208,15 @@
   "Truffe noire"
  ],
  "lepiote": [
+  "Lépiote à base orange",
   "Lépiote à écailles aiguës",
+  "Lépiote à lames rouges",
   "Lépiote brun-incarnat",
   "Lépiote brune",
   "Lépiote châtain",
   "Lépiote crêtée",
-  "Lépiote de Josserand",
-  "Lépiote déguenillée",
-  "Lépiote en bouclier",
-  "Lépiote helvéole"
+  "Lépiote de Brébisson",
+  "Lépiote de Josserand"
  ],
  "agaric": [
   "Agaric anisé des bois",
@@ -220,25 +230,26 @@
   "Champignon de Paris (sauvage)"
  ],
  "tricholome": [
+  "Tricholome blanc",
   "Tricholome brûlé",
   "Tricholome colombette",
+  "Tricholome couleur de vache",
   "Tricholome de la Saint-Georges",
   "Tricholome décoré",
   "Tricholome équestre",
-  "Tricholome gravé",
-  "Tricholome prétentieux",
-  "Tricholome rutilant",
-  "Tricholome savonneux"
+  "Tricholome fauve",
+  "Tricholome gravé"
  ],
  "pezize": [
   "Pézize brillante",
   "Pézize couronnée",
   "Pézize écarlate",
+  "Pézize hémisphérique",
+  "Pézize impériale",
   "Pézize orangée",
   "Pézize turquoise",
-  "Pézize veinée",
-  "Pézize vésiculeuse",
-  "Pézizes"
+  "Pézize variable",
+  "Pézize veinée"
  ],
  "mousseron": [
   "Entolome en bouclier",

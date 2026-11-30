@@ -126,7 +126,8 @@
    "lycoperdon-perlatum",
    "volvopluteus-gloiocephalus",
    "tricholoma-columbetta",
-   "agaricus-sylvicola"
+   "agaricus-sylvicola",
+   "amanita-echinocephala"
   ],
   "distinguer": {
    "agaricus-arvensis": "Les lames de l'agaric deviennent grises puis chocolat ; celles de l'amanite vireuse restent blanches et elle a une volve en sac.",
@@ -134,7 +135,8 @@
    "lycoperdon-perlatum": "Couper verticalement : l'œuf d'amanite montre la silhouette d'un champignon ; la vesse-de-loup est blanche et homogène.",
    "volvopluteus-gloiocephalus": "La volvaire n'a pas d'anneau et sa sporée est rose ; l'amanite vireuse a un anneau et une sporée blanche.",
    "tricholoma-columbetta": "L'amanite vireuse a une volve en sac et un anneau ; la colombette n'a ni l'un ni l'autre.",
-   "agaricus-sylvicola": "L'amanite vireuse a des lames toujours blanches et une volve en sac ; l'agaric anisé des lames rosées puis brunes."
+   "agaricus-sylvicola": "L'amanite vireuse a des lames toujours blanches et une volve en sac ; l'agaric anisé des lames rosées puis brunes.",
+   "amanita-echinocephala": "L'amanite épineuse a un chapeau couvert de verrues pointues et un bulbe radicant (pas de volve en sac)."
   },
   "sources": [
    {
@@ -914,11 +916,13 @@
   },
   "confusions": [
    "amanita-phalloides",
-   "tricholoma-sulphureum"
+   "tricholoma-sulphureum",
+   "tricholoma-aurantium"
   ],
   "distinguer": {
    "amanita-phalloides": "Le tricholome équestre a des lames jaune soufre, sans anneau ni volve ; la phalloïde a des lames blanches, un anneau et une volve. Les deux sont à rejeter.",
-   "tricholoma-sulphureum": "Le soufré sent fortement le gaz d'éclairage et pousse sous les feuillus ; l'équestre a un centre brunâtre et pousse dans le sable sous les pins."
+   "tricholoma-sulphureum": "Le soufré sent fortement le gaz d'éclairage et pousse sous les feuillus ; l'équestre a un centre brunâtre et pousse dans le sable sous les pins.",
+   "tricholoma-aurantium": "Le tricholome orangé est orange vif, avec des bracelets orangés sur le pied, et amer."
   },
   "sources": [
    {
@@ -1553,7 +1557,9 @@
    "epaisseur": 0.65,
    "feuilles": true
   },
-  "confusions": [],
+  "confusions": [
+   "lepiota-ignivolvata"
+  ],
   "sources": [
    {
     "titre": "Wikipédia FR : « Lépiote crêtée » (statut vérifié le 23/11/2026)",
@@ -1578,7 +1584,10 @@
    11,
    12
   ],
-  "rang": "principal"
+  "rang": "principal",
+  "distinguer": {
+   "lepiota-ignivolvata": "La lépiote à base orange a un bourrelet orange vif au bas du pied : à rejeter aussi."
+  }
  },
  {
   "id": "rubroboletus-satanas",
@@ -1615,13 +1624,15 @@
    "boletus-reticulatus",
    "neoboletus-erythropus",
    "suillellus-luridus",
-   "suillellus-queletii"
+   "suillellus-queletii",
+   "rubroboletus-legaliae"
   ],
   "distinguer": {
    "boletus-reticulatus": "Le bolet Satan a des pores rouges, un pied rouge et une chair qui bleuit ; le cèpe d'été des pores blancs à jaune-vert et une chair immuable.",
    "neoboletus-erythropus": "Le bolet Satan a un chapeau blanc grisâtre et un réseau rouge sur le pied ; le bolet à pied rouge un chapeau brun foncé et un pied ponctué, sans réseau.",
    "suillellus-luridus": "Le bolet Satan a un chapeau blanc grisâtre ; le blafard un chapeau olive-brun et une chair rouge à la base du pied.",
-   "suillellus-queletii": "Le bolet Satan a un chapeau blanc grisâtre et un réseau rouge ; celui de Quélet un chapeau orange-brique sans réseau."
+   "suillellus-queletii": "Le bolet Satan a un chapeau blanc grisâtre et un réseau rouge ; celui de Quélet un chapeau orange-brique sans réseau.",
+   "rubroboletus-legaliae": "Le bolet de Le Gal a un chapeau rose-chamois et une odeur de chicorée."
   },
   "sources": [
    {
@@ -1731,7 +1742,10 @@
    "pied": "#fbfaf6",
    "aiguilles": true
   },
-  "confusions": [],
+  "confusions": [
+   "russula-aurea",
+   "russula-fragilis"
+  ],
   "sources": [
    {
     "titre": "Wikipédia FR : « Russule émétique » (statut vérifié le 23/11/2026)",
@@ -1756,7 +1770,11 @@
    11,
    12
   ],
-  "rang": "principal"
+  "rang": "principal",
+  "distinguer": {
+   "russula-aurea": "La russule dorée a les lames et le pied jaune d'or, et une saveur douce.",
+   "russula-fragilis": "La russule fragile est plus petite, pourpre-violacé à centre sombre, très fragile."
+  }
  },
  {
   "id": "lactarius-torminosus",
@@ -1789,11 +1807,13 @@
   },
   "confusions": [
    "lactarius-deliciosus",
-   "lactarius-deterrimus"
+   "lactarius-deterrimus",
+   "lactarius-pubescens"
   ],
   "distinguer": {
    "lactarius-deliciosus": "Le lactaire à toison a un lait blanc et une marge laineuse ; le lactaire délicieux un lait orange carotte.",
-   "lactarius-deterrimus": "Le lactaire à toison a un lait blanc et une marge laineuse ; celui de l'épicéa un lait orange."
+   "lactarius-deterrimus": "Le lactaire à toison a un lait blanc et une marge laineuse ; celui de l'épicéa un lait orange.",
+   "lactarius-pubescens": "Le lactaire pubescent est plus petit et plus pâle, blanc-rosé, sans zones."
   },
   "sources": [
    {
@@ -2331,7 +2351,8 @@
    "amanita-pantherina",
    "lepiota-castanea",
    "lepiota-clypeolaria",
-   "echinoderma-asperum"
+   "echinoderma-asperum",
+   "macrolepiota-excoriata"
   ],
   "distinguer": {
    "lepiota-brunneoincarnata": "La coulemelle est très grande, avec un pied chiné et un anneau double coulissant ; toute lépiote de moins de 10 cm est suspecte.",
@@ -2340,7 +2361,8 @@
    "amanita-pantherina": "Jeune, la coulemelle peut ressembler à la panthère : la panthère a une volve (bulbe à rebord) et des verrues blanches, la coulemelle un pied chiné et un anneau coulissant.",
    "lepiota-castanea": "La lépiote châtain est petite (2 à 4 cm) ; la coulemelle très grande, avec un pied chiné et un anneau coulissant.",
    "lepiota-clypeolaria": "La lépiote en bouclier est petite et laineuse ; la coulemelle très grande, avec un anneau double coulissant.",
-   "echinoderma-asperum": "La lépiote à écailles aiguës a des écailles pointues dressées et des lames très serrées ; la coulemelle un pied chiné et un anneau double."
+   "echinoderma-asperum": "La lépiote à écailles aiguës a des écailles pointues dressées et des lames très serrées ; la coulemelle un pied chiné et un anneau double.",
+   "macrolepiota-excoriata": "La lépiote excoriée est plus petite, à pied lisse (non chiné), dans les prés."
   },
   "sources": [
    {
@@ -2772,7 +2794,9 @@
    "feuilles": true,
    "epaisseur": 1.2
   },
-  "confusions": [],
+  "confusions": [
+   "lepista-luscina"
+  ],
   "sources": [
    {
     "titre": "Wikipédia FR : « Pied bleu » (statut vérifié le 23/11/2026)",
@@ -2794,7 +2818,10 @@
    11,
    12
   ],
-  "rang": "principal"
+  "rang": "principal",
+  "distinguer": {
+   "lepista-luscina": "L'argouane est gris-beige, sans violet, avec des taches en cercles."
+  }
  },
  {
   "id": "clitopilus-prunulus",
@@ -2884,7 +2911,9 @@
    "hymenium": "#f3efe6"
   },
   "confusions": [
-   "pleurotus-pulmonarius"
+   "pleurotus-pulmonarius",
+   "sarcomyxa-serotina",
+   "pleurocybella-porrigens"
   ],
   "sources": [
    {
@@ -2910,7 +2939,9 @@
   ],
   "rang": "principal",
   "distinguer": {
-   "pleurotus-pulmonarius": "Le pleurote pulmonaire est plus pâle (crème) et pousse en été."
+   "pleurotus-pulmonarius": "Le pleurote pulmonaire est plus pâle (crème) et pousse en été.",
+   "sarcomyxa-serotina": "Le pleurote tardif a un chapeau vert-olive visqueux et des lames orangées.",
+   "pleurocybella-porrigens": "Le pleurote en oreille est blanc pur, très mince, sur souches de conifères : à rejeter."
   }
  },
  {
@@ -3429,13 +3460,15 @@
    "omphalotus-olearius",
    "hygrophoropsis-aurantiaca",
    "cortinarius-orellanus",
-   "cantharellus-pallens"
+   "cantharellus-pallens",
+   "cantharellus-friesii"
   ],
   "distinguer": {
    "omphalotus-olearius": "Le clitocybe de l'olivier a de vraies lames minces et pousse en touffes sur bois ; la girolle a des plis épais et pousse au sol.",
    "hygrophoropsis-aurantiaca": "La fausse girolle a de vraies lames minces, serrées, orange vif et une chair molle ; la girolle des plis épais et une chair ferme.",
    "cortinarius-orellanus": "Le cortinaire a de vraies lames rouille et une sporée rouille ; la girolle des plis épais, sans vraies lames.",
-   "cantharellus-pallens": "La chanterelle pâle est plus claire, givrée de blanc, et jaunit à orangé au toucher."
+   "cantharellus-pallens": "La chanterelle pâle est plus claire, givrée de blanc, et jaunit à orangé au toucher.",
+   "cantharellus-friesii": "La girolle abricot est plus petite, orange-abricot, à plis rosés : rare, à laisser."
   },
   "sources": [
    {
@@ -3489,10 +3522,12 @@
    "aiguilles": true
   },
   "confusions": [
-   "cortinarius-rubellus"
+   "cortinarius-rubellus",
+   "craterellus-melanoxeros"
   ],
   "distinguer": {
-   "cortinarius-rubellus": "Le cortinaire a de vraies lames rouille, un pied plein à bracelets jaunes ; la chanterelle en tube a des plis gris et un pied creux."
+   "cortinarius-rubellus": "Le cortinaire a de vraies lames rouille, un pied plein à bracelets jaunes ; la chanterelle en tube a des plis gris et un pied creux.",
+   "craterellus-melanoxeros": "La chanterelle noircissante a des plis lilas-gris et noircit en vieillissant."
   },
   "sources": [
    {
@@ -3988,7 +4023,9 @@
    "pied": "#b88c5c",
    "aiguilles": true
   },
-  "confusions": [],
+  "confusions": [
+   "cyanoboletus-pulverulentus"
+  ],
   "sources": [
    {
     "titre": "Wikipédia FR : « Bolet bai » (statut vérifié le 23/11/2026)",
@@ -4009,7 +4046,10 @@
    11,
    12
   ],
-  "rang": "principal"
+  "rang": "principal",
+  "distinguer": {
+   "cyanoboletus-pulverulentus": "Le bolet pulvérulent devient noir-bleu partout au moindre contact."
+  }
  },
  {
   "id": "neoboletus-erythropus",
@@ -4326,13 +4366,15 @@
    "amanita-phalloides",
    "amanita-virosa",
    "scleroderma-citrinum",
-   "amanita-muscaria"
+   "amanita-muscaria",
+   "lycoperdon-nigrescens"
   ],
   "distinguer": {
    "amanita-phalloides": "Couper verticalement : un œuf d'amanite montre la silhouette d'un champignon (chapeau, lames, pied) ; la vesse-de-loup est blanche et homogène.",
    "amanita-virosa": "Couper verticalement : l'œuf d'amanite montre la silhouette d'un champignon ; la vesse-de-loup est blanche et homogène.",
    "scleroderma-citrinum": "Le scléroderme a une enveloppe épaisse, écailleuse, et un intérieur noir violacé ; la vesse-de-loup jeune est blanche à l'intérieur.",
-   "amanita-muscaria": "Couper verticalement : l'œuf d'amanite montre la silhouette d'un champignon ; la vesse-de-loup est blanche et homogène."
+   "amanita-muscaria": "Couper verticalement : l'œuf d'amanite montre la silhouette d'un champignon ; la vesse-de-loup est blanche et homogène.",
+   "lycoperdon-nigrescens": "La vesse-de-loup noircissante est brun foncé, à épines sombres groupées en petites étoiles."
   },
   "sources": [
    {
@@ -4645,11 +4687,13 @@
   ],
   "confusions": [
    "amanita-phalloides",
-   "amanita-ceciliae"
+   "amanita-ceciliae",
+   "amanita-battarrae"
   ],
   "distinguer": {
    "amanita-phalloides": "L'amanite vaginée n'a pas d'anneau et sa marge est striée ; la phalloïde a un anneau et une marge lisse.",
-   "amanita-ceciliae": "L'amanite impériale est plus grande, brun doré, avec des plaques grises sur le chapeau et une volve friable."
+   "amanita-ceciliae": "L'amanite impériale est plus grande, brun doré, avec des plaques grises sur le chapeau et une volve friable.",
+   "amanita-battarrae": "L'amanite à cocarde est brun olive, avec une bande sombre près de la marge et une volve teintée de roux."
   },
   "sources": [
    {
@@ -6475,10 +6519,12 @@
    12
   ],
   "confusions": [
-   "mycena-rosea"
+   "mycena-rosea",
+   "laccaria-bicolor"
   ],
   "distinguer": {
-   "mycena-rosea": "La mycène rose sent le radis ; le laccaire laqué a des lames roses épaisses et espacées."
+   "mycena-rosea": "La mycène rose sent le radis ; le laccaire laqué a des lames roses épaisses et espacées.",
+   "laccaria-bicolor": "Le laccaire bicolore a un duvet lilas à la base du pied."
   },
   "sources": [
    {
@@ -8085,7 +8131,9 @@
    11,
    12
   ],
-  "confusions": [],
+  "confusions": [
+   "cortinarius-sanguineus"
+  ],
   "sources": [
    {
     "titre": "Wikipédia FR : « Cortinarius semisanguineus » (statut vérifié le 23/11/2026)",
@@ -8100,7 +8148,10 @@
    {
     "titre": "ANSES / centres antipoison : alertes annuelles sur les intoxications par les champignons (anses.fr)"
    }
-  ]
+  ],
+  "distinguer": {
+   "cortinarius-sanguineus": "Le cortinaire sanguin est entièrement rouge sang (chapeau, lames et pied)."
+  }
  },
  {
   "id": "cortinarius-violaceus",
@@ -9890,7 +9941,9 @@
    11,
    12
   ],
-  "confusions": [],
+  "confusions": [
+   "lactarius-rufus"
+  ],
   "sources": [
    {
     "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
@@ -9898,7 +9951,10 @@
    {
     "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
    }
-  ]
+  ],
+  "distinguer": {
+   "lactarius-rufus": "Le lactaire roux a un mamelon pointu et un lait très âcre (goûter du bout de la langue, puis recracher)."
+  }
  },
  {
   "id": "lactarius-turpis",
@@ -9984,7 +10040,9 @@
    11,
    12
   ],
-  "confusions": [],
+  "confusions": [
+   "lactarius-scrobiculatus"
+  ],
   "sources": [
    {
     "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
@@ -9995,7 +10053,10 @@
    {
     "titre": "ANSES / centres antipoison : alertes annuelles sur les intoxications par les champignons (anses.fr)"
    }
-  ]
+  ],
+  "distinguer": {
+   "lactarius-scrobiculatus": "Le lactaire à fossettes est gros, jaune, à pied creusé de fossettes, sous épicéas."
+  }
  },
  {
   "id": "russula-vesca",
@@ -10181,10 +10242,12 @@
    11
   ],
   "confusions": [
-   "amanita-phalloides"
+   "amanita-phalloides",
+   "russula-aeruginea"
   ],
   "distinguer": {
-   "amanita-phalloides": "La phalloïde a un anneau et une volve en sac ; la russule n'a ni l'un ni l'autre et sa chair casse comme de la craie."
+   "amanita-phalloides": "La phalloïde a un anneau et une volve en sac ; la russule n'a ni l'un ni l'autre et sa chair casse comme de la craie.",
+   "russula-aeruginea": "La russule vert-de-gris a des lames crème tachées de rouille et pousse sous les bouleaux."
   },
   "sources": [
    {
@@ -10378,7 +10441,9 @@
    11,
    12
   ],
-  "confusions": [],
+  "confusions": [
+   "russula-chloroides"
+  ],
   "sources": [
    {
     "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
@@ -10386,7 +10451,10 @@
    {
     "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
    }
-  ]
+  ],
+  "distinguer": {
+   "russula-chloroides": "La russule à lames glauques a des reflets bleu-vert sur les lames, près du pied."
+  }
  },
  {
   "id": "russula-olivacea",
@@ -10639,10 +10707,12 @@
    11
   ],
   "confusions": [
-   "rubroboletus-satanas"
+   "rubroboletus-satanas",
+   "rubroboletus-lupinus"
   ],
   "distinguer": {
-   "rubroboletus-satanas": "Le bolet Satan a un chapeau blanc grisâtre et un réseau rouge ; celui de Quélet un chapeau orange-brique sans réseau."
+   "rubroboletus-satanas": "Le bolet Satan a un chapeau blanc grisâtre et un réseau rouge ; celui de Quélet un chapeau orange-brique sans réseau.",
+   "rubroboletus-lupinus": "Le bolet des loups a des pores rouges et un chapeau jaunâtre rosé."
   },
   "sources": [
    {
@@ -12452,10 +12522,12 @@
    12
   ],
   "confusions": [
-   "tuber-aestivum"
+   "tuber-aestivum",
+   "scleroderma-areolatum"
   ],
   "distinguer": {
-   "tuber-aestivum": "Le scléroderme pousse en surface, avec une enveloppe mince brune ; la truffe est enterrée, noire, à verrues pyramidales."
+   "tuber-aestivum": "Le scléroderme pousse en surface, avec une enveloppe mince brune ; la truffe est enterrée, noire, à verrues pyramidales.",
+   "scleroderma-areolatum": "Le scléroderme aréolé a de fines écailles en aréoles et un pied très court."
   },
   "sources": [
    {
@@ -13760,10 +13832,12 @@
    12
   ],
   "confusions": [
-   "amanita-phalloides"
+   "amanita-phalloides",
+   "phallus-hadriani"
   ],
   "distinguer": {
-   "amanita-phalloides": "Coupé, l'œuf du satyre montre une gelée et un pied central ; celui d'une amanite montre un chapeau, des lames et un pied."
+   "amanita-phalloides": "Coupé, l'œuf du satyre montre une gelée et un pied central ; celui d'une amanite montre un chapeau, des lames et un pied.",
+   "phallus-hadriani": "Le satyre des dunes a un œuf rose-violacé et pousse dans le sable."
   },
   "sources": [
    {
@@ -14341,7 +14415,9 @@
    11,
    12
   ],
-  "confusions": [],
+  "confusions": [
+   "kretzschmaria-deusta"
+  ],
   "sources": [
    {
     "titre": "Wikipédia FR : « Daldinia concentrica » (statut vérifié le 23/11/2026)",
@@ -14353,7 +14429,10 @@
    {
     "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
    }
-  ]
+  ],
+  "distinguer": {
+   "kretzschmaria-deusta": "L'ustuline brûlée forme une croûte noire plate et cassante, à la base des arbres."
+  }
  },
  {
   "id": "inocybe-asterospora",
@@ -19946,6 +20025,5508 @@
   ],
   "confusions": [],
   "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "merulius-tremellosus",
+  "nom": "Mérule tremblante",
+  "latin": "Merulius tremellosus",
+  "autres_noms": [
+   "Phlebia tremellosa"
+  ],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Sans intérêt.",
+  "criteres": [
+   "Petites consoles blanches, velues dessus",
+   "Dessous orange-rosé, plissé en réseau, gélatineux",
+   "Sur bois mort de feuillus, en automne"
+  ],
+  "habitat": "Bois mort de feuillus",
+  "saison": "Septembre à janvier",
+  "sporee": "Blanche",
+  "schema": {
+   "type": "console",
+   "chapeau": "#f0ebe0",
+   "chapeau2": "#e8946a"
+  },
+  "mois": [
+   9,
+   10,
+   11,
+   12,
+   1
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Wikipédia FR : « Merulius tremellosus » (statut vérifié le 30/11/2026)",
+    "url": "https://fr.wikipedia.org/wiki/Merulius_tremellosus"
+   },
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "chondrostereum-purpureum",
+  "nom": "Stérée pourpre",
+  "latin": "Chondrostereum purpureum",
+  "autres_noms": [],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Coriace ; sans intérêt.",
+  "criteres": [
+   "Petits chapeaux minces, gris velus, en lignes",
+   "Dessous lisse violet-pourpre",
+   "Sur souches et troncs (maladie du plomb des fruitiers)"
+  ],
+  "habitat": "Bois mort ou affaibli de feuillus",
+  "saison": "Toute l'année",
+  "sporee": "Blanche",
+  "schema": {
+   "type": "console",
+   "chapeau": "#bcb2a8",
+   "chapeau2": "#8a4a8a"
+  },
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Wikipédia FR : « Chondrostereum purpureum » (statut vérifié le 30/11/2026)",
+    "url": "https://fr.wikipedia.org/wiki/Chondrostereum_purpureum"
+   },
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "plicatura-crispa",
+  "nom": "Plicature crispée",
+  "latin": "Plicatura crispa",
+  "autres_noms": [],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Sans intérêt.",
+  "criteres": [
+   "Petits éventails orange-brun, en groupes serrés",
+   "Dessous blanc à plis ondulés et fourchus",
+   "Sur branches mortes de hêtres et bouleaux"
+  ],
+  "habitat": "Branches mortes de feuillus",
+  "saison": "Octobre à mars",
+  "sporee": "Blanche",
+  "schema": {
+   "type": "console",
+   "chapeau": "#c98a4a",
+   "chapeau2": "#f2e8d8"
+  },
+  "mois": [
+   10,
+   11,
+   12,
+   1,
+   2,
+   3
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "phlebia-radiata",
+  "nom": "Phlébie rayonnante",
+  "latin": "Phlebia radiata",
+  "autres_noms": [],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Sans intérêt.",
+  "criteres": [
+   "Croûte collée au bois, orange à rose",
+   "Surface plissée en rayons, comme une étoile",
+   "Bord frangé ; sur bois mort de feuillus"
+  ],
+  "habitat": "Bois mort de feuillus",
+  "saison": "Octobre à mars",
+  "sporee": "Blanche",
+  "schema": {
+   "type": "console",
+   "chapeau": "#e07a4a",
+   "chapeau2": "#e8a06a"
+  },
+  "mois": [
+   10,
+   11,
+   12,
+   1,
+   2,
+   3
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Wikipédia FR : « Phlebia radiata » (statut vérifié le 30/11/2026)",
+    "url": "https://fr.wikipedia.org/wiki/Phlebia_radiata"
+   },
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "stereum-subtomentosum",
+  "nom": "Stérée remarquable",
+  "latin": "Stereum subtomentosum",
+  "autres_noms": [],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Coriace ; sans intérêt.",
+  "criteres": [
+   "Consoles minces zonées d'ocre et de gris, veloutées",
+   "Dessous lisse jaune-orangé qui jaunit au frottement",
+   "Sur bois mort d'aulnes, hêtres, bouleaux"
+  ],
+  "habitat": "Bois mort de feuillus",
+  "saison": "Toute l'année",
+  "sporee": "Blanche",
+  "schema": {
+   "type": "console",
+   "chapeau": "#b89a6a",
+   "chapeau2": "#e0b84a"
+  },
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Wikipédia FR : « Stereum subtomentosum » (statut vérifié le 30/11/2026)",
+    "url": "https://fr.wikipedia.org/wiki/Stereum_subtomentosum"
+   },
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "cerrena-unicolor",
+  "nom": "Tramète à ligne noire",
+  "latin": "Cerrena unicolor",
+  "autres_noms": [],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Coriace ; sans intérêt.",
+  "criteres": [
+   "Consoles grises velues, souvent verdies d'algues",
+   "Pores gris en labyrinthe",
+   "Ligne noire dans la chair, sous le duvet"
+  ],
+  "habitat": "Bois de feuillus (érables, bouleaux)",
+  "saison": "Toute l'année",
+  "sporee": "Blanche",
+  "schema": {
+   "type": "console",
+   "chapeau": "#a8aa96",
+   "chapeau2": "#c9c2b0"
+  },
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "fuscoporia-torulosa",
+  "nom": "Polypore rouillé",
+  "latin": "Fuscoporia torulosa",
+  "autres_noms": [
+   "Phellinus torulosus"
+  ],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Ligneux ; sans intérêt.",
+  "criteres": [
+   "Console épaisse brun-rouille, souvent couverte de mousse",
+   "Marge jaune-rouille veloutée",
+   "À la base des arbres vivants (chênes, arbousiers, fruitiers)"
+  ],
+  "habitat": "Base des feuillus vivants",
+  "saison": "Toute l'année",
+  "sporee": "Brune",
+  "schema": {
+   "type": "console",
+   "chapeau": "#7a4a26",
+   "chapeau2": "#a8642a"
+  },
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "ganoderma-adspersum",
+  "nom": "Ganoderme d'Europe",
+  "latin": "Ganoderma adspersum",
+  "autres_noms": [
+   "Ganoderma europaeum"
+  ],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Ligneux ; sans intérêt.",
+  "criteres": [
+   "Très grande console brune, épaisse, bosselée",
+   "Surface mate souvent poudrée de spores brunes",
+   "Pores blancs brunissant au toucher ; arbres de parcs"
+  ],
+  "habitat": "Base des feuillus (hêtres, tilleuls), parcs",
+  "saison": "Toute l'année",
+  "sporee": "Brune",
+  "schema": {
+   "type": "console",
+   "chapeau": "#5a3a24",
+   "chapeau2": "#e8dcc4"
+  },
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Wikipédia FR : « Ganoderme d'Europe » (statut vérifié le 30/11/2026)",
+    "url": "https://fr.wikipedia.org/wiki/Ganoderme_d'Europe"
+   },
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "osmoporus-odoratus",
+  "nom": "Polypore anisé",
+  "latin": "Osmoporus odoratus",
+  "autres_noms": [
+   "Gloeophyllum odoratum"
+  ],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Ligneux ; sans intérêt.",
+  "criteres": [
+   "Console brun-roux à marge jaune-ocre",
+   "Forte odeur d'anis ou de fenouil",
+   "Sur souches de conifères (épicéas)"
+  ],
+  "habitat": "Souches de conifères, en montagne",
+  "saison": "Toute l'année",
+  "sporee": "Brune",
+  "schema": {
+   "type": "console",
+   "chapeau": "#6a3a1e",
+   "chapeau2": "#d9a04a"
+  },
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "phellinus-igniarius",
+  "nom": "Faux amadouvier",
+  "latin": "Phellinus igniarius",
+  "autres_noms": [],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Ligneux ; sans intérêt.",
+  "criteres": [
+   "Sabot dur gris-noir, fendillé, très lourd",
+   "Pores brun-roux très fins",
+   "Sur saules, bouleaux, pommiers"
+  ],
+  "habitat": "Saules, bouleaux, fruitiers",
+  "saison": "Toute l'année",
+  "sporee": "Brune",
+  "schema": {
+   "type": "console",
+   "chapeau": "#3a3430",
+   "chapeau2": "#8a5a2e"
+  },
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Wikipédia FR : « Faux amadouvier » (statut vérifié le 30/11/2026)",
+    "url": "https://fr.wikipedia.org/wiki/Faux_amadouvier"
+   },
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "heterobasidion-annosum",
+  "nom": "Polypore du rond des pins",
+  "latin": "Heterobasidion annosum",
+  "autres_noms": [
+   "Fomes annosus"
+  ],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Ligneux ; sans intérêt.",
+  "criteres": [
+   "Croûte ou console brune ridée, à marge blanche",
+   "Pores crème",
+   "Au pied des conifères, cachée dans la litière"
+  ],
+  "habitat": "Pied des conifères (pins, épicéas)",
+  "saison": "Toute l'année",
+  "sporee": "Blanche",
+  "schema": {
+   "type": "console",
+   "chapeau": "#6a4a32",
+   "chapeau2": "#efe6d4"
+  },
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Wikipédia FR : « Polypore du pin » (statut vérifié le 30/11/2026)",
+    "url": "https://fr.wikipedia.org/wiki/Polypore_du_pin"
+   },
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "laricifomes-officinalis",
+  "nom": "Polypore du mélèze",
+  "latin": "Laricifomes officinalis",
+  "autres_noms": [
+   "Agaricon"
+  ],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": "Rare et protégé dans plusieurs régions : à laisser en place.",
+  "toxicite": "Très amer ; sans intérêt.",
+  "criteres": [
+   "Grand bloc blanc crayeux, en cylindre allongé",
+   "Chair blanche, très amère",
+   "Sur vieux mélèzes, en haute montagne"
+  ],
+  "habitat": "Vieux mélèzes, Alpes",
+  "saison": "Toute l'année",
+  "sporee": "Blanche",
+  "schema": {
+   "type": "console",
+   "chapeau": "#efe8d8",
+   "chapeau2": "#f6f0e0"
+  },
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Wikipédia FR : « Polypore du mélèze » (statut vérifié le 30/11/2026)",
+    "url": "https://fr.wikipedia.org/wiki/Polypore_du_mélèze"
+   },
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "hapalopilus-rutilans",
+  "nom": "Polypore rutilant",
+  "latin": "Hapalopilus rutilans",
+  "autres_noms": [
+   "Hapalopilus nidulans"
+  ],
+  "statut": "toxique",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Intoxications graves décrites (atteinte des reins et du système nerveux).",
+  "criteres": [
+   "Coussin mou couleur cannelle",
+   "Devient violet au contact de l'ammoniaque",
+   "Sur branches mortes de feuillus"
+  ],
+  "habitat": "Branches mortes de feuillus",
+  "saison": "Toute l'année",
+  "sporee": "Blanche",
+  "schema": {
+   "type": "console",
+   "chapeau": "#c98a4a",
+   "chapeau2": "#b8783a"
+  },
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Wikipédia FR : « Hapalopilus rutilans » (statut vérifié le 30/11/2026)",
+    "url": "https://fr.wikipedia.org/wiki/Hapalopilus_rutilans"
+   },
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   },
+   {
+    "titre": "ANSES / centres antipoison : alertes annuelles sur les intoxications par les champignons (anses.fr)"
+   }
+  ]
+ },
+ {
+  "id": "ischnoderma-benzoinum",
+  "nom": "Polypore balsamique",
+  "latin": "Ischnoderma benzoinum",
+  "autres_noms": [],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Sans intérêt.",
+  "criteres": [
+   "Console brun-noir zonée, à marge blanche",
+   "Odeur balsamique (benjoin)",
+   "Sur souches de conifères"
+  ],
+  "habitat": "Souches de conifères",
+  "saison": "Septembre à décembre",
+  "sporee": "Blanche",
+  "schema": {
+   "type": "console",
+   "chapeau": "#3a2a20",
+   "chapeau2": "#efe6d4"
+  },
+  "mois": [
+   9,
+   10,
+   11,
+   12
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "pycnoporellus-fulgens",
+  "nom": "Polypore flamboyant",
+  "latin": "Pycnoporellus fulgens",
+  "autres_noms": [],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Sans intérêt.",
+  "criteres": [
+   "Console molle orange vif, zonée",
+   "Pores orange",
+   "Sur troncs morts d'épicéas, en montagne"
+  ],
+  "habitat": "Épicéas morts, montagne",
+  "saison": "Juillet à novembre",
+  "sporee": "Blanche",
+  "schema": {
+   "type": "console",
+   "chapeau": "#e07a2a",
+   "chapeau2": "#e8944a"
+  },
+  "mois": [
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "hericium-cirrhatum",
+  "nom": "Créolophe ondulé",
+  "latin": "Hericium cirrhatum",
+  "autres_noms": [
+   "Creolophus cirrhatus"
+  ],
+  "statut": "comestible",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": "Rare et protégé dans plusieurs régions : à laisser en place.",
+  "toxicite": null,
+  "criteres": [
+   "Consoles crème en étages, dessus hérissé",
+   "Aiguillons pendants dessous",
+   "Sur troncs de hêtres"
+  ],
+  "habitat": "Troncs de hêtres",
+  "saison": "Août à novembre",
+  "sporee": "Blanche",
+  "schema": {
+   "type": "cascade",
+   "chapeau": "#f2e6cc"
+  },
+  "mois": [
+   8,
+   9,
+   10,
+   11
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "lentinus-arcularius",
+  "nom": "Polypore alvéolé",
+  "latin": "Lentinus arcularius",
+  "autres_noms": [
+   "Polyporus arcularius"
+  ],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Coriace ; sans intérêt.",
+  "criteres": [
+   "Petit chapeau brun clair frangé de cils",
+   "Pores très larges, anguleux, en alvéoles",
+   "Au printemps, sur branches tombées"
+  ],
+  "habitat": "Branches mortes de feuillus",
+  "saison": "Mars à juin",
+  "sporee": "Blanche",
+  "schema": {
+   "type": "agaric",
+   "forme": "entonnoir",
+   "chapeau": "#b8925a",
+   "hymenium": "#f2ead8",
+   "pied": "#c9a87a",
+   "feuilles": true,
+   "bois": true,
+   "largeur": 0.7
+  },
+  "mois": [
+   3,
+   4,
+   5,
+   6
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "polyporus-umbellatus",
+  "nom": "Polypore en ombelle",
+  "latin": "Polyporus umbellatus",
+  "autres_noms": [
+   "Dendropolyporus umbellatus"
+  ],
+  "statut": "comestible",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": "Rare et protégé dans plusieurs régions : à laisser en place.",
+  "toxicite": null,
+  "criteres": [
+   "Grand bouquet de dizaines de petits chapeaux gris-brun",
+   "Chaque chapeau sur un rameau d'un pied commun",
+   "Au sol, au pied des feuillus"
+  ],
+  "habitat": "Pied des chênes et hêtres",
+  "saison": "Juin à septembre",
+  "sporee": "Blanche",
+  "schema": {
+   "type": "corail",
+   "chapeau": "#a8988a"
+  },
+  "mois": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Wikipédia FR : « Polypore en ombelle » (statut vérifié le 30/11/2026)",
+    "url": "https://fr.wikipedia.org/wiki/Polypore_en_ombelle"
+   },
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "scutiger-pes-caprae",
+  "nom": "Polypore pied-de-chèvre",
+  "latin": "Scutiger pes-caprae",
+  "autres_noms": [
+   "Albatrellus pes-caprae"
+  ],
+  "statut": "comestible",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": "Rare et protégé dans plusieurs régions : à laisser en place.",
+  "toxicite": null,
+  "criteres": [
+   "Chapeau brun écailleux, épais, irrégulier",
+   "Pores blancs à crème, larges",
+   "Au sol, sous les conifères de montagne"
+  ],
+  "habitat": "Sous conifères, montagne",
+  "saison": "Août à octobre",
+  "sporee": "Blanche",
+  "schema": {
+   "type": "agaric",
+   "forme": "convexe",
+   "chapeau": "#5a3a26",
+   "hymenium": "#efe6d4",
+   "pied": "#e0d0b8",
+   "feuilles": true,
+   "largeur": 1.1
+  },
+  "mois": [
+   8,
+   9,
+   10
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "boletopsis-leucomelaena",
+  "nom": "Polypore blanc et noir",
+  "latin": "Boletopsis leucomelaena",
+  "autres_noms": [],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Amer ; sans intérêt.",
+  "criteres": [
+   "Chapeau gris-noir, charnu",
+   "Pores blancs",
+   "Au sol, sous les épicéas"
+  ],
+  "habitat": "Sous épicéas, sols acides",
+  "saison": "Août à octobre",
+  "sporee": "Blanche",
+  "schema": {
+   "type": "agaric",
+   "forme": "convexe",
+   "chapeau": "#3a3632",
+   "hymenium": "#f2ece0",
+   "pied": "#8a8278",
+   "feuilles": true,
+   "largeur": 1.1
+  },
+  "mois": [
+   8,
+   9,
+   10
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "kretzschmaria-deusta",
+  "nom": "Ustuline brûlée",
+  "latin": "Kretzschmaria deusta",
+  "autres_noms": [
+   "Ustulina deusta"
+  ],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Sans intérêt.",
+  "criteres": [
+   "Croûte noire cassante, comme du charbon",
+   "Gris-blanc poudreux au printemps",
+   "À la base des hêtres et tilleuls"
+  ],
+  "habitat": "Base des feuillus",
+  "saison": "Toute l'année",
+  "sporee": "Noire",
+  "schema": {
+   "type": "doigts",
+   "chapeau": "#2a2622"
+  },
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "confusions": [
+   "daldinia-concentrica"
+  ],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ],
+  "distinguer": {
+   "daldinia-concentrica": "La daldinie forme des boules dures sur frêne ; l'ustuline brûlée forme une croûte plate cassante à la base des hêtres."
+  }
+ },
+ {
+  "id": "dacrymyces-stillatus",
+  "nom": "Dacrymycète déliquescent",
+  "latin": "Dacrymyces stillatus",
+  "autres_noms": [],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Sans intérêt.",
+  "criteres": [
+   "Petits coussins gélatineux orange",
+   "Moins de 5 mm, en groupes",
+   "Sur bois mort humide (planches, piquets)"
+  ],
+  "habitat": "Bois mort, y compris travaillé",
+  "saison": "Toute l'année",
+  "sporee": "Jaunâtre",
+  "schema": {
+   "type": "gelee",
+   "chapeau": "#e8942a"
+  },
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Wikipédia FR : « Trémelle déliquescente » (statut vérifié le 30/11/2026)",
+    "url": "https://fr.wikipedia.org/wiki/Trémelle_déliquescente"
+   },
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "ascocoryne-sarcoides",
+  "nom": "Ascocoryne sarcoïde",
+  "latin": "Ascocoryne sarcoides",
+  "autres_noms": [],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Sans intérêt.",
+  "criteres": [
+   "Petites masses gélatineuses violet-rose",
+   "Puis disques en coupe",
+   "En groupes sur souches de feuillus"
+  ],
+  "habitat": "Souches de feuillus",
+  "saison": "Septembre à janvier",
+  "sporee": "Blanche",
+  "schema": {
+   "type": "gelee",
+   "chapeau": "#b06a8a"
+  },
+  "mois": [
+   9,
+   10,
+   11,
+   12,
+   1
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Wikipédia FR : « Ascocoryne sarcoïde » (statut vérifié le 30/11/2026)",
+    "url": "https://fr.wikipedia.org/wiki/Ascocoryne_sarcoïde"
+   },
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "neobulgaria-pura",
+  "nom": "Bulgarie pure",
+  "latin": "Neobulgaria pura",
+  "autres_noms": [],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Sans intérêt.",
+  "criteres": [
+   "Petites coupes gélatineuses rose pâle",
+   "Serrées les unes contre les autres",
+   "Sur branches de hêtres"
+  ],
+  "habitat": "Branches mortes de hêtres",
+  "saison": "Septembre à décembre",
+  "sporee": "Blanche",
+  "schema": {
+   "type": "gelee",
+   "chapeau": "#e0b8c0"
+  },
+  "mois": [
+   9,
+   10,
+   11,
+   12
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Wikipédia FR : « Neobulgaria pura » (statut vérifié le 30/11/2026)",
+    "url": "https://fr.wikipedia.org/wiki/Neobulgaria_pura"
+   },
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "clavaria-fragilis",
+  "nom": "Clavaire vermicelle",
+  "latin": "Clavaria fragilis",
+  "autres_noms": [
+   "Clavaria vermicularis"
+  ],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Sans intérêt.",
+  "criteres": [
+   "Fins tubes blancs non ramifiés",
+   "En touffes serrées, très fragiles",
+   "Dans l'herbe et les mousses"
+  ],
+  "habitat": "Prairies, pelouses, mousses",
+  "saison": "Août à novembre",
+  "sporee": "Blanche",
+  "schema": {
+   "type": "corail",
+   "chapeau": "#f4f0e6"
+  },
+  "mois": [
+   8,
+   9,
+   10,
+   11
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "clavulinopsis-corniculata",
+  "nom": "Clavaire cornue",
+  "latin": "Clavulinopsis corniculata",
+  "autres_noms": [],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Sans intérêt.",
+  "criteres": [
+   "Petites massues jaune d'œuf",
+   "Fourchues en cornes au sommet",
+   "Dans les prairies et pelouses"
+  ],
+  "habitat": "Prairies non amendées",
+  "saison": "Août à novembre",
+  "sporee": "Blanche",
+  "schema": {
+   "type": "corail",
+   "chapeau": "#e8b83a"
+  },
+  "mois": [
+   8,
+   9,
+   10,
+   11
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "clavulina-cinerea",
+  "nom": "Clavaire cendrée",
+  "latin": "Clavulina cinerea",
+  "autres_noms": [],
+  "statut": "comestible",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": "Petite espèce sans grand intérêt, souvent parasitée (noircit).",
+  "toxicite": null,
+  "criteres": [
+   "Petits buissons ramifiés gris cendré",
+   "Pointes émoussées",
+   "Au sol, sous feuillus"
+  ],
+  "habitat": "Sol des bois de feuillus",
+  "saison": "Août à novembre",
+  "sporee": "Blanche",
+  "schema": {
+   "type": "corail",
+   "chapeau": "#8a8580"
+  },
+  "mois": [
+   8,
+   9,
+   10,
+   11
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Wikipédia FR : « Clavaire cendrée » (statut vérifié le 30/11/2026)",
+    "url": "https://fr.wikipedia.org/wiki/Clavaire_cendrée"
+   },
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "clavariadelphus-truncatus",
+  "nom": "Clavaire tronquée",
+  "latin": "Clavariadelphus truncatus",
+  "autres_noms": [],
+  "statut": "comestible",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": "Rare dans plusieurs régions : à ménager.",
+  "toxicite": null,
+  "criteres": [
+   "Grosse massue ocre-orangé",
+   "Sommet aplati, comme tronqué",
+   "Saveur sucrée ; sous les conifères"
+  ],
+  "habitat": "Sous conifères, sols calcaires",
+  "saison": "Août à octobre",
+  "sporee": "Ocre",
+  "schema": {
+   "type": "corail",
+   "chapeau": "#d9944a"
+  },
+  "mois": [
+   8,
+   9,
+   10
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Wikipédia FR : « Clavariadelphus truncatus » (statut vérifié le 30/11/2026)",
+    "url": "https://fr.wikipedia.org/wiki/Clavariadelphus_truncatus"
+   },
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "helvella-macropus",
+  "nom": "Helvelle à long pied",
+  "latin": "Helvella macropus",
+  "autres_noms": [
+   "Macroscyphus macropus"
+  ],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Sans intérêt.",
+  "criteres": [
+   "Petite coupe grise, veloutée dehors",
+   "Sur un pied grêle et long, gris",
+   "Au sol, dans les bois"
+  ],
+  "habitat": "Sol des bois de feuillus et conifères",
+  "saison": "Juillet à octobre",
+  "sporee": "Blanche",
+  "schema": {
+   "type": "coupe",
+   "chapeau": "#8a8a88"
+  },
+  "mois": [
+   7,
+   8,
+   9,
+   10
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "helvella-elastica",
+  "nom": "Helvelle élastique",
+  "latin": "Helvella elastica",
+  "autres_noms": [
+   "Leptopodia elastica"
+  ],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Toxique crue ; sans intérêt.",
+  "criteres": [
+   "Tête en selle beige-gris, à 2 lobes",
+   "Pied lisse, blanc, élastique",
+   "Au sol, dans les bois humides"
+  ],
+  "habitat": "Bois humides, bords de chemins",
+  "saison": "Juillet à octobre",
+  "sporee": "Blanche",
+  "schema": {
+   "type": "helvelle",
+   "chapeau": "#b8a890",
+   "pied": "#f2ece0"
+  },
+  "mois": [
+   7,
+   8,
+   9,
+   10
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "sowerbyella-imperialis",
+  "nom": "Pézize impériale",
+  "latin": "Sowerbyella imperialis",
+  "autres_noms": [],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Sans intérêt.",
+  "criteres": [
+   "Coupe jaune d'œuf à jaune orangé",
+   "Extérieur pâle, base en court pied",
+   "Au sol, sous les conifères de montagne"
+  ],
+  "habitat": "Sous conifères, sols calcaires",
+  "saison": "Juin à octobre",
+  "sporee": "Blanche",
+  "schema": {
+   "type": "coupe",
+   "chapeau": "#e8b030"
+  },
+  "mois": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "peziza-varia",
+  "nom": "Pézize variable",
+  "latin": "Peziza varia",
+  "autres_noms": [
+   "Peziza repanda"
+  ],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Toxique crue ; sans intérêt.",
+  "criteres": [
+   "Coupe brun clair, puis étalée",
+   "Chair fragile, en couches",
+   "Sur bois pourri ou débris de bois"
+  ],
+  "habitat": "Bois pourri, sciures",
+  "saison": "Mars à novembre",
+  "sporee": "Blanche",
+  "schema": {
+   "type": "coupe",
+   "chapeau": "#a87a4a"
+  },
+  "mois": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Wikipédia FR : « Peziza repanda » (statut vérifié le 30/11/2026)",
+    "url": "https://fr.wikipedia.org/wiki/Peziza_repanda"
+   },
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "humaria-hemisphaerica",
+  "nom": "Pézize hémisphérique",
+  "latin": "Humaria hemisphaerica",
+  "autres_noms": [],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Sans intérêt.",
+  "criteres": [
+   "Petite coupe blanche à grisâtre dedans",
+   "Extérieur et bord couverts de poils bruns",
+   "Au sol humide, dans les bois"
+  ],
+  "habitat": "Sol humide des bois",
+  "saison": "Juillet à novembre",
+  "sporee": "Blanche",
+  "schema": {
+   "type": "coupe",
+   "chapeau": "#e8e2d6"
+  },
+  "mois": [
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Wikipédia FR : « Humaria hemisphaerica » (statut vérifié le 30/11/2026)",
+    "url": "https://fr.wikipedia.org/wiki/Humaria_hemisphaerica"
+   },
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "tolypocladium-capitatum",
+  "nom": "Cordyceps capité",
+  "latin": "Tolypocladium capitatum",
+  "autres_noms": [
+   "Cordyceps capitata",
+   "Elaphocordyceps capitata"
+  ],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Sans intérêt.",
+  "criteres": [
+   "Petite tête ronde brun-noir sur un pied jaunâtre",
+   "Pousse sur une truffe de cerf enterrée",
+   "Sous conifères"
+  ],
+  "habitat": "Sous conifères, sur Elaphomyces",
+  "saison": "Août à novembre",
+  "sporee": "Blanche",
+  "schema": {
+   "type": "doigts",
+   "chapeau": "#3a2a22"
+  },
+  "mois": [
+   8,
+   9,
+   10,
+   11
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "myriostoma-coliforme",
+  "nom": "Myriostome criblé",
+  "latin": "Myriostoma coliforme",
+  "autres_noms": [],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": "Rare et protégé dans plusieurs régions : à laisser en place.",
+  "toxicite": "Sans intérêt.",
+  "criteres": [
+   "Étoile brune portant une boule",
+   "Boule percée de nombreux trous, sur plusieurs petits pieds",
+   "Sols sableux secs, haies"
+  ],
+  "habitat": "Sols sableux, bords de chemins",
+  "saison": "Toute l'année",
+  "sporee": "Brune",
+  "schema": {
+   "type": "etoile",
+   "chapeau": "#8a6a4a"
+  },
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "geastrum-fornicatum",
+  "nom": "Géastre voûté",
+  "latin": "Geastrum fornicatum",
+  "autres_noms": [],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Sans intérêt.",
+  "criteres": [
+   "Étoile dressée sur 4 pointes, comme un pantin",
+   "Boule brune au sommet",
+   "Sous feuillus, sols calcaires"
+  ],
+  "habitat": "Sous feuillus, sols riches",
+  "saison": "Août à novembre",
+  "sporee": "Brune",
+  "schema": {
+   "type": "etoile",
+   "chapeau": "#7a5a3a"
+  },
+  "mois": [
+   8,
+   9,
+   10,
+   11
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "geastrum-rufescens",
+  "nom": "Géastre rougeâtre",
+  "latin": "Geastrum rufescens",
+  "autres_noms": [
+   "Geastrum vulgatum"
+  ],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Sans intérêt.",
+  "criteres": [
+   "Étoile rosée-brune, épaisse",
+   "Boule sans pied",
+   "Bras rougissant en vieillissant"
+  ],
+  "habitat": "Sous feuillus et conifères",
+  "saison": "Août à novembre",
+  "sporee": "Brune",
+  "schema": {
+   "type": "etoile",
+   "chapeau": "#b8806a"
+  },
+  "mois": [
+   8,
+   9,
+   10,
+   11
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "pisolithus-arhizus",
+  "nom": "Pisolithe du teinturier",
+  "latin": "Pisolithus arhizus",
+  "autres_noms": [
+   "Pisolithus tinctorius"
+  ],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Non comestible.",
+  "criteres": [
+   "Grosse massue brune bosselée",
+   "Coupée : remplie de petits grains colorés",
+   "Sols sableux pauvres, sous pins"
+  ],
+  "habitat": "Sols sableux, sous pins et cistes",
+  "saison": "Juillet à novembre",
+  "sporee": "Brune",
+  "schema": {
+   "type": "boule",
+   "chapeau": "#6a4a2a"
+  },
+  "mois": [
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Wikipédia FR : « Pisolithus arhizus » (statut vérifié le 30/11/2026)",
+    "url": "https://fr.wikipedia.org/wiki/Pisolithus_arhizus"
+   },
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "scleroderma-polyrhizum",
+  "nom": "Scléroderme étoilé",
+  "latin": "Scleroderma polyrhizum",
+  "autres_noms": [
+   "Scleroderma geaster"
+  ],
+  "statut": "toxique",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Troubles digestifs (vomissements, diarrhée) quelques heures après le repas.",
+  "criteres": [
+   "Grosse boule ocre à peau très épaisse",
+   "S'ouvre en étoile à branches épaisses",
+   "Sols nus, tassés, sablonneux"
+  ],
+  "habitat": "Sols nus et tassés",
+  "saison": "Juillet à octobre",
+  "sporee": "Brune noire",
+  "schema": {
+   "type": "boule",
+   "chapeau": "#c9a87a"
+  },
+  "mois": [
+   7,
+   8,
+   9,
+   10
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Wikipédia FR : « Scleroderma polyrhizum » (statut vérifié le 30/11/2026)",
+    "url": "https://fr.wikipedia.org/wiki/Scleroderma_polyrhizum"
+   },
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   },
+   {
+    "titre": "ANSES / centres antipoison : alertes annuelles sur les intoxications par les champignons (anses.fr)"
+   }
+  ]
+ },
+ {
+  "id": "scleroderma-areolatum",
+  "nom": "Scléroderme aréolé",
+  "latin": "Scleroderma areolatum",
+  "autres_noms": [],
+  "statut": "toxique",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Troubles digestifs (vomissements, diarrhée) quelques heures après le repas.",
+  "criteres": [
+   "Petite boule ocre couverte de fines écailles en aréoles",
+   "Base en court pied",
+   "Intérieur violet-noir"
+  ],
+  "habitat": "Bois humides, bords de chemins",
+  "saison": "Juillet à octobre",
+  "sporee": "Brune noire",
+  "schema": {
+   "type": "boule",
+   "chapeau": "#b8925a"
+  },
+  "mois": [
+   7,
+   8,
+   9,
+   10
+  ],
+  "confusions": [
+   "scleroderma-verrucosum"
+  ],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   },
+   {
+    "titre": "ANSES / centres antipoison : alertes annuelles sur les intoxications par les champignons (anses.fr)"
+   }
+  ],
+  "distinguer": {
+   "scleroderma-verrucosum": "Le scléroderme verruqueux a un long pied plissé ; le scléroderme aréolé a de petites écailles en aréoles et un pied court."
+  }
+ },
+ {
+  "id": "lycoperdon-nigrescens",
+  "nom": "Vesse-de-loup noircissante",
+  "latin": "Lycoperdon nigrescens",
+  "autres_noms": [
+   "Lycoperdon foetidum"
+  ],
+  "statut": "comestible",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": "Seulement jeune, chair toute blanche et ferme.",
+  "toxicite": null,
+  "criteres": [
+   "Petite poire brun foncé",
+   "Épines sombres groupées en petites étoiles",
+   "Landes et bois acides"
+  ],
+  "habitat": "Bois et landes acides",
+  "saison": "Juillet à novembre",
+  "sporee": "Brune",
+  "schema": {
+   "type": "boule",
+   "chapeau": "#6a4a32"
+  },
+  "mois": [
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "confusions": [
+   "lycoperdon-perlatum"
+  ],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ],
+  "distinguer": {
+   "lycoperdon-perlatum": "La vesse-de-loup perlée est blanche ; la vesse-de-loup noircissante est brun foncé, à épines groupées en étoiles."
+  }
+ },
+ {
+  "id": "cyathus-stercoreus",
+  "nom": "Cyathe coprophile",
+  "latin": "Cyathus stercoreus",
+  "autres_noms": [],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Sans intérêt.",
+  "criteres": [
+   "Petit vase gris velu dehors, lisse dedans",
+   "Œufs noirs à l'intérieur",
+   "Sur fumier et sols enrichis"
+  ],
+  "habitat": "Fumier, paille, sols enrichis",
+  "saison": "Juin à novembre",
+  "sporee": "Blanche",
+  "schema": {
+   "type": "nid",
+   "chapeau": "#8a7a6a"
+  },
+  "mois": [
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Wikipédia FR : « Cyathe stercoraire » (statut vérifié le 30/11/2026)",
+    "url": "https://fr.wikipedia.org/wiki/Cyathe_stercoraire"
+   },
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "phallus-hadriani",
+  "nom": "Satyre des dunes",
+  "latin": "Phallus hadriani",
+  "autres_noms": [],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Sans intérêt.",
+  "criteres": [
+   "Comme le satyre puant, mais œuf rose-violacé",
+   "Tête vert-brun gluante, odeur forte",
+   "Dans les dunes et sols sableux"
+  ],
+  "habitat": "Dunes, sols sableux",
+  "saison": "Juin à octobre",
+  "sporee": "Verdâtre",
+  "schema": {
+   "type": "phalle",
+   "chapeau": "#5a5a2a"
+  },
+  "mois": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "confusions": [
+   "phallus-impudicus"
+  ],
+  "sources": [
+   {
+    "titre": "Wikipédia FR : « Phallus hadriani » (statut vérifié le 30/11/2026)",
+    "url": "https://fr.wikipedia.org/wiki/Phallus_hadriani"
+   },
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ],
+  "distinguer": {
+   "phallus-impudicus": "Le satyre puant a un œuf blanc ; le satyre des dunes a un œuf rose-violacé et pousse dans les dunes."
+  }
+ },
+ {
+  "id": "amanita-echinocephala",
+  "nom": "Amanite épineuse",
+  "latin": "Amanita echinocephala",
+  "autres_noms": [
+   "Amanita solitaria"
+  ],
+  "statut": "toxique",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Toxique ; confusion possible avec les amanites mortelles.",
+  "criteres": [
+   "Chapeau blanc couvert de verrues pointues",
+   "Lames blanc-verdâtre",
+   "Bulbe radicant ; sols calcaires"
+  ],
+  "habitat": "Sols calcaires chauds, sous feuillus",
+  "saison": "Juillet à octobre",
+  "sporee": "Blanche",
+  "schema": {
+   "type": "agaric",
+   "forme": "convexe",
+   "chapeau": "#f2efe6",
+   "hymenium": "#f0f2e6",
+   "pied": "#f6f2e8",
+   "feuilles": true,
+   "bulbe": true,
+   "anneau": true,
+   "verrues": true
+  },
+  "mois": [
+   7,
+   8,
+   9,
+   10
+  ],
+  "confusions": [
+   "amanita-virosa"
+  ],
+  "sources": [
+   {
+    "titre": "Wikipédia FR : « Amanita echinocephala » (statut vérifié le 30/11/2026)",
+    "url": "https://fr.wikipedia.org/wiki/Amanita_echinocephala"
+   },
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   },
+   {
+    "titre": "ANSES / centres antipoison : alertes annuelles sur les intoxications par les champignons (anses.fr)"
+   }
+  ],
+  "distinguer": {
+   "amanita-virosa": "L'amanite vireuse, mortelle, est lisse et sans verrues, à volve en sac ; l'amanite épineuse est couverte de verrues pointues et a un bulbe."
+  }
+ },
+ {
+  "id": "amanita-battarrae",
+  "nom": "Amanite à cocarde",
+  "latin": "Amanita battarrae",
+  "autres_noms": [
+   "Amanita umbrinolutea"
+  ],
+  "statut": "comestible",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": "Toxique crue ; à bien cuire. Jamais pour un débutant.",
+  "toxicite": "Toxique crue. Jamais pour un débutant : risque de confusion avec les amanites mortelles.",
+  "criteres": [
+   "Chapeau brun olive à large bande sombre près de la marge",
+   "Marge striée, pas d'anneau",
+   "Volve blanche teintée de roux ; sous conifères"
+  ],
+  "habitat": "Sous épicéas et sapins, sols acides",
+  "saison": "Juillet à octobre",
+  "sporee": "Blanche",
+  "schema": {
+   "type": "agaric",
+   "forme": "convexe",
+   "chapeau": "#8a7a4a",
+   "hymenium": "#f2efe6",
+   "pied": "#e8e2d4",
+   "feuilles": true,
+   "volve": true,
+   "strie": true
+  },
+  "mois": [
+   7,
+   8,
+   9,
+   10
+  ],
+  "confusions": [
+   "amanita-vaginata"
+  ],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ],
+  "distinguer": {
+   "amanita-vaginata": "L'amanite vaginée est grise, sans bande sombre ; l'amanite à cocarde est brun olive avec une large bande sombre près de la marge."
+  }
+ },
+ {
+  "id": "amanita-submembranacea",
+  "nom": "Amanite à volve grise",
+  "latin": "Amanita submembranacea",
+  "autres_noms": [],
+  "statut": "comestible",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": "Toxique crue ; à bien cuire. Jamais pour un débutant.",
+  "toxicite": "Toxique crue. Jamais pour un débutant : risque de confusion avec les amanites mortelles.",
+  "criteres": [
+   "Chapeau olive-gris, marge striée",
+   "Volve gris foncé, membraneuse",
+   "Sous conifères de montagne"
+  ],
+  "habitat": "Sous conifères, montagne",
+  "saison": "Juillet à octobre",
+  "sporee": "Blanche",
+  "schema": {
+   "type": "agaric",
+   "forme": "convexe",
+   "chapeau": "#7a7a62",
+   "hymenium": "#f2efe6",
+   "pied": "#e8e2d4",
+   "feuilles": true,
+   "volve": true,
+   "strie": true
+  },
+  "mois": [
+   7,
+   8,
+   9,
+   10
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Wikipédia FR : « Amanita submembranacea » (statut vérifié le 30/11/2026)",
+    "url": "https://fr.wikipedia.org/wiki/Amanita_submembranacea"
+   },
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "macrolepiota-excoriata",
+  "nom": "Lépiote excoriée",
+  "latin": "Macrolepiota excoriata",
+  "autres_noms": [],
+  "statut": "comestible",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": "Ne jamais confondre avec les petites lépiotes mortelles : ne cueillir que les grands exemplaires typiques.",
+  "toxicite": null,
+  "criteres": [
+   "Chapeau blanc-crème dont la peau se déchire en lambeaux",
+   "Marge qui dépasse les lames",
+   "Pied lisse blanc (non chiné), anneau mobile ; prés"
+  ],
+  "habitat": "Prairies, champs",
+  "saison": "Juillet à octobre",
+  "sporee": "Blanche",
+  "schema": {
+   "type": "agaric",
+   "forme": "mamelon",
+   "chapeau": "#efe6d4",
+   "hymenium": "#f6f2e8",
+   "pied": "#f2ece0",
+   "feuilles": true,
+   "anneau": true,
+   "largeur": 1.1
+  },
+  "mois": [
+   7,
+   8,
+   9,
+   10
+  ],
+  "confusions": [
+   "macrolepiota-procera"
+  ],
+  "sources": [
+   {
+    "titre": "Wikipédia FR : « Macrolepiota excoriata » (statut vérifié le 30/11/2026)",
+    "url": "https://fr.wikipedia.org/wiki/Macrolepiota_excoriata"
+   },
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ],
+  "distinguer": {
+   "macrolepiota-procera": "La coulemelle est très grande, à pied chiné ; la lépiote excoriée est moyenne, à pied lisse et peau qui pèle en lambeaux."
+  }
+ },
+ {
+  "id": "melanophyllum-haematospermum",
+  "nom": "Lépiote à lames rouges",
+  "latin": "Melanophyllum haematospermum",
+  "autres_noms": [
+   "Melanophyllum echinatum"
+  ],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Sans intérêt (petit, toxicité inconnue).",
+  "criteres": [
+   "Petit chapeau gris-brun granuleux",
+   "Lames rouge vineux puis brunes",
+   "Sur sols riches, débris végétaux"
+  ],
+  "habitat": "Sols riches, bords de chemins",
+  "saison": "Juillet à novembre",
+  "sporee": "Rouge puis brune",
+  "schema": {
+   "type": "agaric",
+   "forme": "convexe",
+   "chapeau": "#8a7a6a",
+   "hymenium": "#a8404a",
+   "pied": "#8a7a6a",
+   "feuilles": true,
+   "largeur": 0.7
+  },
+  "mois": [
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "cystoderma-amianthinum",
+  "nom": "Cystoderme furfuracé",
+  "latin": "Cystoderma amianthinum",
+  "autres_noms": [],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Sans intérêt.",
+  "criteres": [
+   "Petit chapeau ocre-jaune granuleux, ridé",
+   "Pied couvert de granules jusqu'à un anneau",
+   "Odeur de terre ; dans les mousses, sous conifères"
+  ],
+  "habitat": "Mousses sous conifères, landes",
+  "saison": "Août à novembre",
+  "sporee": "Blanche",
+  "schema": {
+   "type": "agaric",
+   "forme": "convexe",
+   "chapeau": "#d9a85a",
+   "hymenium": "#f2ead8",
+   "pied": "#d9b87a",
+   "feuilles": true,
+   "anneau": true,
+   "largeur": 0.7
+  },
+  "mois": [
+   8,
+   9,
+   10,
+   11
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "lepiota-ignivolvata",
+  "nom": "Lépiote à base orange",
+  "latin": "Lepiota ignivolvata",
+  "autres_noms": [],
+  "statut": "toxique",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Toxique ; comme toutes les petites lépiotes, à rejeter.",
+  "criteres": [
+   "Chapeau crème à centre brun",
+   "Bas du pied marqué d'un bourrelet orange vif",
+   "Sous conifères et hêtres, sols calcaires"
+  ],
+  "habitat": "Sous conifères et hêtres",
+  "saison": "Août à octobre",
+  "sporee": "Blanche",
+  "schema": {
+   "type": "agaric",
+   "forme": "mamelon",
+   "chapeau": "#efe2cc",
+   "hymenium": "#f6f2e8",
+   "pied": "#f2ece0",
+   "feuilles": true,
+   "anneau": true,
+   "largeur": 0.9
+  },
+  "mois": [
+   8,
+   9,
+   10
+  ],
+  "confusions": [
+   "lepiota-cristata"
+  ],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   },
+   {
+    "titre": "ANSES / centres antipoison : alertes annuelles sur les intoxications par les champignons (anses.fr)"
+   }
+  ],
+  "distinguer": {
+   "lepiota-cristata": "La lépiote crêtée sent le caoutchouc et a de petites écailles brunes ; la lépiote à base orange a un bourrelet orange vif au bas du pied."
+  }
+ },
+ {
+  "id": "leucocoprinus-brebissonii",
+  "nom": "Lépiote de Brébisson",
+  "latin": "Leucocoprinus brebissonii",
+  "autres_noms": [],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Sans intérêt (petit, toxicité inconnue).",
+  "criteres": [
+   "Petit chapeau blanc strié à centre gris-noir",
+   "Très fragile, anneau fin",
+   "Sur débris végétaux, souvent en serre"
+  ],
+  "habitat": "Débris végétaux, terreaux, serres",
+  "saison": "Juillet à novembre",
+  "sporee": "Blanche",
+  "schema": {
+   "type": "agaric",
+   "forme": "cloche",
+   "chapeau": "#f2efe6",
+   "hymenium": "#f6f2e8",
+   "pied": "#f2ece0",
+   "feuilles": true,
+   "anneau": true,
+   "largeur": 0.6
+  },
+  "mois": [
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "russula-aurea",
+  "nom": "Russule dorée",
+  "latin": "Russula aurea",
+  "autres_noms": [],
+  "statut": "comestible",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": null,
+  "criteres": [
+   "Chapeau rouge-orangé teinté de jaune doré",
+   "Lames et pied jaune d'or",
+   "Saveur douce ; sous feuillus"
+  ],
+  "habitat": "Sous feuillus, sols calcaires",
+  "saison": "Juin à octobre",
+  "sporee": "Jaune",
+  "schema": {
+   "type": "agaric",
+   "forme": "convexe",
+   "chapeau": "#e0602a",
+   "hymenium": "#ecc84a",
+   "pied": "#ecd06a",
+   "feuilles": true
+  },
+  "mois": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "confusions": [
+   "russula-emetica"
+  ],
+  "sources": [
+   {
+    "titre": "Wikipédia FR : « Russule dorée » (statut vérifié le 30/11/2026)",
+    "url": "https://fr.wikipedia.org/wiki/Russule_dorée"
+   },
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ],
+  "distinguer": {
+   "russula-emetica": "La russule émétique est rouge à lames blanches, très âcre ; la russule dorée a des lames et un pied jaunes et une saveur douce."
+  }
+ },
+ {
+  "id": "russula-claroflava",
+  "nom": "Russule jaune noircissante",
+  "latin": "Russula claroflava",
+  "autres_noms": [],
+  "statut": "comestible",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": null,
+  "criteres": [
+   "Chapeau jaune vif, lisse",
+   "Chair qui grisonne puis noircit",
+   "Sous bouleaux, endroits humides"
+  ],
+  "habitat": "Bouleaux, tourbières",
+  "saison": "Juillet à octobre",
+  "sporee": "Crème",
+  "schema": {
+   "type": "agaric",
+   "forme": "convexe",
+   "chapeau": "#ecd23a",
+   "hymenium": "#f2e6b8",
+   "pied": "#f2ece0",
+   "feuilles": true
+  },
+  "mois": [
+   7,
+   8,
+   9,
+   10
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "russula-lepida",
+  "nom": "Russule jolie",
+  "latin": "Russula lepida",
+  "autres_noms": [
+   "Russula rosea"
+  ],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Indigeste ; sans intérêt.",
+  "criteres": [
+   "Chapeau rose-rouge mat, comme velouté",
+   "Chair dure, goût de crayon (cèdre)",
+   "Pied souvent teinté de rose ; sous hêtres"
+  ],
+  "habitat": "Sous hêtres et chênes",
+  "saison": "Juin à octobre",
+  "sporee": "Crème",
+  "schema": {
+   "type": "agaric",
+   "forme": "convexe",
+   "chapeau": "#d9505a",
+   "hymenium": "#f2ead8",
+   "pied": "#f2d8d8",
+   "feuilles": true
+  },
+  "mois": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Wikipédia FR : « Russula rosea » (statut vérifié le 30/11/2026)",
+    "url": "https://fr.wikipedia.org/wiki/Russula_rosea"
+   },
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "russula-fragilis",
+  "nom": "Russule fragile",
+  "latin": "Russula fragilis",
+  "autres_noms": [],
+  "statut": "toxique",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Saveur très âcre ; troubles digestifs.",
+  "criteres": [
+   "Petite, pourpre-violacé à centre sombre",
+   "Lames dentelées, très fragile",
+   "Saveur très âcre"
+  ],
+  "habitat": "Bois humides, mousses",
+  "saison": "Juillet à novembre",
+  "sporee": "Blanche",
+  "schema": {
+   "type": "agaric",
+   "forme": "convexe",
+   "chapeau": "#8a3a6a",
+   "hymenium": "#f6f2e8",
+   "pied": "#f6f2e8",
+   "feuilles": true,
+   "largeur": 0.7
+  },
+  "mois": [
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "confusions": [
+   "russula-emetica"
+  ],
+  "sources": [
+   {
+    "titre": "Wikipédia FR : « Russula fragilis » (statut vérifié le 30/11/2026)",
+    "url": "https://fr.wikipedia.org/wiki/Russula_fragilis"
+   },
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   },
+   {
+    "titre": "ANSES / centres antipoison : alertes annuelles sur les intoxications par les champignons (anses.fr)"
+   }
+  ],
+  "distinguer": {
+   "russula-emetica": "La russule émétique est plus grande, rouge vif ; la russule fragile est petite, pourpre-violacé à centre sombre."
+  }
+ },
+ {
+  "id": "russula-caerulea",
+  "nom": "Russule mamelonnée",
+  "latin": "Russula caerulea",
+  "autres_noms": [],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Cuticule amère ; sans intérêt.",
+  "criteres": [
+   "Chapeau violet sombre avec un mamelon pointu",
+   "Lames crème",
+   "Cuticule amère ; sous pins"
+  ],
+  "habitat": "Sous pins",
+  "saison": "Août à novembre",
+  "sporee": "Ocre",
+  "schema": {
+   "type": "agaric",
+   "forme": "mamelon",
+   "chapeau": "#4a2a4a",
+   "hymenium": "#efe2c4",
+   "pied": "#f2ece0",
+   "feuilles": true
+  },
+  "mois": [
+   8,
+   9,
+   10,
+   11
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "russula-torulosa",
+  "nom": "Russule des pinèdes",
+  "latin": "Russula torulosa",
+  "autres_noms": [],
+  "statut": "toxique",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Saveur très âcre ; troubles digestifs.",
+  "criteres": [
+   "Chapeau pourpre-violacé brillant, ferme",
+   "Pied teinté de rose-violet",
+   "Saveur âcre ; odeur fruitée ; sous pins"
+  ],
+  "habitat": "Sous pins, sols sableux",
+  "saison": "Septembre à décembre",
+  "sporee": "Crème",
+  "schema": {
+   "type": "agaric",
+   "forme": "convexe",
+   "chapeau": "#7a2a4a",
+   "hymenium": "#efe2c4",
+   "pied": "#e8c8d0",
+   "feuilles": true
+  },
+  "mois": [
+   9,
+   10,
+   11,
+   12
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   },
+   {
+    "titre": "ANSES / centres antipoison : alertes annuelles sur les intoxications par les champignons (anses.fr)"
+   }
+  ]
+ },
+ {
+  "id": "russula-aeruginea",
+  "nom": "Russule vert-de-gris",
+  "latin": "Russula aeruginea",
+  "autres_noms": [],
+  "statut": "comestible",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": null,
+  "criteres": [
+   "Chapeau vert herbe à vert-de-gris, lisse",
+   "Lames crème à taches rouille",
+   "Saveur douce ; sous bouleaux"
+  ],
+  "habitat": "Sous bouleaux",
+  "saison": "Juin à octobre",
+  "sporee": "Crème",
+  "schema": {
+   "type": "agaric",
+   "forme": "convexe",
+   "chapeau": "#6a8a5a",
+   "hymenium": "#efe2c4",
+   "pied": "#f2ece0",
+   "feuilles": true
+  },
+  "mois": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "confusions": [
+   "russula-heterophylla"
+  ],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ],
+  "distinguer": {
+   "russula-heterophylla": "La russule hétérophylle a des lames blanches non tachées et pousse sous feuillus ; la russule vert-de-gris a des lames tachées de rouille, sous bouleaux."
+  }
+ },
+ {
+  "id": "russula-densifolia",
+  "nom": "Russule à lames serrées",
+  "latin": "Russula densifolia",
+  "autres_noms": [],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Sans intérêt.",
+  "criteres": [
+   "Chapeau brun-gris, en entonnoir",
+   "Lames très serrées",
+   "Chair rougit puis noircit"
+  ],
+  "habitat": "Bois de feuillus et conifères",
+  "saison": "Juillet à novembre",
+  "sporee": "Blanche",
+  "schema": {
+   "type": "agaric",
+   "forme": "entonnoir",
+   "chapeau": "#5a5048",
+   "hymenium": "#f2ead8",
+   "pied": "#e8e0d4",
+   "feuilles": true
+  },
+  "mois": [
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "russula-chloroides",
+  "nom": "Russule à lames glauques",
+  "latin": "Russula chloroides",
+  "autres_noms": [],
+  "statut": "comestible",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": "Comestible médiocre, à bien cuire.",
+  "toxicite": null,
+  "criteres": [
+   "Grande russule blanche en entonnoir",
+   "Lames serrées, reflets bleu-vert près du pied",
+   "Saveur un peu âcre"
+  ],
+  "habitat": "Bois de feuillus et conifères",
+  "saison": "Juillet à novembre",
+  "sporee": "Blanche",
+  "schema": {
+   "type": "agaric",
+   "forme": "entonnoir",
+   "chapeau": "#f2efe6",
+   "hymenium": "#e0ecea",
+   "pied": "#f6f2e8",
+   "feuilles": true,
+   "largeur": 1.1
+  },
+  "mois": [
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "confusions": [
+   "russula-delica"
+  ],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ],
+  "distinguer": {
+   "russula-delica": "La russule sans lait a des lames sans reflet ; la russule à lames glauques a des reflets bleu-vert sur les lames près du pied."
+  }
+ },
+ {
+  "id": "lactarius-zonarius",
+  "nom": "Lactaire zoné",
+  "latin": "Lactarius zonarius",
+  "autres_noms": [],
+  "statut": "toxique",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Saveur très âcre ; troubles digestifs.",
+  "criteres": [
+   "Chapeau ocre-orangé zoné de cercles",
+   "Lait blanc immuable, très âcre",
+   "Sous chênes, sols calcaires"
+  ],
+  "habitat": "Sous chênes",
+  "saison": "Juillet à octobre",
+  "sporee": "Crème",
+  "schema": {
+   "type": "agaric",
+   "forme": "entonnoir",
+   "chapeau": "#d9a050",
+   "hymenium": "#efe2c4",
+   "pied": "#e8d8b8",
+   "feuilles": true
+  },
+  "mois": [
+   7,
+   8,
+   9,
+   10
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   },
+   {
+    "titre": "ANSES / centres antipoison : alertes annuelles sur les intoxications par les champignons (anses.fr)"
+   }
+  ]
+ },
+ {
+  "id": "lactarius-pubescens",
+  "nom": "Lactaire pubescent",
+  "latin": "Lactarius pubescens",
+  "autres_noms": [],
+  "statut": "toxique",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Saveur très âcre ; troubles digestifs.",
+  "criteres": [
+   "Chapeau blanc-rosé, marge enroulée barbue",
+   "Lait blanc âcre",
+   "Sous bouleaux"
+  ],
+  "habitat": "Sous bouleaux",
+  "saison": "Juillet à novembre",
+  "sporee": "Crème",
+  "schema": {
+   "type": "agaric",
+   "forme": "entonnoir",
+   "chapeau": "#f0dcd0",
+   "hymenium": "#f2e6d8",
+   "pied": "#f2e6d8",
+   "feuilles": true
+  },
+  "mois": [
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "confusions": [
+   "lactarius-torminosus"
+  ],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   },
+   {
+    "titre": "ANSES / centres antipoison : alertes annuelles sur les intoxications par les champignons (anses.fr)"
+   }
+  ],
+  "distinguer": {
+   "lactarius-torminosus": "Le lactaire à toison est rose saumon zoné ; le lactaire pubescent est plus pâle, blanc-rosé, sans zones nettes."
+  }
+ },
+ {
+  "id": "lactarius-camphoratus",
+  "nom": "Lactaire à odeur de chicorée",
+  "latin": "Lactarius camphoratus",
+  "autres_noms": [],
+  "statut": "comestible",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": "Utilisé séché comme condiment ; peu charnu.",
+  "toxicite": null,
+  "criteres": [
+   "Petit chapeau brun-roux",
+   "Lait aqueux",
+   "Forte odeur de chicorée ou de curry, surtout sec"
+  ],
+  "habitat": "Bois de conifères et feuillus acides",
+  "saison": "Juillet à novembre",
+  "sporee": "Crème",
+  "schema": {
+   "type": "agaric",
+   "forme": "mamelon",
+   "chapeau": "#8a3a1e",
+   "hymenium": "#c98a5a",
+   "pied": "#9a4a2a",
+   "feuilles": true,
+   "largeur": 0.7
+  },
+  "mois": [
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "lactarius-pyrogalus",
+  "nom": "Lactaire à lait brûlant",
+  "latin": "Lactarius pyrogalus",
+  "autres_noms": [],
+  "statut": "toxique",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Saveur très âcre ; troubles digestifs.",
+  "criteres": [
+   "Chapeau gris-beige, zones discrètes",
+   "Lames espacées ocre-jaune",
+   "Lait blanc très brûlant ; sous noisetiers"
+  ],
+  "habitat": "Sous noisetiers et charmes",
+  "saison": "Août à novembre",
+  "sporee": "Crème",
+  "schema": {
+   "type": "agaric",
+   "forme": "entonnoir",
+   "chapeau": "#b8a890",
+   "hymenium": "#e0c08a",
+   "pied": "#d9cdb8",
+   "feuilles": true
+  },
+  "mois": [
+   8,
+   9,
+   10,
+   11
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   },
+   {
+    "titre": "ANSES / centres antipoison : alertes annuelles sur les intoxications par les champignons (anses.fr)"
+   }
+  ]
+ },
+ {
+  "id": "lactarius-rufus",
+  "nom": "Lactaire roux",
+  "latin": "Lactarius rufus",
+  "autres_noms": [],
+  "statut": "toxique",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Saveur très âcre ; troubles digestifs.",
+  "criteres": [
+   "Chapeau brun-rouge à mamelon pointu",
+   "Lait blanc, très âcre (après un instant)",
+   "Sous pins et épicéas, sols acides"
+  ],
+  "habitat": "Sous conifères, sols acides",
+  "saison": "Juillet à novembre",
+  "sporee": "Crème",
+  "schema": {
+   "type": "agaric",
+   "forme": "mamelon",
+   "chapeau": "#8a2e1e",
+   "hymenium": "#d9a070",
+   "pied": "#a8502e",
+   "feuilles": true
+  },
+  "mois": [
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "confusions": [
+   "lactarius-quietus"
+  ],
+  "sources": [
+   {
+    "titre": "Wikipédia FR : « Lactarius rufus » (statut vérifié le 30/11/2026)",
+    "url": "https://fr.wikipedia.org/wiki/Lactarius_rufus"
+   },
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   },
+   {
+    "titre": "ANSES / centres antipoison : alertes annuelles sur les intoxications par les champignons (anses.fr)"
+   }
+  ],
+  "distinguer": {
+   "lactarius-quietus": "Le lactaire tranquille, comestible, a un lait doux et une odeur de punaise ; le lactaire roux a un mamelon pointu et un lait très âcre."
+  }
+ },
+ {
+  "id": "lactarius-hepaticus",
+  "nom": "Lactaire hépatique",
+  "latin": "Lactarius hepaticus",
+  "autres_noms": [],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Âcre ; sans intérêt.",
+  "criteres": [
+   "Chapeau brun foie, lisse",
+   "Lait blanc qui jaunit sur un mouchoir",
+   "Saveur amère ; sous pins"
+  ],
+  "habitat": "Sous pins",
+  "saison": "Septembre à décembre",
+  "sporee": "Crème",
+  "schema": {
+   "type": "agaric",
+   "forme": "entonnoir",
+   "chapeau": "#6a2e1e",
+   "hymenium": "#d9a070",
+   "pied": "#8a4a2e",
+   "feuilles": true
+  },
+  "mois": [
+   9,
+   10,
+   11,
+   12
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Wikipédia FR : « Lactarius hepaticus » (statut vérifié le 30/11/2026)",
+    "url": "https://fr.wikipedia.org/wiki/Lactarius_hepaticus"
+   },
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "lactarius-scrobiculatus",
+  "nom": "Lactaire à fossettes",
+  "latin": "Lactarius scrobiculatus",
+  "autres_noms": [],
+  "statut": "toxique",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Saveur très âcre ; troubles digestifs.",
+  "criteres": [
+   "Gros chapeau jaune, marge barbue",
+   "Pied creusé de fossettes",
+   "Lait blanc virant vite au jaune ; sous épicéas"
+  ],
+  "habitat": "Sous épicéas, montagne",
+  "saison": "Août à octobre",
+  "sporee": "Crème",
+  "schema": {
+   "type": "agaric",
+   "forme": "entonnoir",
+   "chapeau": "#e0b84a",
+   "hymenium": "#f2e6c4",
+   "pied": "#ecd8a0",
+   "feuilles": true,
+   "largeur": 1.2
+  },
+  "mois": [
+   8,
+   9,
+   10
+  ],
+  "confusions": [
+   "lactarius-chrysorrheus"
+  ],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   },
+   {
+    "titre": "ANSES / centres antipoison : alertes annuelles sur les intoxications par les champignons (anses.fr)"
+   }
+  ],
+  "distinguer": {
+   "lactarius-chrysorrheus": "Le lactaire à lait jaunissant est petit, sous chênes ; le lactaire à fossettes est gros, à pied creusé de fossettes, sous épicéas."
+  }
+ },
+ {
+  "id": "tricholoma-aurantium",
+  "nom": "Tricholome orangé",
+  "latin": "Tricholoma aurantium",
+  "autres_noms": [],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Amer ; sans intérêt.",
+  "criteres": [
+   "Chapeau orange vif visqueux",
+   "Pied à bracelets orangés sous une zone blanche",
+   "Odeur de farine ; saveur amère"
+  ],
+  "habitat": "Sous conifères, sols calcaires",
+  "saison": "Août à novembre",
+  "sporee": "Blanche",
+  "schema": {
+   "type": "agaric",
+   "forme": "convexe",
+   "chapeau": "#e0702a",
+   "hymenium": "#f2ead8",
+   "pied": "#e8a060",
+   "feuilles": true
+  },
+  "mois": [
+   8,
+   9,
+   10,
+   11
+  ],
+  "confusions": [
+   "tricholoma-equestre"
+  ],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ],
+  "distinguer": {
+   "tricholoma-equestre": "Le tricholome équestre, toxique, est jaune soufre ; le tricholome orangé est orange vif avec des bracelets orangés sur le pied."
+  }
+ },
+ {
+  "id": "laccaria-bicolor",
+  "nom": "Laccaire bicolore",
+  "latin": "Laccaria bicolor",
+  "autres_noms": [
+   "Laccaria proxima"
+  ],
+  "statut": "comestible",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": "Petite espèce ; pied coriace.",
+  "toxicite": null,
+  "criteres": [
+   "Chapeau orange-rosé à brun",
+   "Lames épaisses roses, espacées",
+   "Base du pied à duvet lilas"
+  ],
+  "habitat": "Bois de conifères et bouleaux",
+  "saison": "Juillet à novembre",
+  "sporee": "Blanche",
+  "schema": {
+   "type": "agaric",
+   "forme": "convexe",
+   "chapeau": "#c9805a",
+   "hymenium": "#e0a8a0",
+   "pied": "#b8805a",
+   "feuilles": true,
+   "largeur": 0.8
+  },
+  "mois": [
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "confusions": [
+   "laccaria-laccata"
+  ],
+  "sources": [
+   {
+    "titre": "Wikipédia FR : « Laccaria bicolor » (statut vérifié le 30/11/2026)",
+    "url": "https://fr.wikipedia.org/wiki/Laccaria_bicolor"
+   },
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ],
+  "distinguer": {
+   "laccaria-laccata": "Le laccaire laqué a une base du pied blanche ; le laccaire bicolore a un duvet lilas à la base du pied."
+  }
+ },
+ {
+  "id": "calocybe-carnea",
+  "nom": "Calocybe couleur chair",
+  "latin": "Calocybe carnea",
+  "autres_noms": [],
+  "statut": "comestible",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": "Petite espèce ; bien l'identifier.",
+  "toxicite": null,
+  "criteres": [
+   "Petit chapeau rose chair",
+   "Lames blanches serrées",
+   "Dans l'herbe des prés et lisières"
+  ],
+  "habitat": "Prés, pelouses, lisières",
+  "saison": "Août à novembre",
+  "sporee": "Blanche",
+  "schema": {
+   "type": "agaric",
+   "forme": "convexe",
+   "chapeau": "#d9a0a0",
+   "hymenium": "#f6f2e8",
+   "pied": "#d9a8a8",
+   "feuilles": true,
+   "largeur": 0.7
+  },
+  "mois": [
+   8,
+   9,
+   10,
+   11
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "porpolomopsis-calyptriformis",
+  "nom": "Hygrophore en capuchon",
+  "latin": "Porpolomopsis calyptriformis",
+  "autres_noms": [
+   "Hygrocybe calyptriformis"
+  ],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": "Rare et protégé dans plusieurs régions : à laisser en place.",
+  "toxicite": "Sans intérêt.",
+  "criteres": [
+   "Chapeau rose, conique très pointu, souvent fendu",
+   "Cireux ; lames roses",
+   "Dans les vieilles prairies"
+  ],
+  "habitat": "Vieilles prairies non amendées",
+  "saison": "Septembre à novembre",
+  "sporee": "Blanche",
+  "schema": {
+   "type": "agaric",
+   "forme": "conique",
+   "chapeau": "#e0a0b0",
+   "hymenium": "#f2d0d8",
+   "pied": "#f6f2e8",
+   "feuilles": true
+  },
+  "mois": [
+   9,
+   10,
+   11
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Wikipédia FR : « Porpolomopsis calyptriformis » (statut vérifié le 30/11/2026)",
+    "url": "https://fr.wikipedia.org/wiki/Porpolomopsis_calyptriformis"
+   },
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "tricholoma-album",
+  "nom": "Tricholome blanc",
+  "latin": "Tricholoma album",
+  "autres_noms": [],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Âcre, odeur désagréable ; sans intérêt.",
+  "criteres": [
+   "Chapeau blanc mat, charnu",
+   "Lames blanches serrées",
+   "Odeur forte, désagréable ; saveur âcre"
+  ],
+  "habitat": "Bois de feuillus (chênes, bouleaux)",
+  "saison": "Août à novembre",
+  "sporee": "Blanche",
+  "schema": {
+   "type": "agaric",
+   "forme": "convexe",
+   "chapeau": "#f2efe6",
+   "hymenium": "#f6f2e8",
+   "pied": "#f6f2e8",
+   "feuilles": true
+  },
+  "mois": [
+   8,
+   9,
+   10,
+   11
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "rhodocollybia-maculata",
+  "nom": "Collybie maculée",
+  "latin": "Rhodocollybia maculata",
+  "autres_noms": [],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Amère ; sans intérêt.",
+  "criteres": [
+   "Chapeau blanc taché de roux",
+   "Lames très serrées, tachées de rouille",
+   "En groupes sous conifères"
+  ],
+  "habitat": "Sous conifères, sols acides",
+  "saison": "Juillet à novembre",
+  "sporee": "Crème rosé",
+  "schema": {
+   "type": "agaric",
+   "forme": "convexe",
+   "chapeau": "#f0e6d8",
+   "hymenium": "#f2e8d8",
+   "pied": "#f2e8d8",
+   "feuilles": true
+  },
+  "mois": [
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "tricholoma-vaccinum",
+  "nom": "Tricholome couleur de vache",
+  "latin": "Tricholoma vaccinum",
+  "autres_noms": [],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Amer ; sans intérêt.",
+  "criteres": [
+   "Chapeau roux couvert de mèches laineuses",
+   "Marge très velue",
+   "Sous épicéas"
+  ],
+  "habitat": "Sous épicéas, sols acides",
+  "saison": "Août à novembre",
+  "sporee": "Blanche",
+  "schema": {
+   "type": "agaric",
+   "forme": "mamelon",
+   "chapeau": "#a8603a",
+   "hymenium": "#efe2cc",
+   "pied": "#c9a07a",
+   "feuilles": true
+  },
+  "mois": [
+   8,
+   9,
+   10,
+   11
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "tricholoma-fulvum",
+  "nom": "Tricholome fauve",
+  "latin": "Tricholoma fulvum",
+  "autres_noms": [
+   "Tricholoma flavobrunneum"
+  ],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Sans intérêt.",
+  "criteres": [
+   "Chapeau brun-fauve visqueux",
+   "Lames jaunâtres tachées de roux",
+   "Chair jaune dans le pied ; sous bouleaux"
+  ],
+  "habitat": "Sous bouleaux",
+  "saison": "Août à novembre",
+  "sporee": "Blanche",
+  "schema": {
+   "type": "agaric",
+   "forme": "convexe",
+   "chapeau": "#9a5a2a",
+   "hymenium": "#ecd8a0",
+   "pied": "#b8804a",
+   "feuilles": true
+  },
+  "mois": [
+   8,
+   9,
+   10,
+   11
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "leucopaxillus-gentianeus",
+  "nom": "Leucopaxille amer",
+  "latin": "Leucopaxillus gentianeus",
+  "autres_noms": [
+   "Leucopaxillus amarus"
+  ],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Très amer ; sans intérêt.",
+  "criteres": [
+   "Chapeau brun-roux, épais",
+   "Lames crème serrées",
+   "Saveur très amère"
+  ],
+  "habitat": "Sous conifères, en cercles",
+  "saison": "Août à octobre",
+  "sporee": "Blanche",
+  "schema": {
+   "type": "agaric",
+   "forme": "convexe",
+   "chapeau": "#8a5a3a",
+   "hymenium": "#f2e8d8",
+   "pied": "#f2e8d8",
+   "feuilles": true,
+   "largeur": 1.1
+  },
+  "mois": [
+   8,
+   9,
+   10
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "xerula-pudens",
+  "nom": "Marasme à long pied",
+  "latin": "Xerula pudens",
+  "autres_noms": [
+   "Xerula longipes"
+  ],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Sans intérêt.",
+  "criteres": [
+   "Chapeau brun velouté",
+   "Pied très long, couvert de poils bruns",
+   "Pied enraciné profondément"
+  ],
+  "habitat": "Sous feuillus",
+  "saison": "Juin à octobre",
+  "sporee": "Blanche",
+  "schema": {
+   "type": "agaric",
+   "forme": "convexe",
+   "chapeau": "#8a6a4a",
+   "hymenium": "#f2ead8",
+   "pied": "#8a6a4a",
+   "feuilles": true,
+   "hauteur": 1.5
+  },
+  "mois": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "tricholoma-caligatum",
+  "nom": "Tricholome guêtré",
+  "latin": "Tricholoma caligatum",
+  "autres_noms": [
+   "Armillaria caligata"
+  ],
+  "statut": "comestible",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": "Bien identifier (anneau, odeur) ; saveur parfois amère.",
+  "toxicite": null,
+  "criteres": [
+   "Chapeau crème couvert de mèches brunes",
+   "Pied chaussé de bandes brunes sous un anneau",
+   "Odeur épicée ; sous pins du Midi"
+  ],
+  "habitat": "Sous pins, régions méditerranéennes",
+  "saison": "Septembre à décembre",
+  "sporee": "Blanche",
+  "schema": {
+   "type": "agaric",
+   "forme": "convexe",
+   "chapeau": "#b8946a",
+   "hymenium": "#f2ead8",
+   "pied": "#f2ead8",
+   "feuilles": true,
+   "anneau": true
+  },
+  "mois": [
+   9,
+   10,
+   11,
+   12
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "strobilurus-esculentus",
+  "nom": "Collybie des cônes d'épicéa",
+  "latin": "Strobilurus esculentus",
+  "autres_noms": [],
+  "statut": "comestible",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": "Minuscule ; seuls les chapeaux se consomment.",
+  "toxicite": null,
+  "criteres": [
+   "Petit chapeau brun, lisse",
+   "Pied fin et long",
+   "Sur cônes d'épicéa enterrés, au printemps"
+  ],
+  "habitat": "Cônes d'épicéa",
+  "saison": "Février à mai",
+  "sporee": "Blanche",
+  "schema": {
+   "type": "agaric",
+   "forme": "convexe",
+   "chapeau": "#7a5a3a",
+   "hymenium": "#f2ead8",
+   "pied": "#c9a87a",
+   "feuilles": true,
+   "largeur": 0.6
+  },
+  "mois": [
+   2,
+   3,
+   4,
+   5
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Wikipédia FR : « Strobilurus esculentus » (statut vérifié le 30/11/2026)",
+    "url": "https://fr.wikipedia.org/wiki/Strobilurus_esculentus"
+   },
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "mycena-epipterygia",
+  "nom": "Mycène à gaine visqueuse",
+  "latin": "Mycena epipterygia",
+  "autres_noms": [],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Sans intérêt.",
+  "criteres": [
+   "Petit chapeau jaune-gris strié, visqueux",
+   "Pied jaune, gluant",
+   "Dans les mousses, sous conifères"
+  ],
+  "habitat": "Mousses, sous conifères",
+  "saison": "Août à décembre",
+  "sporee": "Blanche",
+  "schema": {
+   "type": "agaric",
+   "forme": "cloche",
+   "chapeau": "#c9b86a",
+   "hymenium": "#f2ead8",
+   "pied": "#e0cc5a",
+   "feuilles": true,
+   "largeur": 0.5
+  },
+  "mois": [
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Wikipédia FR : « Mycena epipterygia » (statut vérifié le 30/11/2026)",
+    "url": "https://fr.wikipedia.org/wiki/Mycena_epipterygia"
+   },
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "mycena-galopus",
+  "nom": "Mycène à pied laiteux",
+  "latin": "Mycena galopus",
+  "autres_noms": [],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Sans intérêt.",
+  "criteres": [
+   "Petit chapeau gris strié",
+   "Pied cassé : une goutte de lait blanc",
+   "Dans la litière des bois"
+  ],
+  "habitat": "Litière des bois",
+  "saison": "Août à décembre",
+  "sporee": "Blanche",
+  "schema": {
+   "type": "agaric",
+   "forme": "cloche",
+   "chapeau": "#9a948a",
+   "hymenium": "#f2ead8",
+   "pied": "#b8b0a4",
+   "feuilles": true,
+   "largeur": 0.5
+  },
+  "mois": [
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Wikipédia FR : « Mycena galopus » (statut vérifié le 30/11/2026)",
+    "url": "https://fr.wikipedia.org/wiki/Mycena_galopus"
+   },
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "hygrophorus-chrysodon",
+  "nom": "Hygrophore à flocons d'or",
+  "latin": "Hygrophorus chrysodon",
+  "autres_noms": [],
+  "statut": "comestible",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": null,
+  "criteres": [
+   "Chapeau blanc visqueux",
+   "Flocons jaune d'or à la marge et en haut du pied",
+   "Lames espacées blanches"
+  ],
+  "habitat": "Sous feuillus et conifères, sols calcaires",
+  "saison": "Septembre à novembre",
+  "sporee": "Blanche",
+  "schema": {
+   "type": "agaric",
+   "forme": "convexe",
+   "chapeau": "#f2efe6",
+   "hymenium": "#f6f2e8",
+   "pied": "#f6f2e8",
+   "feuilles": true
+  },
+  "mois": [
+   9,
+   10,
+   11
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "cuphophyllus-russocoriaceus",
+  "nom": "Hygrophore à odeur de cuir",
+  "latin": "Cuphophyllus russocoriaceus",
+  "autres_noms": [
+   "Hygrocybe russocoriacea"
+  ],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Sans intérêt.",
+  "criteres": [
+   "Petit blanc ivoire, cireux",
+   "Odeur forte de cuir de Russie (cèdre)",
+   "Dans les prairies"
+  ],
+  "habitat": "Prairies",
+  "saison": "Septembre à novembre",
+  "sporee": "Blanche",
+  "schema": {
+   "type": "agaric",
+   "forme": "convexe",
+   "chapeau": "#f2ebdc",
+   "hymenium": "#f6f0e4",
+   "pied": "#f6f0e4",
+   "feuilles": true,
+   "largeur": 0.6
+  },
+  "mois": [
+   9,
+   10,
+   11
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "sarcomyxa-serotina",
+  "nom": "Pleurote tardif",
+  "latin": "Sarcomyxa serotina",
+  "autres_noms": [
+   "Panellus serotinus"
+  ],
+  "statut": "comestible",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": "Chair un peu amère ; bien cuire.",
+  "toxicite": null,
+  "criteres": [
+   "Chapeau vert-olive à jaunâtre, visqueux",
+   "Lames orangées serrées",
+   "En fin d'automne et hiver, sur feuillus"
+  ],
+  "habitat": "Bois mort de feuillus (hêtres, aulnes)",
+  "saison": "Octobre à février",
+  "sporee": "Jaunâtre",
+  "schema": {
+   "type": "agaric",
+   "forme": "entonnoir",
+   "chapeau": "#8a8a4a",
+   "hymenium": "#e8b860",
+   "pied": "#c9b070",
+   "feuilles": true,
+   "bois": true,
+   "excentre": true
+  },
+  "mois": [
+   10,
+   11,
+   12,
+   1,
+   2
+  ],
+  "confusions": [
+   "pleurotus-ostreatus"
+  ],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ],
+  "distinguer": {
+   "pleurotus-ostreatus": "Le pleurote en huître est gris, à lames blanches ; le pleurote tardif est vert-olive, à lames orangées."
+  }
+ },
+ {
+  "id": "phyllotopsis-nidulans",
+  "nom": "Pleurote en nid",
+  "latin": "Phyllotopsis nidulans",
+  "autres_noms": [],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Odeur forte ; sans intérêt.",
+  "criteres": [
+   "Éventail orange velu",
+   "Lames orange vif",
+   "Odeur forte de chou pourri ; sur bois"
+  ],
+  "habitat": "Bois mort de feuillus et conifères",
+  "saison": "Septembre à décembre",
+  "sporee": "Rose",
+  "schema": {
+   "type": "agaric",
+   "forme": "entonnoir",
+   "chapeau": "#e8944a",
+   "hymenium": "#ef7a2a",
+   "pied": "#e8944a",
+   "feuilles": true,
+   "bois": true,
+   "excentre": true
+  },
+  "mois": [
+   9,
+   10,
+   11,
+   12
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "pleurocybella-porrigens",
+  "nom": "Pleurote en oreille",
+  "latin": "Pleurocybella porrigens",
+  "autres_noms": [],
+  "statut": "toxique",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Intoxications graves décrites au Japon (atteinte du cerveau, surtout chez les malades des reins).",
+  "criteres": [
+   "Petits éventails blanc pur, minces",
+   "Lames blanches serrées",
+   "Sur souches de conifères, en montagne"
+  ],
+  "habitat": "Souches de conifères, montagne",
+  "saison": "Août à novembre",
+  "sporee": "Blanche",
+  "schema": {
+   "type": "agaric",
+   "forme": "entonnoir",
+   "chapeau": "#f6f2e8",
+   "hymenium": "#f6f2e8",
+   "pied": "#f6f2e8",
+   "feuilles": true,
+   "bois": true,
+   "excentre": true
+  },
+  "mois": [
+   8,
+   9,
+   10,
+   11
+  ],
+  "confusions": [
+   "pleurotus-ostreatus"
+  ],
+  "sources": [
+   {
+    "titre": "Wikipédia FR : « Pleurocybella porrigens » (statut vérifié le 30/11/2026)",
+    "url": "https://fr.wikipedia.org/wiki/Pleurocybella_porrigens"
+   },
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   },
+   {
+    "titre": "ANSES / centres antipoison : alertes annuelles sur les intoxications par les champignons (anses.fr)"
+   }
+  ],
+  "distinguer": {
+   "pleurotus-ostreatus": "Le pleurote en huître est gris et charnu, sur feuillus ; le pleurote en oreille est blanc pur, très mince, sur conifères : toxique."
+  }
+ },
+ {
+  "id": "panus-conchatus",
+  "nom": "Panus en éventail",
+  "latin": "Panus conchatus",
+  "autres_noms": [
+   "Panus torulosus"
+  ],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Coriace ; sans intérêt.",
+  "criteres": [
+   "Éventail violacé puis brun-ocre",
+   "Chair coriace",
+   "Lames décurrentes ; sur feuillus"
+  ],
+  "habitat": "Bois mort de feuillus",
+  "saison": "Juin à octobre",
+  "sporee": "Blanche",
+  "schema": {
+   "type": "agaric",
+   "forme": "entonnoir",
+   "chapeau": "#8a6a7a",
+   "hymenium": "#c9a8a8",
+   "pied": "#8a6a7a",
+   "feuilles": true,
+   "bois": true,
+   "excentre": true
+  },
+  "mois": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "lepista-luscina",
+  "nom": "Argouane",
+  "latin": "Lepista luscina",
+  "autres_noms": [
+   "Lepista panaeolus"
+  ],
+  "statut": "comestible",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": "Bien cuire.",
+  "toxicite": null,
+  "criteres": [
+   "Chapeau gris-beige à taches en cercles",
+   "Lames grises serrées",
+   "En ronds dans les prés de montagne"
+  ],
+  "habitat": "Prairies, pâturages",
+  "saison": "Août à novembre",
+  "sporee": "Rose pâle",
+  "schema": {
+   "type": "agaric",
+   "forme": "convexe",
+   "chapeau": "#a89a8a",
+   "hymenium": "#c9c0b4",
+   "pied": "#b8aea0",
+   "feuilles": true
+  },
+  "mois": [
+   8,
+   9,
+   10,
+   11
+  ],
+  "confusions": [
+   "lepista-nuda"
+  ],
+  "sources": [
+   {
+    "titre": "Wikipédia FR : « Lepista luscina » (statut vérifié le 30/11/2026)",
+    "url": "https://fr.wikipedia.org/wiki/Lepista_luscina"
+   },
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ],
+  "distinguer": {
+   "lepista-nuda": "Le pied bleu est tout violet ; l'argouane est gris-beige, avec des taches en cercles sur le chapeau."
+  }
+ },
+ {
+  "id": "pluteus-leoninus",
+  "nom": "Plutée couleur de lion",
+  "latin": "Pluteus leoninus",
+  "autres_noms": [],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Sans intérêt.",
+  "criteres": [
+   "Chapeau jaune vif, velouté",
+   "Lames libres blanches puis roses",
+   "Sur bois mort de feuillus"
+  ],
+  "habitat": "Bois mort de feuillus",
+  "saison": "Juin à octobre",
+  "sporee": "Rose",
+  "schema": {
+   "type": "agaric",
+   "forme": "convexe",
+   "chapeau": "#e0b83a",
+   "hymenium": "#f2d8d0",
+   "pied": "#f2ead8",
+   "feuilles": true,
+   "bois": true,
+   "largeur": 0.8
+  },
+  "mois": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Wikipédia FR : « Pluteus leoninus » (statut vérifié le 30/11/2026)",
+    "url": "https://fr.wikipedia.org/wiki/Pluteus_leoninus"
+   },
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "entoloma-incanum",
+  "nom": "Entolome à pied vert",
+  "latin": "Entoloma incanum",
+  "autres_noms": [
+   "Leptonia incana"
+  ],
+  "statut": "toxique",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Toxique.",
+  "criteres": [
+   "Petit chapeau vert-jaune à brun",
+   "Pied vert bleuissant au toucher",
+   "Odeur de souris ; dans les prés calcaires"
+  ],
+  "habitat": "Pelouses calcaires",
+  "saison": "Août à octobre",
+  "sporee": "Rose",
+  "schema": {
+   "type": "agaric",
+   "forme": "convexe",
+   "chapeau": "#9aa04a",
+   "hymenium": "#e0d8a0",
+   "pied": "#8ac0a0",
+   "feuilles": true,
+   "largeur": 0.6
+  },
+  "mois": [
+   8,
+   9,
+   10
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   },
+   {
+    "titre": "ANSES / centres antipoison : alertes annuelles sur les intoxications par les champignons (anses.fr)"
+   }
+  ]
+ },
+ {
+  "id": "macrocystidia-cucumis",
+  "nom": "Naucorie à odeur de concombre",
+  "latin": "Macrocystidia cucumis",
+  "autres_noms": [],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Sans intérêt.",
+  "criteres": [
+   "Petit chapeau brun foncé à marge claire",
+   "Pied velouté noir en bas",
+   "Forte odeur de concombre ou de poisson"
+  ],
+  "habitat": "Bords de chemins, débris végétaux",
+  "saison": "Août à novembre",
+  "sporee": "Rose ocre",
+  "schema": {
+   "type": "agaric",
+   "forme": "cloche",
+   "chapeau": "#5a3a2a",
+   "hymenium": "#d9b8a0",
+   "pied": "#3a2a22",
+   "feuilles": true,
+   "largeur": 0.6
+  },
+  "mois": [
+   8,
+   9,
+   10,
+   11
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "pholiota-gummosa",
+  "nom": "Pholiote gommeuse",
+  "latin": "Pholiota gummosa",
+  "autres_noms": [],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Sans intérêt.",
+  "criteres": [
+   "Chapeau jaune pâle à verdâtre, visqueux",
+   "Petites squames blanches au début",
+   "En touffes sur souches enterrées"
+  ],
+  "habitat": "Souches de feuillus, bords de chemins",
+  "saison": "Août à novembre",
+  "sporee": "Brun rouille",
+  "schema": {
+   "type": "agaric",
+   "forme": "convexe",
+   "chapeau": "#c9c08a",
+   "hymenium": "#c9b88a",
+   "pied": "#c9b88a",
+   "feuilles": true,
+   "bois": true,
+   "anneau": true,
+   "touffe": true
+  },
+  "mois": [
+   8,
+   9,
+   10,
+   11
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "pholiota-flammans",
+  "nom": "Pholiote incandescente",
+  "latin": "Pholiota flammans",
+  "autres_noms": [],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Amère ; sans intérêt.",
+  "criteres": [
+   "Chapeau jaune soufre vif hérissé d'écailles",
+   "Lames jaunes",
+   "Sur souches de conifères"
+  ],
+  "habitat": "Souches de conifères",
+  "saison": "Août à novembre",
+  "sporee": "Brun rouille",
+  "schema": {
+   "type": "agaric",
+   "forme": "convexe",
+   "chapeau": "#ecc82a",
+   "hymenium": "#e0c43a",
+   "pied": "#ecc84a",
+   "feuilles": true,
+   "bois": true,
+   "anneau": true,
+   "touffe": true
+  },
+  "mois": [
+   8,
+   9,
+   10,
+   11
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "agrocybe-pediades",
+  "nom": "Agrocybe des pelouses",
+  "latin": "Agrocybe pediades",
+  "autres_noms": [
+   "Agrocybe semiorbicularis"
+  ],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Sans intérêt.",
+  "criteres": [
+   "Petit chapeau ocre-jaune, lisse",
+   "Lames brunes",
+   "Dans les pelouses et chemins herbeux"
+  ],
+  "habitat": "Pelouses, chemins",
+  "saison": "Mai à octobre",
+  "sporee": "Brune",
+  "schema": {
+   "type": "agaric",
+   "forme": "convexe",
+   "chapeau": "#d9b87a",
+   "hymenium": "#8a6a4a",
+   "pied": "#e8d8b8",
+   "feuilles": true,
+   "largeur": 0.6
+  },
+  "mois": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "conocybe-apala",
+  "nom": "Conocybe à pied blanc",
+  "latin": "Conocybe apala",
+  "autres_noms": [
+   "Conocybe albipes"
+  ],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Sans intérêt.",
+  "criteres": [
+   "Chapeau crème en cloche allongée, très fragile",
+   "Pied blanc très fin",
+   "Dans les pelouses, vit moins d'un jour"
+  ],
+  "habitat": "Pelouses tondues",
+  "saison": "Mai à octobre",
+  "sporee": "Brun rouille",
+  "schema": {
+   "type": "agaric",
+   "forme": "cloche",
+   "chapeau": "#efe2cc",
+   "hymenium": "#c98a4a",
+   "pied": "#f6f2e8",
+   "feuilles": true,
+   "largeur": 0.6,
+   "hauteur": 1.3
+  },
+  "mois": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "tapinella-panuoides",
+  "nom": "Paxille faux-pleurote",
+  "latin": "Tapinella panuoides",
+  "autres_noms": [
+   "Paxillus panuoides"
+  ],
+  "statut": "toxique",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Toxique suspect.",
+  "criteres": [
+   "Éventail ocre sans pied",
+   "Lames orangées ridées, détachables",
+   "Sur bois de conifères (poutres, souches)"
+  ],
+  "habitat": "Bois de conifères",
+  "saison": "Juillet à novembre",
+  "sporee": "Brun ocre",
+  "schema": {
+   "type": "agaric",
+   "forme": "entonnoir",
+   "chapeau": "#c9a06a",
+   "hymenium": "#e0a050",
+   "pied": "#c9a06a",
+   "feuilles": true,
+   "bois": true,
+   "excentre": true
+  },
+  "mois": [
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   },
+   {
+    "titre": "ANSES / centres antipoison : alertes annuelles sur les intoxications par les champignons (anses.fr)"
+   }
+  ]
+ },
+ {
+  "id": "cortinarius-sanguineus",
+  "nom": "Cortinaire sanguin",
+  "latin": "Cortinarius sanguineus",
+  "autres_noms": [
+   "Dermocybe sanguinea"
+  ],
+  "statut": "toxique",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Toxique ; de la famille des cortinaires mortels.",
+  "criteres": [
+   "Entièrement rouge sang : chapeau, lames et pied",
+   "Petit chapeau soyeux",
+   "Sous conifères, sols acides"
+  ],
+  "habitat": "Sous conifères, mousses",
+  "saison": "Août à novembre",
+  "sporee": "Brun rouille",
+  "schema": {
+   "type": "agaric",
+   "forme": "convexe",
+   "chapeau": "#8a1a1a",
+   "hymenium": "#9a2a1e",
+   "pied": "#9a2a1e",
+   "feuilles": true,
+   "largeur": 0.7
+  },
+  "mois": [
+   8,
+   9,
+   10,
+   11
+  ],
+  "confusions": [
+   "cortinarius-semisanguineus"
+  ],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   },
+   {
+    "titre": "ANSES / centres antipoison : alertes annuelles sur les intoxications par les champignons (anses.fr)"
+   }
+  ],
+  "distinguer": {
+   "cortinarius-semisanguineus": "Le cortinaire semi-sanguin a un chapeau ocre et seulement les lames rouges ; le cortinaire sanguin est rouge sang partout."
+  }
+ },
+ {
+  "id": "phlegmacium-glaucopus",
+  "nom": "Cortinaire à pied glauque",
+  "latin": "Phlegmacium glaucopus",
+  "autres_noms": [
+   "Cortinarius glaucopus"
+  ],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Sans intérêt ; risque de confusion.",
+  "criteres": [
+   "Chapeau fauve à fibrilles, visqueux",
+   "Lames et haut du pied bleutés",
+   "Pied à bulbe ; sous conifères"
+  ],
+  "habitat": "Sous conifères",
+  "saison": "Août à novembre",
+  "sporee": "Brun rouille",
+  "schema": {
+   "type": "agaric",
+   "forme": "convexe",
+   "chapeau": "#b8804a",
+   "hymenium": "#a8a0b8",
+   "pied": "#a8b0c0",
+   "feuilles": true,
+   "bulbe": true
+  },
+  "mois": [
+   8,
+   9,
+   10,
+   11
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "cortinarius-mucosus",
+  "nom": "Cortinaire muqueux",
+  "latin": "Cortinarius mucosus",
+  "autres_noms": [],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Sans intérêt ; risque de confusion.",
+  "criteres": [
+   "Chapeau brun-orange très visqueux",
+   "Pied blanc couvert de mucus",
+   "Sous les pins, sols sableux"
+  ],
+  "habitat": "Sous pins, landes",
+  "saison": "Août à novembre",
+  "sporee": "Brun rouille",
+  "schema": {
+   "type": "agaric",
+   "forme": "convexe",
+   "chapeau": "#b8602a",
+   "hymenium": "#c9a87a",
+   "pied": "#f2ece0",
+   "feuilles": true
+  },
+  "mois": [
+   8,
+   9,
+   10,
+   11
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "protostropharia-semiglobata",
+  "nom": "Strophaire hémisphérique",
+  "latin": "Protostropharia semiglobata",
+  "autres_noms": [
+   "Stropharia semiglobata"
+  ],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Sans intérêt.",
+  "criteres": [
+   "Chapeau jaune paille en demi-sphère, visqueux",
+   "Pied long, anneau fugace",
+   "Sur crottin et bouses"
+  ],
+  "habitat": "Fumier, pâturages",
+  "saison": "Mai à novembre",
+  "sporee": "Pourpre-noire",
+  "schema": {
+   "type": "agaric",
+   "forme": "convexe",
+   "chapeau": "#e0c870",
+   "hymenium": "#5a4a4a",
+   "pied": "#efe2b8",
+   "feuilles": true,
+   "anneau": true,
+   "hauteur": 1.3,
+   "largeur": 0.6
+  },
+  "mois": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "panaeolus-semiovatus",
+  "nom": "Panéole coprophile",
+  "latin": "Panaeolus semiovatus",
+  "autres_noms": [
+   "Panaeolus separatus"
+  ],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Sans intérêt.",
+  "criteres": [
+   "Grand chapeau crème en œuf",
+   "Lames noires tachetées, anneau",
+   "Sur crottin de cheval"
+  ],
+  "habitat": "Crottin, pâturages",
+  "saison": "Mai à novembre",
+  "sporee": "Noire",
+  "schema": {
+   "type": "agaric",
+   "forme": "cloche",
+   "chapeau": "#efe2cc",
+   "hymenium": "#3a3430",
+   "pied": "#efe2cc",
+   "feuilles": true,
+   "anneau": true,
+   "hauteur": 1.4
+  },
+  "mois": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "panaeolus-foenisecii",
+  "nom": "Panéole des moissons",
+  "latin": "Panaeolus foenisecii",
+  "autres_noms": [
+   "Panaeolina foenisecii"
+  ],
+  "statut": "toxique",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Toxique suspect (petite espèce des pelouses).",
+  "criteres": [
+   "Petit chapeau brun hygrophane, pâlissant",
+   "Lames brunes tachetées",
+   "Dans les pelouses tondues"
+  ],
+  "habitat": "Pelouses, jardins",
+  "saison": "Mai à octobre",
+  "sporee": "Brun foncé",
+  "schema": {
+   "type": "agaric",
+   "forme": "cloche",
+   "chapeau": "#8a6a4a",
+   "hymenium": "#5a4030",
+   "pied": "#c9b8a0",
+   "feuilles": true,
+   "largeur": 0.6
+  },
+  "mois": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   },
+   {
+    "titre": "ANSES / centres antipoison : alertes annuelles sur les intoxications par les champignons (anses.fr)"
+   }
+  ]
+ },
+ {
+  "id": "gomphidius-roseus",
+  "nom": "Gomphide rose",
+  "latin": "Gomphidius roseus",
+  "autres_noms": [],
+  "statut": "comestible",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": "Petit ; retirer la cuticule gluante.",
+  "toxicite": null,
+  "criteres": [
+   "Chapeau rose corail, visqueux",
+   "Lames décurrentes grises",
+   "Souvent à côté du bolet des bouviers ; sous pins"
+  ],
+  "habitat": "Sous pins",
+  "saison": "Août à novembre",
+  "sporee": "Noire",
+  "schema": {
+   "type": "agaric",
+   "forme": "entonnoir",
+   "chapeau": "#d9605a",
+   "hymenium": "#9a948a",
+   "pied": "#f2e8e0",
+   "feuilles": true
+  },
+  "mois": [
+   8,
+   9,
+   10,
+   11
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Wikipédia FR : « Gomphide rose » (statut vérifié le 30/11/2026)",
+    "url": "https://fr.wikipedia.org/wiki/Gomphide_rose"
+   },
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "cyanoboletus-pulverulentus",
+  "nom": "Bolet pulvérulent",
+  "latin": "Cyanoboletus pulverulentus",
+  "autres_noms": [
+   "Boletus pulverulentus"
+  ],
+  "statut": "comestible",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": "Toujours bien cuire : troubles digestifs s'il est cru ou mal cuit.",
+  "toxicite": null,
+  "criteres": [
+   "Chapeau brun, pores jaunes",
+   "Tout bleuit en noir-bleu dès qu'on le touche",
+   "Sous chênes et hêtres"
+  ],
+  "habitat": "Sous feuillus",
+  "saison": "Juillet à octobre",
+  "sporee": "Brun olive",
+  "schema": {
+   "type": "bolet",
+   "forme": "bombe",
+   "chapeau": "#6a4a2e",
+   "hymenium": "#ecd24a",
+   "pied": "#e0b84a",
+   "feuilles": true,
+   "hauteur": 1.0
+  },
+  "mois": [
+   7,
+   8,
+   9,
+   10
+  ],
+  "confusions": [
+   "imleria-badia"
+  ],
+  "sources": [
+   {
+    "titre": "Wikipédia FR : « Cyanoboletus pulverulentus » (statut vérifié le 30/11/2026)",
+    "url": "https://fr.wikipedia.org/wiki/Cyanoboletus_pulverulentus"
+   },
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ],
+  "distinguer": {
+   "imleria-badia": "Le bolet bai bleuit peu, ses pores seuls ; le bolet pulvérulent devient noir-bleu partout dès qu'on le touche."
+  }
+ },
+ {
+  "id": "xerocomellus-armeniacus",
+  "nom": "Bolet abricot",
+  "latin": "Xerocomellus armeniacus",
+  "autres_noms": [
+   "Xerocomus armeniacus"
+  ],
+  "statut": "comestible",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": "Toujours bien cuire : troubles digestifs s'il est cru ou mal cuit.",
+  "toxicite": null,
+  "criteres": [
+   "Chapeau abricot à rose, velouté",
+   "Cuticule qui se craquelle en vieillissant",
+   "Pores jaunes ; sous chênes"
+  ],
+  "habitat": "Sous chênes et châtaigniers",
+  "saison": "Juin à octobre",
+  "sporee": "Brun olive",
+  "schema": {
+   "type": "bolet",
+   "forme": "bombe",
+   "chapeau": "#e08a5a",
+   "hymenium": "#ecd24a",
+   "pied": "#e0b870",
+   "feuilles": true,
+   "hauteur": 1.0,
+   "epaisseur": 0.8
+  },
+  "mois": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Wikipédia FR : « Bolet abricot » (statut vérifié le 30/11/2026)",
+    "url": "https://fr.wikipedia.org/wiki/Bolet_abricot"
+   },
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "rubroboletus-rubrosanguineus",
+  "nom": "Bolet rouge sang",
+  "latin": "Rubroboletus rubrosanguineus",
+  "autres_noms": [
+   "Boletus rubrosanguineus"
+  ],
+  "statut": "toxique",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Troubles digestifs (vomissements, diarrhée) quelques heures après le repas.",
+  "criteres": [
+   "Chapeau blanchâtre teinté de rose",
+   "Pores rouges, pied à réseau rouge",
+   "Chair bleuissant ; sous sapins et épicéas"
+  ],
+  "habitat": "Sous sapins et épicéas, calcaire",
+  "saison": "Juillet à octobre",
+  "sporee": "Brun olive",
+  "schema": {
+   "type": "bolet",
+   "forme": "bombe",
+   "chapeau": "#e8c8c0",
+   "hymenium": "#c0322a",
+   "pied": "#e0a050",
+   "feuilles": true,
+   "reticule": true,
+   "hauteur": 1.1
+  },
+  "mois": [
+   7,
+   8,
+   9,
+   10
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Wikipédia FR : « Rubroboletus rubrosanguineus » (statut vérifié le 30/11/2026)",
+    "url": "https://fr.wikipedia.org/wiki/Rubroboletus_rubrosanguineus"
+   },
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   },
+   {
+    "titre": "ANSES / centres antipoison : alertes annuelles sur les intoxications par les champignons (anses.fr)"
+   }
+  ]
+ },
+ {
+  "id": "rubroboletus-legaliae",
+  "nom": "Bolet de Le Gal",
+  "latin": "Rubroboletus legaliae",
+  "autres_noms": [
+   "Boletus legaliae"
+  ],
+  "statut": "toxique",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Troubles digestifs (vomissements, diarrhée) quelques heures après le repas.",
+  "criteres": [
+   "Chapeau rose-chamois",
+   "Pores rouges, réseau rouge sur le pied",
+   "Odeur de chicorée ; sous chênes"
+  ],
+  "habitat": "Sous chênes, sols acides",
+  "saison": "Juillet à octobre",
+  "sporee": "Brun olive",
+  "schema": {
+   "type": "bolet",
+   "forme": "bombe",
+   "chapeau": "#d9a090",
+   "hymenium": "#c0322a",
+   "pied": "#e0a050",
+   "feuilles": true,
+   "reticule": true,
+   "hauteur": 1.1
+  },
+  "mois": [
+   7,
+   8,
+   9,
+   10
+  ],
+  "confusions": [
+   "rubroboletus-satanas"
+  ],
+  "sources": [
+   {
+    "titre": "Wikipédia FR : « Rubroboletus legaliae » (statut vérifié le 30/11/2026)",
+    "url": "https://fr.wikipedia.org/wiki/Rubroboletus_legaliae"
+   },
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   },
+   {
+    "titre": "ANSES / centres antipoison : alertes annuelles sur les intoxications par les champignons (anses.fr)"
+   }
+  ],
+  "distinguer": {
+   "rubroboletus-satanas": "Le bolet satan est blanc grisâtre, très massif ; le bolet de Le Gal est rose-chamois et sent la chicorée."
+  }
+ },
+ {
+  "id": "rubroboletus-lupinus",
+  "nom": "Bolet des loups",
+  "latin": "Rubroboletus lupinus",
+  "autres_noms": [
+   "Boletus lupinus"
+  ],
+  "statut": "toxique",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Troubles digestifs (vomissements, diarrhée) quelques heures après le repas.",
+  "criteres": [
+   "Chapeau jaunâtre à rosé",
+   "Pores rouges, pied sans réseau",
+   "Chair bleuissant ; sous chênes, calcaire"
+  ],
+  "habitat": "Sous chênes",
+  "saison": "Juillet à octobre",
+  "sporee": "Brun olive",
+  "schema": {
+   "type": "bolet",
+   "forme": "bombe",
+   "chapeau": "#d9b090",
+   "hymenium": "#c0322a",
+   "pied": "#e0b050",
+   "feuilles": true,
+   "hauteur": 1.0
+  },
+  "mois": [
+   7,
+   8,
+   9,
+   10
+  ],
+  "confusions": [
+   "suillellus-queletii"
+  ],
+  "sources": [
+   {
+    "titre": "Wikipédia FR : « Rubroboletus lupinus » (statut vérifié le 30/11/2026)",
+    "url": "https://fr.wikipedia.org/wiki/Rubroboletus_lupinus"
+   },
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   },
+   {
+    "titre": "ANSES / centres antipoison : alertes annuelles sur les intoxications par les champignons (anses.fr)"
+   }
+  ],
+  "distinguer": {
+   "suillellus-queletii": "Le bolet de Quélet a des pores orange et une base du pied rouge betterave ; le bolet des loups a des pores rouges et un chapeau rosé."
+  }
+ },
+ {
+  "id": "imperator-rhodopurpureus",
+  "nom": "Bolet pourpre",
+  "latin": "Imperator rhodopurpureus",
+  "autres_noms": [
+   "Boletus rhodopurpureus"
+  ],
+  "statut": "toxique",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Troubles digestifs (vomissements, diarrhée) quelques heures après le repas.",
+  "criteres": [
+   "Chapeau rose-vineux bosselé",
+   "Pores rouges, réseau rouge en relief",
+   "Chair jaune bleuissant fort"
+  ],
+  "habitat": "Sous chênes et hêtres",
+  "saison": "Juillet à octobre",
+  "sporee": "Brun olive",
+  "schema": {
+   "type": "bolet",
+   "forme": "bombe",
+   "chapeau": "#a8505a",
+   "hymenium": "#c0322a",
+   "pied": "#e0a050",
+   "feuilles": true,
+   "reticule": true,
+   "hauteur": 1.1
+  },
+  "mois": [
+   7,
+   8,
+   9,
+   10
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Wikipédia FR : « Imperator rhodopurpureus » (statut vérifié le 30/11/2026)",
+    "url": "https://fr.wikipedia.org/wiki/Imperator_rhodopurpureus"
+   },
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   },
+   {
+    "titre": "ANSES / centres antipoison : alertes annuelles sur les intoxications par les champignons (anses.fr)"
+   }
+  ]
+ },
+ {
+  "id": "aureoboletus-gentilis",
+  "nom": "Bolet cramoisi",
+  "latin": "Aureoboletus gentilis",
+  "autres_noms": [
+   "Aureoboletus cramesinus"
+  ],
+  "statut": "comestible",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": "Petit ; à bien cuire.",
+  "toxicite": null,
+  "criteres": [
+   "Petit chapeau rose-vineux gluant",
+   "Pores jaune-rosé, chair immuable",
+   "Sous feuillus, au sol"
+  ],
+  "habitat": "Sous chênes et châtaigniers",
+  "saison": "Juin à octobre",
+  "sporee": "Brun olive",
+  "schema": {
+   "type": "bolet",
+   "forme": "bombe",
+   "chapeau": "#b8605a",
+   "hymenium": "#ecd06a",
+   "pied": "#e0b090",
+   "feuilles": true,
+   "hauteur": 0.9,
+   "epaisseur": 0.8
+  },
+  "mois": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Wikipédia FR : « Aureoboletus gentilis » (statut vérifié le 30/11/2026)",
+    "url": "https://fr.wikipedia.org/wiki/Aureoboletus_gentilis"
+   },
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "chalciporus-amarellus",
+  "nom": "Bolet nain",
+  "latin": "Chalciporus amarellus",
+  "autres_noms": [],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": null,
+  "toxicite": "Poivré ; sans intérêt.",
+  "criteres": [
+   "Petit chapeau brun-rose",
+   "Pores roses à rose-orangé",
+   "Saveur poivrée ; sous conifères"
+  ],
+  "habitat": "Sous conifères",
+  "saison": "Juillet à octobre",
+  "sporee": "Brun",
+  "schema": {
+   "type": "bolet",
+   "forme": "bombe",
+   "chapeau": "#a8705a",
+   "hymenium": "#d9807a",
+   "pied": "#e0b090",
+   "feuilles": true,
+   "hauteur": 0.9,
+   "epaisseur": 0.7
+  },
+  "mois": [
+   7,
+   8,
+   9,
+   10
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Wikipédia FR : « Chalciporus amarellus » (statut vérifié le 30/11/2026)",
+    "url": "https://fr.wikipedia.org/wiki/Chalciporus_amarellus"
+   },
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "suillus-mediterraneensis",
+  "nom": "Bolet méditerranéen",
+  "latin": "Suillus mediterraneensis",
+  "autres_noms": [],
+  "statut": "comestible",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": "Retirer la cuticule gluante, laxative.",
+  "toxicite": null,
+  "criteres": [
+   "Chapeau jaune-orangé très gluant",
+   "Pores jaunes, pied ponctué sans anneau",
+   "Sous les pins du littoral"
+  ],
+  "habitat": "Pins du littoral méditerranéen",
+  "saison": "Octobre à janvier",
+  "sporee": "Brun",
+  "schema": {
+   "type": "bolet",
+   "forme": "bombe",
+   "chapeau": "#e0a03a",
+   "hymenium": "#e0c84a",
+   "pied": "#ecdcb0",
+   "feuilles": true,
+   "ponctue": true,
+   "hauteur": 1.0
+  },
+  "mois": [
+   10,
+   11,
+   12,
+   1
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Wikipédia FR : « Suillus mediterraneensis » (statut vérifié le 30/11/2026)",
+    "url": "https://fr.wikipedia.org/wiki/Suillus_mediterraneensis"
+   },
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "suillus-tridentinus",
+  "nom": "Bolet du Trentin",
+  "latin": "Suillus tridentinus",
+  "autres_noms": [],
+  "statut": "comestible",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": "Retirer la cuticule gluante, laxative.",
+  "toxicite": null,
+  "criteres": [
+   "Chapeau orange-roux gluant",
+   "Pores orange, anneau",
+   "Sous les mélèzes, sols calcaires"
+  ],
+  "habitat": "Sous mélèzes, calcaire",
+  "saison": "Juillet à octobre",
+  "sporee": "Brun",
+  "schema": {
+   "type": "bolet",
+   "forme": "bombe",
+   "chapeau": "#c9602a",
+   "hymenium": "#e08a3a",
+   "pied": "#e8b870",
+   "feuilles": true,
+   "anneau": true,
+   "hauteur": 1.0
+  },
+  "mois": [
+   7,
+   8,
+   9,
+   10
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Wikipédia FR : « Suillus tridentinus » (statut vérifié le 30/11/2026)",
+    "url": "https://fr.wikipedia.org/wiki/Suillus_tridentinus"
+   },
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "leccinellum-lepidum",
+  "nom": "Bolet des chênes verts",
+  "latin": "Leccinellum lepidum",
+  "autres_noms": [
+   "Leccinum lepidum"
+  ],
+  "statut": "comestible",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": "Toujours bien cuire : troubles digestifs s'il est cru ou mal cuit.",
+  "toxicite": null,
+  "criteres": [
+   "Chapeau jaune-ocre, bosselé",
+   "Pied à scabres pâles",
+   "Sous les chênes verts, dans le Midi"
+  ],
+  "habitat": "Chênes verts, Midi",
+  "saison": "Octobre à janvier",
+  "sporee": "Brun",
+  "schema": {
+   "type": "bolet",
+   "forme": "bombe",
+   "chapeau": "#c9a04a",
+   "hymenium": "#ecd24a",
+   "pied": "#ecdc8a",
+   "feuilles": true,
+   "scabres": "#c9a03a",
+   "hauteur": 1.1
+  },
+  "mois": [
+   10,
+   11,
+   12,
+   1
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Wikipédia FR : « Bolet des chênes verts » (statut vérifié le 30/11/2026)",
+    "url": "https://fr.wikipedia.org/wiki/Bolet_des_chênes_verts"
+   },
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ]
+ },
+ {
+  "id": "cantharellus-friesii",
+  "nom": "Girolle abricot",
+  "latin": "Cantharellus friesii",
+  "autres_noms": [],
+  "statut": "comestible",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": "Rare et protégé dans plusieurs régions : à laisser en place.",
+  "toxicite": null,
+  "criteres": [
+   "Petite girolle orange-abricot",
+   "Plis rosés",
+   "Sous hêtres et chênes"
+  ],
+  "habitat": "Sous feuillus, sols acides",
+  "saison": "Juin à octobre",
+  "sporee": "Blanche",
+  "schema": {
+   "type": "chanterelle",
+   "chapeau": "#ef8a4a"
+  },
+  "mois": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "confusions": [
+   "cantharellus-cibarius"
+  ],
+  "sources": [
+   {
+    "titre": "Wikipédia FR : « Cantharellus friesii » (statut vérifié le 30/11/2026)",
+    "url": "https://fr.wikipedia.org/wiki/Cantharellus_friesii"
+   },
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ],
+  "distinguer": {
+   "cantharellus-cibarius": "La girolle est jaune d'œuf et plus grande ; la girolle abricot est petite, orange-abricot à plis rosés."
+  }
+ },
+ {
+  "id": "craterellus-melanoxeros",
+  "nom": "Chanterelle noircissante",
+  "latin": "Craterellus melanoxeros",
+  "autres_noms": [
+   "Cantharellus melanoxeros"
+  ],
+  "statut": "comestible",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": "Rare : à ménager.",
+  "toxicite": null,
+  "criteres": [
+   "Chapeau jaune-brun en entonnoir",
+   "Plis lilas-gris",
+   "Noircit en vieillissant et au toucher"
+  ],
+  "habitat": "Sous feuillus",
+  "saison": "Juillet à octobre",
+  "sporee": "Blanche",
+  "schema": {
+   "type": "chanterelle",
+   "chapeau": "#b8904a"
+  },
+  "mois": [
+   7,
+   8,
+   9,
+   10
+  ],
+  "confusions": [
+   "craterellus-tubaeformis"
+  ],
+  "sources": [
+   {
+    "titre": "Wikipédia FR : « Craterellus melanoxeros » (statut vérifié le 30/11/2026)",
+    "url": "https://fr.wikipedia.org/wiki/Craterellus_melanoxeros"
+   },
+   {
+    "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
+   },
+   {
+    "titre": "Courtecuisse R., Duhem B. & Vincenot P., Champignons de France et d'Europe, Delachaux et Niestlé (ouvrage de référence)"
+   }
+  ],
+  "distinguer": {
+   "craterellus-tubaeformis": "La chanterelle en tube a un chapeau brun et des plis gris ; la chanterelle noircissante a des plis lilas et noircit."
+  }
+ },
+ {
+  "id": "hydnellum-ferrugineum",
+  "nom": "Hydne ferrugineux",
+  "latin": "Hydnellum ferrugineum",
+  "autres_noms": [],
+  "statut": "sans-interet",
+  "rang": "secondaire",
+  "pack": "plus",
+  "precaution": "Rare et protégé dans plusieurs régions : à laisser en place.",
+  "toxicite": "Coriace ; sans intérêt.",
+  "criteres": [
+   "Chapeau brun-roux bosselé, velouté",
+   "Perle des gouttes rouges quand il est jeune",
+   "Chair brun rouillé ; sous conifères"
+  ],
+  "habitat": "Sous conifères, sols pauvres",
+  "saison": "Août à novembre",
+  "sporee": "Brune",
+  "schema": {
+   "type": "agaric",
+   "forme": "plat",
+   "chapeau": "#8a4a2a",
+   "hymenium": "#7a4a32",
+   "pied": "#7a4a32",
+   "feuilles": true
+  },
+  "mois": [
+   8,
+   9,
+   10,
+   11
+  ],
+  "confusions": [],
+  "sources": [
+   {
+    "titre": "Wikipédia FR : « Hydnellum ferrugineum » (statut vérifié le 30/11/2026)",
+    "url": "https://fr.wikipedia.org/wiki/Hydnellum_ferrugineum"
+   },
    {
     "titre": "Eyssartier G. & Roux P., Le guide des champignons France et Europe, 5e éd., Belin, 2024 (ouvrage de référence)"
    },

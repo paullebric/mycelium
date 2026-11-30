@@ -27,6 +27,8 @@ class Espece {
   String get statutId => j['statut'];
   Statut get statut => statuts[statutId]!;
   bool get secondaire => j['rang'] == 'secondaire';
+  /// Espèce d'un pack en option (null : toujours présente).
+  String? get pack => j['pack'] as String?;
   bool get precaution => j['precaution'] != null && j['precaution'] != false && j['precaution'] != '';
   List<String> get criteres => ((j['criteres'] as List?) ?? const []).cast<String>();
   List<String> get confusions => ((j['confusions'] as List?) ?? const []).cast<String>();
@@ -63,20 +65,32 @@ class Donnees {
   final Map<String, dynamic> photos;
   final Map<String, dynamic> version;
   final Map<String, dynamic> aide; // photos d'aide validées (data/aide_photos.json)
+  final int octetsPack; // taille des photos du pack « plus »
   late final Noeud racine;
   late final List<double> u0;
   late final double uTot0;
   late final int nbSec, hpRacine, hRacine, profMaxRacine;
 
-  Donnees(Map<String, dynamic> j)
+  /// Espèces des packs en option (avec ou sans le pack installé).
+  final Set<String> especesPack = {};
+  final bool avecPack;
+
+  /// [avecPack] : false → les espèces des packs en option sont retirées de la clé
+  /// (une question qui n'a plus aucune réponse disparaît aussi).
+  Donnees(Map<String, dynamic> j, {this.avecPack = true})
     : photos = (j['photos'] as Map?)?.cast<String, dynamic>() ?? {},
       version = (j['version'] as Map?)?.cast<String, dynamic>() ?? {},
-      aide = (j['aide'] as Map?)?.cast<String, dynamic>() ?? {} {
+      aide = (j['aide'] as Map?)?.cast<String, dynamic>() ?? {},
+      octetsPack = ((j['packs'] as Map?)?['plus']?['octets'] as num?)?.toInt() ?? 0 {
     for (final e in j['especes'] as List) {
       final s = Espece((e as Map).cast<String, dynamic>());
+      if (s.j['pack'] != null) {
+        especesPack.add(s.id);
+        if (!avecPack) continue;
+      }
       esp[s.id] = s;
     }
-    racine = _construire((j['cle'] as Map).cast<String, dynamic>(), null, null, 0);
+    racine = _construire(_elaguer((j['cle'] as Map).cast<String, dynamic>())!, null, null, 0);
     _etendue(racine);
     final u = calculerU(1);
     u0 = u.$1;
@@ -88,6 +102,7 @@ class Donnees {
     final vu = <String>{};
     for (final e in j['especes'] as List) {
       final id = e['id'] as String;
+      if (!esp.containsKey(id)) continue;
       for (final c in ((e['confusions'] as List?) ?? const [])) {
         final k = id.compareTo(c) < 0 ? '$id|$c' : '$c|$id';
         if (vu.contains(k) || !esp.containsKey(c)) continue;
@@ -97,7 +112,21 @@ class Donnees {
     }
   }
 
-  static Donnees depuisTexte(String s) => Donnees(jsonDecode(s) as Map<String, dynamic>);
+  static Donnees depuisTexte(String s, {bool avecPack = true}) => Donnees(jsonDecode(s) as Map<String, dynamic>, avecPack: avecPack);
+
+  /// Branche de la clé sans les espèces absentes (null si elle n'en contient plus aucune).
+  Map<String, dynamic>? _elaguer(Map<String, dynamic> n) {
+    final sp = n['espece'] as String?;
+    if (sp != null) return esp.containsKey(sp) ? n : null;
+    final opts = <Map<String, dynamic>>[];
+    for (final o in n['options'] as List) {
+      final om = (o as Map).cast<String, dynamic>();
+      final suite = _elaguer((om['suite'] as Map).cast<String, dynamic>());
+      if (suite != null) opts.add({...om, 'suite': suite});
+    }
+    if (opts.isEmpty) return null;
+    return {...n, 'options': opts};
+  }
 
   Noeud _construire(Map<String, dynamic> n, Noeud? parent, Map<String, dynamic>? opt, int prof) {
     final espece = n['espece'] as String?;

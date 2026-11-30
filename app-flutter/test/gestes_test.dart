@@ -40,7 +40,7 @@ void main() {
 
   testWidgets('cadrage initial : toute la carte', (t) async {
     await monter(t);
-    expect(c.cam.k, closeTo(0.011, 0.001)); // toute la carte dans la zone utile (sous l'en-tête, au-dessus du volet)
+    expect(c.cam.k, closeTo(0.0087, 0.001)); // toute la carte dans la zone utile (sous l'en-tête, au-dessus du volet)
   });
 
   testWidgets('glisser déplace la carte du même nombre de pixels', (t) async {

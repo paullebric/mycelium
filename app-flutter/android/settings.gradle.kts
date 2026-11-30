@@ -24,3 +24,6 @@ plugins {
 }
 
 include(":app")
+
+// Pack d'espèces « plus » : téléchargé à la demande par Google Play (Play Asset Delivery)
+include(":especes_plus")

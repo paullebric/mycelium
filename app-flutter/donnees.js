@@ -7,15 +7,23 @@ const lire = f => JSON.parse(fs.readFileSync(R(f), 'utf8'));
 const cle = lire('data/cle.json'), especes = lire('data/especes.json'), courtes = lire('data/reponses_courtes.json');
 (function fusion(q) { if (q.espece) return; const c = courtes[q.id]; q.options.forEach((o, i) => { if (c && c[i]) o.court = c[i]; fusion(o.suite); }); })(cle);
 const meta = lire('data/photos.json'), photos = {};
-for (const d of ['photos', 'photos-hd']) { fs.rmSync(A(d), { recursive: true, force: true }); fs.mkdirSync(A(d), { recursive: true }); }
+// Photos des espèces d'un pack en option : dans le module Android du pack (téléchargé à la demande), pas dans l'app
+const enPack = new Set(especes.filter(e => e.pack).map(e => e.id));
+const P = (...p) => path.join(__dirname, 'android', 'especes_plus', 'src', 'main', 'assets', 'pack', ...p);
+for (const d of ['photos', 'photos-hd']) {
+  for (const f of [A, P]) { fs.rmSync(f(d), { recursive: true, force: true }); fs.mkdirSync(f(d), { recursive: true }); }
+}
+let taillePack = 0;
 for (const [id, p] of Object.entries(meta)) {
   const f = R('data', 'photos', id + '.jpg');
   if (!fs.existsSync(f)) continue;
-  fs.copyFileSync(f, A('photos', id + '.jpg'));
+  const dest = enPack.has(id) ? P : A;
+  fs.copyFileSync(f, dest('photos', id + '.jpg'));
   photos[id] = { auteur: p.auteur, licence: p.licence, url: p.url, fichier: p.fichier };
+  if (enPack.has(id)) { photos[id].pack = true; taillePack += fs.statSync(f).size; }
   for (const ext of ['webp', 'jpg']) {
     const h = R('data', 'photos-hd', id + '.' + ext);
-    if (fs.existsSync(h)) { fs.copyFileSync(h, A('photos-hd', id + '.' + ext)); photos[id].hd = id + '.' + ext; break; }
+    if (fs.existsSync(h)) { fs.copyFileSync(h, dest('photos-hd', id + '.' + ext)); photos[id].hd = id + '.' + ext; if (enPack.has(id)) taillePack += fs.statSync(h).size; break; }
   }
 }
 // Schémas dessinés (les mêmes que le site : src/schema.js), un fichier SVG par espèce, et ceux de l'aide « Comment regarder ? »
@@ -31,5 +39,5 @@ const pubspec = path.join(__dirname, 'pubspec.yaml');
 fs.writeFileSync(pubspec, fs.readFileSync(pubspec, 'utf8').replace(/^version: .*$/m, `version: ${version.version}.0+${version.versionCode}`));
 const aide = fs.existsSync(R('data/aide_photos.json')) ? lire('data/aide_photos.json') : {};
 fs.mkdirSync(A('donnees'), { recursive: true });
-fs.writeFileSync(A('donnees', 'donnees.json'), JSON.stringify({ cle, especes, photos, aide, version }));
-console.log(`app-flutter : ${especes.length} espèces, ${Object.keys(photos).length} photos, ${especes.length} schémas + ${Object.keys(SCH).length} d'aide, version ${version.version}`);
+fs.writeFileSync(A('donnees', 'donnees.json'), JSON.stringify({ cle, especes, photos, aide, version, packs: { plus: { especes: enPack.size, octets: taillePack } } }));
+console.log(`app-flutter : ${especes.length} espèces (dont ${enPack.size} du pack, photos ${(taillePack / 1048576).toFixed(1)} Mo), ${Object.keys(photos).length} photos, ${especes.length} schémas + ${Object.keys(SCH).length} d'aide, version ${version.version}`);

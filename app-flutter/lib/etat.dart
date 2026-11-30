@@ -62,13 +62,19 @@ class Carnet {
   final Donnees d;
   final Stockage st;
   final Map<String, Entree> e = {};
+  final Map<String, dynamic> _horsPack = {}; // trouvailles d'espèces d'un pack non installé : gardées telles quelles
   DateTime Function() maintenant;
   Carnet(this.d, this.st, {DateTime Function()? horloge}) : maintenant = horloge ?? DateTime.now {
     try {
       final j = jsonDecode(st.lire(cleCarnet) ?? '{}');
       if (j is Map) {
         j.forEach((id, v) {
-          if (d.esp.containsKey(id) && v is Map && v['t'] is String) e[id] = Entree(v['t'], v['m'] as String?);
+          if (v is! Map || v['t'] is! String) return;
+          if (d.esp.containsKey(id)) {
+            e[id] = Entree(v['t'], v['m'] as String?);
+          } else if (d.especesPack.contains(id)) {
+            _horsPack[id] = v;
+          }
         });
       }
     } catch (_) {}
@@ -77,7 +83,7 @@ class Carnet {
   String get aujourdhui => jourDe(maintenant());
   bool trouve(String id) => e.containsKey(id);
   bool mange(String id) => e[id]?.m != null;
-  void _sauver() => st.ecrire(cleCarnet, jsonEncode(e.map((k, v) => MapEntry(k, v.json()))));
+  void _sauver() => st.ecrire(cleCarnet, jsonEncode({..._horsPack, ...e.map((k, v) => MapEntry(k, v.json()))}));
 
   /// Trouvé ! / retirer. Retirer une espèce mangée demande confirmation ([confirmer] renvoie false : on garde).
   void basculerTrouve(String id, {bool Function()? confirmer}) {
@@ -113,7 +119,14 @@ class Carnet {
     final src = (j['especes'] is Map ? j['especes'] : j) as Map;
     var n = 0;
     src.forEach((id, x) {
-      if (!d.esp.containsKey(id) || x is! Map || x['t'] is! String) return;
+      if (x is! Map || x['t'] is! String) return;
+      if (!d.esp.containsKey(id)) {
+        if (d.especesPack.contains(id)) {
+          _horsPack[id] ??= x; // espèce d'un pack non installé : gardée pour plus tard
+          n++;
+        }
+        return;
+      }
       final cur = e[id];
       final t = cur != null && cur.t.compareTo(x['t']) < 0 ? cur.t : x['t'] as String;
       e[id] = Entree(t, cur?.m ?? x['m'] as String?);

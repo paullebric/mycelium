@@ -15,6 +15,7 @@ import 'ecran.dart';
 import 'etat.dart';
 import 'migration.dart';
 import 'modele.dart';
+import 'pack.dart';
 import 'panneaux.dart';
 import 'perf.dart';
 import 'stockage_prefs.dart';
@@ -32,16 +33,41 @@ Future<void> main() async {
     ),
   );
   final st = await StockagePrefs.ouvrir();
-  final d = Donnees.depuisTexte(await rootBundle.loadString('assets/donnees/donnees.json'));
-  runApp(AppMycelium(d: d, st: st));
+  final texte = await rootBundle.loadString('assets/donnees/donnees.json');
+  final pack = Pack(st);
+  await pack.actualiser();
+  runApp(AppMycelium(texte: texte, st: st, pack: pack));
 }
 
-class AppMycelium extends StatelessWidget {
-  final Donnees d;
+/// L'application : recharge la clé (avec ou sans le pack d'espèces) quand le pack est installé ou masqué.
+class AppMycelium extends StatefulWidget {
+  final String texte;
   final Stockage st;
-  const AppMycelium({super.key, required this.d, required this.st});
+  final Pack pack;
+  const AppMycelium({super.key, required this.texte, required this.st, required this.pack});
+  @override
+  State<AppMycelium> createState() => _AppMyceliumState();
+}
+
+class _AppMyceliumState extends State<AppMycelium> {
+  final Map<bool, Donnees> _d = {};
+  late bool avecPack = widget.pack.affiche;
+
+  Donnees donnees(bool avec) => _d[avec] ??= Donnees.depuisTexte(widget.texte, avecPack: avec);
+
+  @override
+  void initState() {
+    super.initState();
+    final d = donnees(avecPack);
+    SourcesPhotos.pack.addAll(d.photos.entries.where((e) => e.value['pack'] == true).map((e) => e.key));
+    widget.pack.addListener(() {
+      if (widget.pack.affiche != avecPack && mounted) setState(() => avecPack = widget.pack.affiche);
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
+    final d = donnees(avecPack), st = widget.st;
     return MaterialApp(
       title: 'mycélium',
       debugShowCheckedModeBanner: false,
@@ -52,7 +78,7 @@ class AppMycelium extends StatelessWidget {
         fontFamily: mono,
         textSelectionTheme: const TextSelectionThemeData(cursorColor: menthe, selectionColor: Color(0x558DF5C0), selectionHandleColor: menthe),
       ),
-      home: Reprise(d: d, st: st, ensuite: Accueil(d: d, st: st)),
+      home: Reprise(d: d, st: st, ensuite: Accueil(key: ValueKey(avecPack), d: d, st: st, pack: widget.pack)),
     );
   }
 }
@@ -60,7 +86,8 @@ class AppMycelium extends StatelessWidget {
 class Accueil extends StatefulWidget {
   final Donnees d;
   final Stockage st;
-  const Accueil({super.key, required this.d, required this.st});
+  final Pack pack;
+  const Accueil({super.key, required this.d, required this.st, required this.pack});
   @override
   State<Accueil> createState() => AccueilState();
 }
@@ -77,7 +104,8 @@ class AccueilState extends State<Accueil> with TickerProviderStateMixin {
   Espece? fiche;
   Noeud? aide;
   final tuto = Tuto();
-  late bool avert = !reglages.avertissementMasque;
+  static bool _dejaOuverte = false; // l'avertissement et le guide ne s'affichent qu'au lancement
+  bool avert = false;
   final ecran = GlobalKey<EcranCarteState>();
   final cleFicheTrouve = GlobalKey(), cleFicheMange = GlobalKey();
   final effets = <(int, String, Rect)>[];
@@ -101,7 +129,10 @@ class AccueilState extends State<Accueil> with TickerProviderStateMixin {
       ..especeChoisie = (() => c.selection?.sp != null)
       ..avantFin = _fermerFiche
       ..addListener(() => setState(() {}));
-    if (!avert) WidgetsBinding.instance.addPostFrameCallback((_) => _apresAccueil());
+    final premier = !_dejaOuverte;
+    _dejaOuverte = true;
+    avert = premier && !reglages.avertissementMasque;
+    if (premier && !avert) WidgetsBinding.instance.addPostFrameCallback((_) => _apresAccueil());
   }
 
   /// Après l'avertissement (ou directement) : le mycélium pousse, puis le guide s'ouvre la première fois.
@@ -338,6 +369,9 @@ class AccueilState extends State<Accueil> with TickerProviderStateMixin {
                 _fermerVue();
                 setState(() => avert = true);
               },
+              pack: widget.pack,
+              nbPack: d.especesPack.length,
+              octetsPack: d.octetsPack,
               mesure: mesureVisible,
               basculerMesure: () {
                 setState(() => mesureVisible = !mesureVisible);

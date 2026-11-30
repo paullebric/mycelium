@@ -546,6 +546,7 @@ racine = Q("racine", "Quelle est la forme générale du champignon ?", [
 # espèces ajoutées en v1.22 (branches décrites dans cle_ajouts.py)
 import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cle_ajouts; cle_ajouts.appliquer(racine, Q)
+import pack_especes; pack_especes.appliquer(racine, Q)  # pack d'espèces « plus » (v2.1)
 
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 json.dump(racine, open(os.path.join(root, "data", "cle.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)

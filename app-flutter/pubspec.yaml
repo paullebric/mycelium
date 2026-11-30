@@ -1,7 +1,7 @@
 name: mycelium
 description: "mycélium : carte d'identification des champignons, hors ligne."
 publish_to: 'none'
-version: 2.0.0+24
+version: 2.1.0+25
 
 environment:
   sdk: ^3.14.0

@@ -110,6 +110,7 @@ C = {
 }
 import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cle_ajouts; cle_ajouts.courts(C)  # réponses courtes des espèces ajoutées en v1.22
+import pack_especes; pack_especes.courts(C)  # pack d'espèces « plus » (v2.1)
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 cle = json.load(open(os.path.join(root, "data", "cle.json"), encoding="utf-8"))
 err = []

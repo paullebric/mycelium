@@ -53,3 +53,6 @@ app.*.map.json
 /assets/photos-hd/
 
 /assets/schemas/
+
+# Photos du pack d'espèces, copiées par donnees.js
+/android/especes_plus/src/

@@ -12,6 +12,7 @@ import 'disposition.dart';
 import 'ecran.dart';
 import 'etat.dart';
 import 'modele.dart';
+import 'pack.dart';
 import 'style.dart';
 
 const ordreStatuts = ['mortel', 'toxique', 'sans-interet', 'comestible'];
@@ -116,8 +117,8 @@ class PhotoOuSchema extends StatelessWidget {
   Widget build(BuildContext context) {
     final ph = d.photos[sp.id];
     if (ph == null) return SchemaEspece(sp.id);
-    final f = hd && ph['hd'] != null ? 'assets/photos-hd/${ph['hd']}' : 'assets/photos/${sp.id}.jpg';
-    return Image.asset(f, fit: fit, cacheWidth: cache, gaplessPlayback: true, width: double.infinity, height: double.infinity);
+    final img = SourcesPhotos.image(sp.id, hd: hd ? ph['hd'] as String? : null);
+    return Image(image: ResizeImage.resizeIfNeeded(cache, null, img), fit: fit, gaplessPlayback: true, width: double.infinity, height: double.infinity);
   }
 }
 
@@ -601,6 +602,8 @@ class PanneauReglages extends StatelessWidget {
   final VoidCallback fermer, tutoriel, avertissement;
   final bool mesure;
   final VoidCallback basculerMesure;
+  final Pack pack;
+  final int nbPack, octetsPack;
   const PanneauReglages({
     super.key,
     required this.c,
@@ -610,7 +613,61 @@ class PanneauReglages extends StatelessWidget {
     required this.avertissement,
     required this.mesure,
     required this.basculerMesure,
+    required this.pack,
+    required this.nbPack,
+    required this.octetsPack,
   });
+
+  /// Pack d'espèces « plus » : télécharger, suivre, afficher ou non, supprimer.
+  Widget _pack() => ListenableBuilder(
+    listenable: pack,
+    builder: (_, _) {
+      final mo = ((pack.total > 0 ? pack.total : octetsPack) / 1048576).toStringAsFixed(0);
+      final titre = Text.rich(TextSpan(style: mono_(12), children: [
+        TextSpan(text: '$nbPack espèces de plus'),
+        TextSpan(text: '\nPack « plus » · environ $mo Mo', style: mono_(10, couleur: gris)),
+      ]));
+      switch (pack.statut) {
+        case 'installe':
+          return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            ligneOpt(titre, etatOuiNon(pack.affiche), onTap: () => pack.affiche = !pack.affiche),
+            Align(
+              alignment: Alignment.centerRight,
+              child: TextButton(
+                onPressed: pack.supprimer,
+                child: Text('SUPPRIMER LE PACK DU TÉLÉPHONE', style: mono_(9.5, couleur: gris, poids: FontWeight.w600, espacement: .06)),
+              ),
+            ),
+          ]);
+        case 'telechargement':
+        case 'confirmation':
+          final pct = pack.total > 0 ? (100 * pack.octets / pack.total).round() : 0;
+          return ligneOpt(
+            titre,
+            SizedBox(
+              width: 90,
+              child: Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
+                Text(pack.total > 0 ? '$pct %' : '…', style: mono_(12, couleur: menthe, poids: FontWeight.w600)),
+                const SizedBox(height: 4),
+                LinearProgressIndicator(value: pack.total > 0 ? pack.octets / pack.total : null, color: menthe, backgroundColor: ligne2, minHeight: 3),
+              ]),
+            ),
+          );
+        case 'indisponible':
+          return ligneOpt(titre, SizedBox(width: 130, child: Text('Disponible avec l\'app installée depuis Google Play', textAlign: TextAlign.right, style: mono_(9.5, couleur: gris))));
+        default:
+          return ligneOpt(
+            titre,
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+              color: menthe,
+              child: Text(pack.statut == 'echec' ? 'RÉESSAYER' : 'TÉLÉCHARGER', style: mono_(10, couleur: nuit, poids: FontWeight.w600, espacement: .06)),
+            ),
+            onTap: pack.telecharger,
+          );
+      }
+    },
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -684,6 +741,7 @@ class PanneauReglages extends StatelessWidget {
           ),
           onTap: tutoriel,
         ),
+        if (nbPack > 0) ...[rubrique('ESPÈCES', haut: 14), _pack()],
         rubrique('CARTE', haut: 14),
         ligneOpt(
           Text('Disposition', style: mono_(12)),
@@ -1938,7 +1996,7 @@ class AideQuestion extends StatelessWidget {
                           child: Transform.scale(
                             scale: e.t != null ? e.t! / 100 / 1.6 : 1,
                             alignment: alignementCss(e.pos),
-                            child: Image.asset('assets/photos/${e.sp.id}.jpg', fit: BoxFit.cover, alignment: alignementCss(e.pos)),
+                            child: Image(image: SourcesPhotos.image(e.sp.id), fit: BoxFit.cover, alignment: alignementCss(e.pos)),
                           ),
                         ),
                         Positioned(

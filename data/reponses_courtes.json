@@ -46,7 +46,9 @@
   "Gris",
   "Fauve roux",
   "Orange safran",
-  "Brun doré, volve grise"
+  "Brun doré, volve grise",
+  "Olive à bande sombre",
+  "Olive-gris, volve grise"
  ],
  "amanites-bulbe": [
   "Rouge, verrues blanches",
@@ -60,7 +62,8 @@
   "Gris-brun, ne rougit pas",
   "Gris-violacé, odeur de rave",
   "Brun-jaune, verrues jaunes",
-  "Grand blanc écailleux"
+  "Grand blanc écailleux",
+  "Blanc à verrues pointues"
  ],
  "sporee": [
   "Sporée blanche",
@@ -84,7 +87,8 @@
   "Lait qui jaunit",
   "Lait rouge sang, sur bois",
   "Lait blanc immuable",
-  "Lait orange, sur bois"
+  "Lait orange, sur bois",
+  "Jaune, pied à fossettes"
  ],
  "lactaires-orange": [
   "Sous épicéas",
@@ -97,7 +101,8 @@
   "Brun-roux, sous chênes",
   "Olive-noir, sous bouleaux",
   "Gris-vert visqueux",
-  "Blanc taché de rose"
+  "Blanc taché de rose",
+  "Autres"
  ],
  "russules": [
   "Rouge vif",
@@ -110,7 +115,8 @@
   "Jaune ou ocre",
   "Vert à olive, lisse",
   "Blanc ou noircissant",
-  "Gris-bleu poudré"
+  "Gris-bleu poudré",
+  "Vert herbe, bouleaux"
  ],
  "russules-rouges": [
   "Rouge vif, sous hêtres",
@@ -119,16 +125,21 @@
   "Brun-rouge, saveur douce",
   "Rose-brun, bord dénudé",
   "Grand, olive-pourpre",
-  "Rouge sang, âcre"
+  "Rouge sang, âcre",
+  "Autres"
  ],
  "russules-jaunes": [
   "Jaune paille, amère",
   "Jaune ocre, douce",
-  "Brun-ocre, odeur rance"
+  "Brun-ocre, odeur rance",
+  "Orangé doré, lames jaunes",
+  "Jaune vif, noircit"
  ],
  "russules-blanches": [
   "Blanc en entonnoir",
-  "Gris puis noir"
+  "Gris puis noir",
+  "Rougit puis noircit",
+  "Blanc, lames bleutées"
  ],
  "blanche-anneau": [
   "Anneau",
@@ -138,7 +149,8 @@
   "Grand, écailleux",
   "Petit, au sol",
   "En touffes sur bois",
-  "Blanc et lisse"
+  "Blanc et lisse",
+  "Pied chaussé de brun"
  ],
  "coulemelles": [
   "Très grand, pied chiné",
@@ -148,7 +160,8 @@
  "coulemelles-autres": [
   "Mamelon pointu",
   "Bulbe en escalier",
-  "Écailles pointues brunes"
+  "Écailles pointues brunes",
+  "Pèle en lambeaux, prés"
  ],
  "lepiotes": [
   "Écailles brun-lilas",
@@ -160,7 +173,8 @@
  "lepiotes-autres": [
   "Brun châtain",
   "Floconneux blanc",
-  "Jaune citron, en pot"
+  "Jaune citron, en pot",
+  "Autres"
  ],
  "touffes-blanches": [
   "Jaune miel",
@@ -192,7 +206,8 @@
   "Blanc moucheté, sur saules",
   "Écailleux, odeur d'anis",
   "Blanc floconneux, voile",
-  "Crème pâle, en été"
+  "Crème pâle, en été",
+  "Autres"
  ],
  "clitocybes": [
   "Orange, lames fourchues",
@@ -215,7 +230,8 @@
  ],
  "hygrophores-pres": [
   "Orange-saumon",
-  "Blanc ivoire"
+  "Blanc ivoire",
+  "Odeur de cuir"
  ],
  "tricholomes": [
   "Petit, pied coriace",
@@ -248,7 +264,9 @@
   "Jaune soufre, odeur de gaz",
   "Rouge, rose ou violet",
   "Brun",
-  "Jaune ou vert cireux"
+  "Jaune ou vert cireux",
+  "Blanc, odeur forte",
+  "Blanc taché de roux"
  ],
  "tricho-gris": [
   "Gris souris, sous pins",
@@ -266,7 +284,8 @@
   "Rose, sous hêtres",
   "Orange-rouge, noircit",
   "Blanc taché de vineux",
-  "Rouge vif sec"
+  "Rouge vif sec",
+  "Autres"
  ],
  "tricho-bruns": [
   "Pied fin et creux",
@@ -274,7 +293,8 @@
   "Gras, pied en massue",
   "Brun-roux, sous hêtres",
   "Odeur d'ail, pied noir",
-  "Pied velu, saveur brûlante"
+  "Pied velu, saveur brûlante",
+  "Autres"
  ],
  "rose": [
   "Blanc mat, farine",
@@ -288,7 +308,8 @@
   "Printemps, sous rosacées",
   "Automne, dans les bois",
   "Sur bois mort",
-  "Rose saumon, sur orme"
+  "Rose saumon, sur orme",
+  "Autres"
  ],
  "brune": [
   "Lames qui se détachent",
@@ -306,7 +327,9 @@
   "Hérissé d'écailles",
   "Grand orange doré",
   "Sur peupliers",
-  "Crème, sur peupliers"
+  "Crème, sur peupliers",
+  "Jaune verdâtre visqueux",
+  "Jaune vif hérissé"
  ],
  "cortinaires": [
   "Fauve orangé",
@@ -319,7 +342,10 @@
   "Ocre ridé, anneau",
   "Très grand, brun-violacé",
   "Mèches rouge-cuivré",
-  "Visqueux, à bracelets"
+  "Visqueux, à bracelets",
+  "Tout rouge sang",
+  "Pied bleuté",
+  "Très visqueux, pins"
  ],
  "inocybes": [
   "Blanc qui rougit",
@@ -337,7 +363,10 @@
   "Beige, printemps",
   "Orange-roux, sur bois",
   "Jaune d'œuf visqueux",
-  "Pied velours noir"
+  "Pied velours noir",
+  "Petit ocre, pelouses",
+  "Cloche crème fragile",
+  "Éventail ocre, lames ridées"
  ],
  "hebelomes": [
   "Moyen, crème",
@@ -395,7 +424,8 @@
  ],
  "gomphides": [
   "Orange-cuivré, pins",
-  "Gris-violet, épicéas"
+  "Gris-violet, épicéas",
+  "Rose corail, pins"
  ],
  "bolets": [
   "Gluant, avec anneau",
@@ -406,7 +436,8 @@
   "Brun, sous pins",
   "Jaune, sous mélèzes",
   "Gris très gluant, mélèzes",
-  "Pied creux, mélèzes"
+  "Pied creux, mélèzes",
+  "Pores orange, mélèzes"
  ],
  "bolets-pied": [
   "Pied rugueux",
@@ -422,7 +453,8 @@
   "Brun-rouge, chênes",
   "Brun-gris, sous charmes",
   "Jaune craquelé, chênes",
-  "Orange, pied blanc"
+  "Orange, pied blanc",
+  "Jaune, chênes verts"
  ],
  "bolets-bleuit": [
   "Ne bleuit pas",
@@ -463,7 +495,8 @@
  "pores-rouges-autres": [
   "Olive-brun, réseau rouge",
   "Orange-brique, sans réseau",
-  "Blanc rosé, pied jaune"
+  "Blanc rosé, pied jaune",
+  "Autres"
  ],
  "bolets-bleus-autres": [
   "Cuticule craquelée",
@@ -485,7 +518,8 @@
   "Gouttes rouge sang",
   "Minuscule, sur cônes",
   "Noir-bleuté, chair noire",
-  "Bleu pâle, chair zonée"
+  "Bleu pâle, chair zonée",
+  "Brun-roux, chair rouillée"
  ],
  "chanterelles": [
   "Plis fourchus",
@@ -500,7 +534,9 @@
   "Jaune, mèches lilas",
   "Violet en massue",
   "Jaune pâle givré",
-  "Trompette gris-noir à plis"
+  "Trompette gris-noir à plis",
+  "Petite abricot",
+  "Noircit, plis lilas"
  ],
  "lisse": [
   "Trompette gris-noir",
@@ -523,7 +559,9 @@
   "Selle gris-noir",
   "Selle brun-roux",
   "Dé à coudre lisse",
-  "Coupe gris-noir, pied blanc"
+  "Coupe gris-noir, pied blanc",
+  "Coupe grise à long pied",
+  "Selle beige, pied lisse"
  ],
  "boules": [
   "Blanc, petites perles",
@@ -547,7 +585,8 @@
   "Boule de lames",
   "Rameaux dressés",
   "Massue unique",
-  "Rosette de lames plates"
+  "Rosette de lames plates",
+  "Massue tronquée"
  ],
  "ramaires": [
   "Bouts rose-violacé",
@@ -559,7 +598,10 @@
   "Jaune d'or, sur bois",
   "Rameaux en couronnes",
   "Rameaux serrés dressés",
-  "Massue blanche ridée"
+  "Massue blanche ridée",
+  "Vermicelles blancs",
+  "Jaune fourchu, prés",
+  "Rameaux gris cendré"
  ],
  "consoles": [
   "Jaune soufre en étages",
@@ -629,20 +671,23 @@
  ],
  "phalles": [
   "Grand, tête verte",
-  "Petit, pointe orange"
+  "Petit, pointe orange",
+  "Œuf rose, dunes"
  ],
  "noirs-bois": [
   "Bois de cerf",
   "Doigts noirs",
   "Boule noire dure",
-  "Doigt noir à long pied"
+  "Doigt noir à long pied",
+  "Croûte noire charbonneuse"
  ],
  "consoles-molles-autres": [
   "Rosette au pied des pins",
   "Blanc rosissant",
   "Coussin qui pleure",
   "Sur tamaris",
-  "Corail blanc à aiguillons"
+  "Corail blanc à aiguillons",
+  "Autres"
  ],
  "consoles-dures-autres": [
   "Pores rougissants",
@@ -650,7 +695,8 @@
   "Laqué, base des chênes",
   "Pores en nid d'abeilles",
   "Sur pins vivants",
-  "Laqué à pied, sapins"
+  "Laqué à pied, sapins",
+  "Autres"
  ],
  "consoles-minces-autres": [
   "Gris très velu",
@@ -659,56 +705,75 @@
   "Zones ocre",
   "Lames, bois travaillé",
   "Pores violets",
-  "Rosettes brunes au sol"
+  "Rosettes brunes au sol",
+  "Autres"
  ],
  "polypores-pied": [
   "Écailleux, sur sclérote",
   "Pied noir",
-  "Petit, en hiver"
+  "Petit, en hiver",
+  "Autres"
  ],
  "bolets-immuables-plus": [
   "Base du pied rose",
   "Sombre, sporée pourpre",
-  "Sur un scléroderme"
+  "Sur un scléroderme",
+  "Rose-vineux gluant",
+  "Pores roses, poivré",
+  "Gluant, pins du littoral"
  ],
  "bolets-bleus-plus": [
   "Rouge framboise",
-  "Pourpre pruineux"
+  "Pourpre pruineux",
+  "Noircit au toucher",
+  "Abricot velouté"
  ],
  "coupes-autres": [
   "Orange qui bleuit",
   "Enterrée, sous cèdres",
-  "Couronne violacée"
+  "Couronne violacée",
+  "Coupe jaune d'œuf",
+  "Brun clair, sur bois",
+  "Bordée de poils bruns"
  ],
  "boules-plus": [
   "Longues épines",
   "Petite, des pelouses",
   "Grosse, en mosaïque",
   "Boule sur un pied fin",
-  "Grand pied écailleux"
+  "Grand pied écailleux",
+  "Autres"
  ],
  "gelatineux-autres": [
   "Orange sur stérée",
   "Petites cornes jaunes",
   "Disques noirs",
   "Translucide à grains",
-  "Éventail orange à pores"
+  "Éventail orange à pores",
+  "Minuscules coussins orange",
+  "Masses violet-rose",
+  "Coupes rose pâle serrées"
  ],
  "massues": [
   "Orange, sur chrysalide",
-  "Jaune, dans les marais"
+  "Jaune, dans les marais",
+  "Tête noire, sur truffe de cerf"
  ],
  "clitocybes-plus": [
   "Gris en coupe",
   "Minuscule orange",
   "Minuscule gris-brun",
-  "Blanc ivoire visqueux"
+  "Blanc ivoire visqueux",
+  "Flocons jaune d'or"
  ],
  "tricho-bois-autres": [
   "Cloche grise, en touffes",
   "Rose, pied jaune",
   "Minuscule, sur brindilles",
-  "Jaune à mèches brunes"
+  "Jaune à mèches brunes",
+  "Sur cônes d'épicéa",
+  "Pied jaune gluant",
+  "Lait blanc au pied"
  ],
  "hygrocybes-jaunes": [
   "Vert perroquet",
@@ -721,16 +786,107 @@
   "Jaune paille, anneau",
   "Orange, sur copeaux",
   "Sur crottin",
-  "Conique, pied très long"
+  "Conique, pied très long",
+  "Jaune, sur crottin",
+  "Crème en œuf, anneau",
+  "Petit brun des pelouses"
  ],
  "etoiles": [
   "Collerette",
   "Petite, sans collerette",
-  "Bras épais craquelés"
+  "Bras épais craquelés",
+  "Boule criblée de trous",
+  "Sur 4 pointes",
+  "Rosée, épaisse"
  ],
  "nids": [
   "Strié et velu",
   "Lisse, en vase",
-  "Jaune, œufs blancs"
+  "Jaune, œufs blancs",
+  "Œufs noirs, sur fumier"
+ ],
+ "consoles-minces-pack": [
+  "Dessous rose plissé",
+  "Dessous lisse pourpre",
+  "Plis ondulés dessous",
+  "Croûte orange en étoile",
+  "Lisse, jaunit au frottement",
+  "Gris verdi, labyrinthe"
+ ],
+ "consoles-dures-pack": [
+  "Brun rouille, base des arbres",
+  "Énorme, poudrée de brun",
+  "Odeur d'anis",
+  "Sabot noir, saules",
+  "Marge blanche, pied des pins",
+  "Bloc blanc, mélèzes"
+ ],
+ "consoles-molles-pack": [
+  "Mou, cannelle",
+  "Odeur balsamique",
+  "Orange, sur épicéas",
+  "Étages crème à aiguillons"
+ ],
+ "polypores-pied-pack": [
+  "Pores larges, printemps",
+  "Bouquet de petits chapeaux",
+  "Brun écailleux, au sol",
+  "Gris-noir, pores blancs"
+ ],
+ "boules-pack": [
+  "Remplie de petits grains",
+  "S'ouvre en étoile épaisse",
+  "Petites écailles, noir dedans",
+  "Brun foncé, épines en étoiles"
+ ],
+ "lepiotes-pack": [
+  "Lames rouge vineux",
+  "Ocre granuleux, mousses",
+  "Base du pied orange",
+  "Blanc à centre noir"
+ ],
+ "russules-rouges-pack": [
+  "Rose mat, chair dure",
+  "Petite pourpre, âcre",
+  "Violet à mamelon",
+  "Pourpre ferme, pins"
+ ],
+ "lactaires-blancs-pack": [
+  "Ocre zoné, chênes",
+  "Blanc-rosé barbu",
+  "Odeur de curry",
+  "Lait brûlant, noisetiers",
+  "Brun-rouge à mamelon",
+  "Brun foie, pins"
+ ],
+ "tricho-couleurs-pack": [
+  "Orange à bracelets",
+  "Base du pied lilas",
+  "Rose chair, prés",
+  "Rose conique pointu"
+ ],
+ "tricho-bruns-pack": [
+  "Roux laineux, épicéas",
+  "Fauve, chair jaune",
+  "Très amer",
+  "Pied long et velu"
+ ],
+ "decurrentes-bois-pack": [
+  "Vert-olive, en hiver",
+  "Orange velu, odeur forte",
+  "Blanc pur, conifères",
+  "Violacé coriace"
+ ],
+ "rose-autres-pack": [
+  "Taches en cercles, prés",
+  "Jaune, sur bois",
+  "Vert, odeur de souris",
+  "Odeur de concombre"
+ ],
+ "pores-rouges-pack": [
+  "Blanc rosé, sous sapins",
+  "Odeur de chicorée",
+  "Pied sans réseau",
+  "Rose-vineux bosselé"
  ]
 }

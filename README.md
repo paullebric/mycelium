@@ -8,7 +8,7 @@
 
 mycélium présente la clé d'identification comme une **carte que l'on explore** : on part de la forme générale du champignon, on touche une question, on suit la réponse le long de sa branche, jusqu'à l'espèce.
 
-- **378 espèces** (76 principales, 302 secondaires), fiches complètes avec sources
+- **495 espèces** (76 principales, 419 secondaires ; dans l'app Android, 117 d'entre elles forment un pack optionnel téléchargé à la demande), fiches complètes avec sources
 - **Sosies** reliés sur la carte, comparaison photo contre photo
 - **« Comment regarder ? »** : schéma et photo réelle pour chaque réponse
 - Filtres par **mois** et par **statut** (les mortels restent toujours visibles)

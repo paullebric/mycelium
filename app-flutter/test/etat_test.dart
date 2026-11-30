@@ -27,8 +27,8 @@ void main() {
   group('filtres', () {
     test('tout visible au départ', () {
       final f = Filtres(d, StockageMemoire());
-      expect(f.calculer().nb, 378);
-      expect(f.pastille(378), 'TOUT · 378');
+      expect(f.calculer().nb, 495);
+      expect(f.pastille(495), 'TOUT · 495');
       expect(f.toutVisible, isTrue);
     });
     test('par mois : espèces de saison (ou sans saison connue)', () {
@@ -40,7 +40,7 @@ void main() {
       final v = f.calculer();
       expect(v.nb, attendu);
       expect(f.pastille(v.nb), 'NOV · $attendu');
-      expect(f.compte(v.nb), '$attendu espèces visibles sur 378 en novembre');
+      expect(f.compte(v.nb), '$attendu espèces visibles sur 495 en novembre');
       f.choisirMois(11);
       expect(f.mois, 0);
     });
@@ -127,7 +127,7 @@ void main() {
       final s = c.stats();
       expect(s.nbTrouvees, 4);
       expect(s.nbMangees, 1);
-      expect(s.pct, (400 / 378).round());
+      expect(s.pct, (400 / 495).round());
       expect(s.nbJours, 3);
       expect(s.record, 2);
       expect(dateLisible(s.recordJour), '1 oct. 2026');
@@ -137,7 +137,7 @@ void main() {
       expect(s.mois[10], ('oct', 2));
       expect(s.mois.first.$1, 'déc'); // décembre 2025 … novembre 2026
       expect(s.parStatut['mortel']!.$1, 1);
-      expect(s.parStatut.values.fold(0, (a, x) => a + x.$2), 378);
+      expect(s.parStatut.values.fold(0, (a, x) => a + x.$2), 495);
     });
   });
 
@@ -173,5 +173,27 @@ void main() {
     expect(st.lire(cleTuto), '1');
     expect(st.lire(cleDispo), 'bouquets'); // déjà choisi dans la nouvelle app : gardé
     expect(st.lire(cleMigration), 'fait 2');
+  });
+
+  group('pack d\'espèces « plus »', () {
+    final texte = File('assets/donnees/donnees.json').readAsStringSync();
+    final sans = Donnees.depuisTexte(texte, avecPack: false);
+    test('sans le pack : ses espèces sont retirées de la clé, sans question vide', () {
+      expect(d.especesPack.length, 117);
+      expect(sans.esp.length, d.esp.length - 117);
+      expect(sans.feuilles.length, sans.esp.length);
+      expect(sans.noeuds.where((n) => n.sp == null && n.enfants.isEmpty), isEmpty);
+      expect(sans.parId.keys.where((k) => k.endsWith('-pack')), isEmpty);
+      expect(sans.paires.every((p) => sans.esp.containsKey(p.a) && sans.esp.containsKey(p.b)), isTrue);
+      expect(sans.feuilles.length, 378);
+    });
+    test('le carnet garde les trouvailles du pack quand il n\'est pas installé', () {
+      final st = StockageMemoire({cleCarnet: '{"boletus-edulis":{"t":"2026-10-01"},"russula-aurea":{"t":"2026-10-02"}}'});
+      final c = Carnet(sans, st)..basculerTrouve('amanita-muscaria');
+      expect(c.e.keys.toSet(), {'boletus-edulis', 'amanita-muscaria'});
+      final relu = jsonDecode(st.m[cleCarnet]!) as Map;
+      expect(relu.containsKey('russula-aurea'), isTrue);
+      expect(Carnet(d, st).trouve('russula-aurea'), isTrue); // de retour avec le pack
+    });
   });
 }

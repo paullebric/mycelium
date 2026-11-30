@@ -163,8 +163,9 @@ class CarteControleur extends ChangeNotifier {
             (w.dx - p.x) / p.s >= b.left &&
             (w.dx - p.x) / p.s <= b.right &&
             (w.dy - p.y) / p.s >= b.top &&
-            (w.dy - p.y) / p.s <= b.bottom)
+            (w.dy - p.y) / p.s <= b.bottom) {
           return nd;
+        }
         rayon = 16 * p.s;
       }
       rayon = math.max(rayon, 22 / cam.k); // cible tactile d'au moins ~44 px
@@ -493,12 +494,13 @@ class Dessin {
     // cercle des champignons principaux
     if (_cercleP != null) {
       canvas.drawRawPoints(
-          ui.PointMode.points,
-          _cercleP!,
-          Paint()
-            ..strokeWidth = 3.4
-            ..strokeCap = StrokeCap.round
-            ..color = gris.withValues(alpha: .7));
+        ui.PointMode.points,
+        _cercleP!,
+        Paint()
+          ..strokeWidth = 3.4
+          ..strokeCap = StrokeCap.round
+          ..color = gris.withValues(alpha: .7),
+      );
     }
 
     // espèces : disques, puis toutes les petites photos en un appel, puis anneaux, badges et noms

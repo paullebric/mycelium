@@ -19,9 +19,9 @@ de référence. Captures d'écran sans téléphone : `CAPTURES=1 flutter test te
 ## Avancement
 
 1. ✅ Mise en place (projet, données, polices)
-2. 🔄 Prototype de la carte, pour juger la fluidité (identifiant `fr.mycelium.carte.proto`,
+2. ✅ Prototype de la carte, pour juger la fluidité (validé sur téléphone) (identifiant `fr.mycelium.carte.proto`,
    s'installe à côté de l'app actuelle)
-3. Logique de l'app (clé, filtres, recherche, carnet, réglages)
+3. ✅ Logique de l'app (filtres, recherche, carnet et stats, réglages, stockage)
 4. Carte complète (mode question, arc, sosies, cercles du carnet, mini-carte…)
 5. Panneaux (fiche, carnet et stats, filtres, légende, réglages, recherche, aide)
 6. Finitions (avertissement, tutoriel, animations)

@@ -2,6 +2,7 @@
 // par CARTE.dispo() dans test/reference/dispositions.json).
 import 'dart:convert';
 import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mycelium/modele.dart';
 import 'package:mycelium/disposition.dart';

@@ -1,6 +1,7 @@
 // Captures d'écran de la carte (sans navigateur) : flutter test test/capture_test.dart --update-goldens
 // Les images sont écrites dans test/captures/ pour être regardées.
 import 'dart:io';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -10,7 +11,7 @@ import 'package:mycelium/modele.dart';
 Future<void> chargerPolices() async {
   for (final (fam, fic) in [
     ('Literata', ['literata-latin-400-normal', 'literata-latin-400-italic']),
-    ('Plex', ['ibm-plex-mono-latin-400-normal', 'ibm-plex-mono-latin-500-normal', 'ibm-plex-mono-latin-600-normal'])
+    ('Plex', ['ibm-plex-mono-latin-400-normal', 'ibm-plex-mono-latin-500-normal', 'ibm-plex-mono-latin-600-normal']),
   ]) {
     final l = FontLoader(fam);
     for (final f in fic) {
@@ -28,9 +29,15 @@ void main() {
     t.view.devicePixelRatio = 1;
     final d = Donnees.depuisTexte(File('assets/donnees/donnees.json').readAsStringSync());
     late CarteControleur c;
-    await t.pumpWidget(MaterialApp(home: Builder(builder: (ctx) {
-      return _Hote((v) => c = CarteControleur(d, 'eventail', v));
-    })));
+    await t.pumpWidget(
+      MaterialApp(
+        home: Builder(
+          builder: (ctx) {
+            return _Hote((v) => c = CarteControleur(d, 'eventail', v));
+          },
+        ),
+      ),
+    );
     await t.runAsync(() => Future.delayed(const Duration(seconds: 3)));
     await t.pump();
     debugPrint('cam ${c.cam.x} ${c.cam.y} ${c.cam.k} taille ${c.taille}');

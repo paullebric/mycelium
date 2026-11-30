@@ -2443,6 +2443,7 @@
   // API minimale pour les tests automatisés
   window.CARTE = {
     cam: function () { return { x: cam.x, y: cam.y, k: cam.k }; },
+    dispo: function (nom) { var L = dispo(nom); return { pos: L.pos, aret: L.aret, rep: L.rep, reg: L.reg, sos: L.sos, bornes: L.bornes, R: L.R || 0, Rc: L.Rc || 0, R2: L.R2 || 0 }; }, // tests de l'app Flutter
     zoomer: function (f) { var T = taille(); zoomerEn(T.w / 2, T.h / 2, f); },
     selectionner: function (id) { selectionnerEspece(id, true); },
     question: function (id) { selectionnerQuestion(parId[id]); },

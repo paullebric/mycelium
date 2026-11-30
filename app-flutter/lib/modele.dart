@@ -1,0 +1,199 @@
+// Données de mycélium : espèces, clé d'identification, arbre de la carte.
+// Port fidèle de la partie « Données → arbre » de src/app.js.
+import 'dart:convert';
+import 'dart:math' as math;
+import 'dart:ui' show Color;
+
+class Statut {
+  final String id, label, pluriel, court;
+  final Color couleur, clair;
+  final List<double> tirets; // pointillés de l'anneau (vide = trait plein)
+  const Statut(this.id, this.label, this.pluriel, this.court, this.couleur, this.clair, this.tirets);
+}
+
+const statuts = <String, Statut>{
+  'comestible': Statut('comestible', 'Comestible', 'Comestibles', 'COMEST.', Color(0xFF46D17D), Color(0xFF13291B), []),
+  'sans-interet': Statut('sans-interet', 'Sans intérêt', 'Sans intérêt', 'SANS INT.', Color(0xFF9AA6A0), Color(0xFF1B2320), [2, 5]),
+  'toxique': Statut('toxique', 'Toxique', 'Toxiques', 'TOXIQUE', Color(0xFFFF9F1C), Color(0xFF2E210E), [10, 5]),
+  'mortel': Statut('mortel', 'Mortel', 'Mortels', 'MORTEL', Color(0xFFFF5A3C), Color(0xFF331511), []),
+};
+
+class Espece {
+  final Map<String, dynamic> j;
+  Espece(this.j);
+  String get id => j['id'];
+  String get nom => j['nom'];
+  String get latin => j['latin'];
+  String get statutId => j['statut'];
+  Statut get statut => statuts[statutId]!;
+  bool get secondaire => j['rang'] == 'secondaire';
+  bool get precaution => j['precaution'] != null && j['precaution'] != false && j['precaution'] != '';
+  List<String> get criteres => ((j['criteres'] as List?) ?? const []).cast<String>();
+  List<String> get confusions => ((j['confusions'] as List?) ?? const []).cast<String>();
+}
+
+class Noeud {
+  final String id;
+  final Noeud? parent;
+  final String? reponse, court;
+  final int prof;
+  final List<Noeud> enfants = [];
+  final Map<String, dynamic>? q; // question (null pour une espèce)
+  final Espece? sp;
+  int iF = -1; // rang parmi les feuilles
+  // étendue
+  int f0 = 0, f1 = 0, nF = 0, profMax = 0, h = 0;
+  bool sec = false, aPrinc = false;
+  int? hP;
+  Noeud(this.id, this.parent, this.reponse, this.court, this.prof, this.q, this.sp);
+  String get question => q?['question'] ?? '';
+  String? get groupe => q?['groupe'];
+}
+
+class Paire {
+  final String cle, a, b;
+  Paire(this.cle, this.a, this.b);
+}
+
+class Donnees {
+  final Map<String, Espece> esp = {};
+  final List<Noeud> noeuds = [], feuilles = [];
+  final Map<String, Noeud> parId = {};
+  final List<Paire> paires = [];
+  final Map<String, dynamic> photos;
+  final Map<String, dynamic> version;
+  late final Noeud racine;
+  late final List<double> u0;
+  late final double uTot0;
+  late final int nbSec, hpRacine, hRacine, profMaxRacine;
+
+  Donnees(Map<String, dynamic> j)
+    : photos = (j['photos'] as Map?)?.cast<String, dynamic>() ?? {},
+      version = (j['version'] as Map?)?.cast<String, dynamic>() ?? {} {
+    for (final e in j['especes'] as List) {
+      final s = Espece((e as Map).cast<String, dynamic>());
+      esp[s.id] = s;
+    }
+    racine = _construire((j['cle'] as Map).cast<String, dynamic>(), null, null, 0);
+    _etendue(racine);
+    final u = calculerU(1);
+    u0 = u.$1;
+    uTot0 = u.$2;
+    nbSec = feuilles.where((f) => f.sec).length;
+    hpRacine = racine.hP ?? 1;
+    hRacine = racine.h;
+    profMaxRacine = racine.profMax;
+    final vu = <String>{};
+    for (final e in j['especes'] as List) {
+      final id = e['id'] as String;
+      for (final c in ((e['confusions'] as List?) ?? const [])) {
+        final k = id.compareTo(c) < 0 ? '$id|$c' : '$c|$id';
+        if (vu.contains(k) || !esp.containsKey(c)) continue;
+        vu.add(k);
+        paires.add(Paire(k, id, c));
+      }
+    }
+  }
+
+  static Donnees depuisTexte(String s) => Donnees(jsonDecode(s) as Map<String, dynamic>);
+
+  Noeud _construire(Map<String, dynamic> n, Noeud? parent, Map<String, dynamic>? opt, int prof) {
+    final espece = n['espece'] as String?;
+    final nd = Noeud(
+      espece != null ? 'sp:$espece' : n['id'],
+      parent,
+      opt?['reponse'],
+      opt == null ? null : (opt['court'] ?? opt['reponse']),
+      prof,
+      espece != null ? null : n,
+      espece != null ? esp[espece] : null,
+    );
+    noeuds.add(nd);
+    parId[nd.id] = nd;
+    parent?.enfants.add(nd);
+    if (espece != null) {
+      nd.iF = feuilles.length;
+      feuilles.add(nd);
+    } else {
+      for (final o in n['options'] as List) {
+        final om = (o as Map).cast<String, dynamic>();
+        _construire((om['suite'] as Map).cast<String, dynamic>(), nd, om, prof + 1);
+      }
+    }
+    return nd;
+  }
+
+  void _etendue(Noeud nd) {
+    if (nd.sp != null) {
+      nd.f0 = nd.f1 = nd.iF;
+      nd.nF = 1;
+      nd.profMax = nd.prof;
+      nd.h = 0;
+      nd.sec = nd.sp!.secondaire;
+      nd.aPrinc = !nd.sec;
+      nd.hP = nd.sec ? null : 0;
+      return;
+    }
+    nd.enfants.forEach(_etendue);
+    nd.f0 = nd.enfants.first.f0;
+    nd.f1 = nd.enfants.last.f1;
+    nd.nF = nd.enfants.fold(0, (s, c) => s + c.nF);
+    nd.profMax = nd.enfants.map((c) => c.profMax).reduce(math.max);
+    nd.h = 1 + nd.enfants.map((c) => c.h).reduce(math.max);
+    final hp = nd.enfants.where((c) => c.aPrinc).map((c) => c.hP!).toList();
+    nd.aPrinc = hp.isNotEmpty;
+    nd.hP = nd.aPrinc ? 1 + hp.reduce(math.max) : null;
+  }
+
+  static List<Noeud> ancetres(Noeud? nd) {
+    final a = <Noeud>[];
+    while (nd != null) {
+      a.insert(0, nd);
+      nd = nd.parent;
+    }
+    return a;
+  }
+
+  /// Positions « u » des feuilles avec des espaces entre groupes ; wSec : place d'une espèce secondaire.
+  (List<double>, double) calculerU(double wSec) {
+    final res = <double>[];
+    double u = 0;
+    for (var i = 0; i < feuilles.length; i++) {
+      final f = feuilles[i];
+      if (i > 0) {
+        final prev = feuilles[i - 1];
+        final a = ancetres(prev), b = ancetres(f);
+        var k = 0;
+        while (k < a.length && k < b.length && a[k] == b[k]) {
+          k++;
+        }
+        final commun = k - 1;
+        final ecart = commun <= 0
+            ? 2.6
+            : commun == 1
+            ? 2.0
+            : (prev.parent == f.parent ? 1.0 : 1.45);
+        final w = ((prev.sec ? wSec : 1) + (f.sec ? wSec : 1)) / 2;
+        u += ecart * w;
+      }
+      res.add(u);
+    }
+    return (res, u);
+  }
+}
+
+/// Coupe un texte en lignes d'au plus [max] caractères (sans couper les mots), comme couper() de app.js.
+List<String> couper(String txt, int max) {
+  final lignes = <String>[];
+  var cur = '';
+  for (final m in txt.split(' ')) {
+    if (cur.isNotEmpty && ('$cur $m').length > max) {
+      lignes.add(cur);
+      cur = m;
+    } else {
+      cur = cur.isNotEmpty ? '$cur $m' : m;
+    }
+  }
+  if (cur.isNotEmpty) lignes.add(cur);
+  return lignes;
+}

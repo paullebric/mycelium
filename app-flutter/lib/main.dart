@@ -347,6 +347,7 @@ class AccueilState extends State<Accueil> with TickerProviderStateMixin {
           large: large,
           fermer: _fermerVue,
           enfant: PanneauFiltres(c: c, fermer: _fermerVue),
+          pied: large ? null : PanneauFiltres.pied(c, _fermerVue),
         );
       case 'legende':
         panneau = CadreDemi(
@@ -376,6 +377,8 @@ class AccueilState extends State<Accueil> with TickerProviderStateMixin {
                 setState(() => avert = true);
               },
               pack: widget.pack,
+              exporter: _exporter,
+              importer: _importer,
               nbPack: d.especesPack.length,
               octetsPack: d.octetsPack,
               mesure: mesureVisible,

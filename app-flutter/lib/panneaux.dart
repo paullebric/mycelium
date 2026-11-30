@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'carte.dart';
+import 'chemin_svg.dart';
 import 'disposition.dart';
 import 'ecran.dart';
 import 'etat.dart';
@@ -72,9 +73,9 @@ Widget tete(String surTitre, String titre, VoidCallback fermer, {Color couleur =
 Widget ligneOpt(Widget gauche, Widget droite, {VoidCallback? onTap}) => toucher(
   onTap,
   Container(
-    constraints: const BoxConstraints(minHeight: 44),
-    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-    decoration: BoxDecoration(border: Border.all(color: const Color(0x338DF5C0))),
+    constraints: const BoxConstraints(minHeight: 50),
+    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+    decoration: BoxDecoration(color: panneau2, borderRadius: BorderRadius.circular(14), border: Border.all(color: ligne)),
     child: Row(
       children: [
         Expanded(child: gauche),
@@ -85,10 +86,29 @@ Widget ligneOpt(Widget gauche, Widget droite, {VoidCallback? onTap}) => toucher(
   ),
 );
 
-Widget etatOuiNon(bool oui) => Text(
-  oui ? '● OUI' : 'NON',
-  style: mono_(12, couleur: oui ? menthe : gris2, poids: FontWeight.w600),
-);
+Widget etatOuiNon(bool oui, {Color couleur = menthe}) => Interrupteur(oui, couleur: couleur);
+
+/// Interrupteur (visuel seul : la ligne entière est touchable).
+class Interrupteur extends StatelessWidget {
+  final bool oui;
+  final Color couleur;
+  const Interrupteur(this.oui, {super.key, this.couleur = menthe});
+  @override
+  Widget build(BuildContext context) => AnimatedContainer(
+    duration: const Duration(milliseconds: 180),
+    curve: Curves.easeOutCubic,
+    width: 40,
+    height: 24,
+    padding: const EdgeInsets.all(3),
+    alignment: oui ? Alignment.centerRight : Alignment.centerLeft,
+    decoration: BoxDecoration(color: oui ? couleur : const Color(0xFF2C3A33), borderRadius: BorderRadius.circular(12)),
+    child: Container(
+      width: 18,
+      height: 18,
+      decoration: BoxDecoration(color: oui ? nuit : gris, shape: BoxShape.circle),
+    ),
+  );
+}
 
 /// Schéma dessiné d'une espèce (mêmes dessins que le site).
 class SchemaEspece extends StatelessWidget {
@@ -161,7 +181,8 @@ class CadreDemi extends StatelessWidget {
   final Widget enfant;
   final bool large;
   final VoidCallback fermer;
-  const CadreDemi({super.key, required this.enfant, required this.large, required this.fermer});
+  final Widget? pied; // bouton fixé en bas (filtres : « Voir N espèces »)
+  const CadreDemi({super.key, required this.enfant, required this.large, required this.fermer, this.pied});
   @override
   Widget build(BuildContext context) {
     if (large) return CadrePlein(large: true, enfant: enfant);
@@ -182,16 +203,31 @@ class CadreDemi extends StatelessWidget {
                 color: panneau,
                 elevation: 24,
                 shadowColor: Colors.black,
-                shape: const _BordDemi(),
-                child: Stack(
+                shape: const RoundedRectangleBorder(
+                  borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
+                  side: BorderSide(color: ligne2),
+                ),
+                clipBehavior: Clip.antiAlias,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
                   children: [
-                    SingleChildScrollView(padding: const EdgeInsets.fromLTRB(18, 30, 18, 18), child: enfant),
-                    Positioned(
-                      left: 0,
-                      right: 0,
-                      top: 10,
-                      child: Center(child: Container(width: 36, height: 3, color: const Color(0xFF2C3A33))),
+                    Padding(
+                      padding: const EdgeInsets.only(top: 10, bottom: 4),
+                      child: Container(
+                        width: 40,
+                        height: 4,
+                        decoration: BoxDecoration(color: gris2, borderRadius: BorderRadius.circular(2)),
+                      ),
                     ),
+                    Flexible(
+                      child: SingleChildScrollView(padding: const EdgeInsets.fromLTRB(18, 10, 18, 18), child: enfant),
+                    ),
+                    if (pied != null)
+                      Container(
+                        padding: const EdgeInsets.fromLTRB(18, 10, 18, 14),
+                        decoration: const BoxDecoration(border: Border(top: BorderSide(color: ligne))),
+                        child: pied,
+                      ),
                   ],
                 ),
               ),
@@ -201,45 +237,6 @@ class CadreDemi extends StatelessWidget {
       ),
     );
   }
-}
-
-/// Bord du demi-volet : arrondi elliptique en haut (26 px), trait menthe, ombre.
-class _BordDemi extends ShapeBorder {
-  const _BordDemi();
-  @override
-  EdgeInsetsGeometry get dimensions => EdgeInsets.zero;
-  Path _p(Rect r) {
-    final w = r.width;
-    return Path()
-      ..moveTo(r.left, r.bottom)
-      ..lineTo(r.left, r.top + 26)
-      ..arcToPoint(Offset(r.left + w / 2, r.top), radius: Radius.elliptical(w / 2, 26))
-      ..arcToPoint(Offset(r.right, r.top + 26), radius: Radius.elliptical(w / 2, 26))
-      ..lineTo(r.right, r.bottom)
-      ..close();
-  }
-
-  @override
-  Path getInnerPath(Rect rect, {TextDirection? textDirection}) => _p(rect);
-  @override
-  Path getOuterPath(Rect rect, {TextDirection? textDirection}) => _p(rect);
-  @override
-  void paint(Canvas canvas, Rect rect, {TextDirection? textDirection}) {
-    final w = rect.width;
-    canvas.drawPath(
-      Path()
-        ..moveTo(rect.left, rect.top + 26)
-        ..arcToPoint(Offset(rect.left + w / 2, rect.top), radius: Radius.elliptical(w / 2, 26))
-        ..arcToPoint(Offset(rect.right, rect.top + 26), radius: Radius.elliptical(w / 2, 26)),
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.2
-        ..color = const Color(0x8C8DF5C0),
-    );
-  }
-
-  @override
-  ShapeBorder scale(double t) => this;
 }
 
 // ======================= Filtres =======================
@@ -258,20 +255,29 @@ class PanneauFiltres extends StatelessWidget {
       c.rafraichir();
     }
 
-    Widget moisBtn(int m, String lib, {bool tout = false}) {
-      final on = f.mois == m;
-      return toucher(
-        () => maj(() => f.choisirMois(m)),
-        Container(
-          height: tout ? 34 : 40,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: on ? ambre : null,
-            border: Border.all(color: on ? ambre : const Color(0x338DF5C0)),
-          ),
-          child: Text(
-            lib,
-            style: mono_(11, couleur: on ? nuit : gris, poids: on ? FontWeight.w600 : FontWeight.w500),
+    Widget moisBtn(int m, String lib) {
+      final on = f.mois == m, tout = m == 0;
+      return Padding(
+        padding: const EdgeInsets.only(right: 6),
+        child: toucher(
+          () => maj(() => f.choisirMois(m)),
+          AnimatedContainer(
+            duration: const Duration(milliseconds: 180),
+            height: 36,
+            constraints: const BoxConstraints(minWidth: 46),
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            decoration: BoxDecoration(
+              color: on && !tout ? ambre : null,
+              borderRadius: BorderRadius.circular(18),
+              border: Border.all(color: on ? (tout ? menthe : ambre) : ligne2),
+            ),
+            child: Center(
+              widthFactor: 1,
+              child: Text(
+                lib,
+                style: mono_(12, couleur: on ? (tout ? menthe : nuit) : texte, poids: on ? FontWeight.w600 : FontWeight.w500),
+              ),
+            ),
           ),
         ),
       );
@@ -287,6 +293,21 @@ class PanneauFiltres extends StatelessWidget {
             'Que montrer ?',
             fermer,
             taille: 28,
+            droite: f.toutVisible
+                ? null
+                : toucher(
+                    () => maj(() {
+                      f.mois = 0;
+                      f.secondaires = true;
+                      for (final st in ordreStatuts) {
+                        if (!f.statuts.contains(st)) f.statuts.add(st);
+                      }
+                    }),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 11),
+                      child: Text('Réinitialiser', style: mono_(12, couleur: menthe, poids: FontWeight.w600)),
+                    ),
+                  ),
             sous: Padding(
               padding: const EdgeInsets.only(top: 6),
               child: Text.rich(
@@ -304,17 +325,16 @@ class PanneauFiltres extends StatelessWidget {
             ),
           ),
           rubrique('MOIS DE CUEILLETTE', haut: 14),
-          GridView.count(
-            crossAxisCount: 6,
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            mainAxisSpacing: 4,
-            crossAxisSpacing: 4,
-            childAspectRatio: 1.4,
-            children: [for (var i = 0; i < 12; i++) moisBtn(i + 1, moisCourts[i])],
+          SizedBox(
+            height: 36,
+            child: ListView(
+              scrollDirection: Axis.horizontal,
+              children: [
+                moisBtn(0, 'Toute l\'année'),
+                for (var i = 0; i < 12; i++) moisBtn(i + 1, moisMaj(i)),
+              ],
+            ),
           ),
-          const SizedBox(height: 4),
-          moisBtn(0, 'TOUTE L\'ANNÉE', tout: true),
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 6),
             child: Text('Tranches larges : la pousse varie selon la météo, l\'altitude et la région.', style: mono_(11, couleur: gris2)),
@@ -322,7 +342,7 @@ class PanneauFiltres extends StatelessWidget {
           rubrique('STATUT', haut: 14),
           for (final s in ['comestible', 'sans-interet', 'toxique', 'mortel']) ...[
             _filtreStatut(s, compte[s]!, f.statuts.contains(s), s == 'mortel' ? null : () => maj(() => f.basculerStatut(s))),
-            const SizedBox(height: 4),
+            const SizedBox(height: 8),
           ],
           rubrique('AFFICHAGE', haut: 14),
           ligneOpt(
@@ -330,7 +350,7 @@ class PanneauFiltres extends StatelessWidget {
             etatOuiNon(f.secondaires),
             onTap: () => maj(() => f.secondaires = !f.secondaires),
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: 8),
           ligneOpt(Text('Surligner mon carnet', style: mono_(12)), etatOuiNon(f.carnetVisible), onTap: () => maj(f.basculerCarnet)),
         ],
       ),
@@ -341,49 +361,46 @@ class PanneauFiltres extends StatelessWidget {
     final st = statuts[s]!;
     return toucher(
       f,
-      Container(
-        height: 48,
-        padding: const EdgeInsets.symmetric(horizontal: 12),
-        decoration: BoxDecoration(
-          color: on ? st.couleur.withValues(alpha: .08) : null,
-          border: Border.all(color: on ? st.couleur : const Color(0x338DF5C0)),
-        ),
-        child: Row(
-          children: [
-            IconeStatut(s, 16),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Text(st.pluriel, style: serif_(16, couleur: on ? texte : gris)),
-            ),
-            Text(
-              '$n',
-              style: mono_(10, couleur: gris, poids: FontWeight.w500),
-            ),
-            const SizedBox(width: 12),
-            if (f == null)
-              Text(
-                'TOUJOURS',
-                style: mono_(8, couleur: vermillon, poids: FontWeight.w600, espacement: .08),
-              )
-            else
-              AnimatedContainer(
-                duration: const Duration(milliseconds: 150),
-                width: 34,
-                height: 18,
-                padding: const EdgeInsets.all(2),
-                alignment: on ? Alignment.centerRight : Alignment.centerLeft,
-                decoration: BoxDecoration(color: on ? st.couleur : const Color(0xFF2C3A33), borderRadius: BorderRadius.circular(9)),
-                child: Container(
-                  width: 14,
-                  height: 14,
-                  decoration: BoxDecoration(color: on ? nuit : gris, shape: BoxShape.circle),
-                ),
-              ),
-          ],
+      AnimatedOpacity(
+        duration: const Duration(milliseconds: 180),
+        opacity: on ? 1 : .55,
+        child: Container(
+          height: 50,
+          padding: const EdgeInsets.symmetric(horizontal: 14),
+          decoration: BoxDecoration(color: panneau2, borderRadius: BorderRadius.circular(14), border: Border.all(color: ligne)),
+          child: Row(
+            children: [
+              Container(width: 12, height: 12, decoration: BoxDecoration(color: st.couleur, shape: BoxShape.circle)),
+              const SizedBox(width: 12),
+              Expanded(child: Text(st.pluriel, style: serif_(16, couleur: texte))),
+              Text('$n', style: mono_(12, couleur: gris, poids: FontWeight.w500)),
+              const SizedBox(width: 12),
+              if (f == null) Text('toujours', style: mono_(11, couleur: vermillon, poids: FontWeight.w600)) else Interrupteur(on, couleur: st.couleur),
+            ],
+          ),
         ),
       ),
     );
   }
+
+  /// Bouton fixé en bas du panneau : nombre d'espèces affichées, ferme le panneau.
+  static Widget pied(CarteControleur c, VoidCallback fermer) => ListenableBuilder(
+    listenable: c,
+    builder: (_, _) => toucher(
+      fermer,
+      Container(
+        height: 48,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(color: menthe, borderRadius: BorderRadius.circular(12)),
+        child: Text('Voir ${c.vis.nb} espèce${c.vis.nb > 1 ? 's' : ''}', style: mono_(13, couleur: nuit, poids: FontWeight.w700)),
+      ),
+    ),
+  );
+}
+
+String moisMaj(int i) {
+  final m = mois3[i];
+  return m[0].toUpperCase() + m.substring(1);
 }
 
 // ======================= Légende =======================
@@ -429,7 +446,7 @@ class PanneauLegende extends StatelessWidget {
                   child: Text.rich(
                     TextSpan(
                       children: [
-                        TextSpan(text: '${statuts[s]!.label}\n', style: serif_(15.1)),
+                        TextSpan(text: '${statuts[s]!.label}\n', style: serif_(16)),
                         TextSpan(
                           text: desc[s],
                           style: mono_(11.5, couleur: gris3),
@@ -448,12 +465,21 @@ class PanneauLegende extends StatelessWidget {
           CustomPaint(size: const Size(40, 22), painter: _CourbesLegende()),
           'Courbes de niveau : plus elles se resserrent et s\'écartent, plus la branche compte d\'espèces',
         ),
-        Padding(
-          padding: const EdgeInsets.only(top: 10),
-          child: Text(
-            'Photos : Wikimedia Commons et iNaturalist (licences CC BY, CC BY-SA, CC BY-NC, CC BY-NC-SA ou domaine public) ; auteur et licence dans chaque fiche. '
-            'Polices : Literata et IBM Plex Mono (SIL Open Font License). Application réalisée avec Flutter (licence BSD). Version ${d.version['version'] ?? ''}.',
-            style: mono_(8.5, couleur: gris2, hauteur: 1.35),
+        Theme(
+          data: Theme.of(context).copyWith(dividerColor: const Color(0x00000000)),
+          child: ExpansionTile(
+            tilePadding: EdgeInsets.zero,
+            childrenPadding: const EdgeInsets.only(bottom: 8),
+            iconColor: gris,
+            collapsedIconColor: gris,
+            title: Text('Crédits et licences · version ${d.version['version'] ?? ''}', style: mono_(11.5, couleur: gris)),
+            children: [
+              Text(
+                'Photos : Wikimedia Commons et iNaturalist (licences CC BY, CC BY-SA, CC BY-NC, CC BY-NC-SA ou domaine public) ; auteur et licence dans chaque fiche. '
+                'Polices : Literata et IBM Plex Mono (SIL Open Font License). Application réalisée avec Flutter (licence BSD).',
+                style: mono_(11, couleur: gris2, hauteur: 1.45),
+              ),
+            ],
           ),
         ),
       ],
@@ -601,7 +627,10 @@ class PanneauReglages extends StatelessWidget {
   final VoidCallback basculerMesure;
   final Pack pack;
   final int nbPack, octetsPack;
+  final VoidCallback? exporter, importer;
   const PanneauReglages({
+    this.exporter,
+    this.importer,
     super.key,
     required this.c,
     required this.reglages,
@@ -643,8 +672,8 @@ class PanneauReglages extends StatelessWidget {
                 child: TextButton(
                   onPressed: pack.supprimer,
                   child: Text(
-                    'SUPPRIMER LE PACK DU TÉLÉPHONE',
-                    style: mono_(9.5, couleur: gris, poids: FontWeight.w600, espacement: .06),
+                    'Supprimer le pack du téléphone',
+                    style: mono_(11.5, couleur: gris, poids: FontWeight.w600),
                   ),
                 ),
               ),
@@ -686,11 +715,11 @@ class PanneauReglages extends StatelessWidget {
           return ligneOpt(
             titre,
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
-              color: menthe,
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              decoration: BoxDecoration(color: menthe, borderRadius: BorderRadius.circular(10)),
               child: Text(
-                pack.statut == 'echec' ? 'RÉESSAYER' : 'TÉLÉCHARGER',
-                style: mono_(10, couleur: nuit, poids: FontWeight.w600, espacement: .06),
+                pack.statut == 'echec' ? 'Réessayer' : 'Télécharger',
+                style: mono_(12, couleur: nuit, poids: FontWeight.w700),
               ),
             ),
             onTap: pack.telecharger,
@@ -712,6 +741,7 @@ class PanneauReglages extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
             decoration: BoxDecoration(
               color: vermillon.withValues(alpha: .08),
+              borderRadius: BorderRadius.circular(14),
               border: Border.all(color: vermillon.withValues(alpha: .55)),
             ),
             child: Row(
@@ -721,7 +751,7 @@ class PanneauReglages extends StatelessWidget {
                   width: 28,
                   height: 28,
                   alignment: Alignment.center,
-                  decoration: BoxDecoration(border: Border.all(color: vermillon, width: 1.5)),
+                  decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: vermillon, width: 1.5)),
                   child: Text(
                     '!',
                     style: mono_(15, couleur: vermillon, poids: FontWeight.w700),
@@ -771,6 +801,23 @@ class PanneauReglages extends StatelessWidget {
           ),
           onTap: tutoriel,
         ),
+        if (exporter != null && importer != null) ...[
+          rubrique('CARNET', haut: 14),
+          Row(
+            children: [
+              Expanded(child: ligneOpt(Text('Exporter', style: mono_(12)), Text('↑', style: mono_(14, couleur: menthe)), onTap: exporter)),
+              const SizedBox(width: 8),
+              Expanded(child: ligneOpt(Text('Importer', style: mono_(12)), Text('↓', style: mono_(14, couleur: menthe)), onTap: importer)),
+            ],
+          ),
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Text(
+              'Le carnet est enregistré sur cet appareil seulement : exportez-le pour le sauvegarder ou le passer sur un autre appareil.',
+              style: mono_(11, couleur: gris2, hauteur: 1.4),
+            ),
+          ),
+        ],
         if (nbPack > 0) ...[rubrique('ESPÈCES', haut: 14), _pack()],
         rubrique('CARTE', haut: 14),
         ligneOpt(
@@ -790,7 +837,7 @@ class PanneauReglages extends StatelessWidget {
             },
           ),
         ),
-        const SizedBox(height: 4),
+        const SizedBox(height: 8),
         ligneOpt(Text('Afficher la mesure de fluidité', style: mono_(12)), etatOuiNon(mesure), onTap: basculerMesure),
       ],
     );
@@ -814,19 +861,6 @@ class _PanneauCarnetState extends State<PanneauCarnet> {
   int limite = 40;
   int anim = 0; // relance les animations des statistiques
 
-  static const libBranches = {
-    'volve': 'LAMES',
-    'bolets': 'TUBES',
-    'hydnes': 'AIGUIL.',
-    'chanterelles': 'PLIS',
-    'ascos': 'MORILLES',
-    'boules': 'BOULES',
-    'coraux': 'CORAUX',
-    'consoles': 'CONSOLES',
-    'gelatineux': 'GÉLAT.',
-    'etranges': 'ÉTRANGES',
-  };
-
   @override
   Widget build(BuildContext context) {
     final c = widget.c, cr = c.carnet, d = c.d;
@@ -834,169 +868,122 @@ class _PanneauCarnetState extends State<PanneauCarnet> {
       listenable: c,
       builder: (_, _) {
         final ids = cr.e.keys.toList(), nbT = ids.length, nbM = ids.where((i) => cr.e[i]!.m != null).length;
-        final branches = <Noeud>[];
-        for (final n in d.racine.enfants) {
-          if (n.id == 'dessous') {
-            branches.addAll(n.enfants);
-          } else {
-            branches.add(n);
-          }
-        }
+        final br = branchesCarnet(d);
+        final entamees = br.where((b) => _nbTrouves(c, b) > 0).length;
         final enfants = <Widget>[
           Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
             children: [
+              SizedBox(
+                width: 68,
+                height: 68,
+                child: TweenAnimationBuilder<double>(
+                  key: ValueKey('anneau-$anim'),
+                  tween: Tween(begin: 0, end: d.feuilles.isEmpty ? 0 : nbT / d.feuilles.length),
+                  duration: Duration(milliseconds: c.reduit ? 0 : 1100),
+                  curve: Curves.easeOutCubic,
+                  builder: (_, t, _) => CustomPaint(
+                    painter: _Anneau(t),
+                    child: Center(
+                      child: Compteur(nbT, cle: anim, construire: (n) => Text('$n', style: serif_(22, couleur: ambre, italique: false, hauteur: 1))),
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 14),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    Text('Mes trouvailles', style: serif_(25, hauteur: 1.1)),
+                    const SizedBox(height: 4),
                     Text(
-                      'CARNET',
-                      style: mono_(9.5, couleur: ambre, poids: FontWeight.w500, espacement: .14),
+                      'sur ${d.feuilles.length} espèces · $entamees branche${entamees > 1 ? 's' : ''} entamée${entamees > 1 ? 's' : ''}',
+                      style: mono_(11.5, couleur: gris),
                     ),
-                    const SizedBox(height: 2),
-                    Text('Mes trouvailles', style: serif_(28.6, hauteur: 1)),
                   ],
                 ),
               ),
-              Compteur(
-                nbT,
-                cle: anim,
-                construire: (n) => Text.rich(
-                  TextSpan(
-                    children: [
-                      TextSpan(
-                        text: '$n',
-                        style: serif_(35.3, couleur: ambre, hauteur: 1),
-                      ),
-                      TextSpan(
-                        text: '/${d.feuilles.length}',
-                        style: serif_(20, couleur: gris2, hauteur: 1),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              const SizedBox(width: 12),
+              const SizedBox(width: 8),
               carreFermer(widget.fermer),
             ],
           ),
           const SizedBox(height: 16),
-          Row(
-            children: [
-              for (final b in branches)
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 2),
-                    child: Column(
-                      children: [
-                        Container(
-                          height: 40,
-                          decoration: BoxDecoration(border: Border.all(color: const Color(0x338DF5C0))),
-                          alignment: Alignment.bottomCenter,
-                          child: FractionallySizedBox(
-                            heightFactor: () {
-                              var n = 0;
-                              for (var i = b.f0; i <= b.f1; i++) {
-                                if (cr.trouve(d.feuilles[i].sp!.id)) n++;
-                              }
-                              return n == 0 ? 0.0 : math.max(4, (100 * n / b.nF).round()) / 100;
-                            }(),
-                            widthFactor: 1,
-                            child: Container(color: ambre.withValues(alpha: .85)),
-                          ),
-                        ),
-                        const SizedBox(height: 3),
-                        Text(
-                          libBranches[b.id] ?? b.groupe ?? couper(b.reponse ?? '', 8).first,
-                          maxLines: 1,
-                          overflow: TextOverflow.clip,
-                          style: mono_(7.5, couleur: gris, poids: FontWeight.w500, espacement: .04),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-            ],
-          ),
-          const SizedBox(height: 14),
-          Wrap(
-            spacing: 6,
-            runSpacing: 6,
-            children: [
-              _onglet('trouves', '★ TROUVÉS $nbT', ambre),
-              _onglet('manges', 'MANGÉS $nbM', comestible),
-              _onglet('atrouver', 'À TROUVER ${d.feuilles.length - nbT}', ambre),
-              _onglet('stats', '▤ STATS', ambre),
-            ],
-          ),
-        ];
-        if (onglet == 'stats') {
-          enfants.add(StatsVue(c, cle: anim));
-        } else {
-          enfants.addAll(_liste(nbT));
-        }
-        enfants.add(
-          Padding(
-            padding: const EdgeInsets.only(top: 16),
+          Container(
+            padding: const EdgeInsets.all(3),
+            decoration: BoxDecoration(color: panneau2, borderRadius: BorderRadius.circular(14), border: Border.all(color: ligne)),
             child: Row(
               children: [
-                Expanded(child: _bouton('↑ EXPORTER', widget.exporter)),
-                const SizedBox(width: 6),
-                Expanded(child: _bouton('↓ IMPORTER', widget.importer)),
+                _onglet('trouves', '★ Trouvés $nbT', ambre),
+                _onglet('manges', 'Mangés $nbM', comestible),
+                _onglet('atrouver', 'À trouver', ambre),
+                _onglet('stats', 'Stats', ambre),
               ],
             ),
           ),
-        );
-        if (onglet != 'stats') {
-          enfants.add(
-            Padding(
-              padding: const EdgeInsets.only(top: 6),
-              child: Text(
-                'Le carnet est enregistré sur cet appareil seulement. Exportez-le pour le sauvegarder ou le passer sur un autre appareil.',
-                style: mono_(11, couleur: gris2),
-              ),
-            ),
-          );
+        ];
+        if (onglet == 'stats') {
+          enfants.add(nbT == 0 ? _vide('Les statistiques apparaîtront dès votre première trouvaille.') : StatsVue(c, cle: anim));
+        } else {
+          enfants.addAll(_liste(nbT));
         }
         return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: enfants);
       },
     );
   }
 
-  Widget _bouton(String t, VoidCallback f) => toucher(
-    f,
-    Container(
-      height: 40,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(border: Border.all(color: ligne2)),
-      child: Text(
-        t,
-        style: mono_(10, couleur: menthe, poids: FontWeight.w600, espacement: .06),
-      ),
+  static int _nbTrouves(CarteControleur c, Noeud b) {
+    var n = 0;
+    for (var i = b.f0; i <= b.f1; i++) {
+      if (c.carnet.trouve(c.d.feuilles[i].sp!.id)) n++;
+    }
+    return n;
+  }
+
+  /// État vide illustré.
+  Widget _vide(String t) => Padding(
+    padding: const EdgeInsets.fromLTRB(12, 28, 12, 12),
+    child: Column(
+      children: [
+        CustomPaint(size: const Size(120, 92), painter: _ChampignonVide()),
+        const SizedBox(height: 14),
+        Text('Votre premier champignon vous attend', textAlign: TextAlign.center, style: serif_(18)),
+        const SizedBox(height: 6),
+        Text(t, textAlign: TextAlign.center, style: mono_(12, couleur: gris, hauteur: 1.5)),
+        const SizedBox(height: 18),
+        toucher(
+          widget.fermer,
+          Container(
+            height: 44,
+            padding: const EdgeInsets.symmetric(horizontal: 22),
+            decoration: BoxDecoration(color: menthe, borderRadius: BorderRadius.circular(12)),
+            child: Center(widthFactor: 1, child: Text('Ouvrir la carte', style: mono_(13, couleur: nuit, poids: FontWeight.w700))),
+          ),
+        ),
+      ],
     ),
   );
 
   Widget _onglet(String id, String lib, Color coul) {
     final on = onglet == id;
-    return toucher(
-      () => setState(() {
-        onglet = id;
-        limite = 40;
-        anim++;
-      }),
-      Container(
-        height: 30,
-        padding: const EdgeInsets.symmetric(horizontal: 10),
-        decoration: BoxDecoration(
-          color: on ? coul : null,
-          border: Border.all(color: on ? coul : ligne2),
-        ),
-        child: Center(
-          widthFactor: 1,
-          child: Text(
-            lib,
-            style: mono_(10, couleur: on ? nuit : gris, poids: FontWeight.w600, espacement: .06),
+    return Expanded(
+      child: toucher(
+        () => setState(() {
+          onglet = id;
+          limite = 40;
+          anim++;
+        }),
+        AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
+          height: 34,
+          decoration: BoxDecoration(color: on ? coul : const Color(0x00000000), borderRadius: BorderRadius.circular(11)),
+          child: Center(
+            child: Text(
+              lib,
+              maxLines: 1,
+              overflow: TextOverflow.fade,
+              softWrap: false,
+              style: mono_(11.5, couleur: on ? nuit : gris, poids: FontWeight.w600),
+            ),
           ),
         ),
       ),
@@ -1024,14 +1011,19 @@ class _PanneauCarnetState extends State<PanneauCarnet> {
       });
     }
     if (liste.isEmpty) {
-      return [
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: 20),
-          child: Text(
-            onglet == 'atrouver' ? 'Bravo, tout est trouvé !' : 'Rien pour l\'instant. Sur la carte, touchez une espèce puis « ★ Trouvé ! ».',
-            textAlign: TextAlign.center,
-            style: mono_(12, couleur: gris),
+      if (onglet == 'atrouver') {
+        return [
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 24),
+            child: Text('Bravo, tout est trouvé !', textAlign: TextAlign.center, style: serif_(18)),
           ),
+        ];
+      }
+      return [
+        _vide(
+          onglet == 'manges'
+              ? 'Après une trouvaille comestible vérifiée, touchez les couverts pour la noter mangée.'
+              : 'Sur la carte, touchez une espèce puis « ☆ Trouvé ».',
         ),
       ];
     }
@@ -1040,7 +1032,7 @@ class _PanneauCarnetState extends State<PanneauCarnet> {
       final e = cr.e[s.id], st = s.statut;
       final dl = e != null
           ? (e.m != null ? 'mangé le ${dateLisible(e.m)}' : 'trouvé le ${dateLisible(e.t)}')
-          : 'pas encore trouvé${(s.j['mois'] as List?)?.isNotEmpty == true ? ' · saison ${plageMois(s.j['mois'] as List?)}' : ''}';
+          : 'pas encore trouvé${(s.j['mois'] as List?)?.isNotEmpty == true ? ' · ${moisLisibles(s.j['mois'] as List?)}' : ''}';
       final danger = s.statutId == 'mortel' || s.statutId == 'toxique';
       out.add(
         toucher(
@@ -1055,11 +1047,11 @@ class _PanneauCarnetState extends State<PanneauCarnet> {
               child: Row(
                 children: [
                   Container(
-                    width: 52,
-                    height: 52,
+                    width: 50,
+                    height: 50,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      border: Border.all(color: st.couleur, width: 2),
+                      border: Border.all(color: st.couleur, width: 2.5),
                       color: const Color(0xFF1A221D),
                     ),
                     child: ClipOval(child: PhotoOuSchema(d, s, cache: 160)),
@@ -1070,23 +1062,30 @@ class _PanneauCarnetState extends State<PanneauCarnet> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(s.nom, maxLines: 1, overflow: TextOverflow.ellipsis, style: serif_(16.8, hauteur: 1.1)),
-                        Text(
-                          (danger ? (s.statutId == 'mortel' ? '✕ mortel · ' : '⚠ toxique · ') : '') + dl,
-                          style: mono_(10, couleur: danger ? const Color(0xFFFF8A73) : gris),
+                        const SizedBox(height: 3),
+                        Row(
+                          children: [
+                            if (danger) ...[IconeStatut(s.statutId, 13), const SizedBox(width: 5)],
+                            Expanded(
+                              child: Text(
+                                dl,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: mono_(11, couleur: danger ? const Color(0xFFFF8A73) : gris),
+                              ),
+                            ),
+                          ],
                         ),
                       ],
                     ),
                   ),
                   if (e?.m != null)
                     Container(
-                      height: 22,
-                      padding: const EdgeInsets.symmetric(horizontal: 7),
+                      width: 30,
+                      height: 30,
                       alignment: Alignment.center,
-                      color: comestible,
-                      child: Text(
-                        'MANGÉ',
-                        style: mono_(9, couleur: nuit, poids: FontWeight.w700),
-                      ),
+                      decoration: BoxDecoration(color: comestible.withValues(alpha: .16), shape: BoxShape.circle),
+                      child: IconeCouverts(16, comestible),
                     ),
                   if (e != null)
                     Padding(
@@ -1106,8 +1105,8 @@ class _PanneauCarnetState extends State<PanneauCarnet> {
           child: TextButton(
             onPressed: () => setState(() => limite += 40),
             child: Text(
-              'AFFICHER ${math.min(40, liste.length - limite)} DE PLUS (${liste.length - limite} RESTANTES)',
-              style: mono_(10, couleur: menthe, poids: FontWeight.w600, espacement: .06),
+              'Afficher ${math.min(40, liste.length - limite)} de plus (${liste.length - limite} restantes)',
+              style: mono_(12, couleur: menthe, poids: FontWeight.w600),
             ),
           ),
         ),
@@ -1115,6 +1114,67 @@ class _PanneauCarnetState extends State<PanneauCarnet> {
     }
     return out;
   }
+}
+
+/// Grandes branches de la clé (les familles de « dessous » à part).
+List<Noeud> branchesCarnet(Donnees d) => [
+  for (final n in d.racine.enfants)
+    if (n.id == 'dessous') ...n.enfants else n,
+];
+
+const _nomsBranches = {
+  'volve': 'Lames',
+  'bolets': 'Tubes',
+  'hydnes': 'Aiguillons',
+  'chanterelles': 'Plis',
+  'ascos': 'Morilles',
+  'boules': 'Boules',
+  'coraux': 'Coraux',
+  'consoles': 'Consoles',
+  'gelatineux': 'Gélatineux',
+  'etranges': 'Étranges',
+};
+String nomBranche(Noeud b) => _nomsBranches[b.id] ?? b.groupe ?? couper(b.reponse ?? '', 12).first;
+
+/// Anneau de progression du carnet (t : part trouvée, 0 à 1).
+class _Anneau extends CustomPainter {
+  final double t;
+  _Anneau(this.t);
+  @override
+  void paint(Canvas canvas, Size size) {
+    final r = Rect.fromLTWH(4, 4, size.width - 8, size.height - 8);
+    final p = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 6
+      ..strokeCap = StrokeCap.round;
+    canvas.drawArc(r, 0, math.pi * 2, false, p..color = panneau2);
+    if (t > 0) canvas.drawArc(r, -math.pi / 2, math.max(.06, t) * math.pi * 2, false, p..color = ambre);
+  }
+
+  @override
+  bool shouldRepaint(covariant _Anneau old) => old.t != t;
+}
+
+/// Champignon au trait (états vides).
+class _ChampignonVide extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final p = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round
+      ..color = gris2;
+    canvas.drawPath(cheminSVG('M18 52 Q60 -4 102 52 Z'), p);
+    canvas.drawPath(cheminSVG('M50 52 Q48 72 44 84 H76 Q72 72 70 52'), p);
+    canvas.drawPath(pointilles(cheminSVG('M8 88 H112'), const [4, 6]), p);
+    canvas.drawCircle(const Offset(45, 36), 4, p);
+    canvas.drawCircle(const Offset(70, 28), 3, p);
+    canvas.drawCircle(const Offset(84, 42), 2.5, p);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter old) => false;
 }
 
 /// Nombre qui défile de 0 à sa valeur (700 ms), relancé quand [cle] change.
@@ -1157,7 +1217,7 @@ class StatsVue extends StatelessWidget {
     final reduit = MediaQuery.of(context).disableAnimations;
     Widget chiffre(int n, String suffixe, String lib, {Color couleur = ambre}) => Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-      decoration: BoxDecoration(border: Border.all(color: const Color(0x298DF5C0))),
+      decoration: BoxDecoration(color: panneau2, borderRadius: BorderRadius.circular(12), border: Border.all(color: ligne)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -1280,7 +1340,10 @@ class StatsVue extends StatelessWidget {
                         const SizedBox(height: 3),
                         anime(
                           i + 1,
-                          (t) => Container(height: (s.mois[i].$2 == 0 ? 0 : math.max(6, 60 * s.mois[i].$2 / mmax)) * t, color: ambre.withValues(alpha: .85)),
+                          (t) => Container(
+                            height: (s.mois[i].$2 == 0 ? 0 : math.max(6, 60 * s.mois[i].$2 / mmax)) * t,
+                            decoration: BoxDecoration(color: ambre.withValues(alpha: .85), borderRadius: const BorderRadius.vertical(top: Radius.circular(3))),
+                          ),
                         ),
                         const SizedBox(height: 3),
                         Text(
@@ -1294,6 +1357,45 @@ class StatsVue extends StatelessWidget {
             ],
           ),
         ),
+        titre('Par branche'),
+        for (final (i, b) in branchesCarnet(d).indexed)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 7),
+            child: Row(
+              children: [
+                SizedBox(width: 88, child: Text(nomBranche(b), maxLines: 1, overflow: TextOverflow.ellipsis, style: mono_(11, couleur: gris))),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Container(
+                    height: 8,
+                    clipBehavior: Clip.antiAlias,
+                    decoration: BoxDecoration(color: const Color(0x148DF5C0), borderRadius: BorderRadius.circular(4)),
+                    alignment: Alignment.centerLeft,
+                    child: anime(
+                      10 + i,
+                      (t) => FractionallySizedBox(
+                        widthFactor: t * _PanneauCarnetState._nbTrouves(c, b) / math.max(1, b.nF),
+                        child: Container(decoration: BoxDecoration(color: menthe, borderRadius: BorderRadius.circular(4))),
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                SizedBox(
+                  width: 52,
+                  child: Text.rich(
+                    textAlign: TextAlign.right,
+                    TextSpan(
+                      children: [
+                        TextSpan(text: '${_PanneauCarnetState._nbTrouves(c, b)}', style: mono_(11, poids: FontWeight.w600)),
+                        TextSpan(text: '/${b.nF}', style: mono_(11, couleur: gris2)),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
         titre('Par statut'),
         for (final (i, st) in ['comestible', 'sans-interet', 'toxique', 'mortel'].indexed)
           Padding(
@@ -1311,13 +1413,14 @@ class StatsVue extends StatelessWidget {
                 Expanded(
                   child: Container(
                     height: 8,
-                    color: const Color(0x148DF5C0),
+                    clipBehavior: Clip.antiAlias,
+                    decoration: BoxDecoration(color: const Color(0x148DF5C0), borderRadius: BorderRadius.circular(4)),
                     alignment: Alignment.centerLeft,
                     child: anime(
                       20 + i * 2,
                       (t) => FractionallySizedBox(
                         widthFactor: t * s.parStatut[st]!.$1 / math.max(1, s.parStatut[st]!.$2),
-                        child: Container(color: statuts[st]!.couleur),
+                        child: Container(decoration: BoxDecoration(color: statuts[st]!.couleur, borderRadius: BorderRadius.circular(4))),
                       ),
                     ),
                   ),
@@ -2065,85 +2168,93 @@ class AideQuestion extends StatelessWidget {
     final mq = MediaQuery.of(context);
     Widget cas(int i, ExempleAide e) {
       final avecPhoto = !e.sansPhoto && d.photos.containsKey(e.sp.id);
+      final num = (e.enfant.parent?.enfants.indexOf(e.enfant) ?? i) + 1;
       return Container(
-        color: panneau,
-        padding: const EdgeInsets.all(12),
-        constraints: const BoxConstraints(minHeight: 150),
-        child: Stack(
+        clipBehavior: Clip.antiAlias,
+        decoration: BoxDecoration(color: panneau2, borderRadius: BorderRadius.circular(14), border: Border.all(color: ligne)),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SizedBox(width: 108, height: 70, child: schemaAide(e)),
-                const SizedBox(height: 6),
-                Padding(
-                  padding: EdgeInsets.only(right: avecPhoto && !court ? 70 : 0),
-                  child: Text(e.enfant.court ?? '', style: serif_(14.3, hauteur: 1.15)),
-                ),
-                if (e.enfant.court != e.enfant.reponse)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 3),
-                    child: Text(e.enfant.reponse ?? '', style: mono_(10.5, couleur: gris3, hauteur: 1.45)),
-                  ),
-                Padding(
-                  padding: const EdgeInsets.only(top: 3),
-                  child: Text('ex. : ${e.sp.nom} · ${e.enfant.nF} espèce${e.enfant.nF > 1 ? 's' : ''}', style: mono_(9, couleur: gris)),
-                ),
-                Padding(
-                  padding: const EdgeInsets.only(top: 6),
-                  child: toucher(
-                    () => aller(e.enfant),
-                    Text(
-                      'VOIR CETTE BRANCHE →',
-                      style: mono_(9.5, couleur: menthe, poids: FontWeight.w600, espacement: .06),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            if (avecPhoto)
-              Positioned(
-                right: -2,
-                top: -2,
-                child: toucher(
-                  () => agrandir(i),
-                  Container(
-                    width: 60,
-                    height: 60,
-                    decoration: BoxDecoration(
-                      border: Border.all(color: const Color(0x738DF5C0)),
-                      color: const Color(0xFF1A221D),
-                    ),
-                    child: Stack(
-                      fit: StackFit.expand,
-                      children: [
-                        ClipRect(
-                          child: Transform.scale(
-                            scale: e.t != null ? e.t! / 100 / 1.6 : 1,
-                            alignment: alignementCss(e.pos),
-                            child: Image(image: SourcesPhotos.image(e.sp.id), fit: BoxFit.cover, alignment: alignementCss(e.pos)),
-                          ),
-                        ),
-                        Positioned(
-                          right: 0,
-                          bottom: 0,
-                          child: Container(
-                            width: 16,
-                            height: 16,
-                            color: nuit,
-                            alignment: Alignment.center,
-                            child: Text(
-                              '⤢',
-                              style: mono_(10, couleur: menthe, poids: FontWeight.w600),
+            SizedBox(
+              height: 86,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Expanded(
+                        child: Container(color: const Color(0xFF141C17), padding: const EdgeInsets.all(6), child: schemaAide(e)),
+                      ),
+                      if (avecPhoto)
+                        Expanded(
+                          child: toucher(
+                            () => agrandir(i),
+                            ClipRect(
+                              child: Transform.scale(
+                                scale: e.t != null ? e.t! / 100 / 1.6 : 1,
+                                alignment: alignementCss(e.pos),
+                                child: Image(image: SourcesPhotos.image(e.sp.id), fit: BoxFit.cover, alignment: alignementCss(e.pos)),
+                              ),
                             ),
+                            label: 'Agrandir la photo',
                           ),
                         ),
-                      ],
+                    ],
+                  ),
+                  Positioned(
+                    left: 8,
+                    top: 8,
+                    child: Container(
+                      width: 24,
+                      height: 24,
+                      alignment: Alignment.center,
+                      decoration: const BoxDecoration(color: menthe, shape: BoxShape.circle),
+                      child: Text('$num', style: mono_(12, couleur: nuit, poids: FontWeight.w700)),
                     ),
                   ),
-                  label: 'Agrandir la photo',
-                ),
+                  if (avecPhoto)
+                    Positioned(
+                      right: 6,
+                      bottom: 6,
+                      child: IgnorePointer(
+                        child: Container(
+                          width: 22,
+                          height: 22,
+                          alignment: Alignment.center,
+                          decoration: const BoxDecoration(color: Color(0xCC0C120F), shape: BoxShape.circle),
+                          child: Text('⤢', style: mono_(11, couleur: texte)),
+                        ),
+                      ),
+                    ),
+                ],
               ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(11, 9, 11, 11),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(e.enfant.court ?? '', maxLines: 2, overflow: TextOverflow.ellipsis, style: serif_(15, italique: false, hauteur: 1.15)),
+                  if (e.enfant.court != e.enfant.reponse)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 3),
+                      child: Text(e.enfant.reponse ?? '', maxLines: court ? 2 : 4, overflow: TextOverflow.ellipsis, style: mono_(11, couleur: gris3, hauteur: 1.4)),
+                    ),
+                  Padding(
+                    padding: const EdgeInsets.only(top: 4),
+                    child: Text('${e.enfant.nF} espèce${e.enfant.nF > 1 ? 's' : ''} · ex. ${e.sp.nom}', maxLines: 1, overflow: TextOverflow.ellipsis, style: mono_(11, couleur: gris)),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: toucher(
+                      () => aller(e.enfant),
+                      Text('Voir cette branche →', style: mono_(12, couleur: menthe, poids: FontWeight.w600)),
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ],
         ),
       );
@@ -2158,18 +2269,18 @@ class AideQuestion extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Expanded(child: cas(i, ex[i])),
-                const SizedBox(width: 1),
-                Expanded(child: i + 1 < ex.length ? cas(i + 1, ex[i + 1]) : Container(color: panneau)),
+                const SizedBox(width: 10),
+                Expanded(child: i + 1 < ex.length ? cas(i + 1, ex[i + 1]) : const SizedBox()),
               ],
             ),
           ),
         );
-        lignes.add(const SizedBox(height: 1));
+        lignes.add(const SizedBox(height: 10));
       }
     } else {
       for (var i = 0; i < ex.length; i++) {
         lignes.add(cas(i, ex[i]));
-        lignes.add(const SizedBox(height: 1));
+        lignes.add(const SizedBox(height: 10));
       }
     }
     return Positioned.fill(
@@ -2188,7 +2299,11 @@ class AideQuestion extends StatelessWidget {
             top: 84,
             child: Material(
               color: panneau,
-              shape: const Border(top: BorderSide(color: menthe)),
+              clipBehavior: Clip.antiAlias,
+              shape: const RoundedRectangleBorder(
+                borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
+                side: BorderSide(color: ligne2),
+              ),
               child: ListView(
                 padding: EdgeInsets.only(bottom: 20 + mq.padding.bottom),
                 children: [
@@ -2214,7 +2329,7 @@ class AideQuestion extends StatelessWidget {
                             children: [
                               Text(
                                 'COMMENT REGARDER${nd.groupe != null ? ' · ${nd.groupe!.toUpperCase()}' : ''}',
-                                style: mono_(9.5, couleur: menthe, poids: FontWeight.w500, espacement: .14),
+                                style: mono_(11, couleur: menthe, poids: FontWeight.w500, espacement: .12),
                               ),
                               const SizedBox(height: 2),
                               Text(nd.question, style: serif_(21.8, hauteur: 1.05)),
@@ -2234,9 +2349,8 @@ class AideQuestion extends StatelessWidget {
                       style: mono_(11.5, couleur: gris3, hauteur: 1.55),
                     ),
                   ),
-                  Container(
-                    color: ligne,
-                    padding: const EdgeInsets.symmetric(vertical: 1),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
                     child: Column(children: lignes),
                   ),
                   Padding(
@@ -2247,7 +2361,7 @@ class AideQuestion extends StatelessWidget {
                           width: 22,
                           height: 22,
                           alignment: Alignment.center,
-                          decoration: BoxDecoration(border: Border.all(color: menthe)),
+                          decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: menthe)),
                           child: Text('⤢', style: mono_(11, couleur: menthe)),
                         ),
                         const SizedBox(width: 10),

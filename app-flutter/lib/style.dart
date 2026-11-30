@@ -12,11 +12,22 @@ const serif = 'Literata', mono = 'Plex';
 /// Plus petite taille de texte de l'interface (lisibilité).
 const tailleMin = 11.0;
 
-TextStyle mono_(double taille, {Color couleur = texte, FontWeight poids = FontWeight.w400, double espacement = 0, double? hauteur}) =>
-    TextStyle(fontFamily: mono, fontSize: taille < tailleMin ? tailleMin : taille, color: couleur, fontWeight: poids, letterSpacing: espacement * taille, height: hauteur);
+TextStyle mono_(double taille, {Color couleur = texte, FontWeight poids = FontWeight.w400, double espacement = 0, double? hauteur}) => TextStyle(
+  fontFamily: mono,
+  fontSize: taille < tailleMin ? tailleMin : taille,
+  color: couleur,
+  fontWeight: poids,
+  letterSpacing: espacement * taille,
+  height: hauteur,
+);
 
-TextStyle serif_(double taille, {Color couleur = texte, bool italique = true, double? hauteur}) =>
-    TextStyle(fontFamily: serif, fontSize: taille < tailleMin ? tailleMin : taille, color: couleur, fontStyle: italique ? FontStyle.italic : FontStyle.normal, height: hauteur);
+TextStyle serif_(double taille, {Color couleur = texte, bool italique = true, double? hauteur}) => TextStyle(
+  fontFamily: serif,
+  fontSize: taille < tailleMin ? tailleMin : taille,
+  color: couleur,
+  fontStyle: italique ? FontStyle.italic : FontStyle.normal,
+  height: hauteur,
+);
 
 /// Style de texte pour le dessin de la carte (dart:ui).
 ui.TextStyle styleCarte(
@@ -64,5 +75,28 @@ class DefilementMycelium extends MaterialScrollBehavior {
   Widget buildScrollbar(BuildContext context, Widget child, ScrollableDetails details) {
     if (axisDirectionToAxis(details.direction) != Axis.vertical) return child;
     return Scrollbar(controller: details.controller, child: child);
+  }
+}
+
+/// Apparition en fondu qui monte légèrement, après [delai] ms (cascades de listes et de cartes).
+class Apparition extends StatelessWidget {
+  final int delai;
+  final Widget child;
+  final double decalage;
+  const Apparition({super.key, this.delai = 0, this.decalage = 14, required this.child});
+  @override
+  Widget build(BuildContext context) {
+    if (MediaQuery.of(context).disableAnimations) return child;
+    final total = 320 + delai;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: Duration(milliseconds: total),
+      curve: Interval(delai / total, 1, curve: Curves.easeOutCubic),
+      builder: (_, t, enfant) => Opacity(
+        opacity: t,
+        child: Transform.translate(offset: Offset(0, (1 - t) * decalage), child: enfant),
+      ),
+      child: child,
+    );
   }
 }

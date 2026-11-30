@@ -50,6 +50,7 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
   late final AnimationController _respire = AnimationController(vsync: this, duration: const Duration(milliseconds: 3200))..repeat();
   late final AnimationController _gigue = AnimationController(vsync: this, duration: const Duration(milliseconds: 2600));
   late final AnimationController _spore = AnimationController(vsync: this, duration: const Duration(milliseconds: 900));
+  late final AnimationController _ondes = AnimationController(vsync: this, duration: const Duration(milliseconds: 700));
   final _champ = TextEditingController();
   final _focusChamp = FocusNode();
   List<Resultat> _resultats = [];
@@ -97,6 +98,7 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
     _respire.dispose();
     _gigue.dispose();
     _spore.dispose();
+    _ondes.dispose();
     _champ.dispose();
     _focusChamp.dispose();
     super.dispose();
@@ -188,7 +190,7 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
           curve: Curves.easeOutCubic,
           right: 10,
           bottom: sel == null
-              ? 36
+              ? 100
               : sel.sp == null
               ? 96
               : hauteurVoletEspece(sel.sp!.confusions.any(c.d.esp.containsKey)) + 12,
@@ -414,8 +416,12 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
                 padding: const EdgeInsets.all(12),
                 child: Text('Aucun résultat', style: mono_(12, couleur: gris)),
               ),
-            for (final r in _resultats)
-              InkWell(
+            for (final (i, r) in _resultats.indexed)
+              Apparition(
+                key: ValueKey('${r.type}${r.id}'),
+                delai: 25 * i,
+                decalage: 8,
+                child: InkWell(
                 onTap: () => _choisir(r),
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
@@ -437,6 +443,7 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
                     ],
                   ),
                 ),
+              ),
               ),
           ],
         ),
@@ -617,7 +624,7 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
                             ),
                             child: Padding(
                               padding: const EdgeInsets.only(left: 3),
-                              child: Text('▶', style: mono_(18, couleur: nuit)),
+                              child: CustomPaint(size: const Size(18, 18), painter: _Lecture()),
                             ),
                           ),
                         ),
@@ -669,17 +676,50 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
           button: true,
           label: 'Recentrer',
           child: _bouton(
-            onTap: c.recentrerTout,
-            child: Container(
+            onTap: () {
+              if (!c.reduit) _ondes.forward(from: 0);
+              c.recentrerTout();
+            },
+            child: SizedBox(
               width: 40,
               height: 40,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: fondBouton,
-                shape: BoxShape.circle,
-                border: Border.all(color: ligne2),
+              child: Stack(
+                clipBehavior: Clip.none,
+                alignment: Alignment.center,
+                children: [
+                  AnimatedBuilder(
+                    animation: _ondes,
+                    builder: (_, _) => Stack(
+                      clipBehavior: Clip.none,
+                      alignment: Alignment.center,
+                      children: [
+                        for (final dec in const [0.0, .25])
+                          if (_ondes.isAnimating && _ondes.value > dec)
+                            IgnorePointer(
+                              child: Opacity(
+                                opacity: (1 - (_ondes.value - dec) / (1 - dec)).clamp(0, 1) * .8,
+                                child: Transform.scale(
+                                  scale: 1 + 1.4 * (_ondes.value - dec) / (1 - dec),
+                                  child: Container(
+                                    width: 40,
+                                    height: 40,
+                                    decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: menthe, width: 1.5)),
+                                  ),
+                                ),
+                              ),
+                            ),
+                      ],
+                    ),
+                  ),
+                  Container(
+                    width: 40,
+                    height: 40,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(color: fondBouton, shape: BoxShape.circle, border: Border.all(color: ligne2)),
+                    child: CustomPaint(size: const Size(18, 18), painter: _Cible()),
+                  ),
+                ],
               ),
-              child: CustomPaint(size: const Size(18, 18), painter: _Cible()),
             ),
           ),
         ),
@@ -829,7 +869,7 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
       transitionBuilder: (enfant, a) => FadeTransition(
         opacity: a,
         child: SlideTransition(
-          position: Tween(begin: const Offset(0, .04), end: Offset.zero).animate(a),
+          position: Tween(begin: const Offset(0, .12), end: Offset.zero).animate(a),
           child: enfant,
         ),
       ),
@@ -926,7 +966,12 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
                       child: Text(sp.nom, maxLines: 2, overflow: TextOverflow.ellipsis, style: serif_(23, italique: false, hauteur: 1.1)),
                     ),
                     const SizedBox(height: 3),
-                    Text(sp.latin, maxLines: 1, overflow: TextOverflow.ellipsis, style: serif_(13.5, couleur: gris)),
+                    Text(
+                      sp.latin,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: serif_(13.5, couleur: gris),
+                    ),
                   ],
                 ),
               ),
@@ -952,7 +997,10 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
                   onTap: () => widget.actions.fiche(sp),
                   coul: menthe,
                   presse: true,
-                  enfant: Text('Voir la fiche', style: mono_(13, couleur: nuit, poids: FontWeight.w700, espacement: .04)),
+                  enfant: Text(
+                    'Voir la fiche',
+                    style: mono_(13, couleur: nuit, poids: FontWeight.w700, espacement: .04),
+                  ),
                 ),
               ),
               const SizedBox(width: 8),
@@ -961,7 +1009,10 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
                 onTap: () => widget.actions.carnet('trouve', sp, rectDe(cleTrouve)),
                 coul: ambre,
                 presse: trouve,
-                enfant: Text(trouve ? '★ Trouvé' : '☆ Trouvé', style: mono_(13, couleur: trouve ? nuit : ambre, poids: FontWeight.w600)),
+                enfant: Text(
+                  trouve ? '★ Trouvé' : '☆ Trouvé',
+                  style: mono_(13, couleur: trouve ? nuit : ambre, poids: FontWeight.w600),
+                ),
               ),
               if (comest) ...[
                 const SizedBox(width: 8),
@@ -985,10 +1036,7 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
                 child: Container(
                   height: 40,
                   padding: const EdgeInsets.symmetric(horizontal: 12),
-                  decoration: BoxDecoration(
-                    color: (nbM > 0 ? vermillon : ambre).withValues(alpha: .08),
-                    borderRadius: BorderRadius.circular(12),
-                  ),
+                  decoration: BoxDecoration(color: (nbM > 0 ? vermillon : ambre).withValues(alpha: .08), borderRadius: BorderRadius.circular(12)),
                   child: Row(
                     children: [
                       IconeStatut(nbM > 0 ? 'mortel' : 'toxique', 18),
@@ -1010,7 +1058,10 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
-                      Text('Comparer →', style: mono_(12, couleur: nbM > 0 ? vermillon : ambre, poids: FontWeight.w600)),
+                      Text(
+                        'Comparer →',
+                        style: mono_(12, couleur: nbM > 0 ? vermillon : ambre, poids: FontWeight.w600),
+                      ),
                     ],
                   ),
                 ),
@@ -1160,8 +1211,15 @@ class Puce extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     height: 28,
     padding: const EdgeInsets.symmetric(horizontal: 11),
-    decoration: BoxDecoration(color: panneau2, borderRadius: BorderRadius.circular(14), border: Border.all(color: ligne)),
-    child: Center(widthFactor: 1, child: Text(texte_, style: mono_(12, couleur: texte))),
+    decoration: BoxDecoration(
+      color: panneau2,
+      borderRadius: BorderRadius.circular(14),
+      border: Border.all(color: ligne),
+    ),
+    child: Center(
+      widthFactor: 1,
+      child: Text(texte_, style: mono_(12, couleur: texte)),
+    ),
   );
 }
 
@@ -1500,6 +1558,29 @@ class _Cible extends CustomPainter {
       canvas.drawLine(a, b, p);
     }
     canvas.drawCircle(const Offset(12, 12), 2.2, Paint()..color = menthe);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter old) => false;
+}
+
+class _Lecture extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width, h = size.height;
+    final p = Path()
+      ..moveTo(w * .22, h * .1)
+      ..lineTo(w * .92, h * .5)
+      ..lineTo(w * .22, h * .9)
+      ..close();
+    canvas.drawPath(
+      p,
+      Paint()
+        ..color = nuit
+        ..strokeJoin = StrokeJoin.round
+        ..strokeWidth = 2
+        ..style = PaintingStyle.fill,
+    );
   }
 
   @override

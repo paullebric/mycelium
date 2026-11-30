@@ -285,6 +285,7 @@ class AccueilState extends State<Accueil> with TickerProviderStateMixin {
     final apres = act == 'trouve' ? carnet.trouve(sp.id) : carnet.mange(sp.id);
     tuto.comestibleChoisi = sp.statutId == 'comestible';
     if (!avant && apres) {
+      HapticFeedback.lightImpact();
       tuto.signal(act);
       if (bouton != null && !c.reduit) effets.add((_nEffet++, act, bouton));
     }

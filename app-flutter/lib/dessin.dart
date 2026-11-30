@@ -99,7 +99,13 @@ class Dessin {
       mx = math.max(mx, v);
       moy += v / N;
     }
-    final rm = (L.r3 > 0 ? L.r3 : L.r2 > 0 ? L.r2 : L.r) * 1.65;
+    final rm =
+        (L.r3 > 0
+            ? L.r3
+            : L.r2 > 0
+            ? L.r2
+            : L.r) *
+        1.65;
     const n = 20;
     final c = Path(), m = Path();
     for (var k = 1; k <= n; k++) {
@@ -816,7 +822,7 @@ class Dessin {
     lignes.add(
       _Ligne(
         3,
-        st.label.toUpperCase() + (sp.precaution ? ' ⚠' : ''),
+        st.label.toUpperCase() + (sp.precaution ? ' · PRÉCAUTION' : ''),
         13,
         styleCarte(mono, 9, st.couleur, poids: FontWeight.w600, esp: 1.08),
         styleCarte(mono, 9, nuit, poids: FontWeight.w600, esp: 1.08, contour: 4),

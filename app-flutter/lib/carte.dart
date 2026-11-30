@@ -6,6 +6,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'arc.dart';
@@ -491,6 +492,7 @@ class CarteControleur extends ChangeNotifier {
   }
 
   void selectionnerQuestion(Noeud nd, {bool glisser = false}) {
+    if (glisser) HapticFeedback.selectionClick();
     _marquerDemarre();
     _surveillerBlocage(nd);
     selection = nd;
@@ -526,6 +528,7 @@ class CarteControleur extends ChangeNotifier {
     selection = nd;
     _sosies = reduit ? null : (id, _t);
     if (nd.sp!.statutId == 'mortel' && !reduit) _pulsation = (nd, _t);
+    nd.sp!.statutId == 'mortel' ? HapticFeedback.mediumImpact() : HapticFeedback.selectionClick();
     if (voler) {
       final p = lc.pos[nd.id]!, Z = zoneUtile();
       final k = math.min(kMax, math.max(math.min(cam.k, 2.2 / p.s), 1.5 / p.s * math.min(1, Z.h / 700)));

@@ -1352,7 +1352,8 @@ class Fiche extends StatefulWidget {
   final CarteControleur c;
   final Espece sp;
   final VoidCallback fermer;
-  final void Function(String act, Espece sp) carnet;
+  final void Function(String act, Espece sp, Rect? bouton) carnet;
+  final GlobalKey? cleTrouve, cleMange;
   final void Function(Espece sp, String mode) agrandir;
   final void Function(Espece sp, Espece comp) comparer;
   final void Function(Noeud q) allerQuestion;
@@ -1365,9 +1366,17 @@ class Fiche extends StatefulWidget {
     required this.agrandir,
     required this.comparer,
     required this.allerQuestion,
+    this.cleTrouve,
+    this.cleMange,
   });
   @override
   State<Fiche> createState() => _FicheState();
+}
+
+Rect? _rect(GlobalKey? k) {
+  final b = k?.currentContext?.findRenderObject() as RenderBox?;
+  if (b == null || !b.attached || !b.hasSize) return null;
+  return b.localToGlobal(Offset.zero) & b.size;
 }
 
 class _FicheState extends State<Fiche> {
@@ -1642,10 +1651,11 @@ class _FicheState extends State<Fiche> {
     ];
 
     final trouve = c.carnet.trouve(sp.id), mange = c.carnet.mange(sp.id);
-    Widget bas(String t, Color coul, bool presse, VoidCallback f, {Widget? ico}) => Expanded(
+    Widget bas(String t, Color coul, bool presse, VoidCallback f, {Widget? ico, Key? cle}) => Expanded(
       child: toucher(
         f,
         Container(
+          key: cle,
           height: 46,
           alignment: Alignment.center,
           decoration: BoxDecoration(
@@ -1747,10 +1757,17 @@ class _FicheState extends State<Fiche> {
               ),
               child: Row(
                 children: [
-                  bas('★ TROUVÉ !', ambre, trouve, () => widget.carnet('trouve', sp)),
+                  bas('★ TROUVÉ !', ambre, trouve, () => widget.carnet('trouve', sp, _rect(widget.cleTrouve)), cle: widget.cleTrouve),
                   if (sp.statutId == 'comestible') ...[
                     const SizedBox(width: 8),
-                    bas(mange ? 'MANGÉ ✓' : 'MANGÉ !', comestible, mange, () => widget.carnet('mange', sp), ico: IconeCouverts(16, mange ? nuit : comestible)),
+                    bas(
+                      mange ? 'MANGÉ ✓' : 'MANGÉ !',
+                      comestible,
+                      mange,
+                      () => widget.carnet('mange', sp, _rect(widget.cleMange)),
+                      ico: IconeCouverts(16, mange ? nuit : comestible),
+                      cle: widget.cleMange,
+                    ),
                   ],
                   const SizedBox(width: 8),
                   toucher(

@@ -18,7 +18,7 @@ class ActionsEcran {
   final void Function(Espece sp) agrandir;
   final void Function(Espece sp) sosies;
   final void Function(Noeud q) aide;
-  final void Function(String act, Espece sp) carnet; // 'trouve' ou 'mange'
+  final void Function(String act, Espece sp, Rect? bouton) carnet; // 'trouve' ou 'mange' ; bouton : pour l'effet
   const ActionsEcran({required this.vue, required this.fiche, required this.agrandir, required this.sosies, required this.aide, required this.carnet});
 }
 
@@ -41,7 +41,11 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
       cleMini = GlobalKey(),
       cleFocus = GlobalKey(),
       cleVolet = GlobalKey(),
-      cleCommencer = GlobalKey();
+      cleCommencer = GlobalKey(),
+      cleFiche = GlobalKey(),
+      cleTrouve = GlobalKey(),
+      cleMange = GlobalKey();
+  late final AnimationController _pousse = AnimationController(vsync: this, duration: const Duration(milliseconds: 1100), value: 1);
   late final AnimationController _respire = AnimationController(vsync: this, duration: const Duration(milliseconds: 3200))..repeat();
   late final AnimationController _gigue = AnimationController(vsync: this, duration: const Duration(milliseconds: 2600));
   late final AnimationController _spore = AnimationController(vsync: this, duration: const Duration(milliseconds: 900));
@@ -57,8 +61,37 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
     _champ.addListener(() => setState(() => _resultats = widget.recherche.chercher(_champ.text)));
   }
 
+  /// Rectangle (coordonnées écran) d'un élément de l'interface, ou null s'il n'est pas affiché.
+  Rect? rectDe(GlobalKey k) {
+    final b = k.currentContext?.findRenderObject() as RenderBox?;
+    if (b == null || !b.attached || !b.hasSize) return null;
+    return b.localToGlobal(Offset.zero) & b.size;
+  }
+
+  /// Démarrage : la carte apparaît en grandissant depuis la première question.
+  void lancerPousse() {
+    if (c.reduit) return;
+    _pousse.forward(from: 0);
+  }
+
+  /// Zone des réponses de la question en cours (écran), pour le tutoriel.
+  Rect? zoneReponses() {
+    final carte = rectDe(cleCarte);
+    if (carte == null || c.repsPlacees.isEmpty) return null;
+    var r = Rect.zero;
+    var premier = true;
+    for (final x in c.repsPlacees) {
+      final p = c.cam.versEcran(x.x, x.y) + carte.topLeft;
+      final q = Rect.fromLTRB(p.dx - 60, p.dy - 22, p.dx + 60, p.dy + 40);
+      r = premier ? q : r.expandToInclude(q);
+      premier = false;
+    }
+    return r.intersect(carte.deflate(4));
+  }
+
   @override
   void dispose() {
+    _pousse.dispose();
     c.removeListener(_majGigue);
     _respire.dispose();
     _gigue.dispose();
@@ -103,7 +136,25 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
             child: Stack(
               fit: StackFit.expand,
               children: [
-                Carte(c, key: cleCarte),
+                AnimatedBuilder(
+                  animation: _pousse,
+                  builder: (_, enfant) {
+                    if (_pousse.value >= 1) return enfant!;
+                    final e = const Cubic(.2, .7, .2, 1).transform(_pousse.value);
+                    final o = c.positionRacine();
+                    return Opacity(
+                      opacity: e,
+                      child: Transform(
+                        transform: Matrix4.identity()
+                          ..translateByDouble(o.dx, o.dy, 0, 1)
+                          ..scaleByDouble(.82 + .18 * e, .82 + .18 * e, 1, 1)
+                          ..translateByDouble(-o.dx, -o.dy, 0, 1),
+                        child: enfant,
+                      ),
+                    );
+                  },
+                  child: Carte(c, key: cleCarte),
+                ),
                 ListenableBuilder(listenable: c, builder: (_, _) => _surCarte(context)),
                 if (widget.superposition != null) widget.superposition!,
               ],
@@ -733,6 +784,7 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
             left: MediaQuery.of(context).size.width * 0.06,
             top: 72,
             child: _bouton(
+              key: cleFiche,
               onTap: () => widget.actions.fiche(sp),
               child: rond(
                 'fiche',
@@ -749,7 +801,8 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
             right: MediaQuery.of(context).size.width * (comest ? 0.22 : 0.06),
             top: comest ? 52 : 72,
             child: _bouton(
-              onTap: () => widget.actions.carnet('trouve', sp),
+              key: cleTrouve,
+              onTap: () => widget.actions.carnet('trouve', sp, rectDe(cleTrouve)),
               child: rond('trouve', Text('★', style: TextStyle(fontSize: 18, color: trouve ? nuit : ambre)), ambre, trouve),
             ),
           ),
@@ -758,7 +811,8 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
               right: MediaQuery.of(context).size.width * 0.06,
               top: 72,
               child: _bouton(
-                onTap: () => widget.actions.carnet('mange', sp),
+                key: cleMange,
+                onTap: () => widget.actions.carnet('mange', sp, rectDe(cleMange)),
                 child: rond('mange', IconeCouverts(22, mange ? nuit : comestible), comestible, mange),
               ),
             ),

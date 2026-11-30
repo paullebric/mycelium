@@ -108,7 +108,7 @@ void main() {
     await t.tapAt(const Offset(195, 400));
     await t.pump();
     expect(c.selection, f);
-    await t.pump(const Duration(seconds: 2));
+    await t.pumpAndSettle();
     final centre = c.cam.versMonde(const Offset(195, 400));
     expect((centre - Offset(p.x, p.y)).distance, lessThan(400 * p.s));
   });

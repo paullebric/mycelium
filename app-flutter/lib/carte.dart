@@ -101,8 +101,12 @@ class CarteControleur extends ChangeNotifier {
   /// Après un changement de filtres ou de carnet.
   void rafraichir() {
     vis = filtres.calculer();
+    _demarrer(); // fondu des éléments filtrés
     notifyListeners();
   }
+
+  /// La carte bouge (geste ou vol) : les grands textes sont dessinés à partir d'images prêtes.
+  bool get enMouvement => _cam0 != null || enVol;
 
   // ======================= Horloge et animations =======================
   // Temps en ms, avancé par le ticker (donc aussi par les tests).
@@ -125,7 +129,7 @@ class CarteControleur extends ChangeNotifier {
     if (_apparition != null && _t > _apparition!.$2 + _apparition!.$1.enfants.length * 70 + 300) _apparition = null;
     if (_sosies != null && _t > _sosies!.$2 + 900) _sosies = null;
     if (_pulsation != null && _t > _pulsation!.$2 + 1700) _pulsation = null;
-    actif |= _apparition != null || _sosies != null || _pulsation != null || (bloque && !reduit) || _lisse;
+    actif |= _apparition != null || _sosies != null || _pulsation != null || (bloque && !reduit) || _lisse || dessin.enTransition;
     notifyListeners();
     if (!actif) {
       _ticker.stop();
@@ -534,6 +538,7 @@ class CarteControleur extends ChangeNotifier {
 
   void appliquerFocus(Noeud? nd) {
     focusNd = nd != null && nd.prof > 0 ? nd : null;
+    _demarrer(); // fondu du focus
     _dedans.clear();
     final f = focusNd;
     if (f != null) {

@@ -24,6 +24,6 @@ de référence. Captures d'écran sans téléphone : `CAPTURES=1 flutter test te
 3. ✅ Logique de l'app (filtres, recherche, carnet et stats, réglages, stockage)
 4. ✅ Carte complète (mode question, réponses sur les branches, arc, sosies, cercles du carnet, mini-carte, recherche, Démarrer)
 5. ✅ Panneaux (fiche, comparaison des sosies, visionneuse, carnet et stats, import/export, filtres, légende, réglages, aide)
-6. Finitions (avertissement, tutoriel, animations)
+6. ✅ Finitions (avertissement, tutoriel, animations du carnet et du démarrage, fondus, textes à très fort zoom)
 7. Android (identifiant `fr.mycelium.carte`, reprise du carnet, signature, AAB)
 8. Comparaison écran par écran avec le site, puis test fermé

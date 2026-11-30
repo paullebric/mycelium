@@ -30,6 +30,17 @@ class Dessin {
   final Map<String, Path> _anneaux = {for (final s in statuts.values) s.id: s.tirets.isEmpty ? cercle(0, 0, 48) : pointilles(cercle(0, 0, 48), s.tirets)};
   final Path _etoile = cheminSVG('M0-7l2.1 4.4 4.8.6-3.5 3.3.9 4.8L0 3.7-4.3 6.1l.9-4.8-3.5-3.3 4.8-.6z');
   double? _titreA; // angle (lissé) du titre « Champignons principaux »
+  // Fondus (filtres, focus) : opacité affichée de chaque élément, qui rejoint sa cible en ~0,35 s
+  final Map<String, double> _alpha = {};
+  double _tPrec = 0, _dt = 0;
+  bool enTransition = false;
+  bool _reduit = false;
+  // Grands textes pendant un mouvement : image toute prête plutôt que du texte à redessiner à chaque taille
+  final Map<String, Rect> _bornes = {};
+  Rect? _bornesEnr;
+  final Map<String, ui.Image> _rasters = {};
+  bool _bouge = false;
+  double _dpr = 2;
 
   /// Préparation propre à une disposition : courbes de niveau, cercle des principaux.
   void preparer(Disposition L) {
@@ -109,10 +120,22 @@ class Dessin {
     final vue = Rect.fromLTRB(-cam.x / k - mg, -cam.y / k - mg, (size.width - cam.x) / k + mg, (size.height - cam.y) / k + mg);
     bool dehors(double x, double y, double m) => x + m < vue.left || x - m > vue.right || y + m < vue.top || y - m > vue.bottom;
     bool estompe(Noeud n) => !(vis.visible[n.id] ?? true);
+    _dt = math.min(100.0, c.maintenant - _tPrec);
+    _tPrec = c.maintenant;
+    _reduit = c.reduit;
+    enTransition = false;
+    _bouge = c.enMouvement;
+    _dpr = ui.PlatformDispatcher.instance.views.first.devicePixelRatio;
+    if (!_bouge && _rasters.isNotEmpty) {
+      for (final i in _rasters.values) {
+        i.dispose();
+      }
+      _rasters.clear();
+    }
     double alphaNoeud(Noeud n) {
       var a = estompe(n) ? .1 : 1.0;
       if (c.horsFocus(n)) a = loin ? .15 : .2;
-      return a;
+      return _lisse(n.id, a);
     }
 
     canvas.save();
@@ -174,6 +197,7 @@ class Dessin {
       if (estompe(nd)) a = .1;
       if (c.horsFocus(nd)) a = loin ? .05 : .06;
       if (surChemin) a = 1;
+      a = _lisse('a|${nd.id}', a);
       pa
         ..color = menthe.withValues(alpha: a)
         ..strokeWidth = loin ? (surChemin ? 2.6 : 1.4) / k : 3 + math.sqrt(nd.nF) * 3.2;
@@ -314,7 +338,7 @@ class Dessin {
       if (n > 0) {
         final anc = c.ancetreFocus(nd);
         if (anc) canvas.saveLayer(null, Paint()..color = const Color.fromRGBO(0, 0, 0, .22));
-        canvas.drawPicture(_pics.putIfAbsent('q|${nd.id}', () => _enregistrer((cv) => _carteQ(cv, nd))));
+        _dessinerTexte(canvas, 'q|${nd.id}', () => _carteQ, nd, p.s * k);
         final b = boites[nd.id]!, r = Rect.fromLTRB(b.left + 4, b.top + 4, b.right - 20, b.bottom - 8);
         final selQ = sel == nd, surChemin = chem.contains(nd.id);
         canvas.drawRect(
@@ -373,10 +397,24 @@ class Dessin {
       if (dansArc) {
         final mode = c.modeArc(nd), sc = c.echelleArc(p.s * k);
         canvas.scale(sc);
-        canvas.drawPicture(_pics.putIfAbsent('a|${nd.id}|$mode', () => _enregistrer((cv) => _etiquetteArc(cv, nd, mode))));
+        _dessinerTexte(
+          canvas,
+          'a|${nd.id}|$mode',
+          () =>
+              (cv, x) => _etiquetteArc(cv, x, mode),
+          nd,
+          p.s * k * sc,
+        );
       } else {
         final mode = _modeDepuisAngle(p.d);
-        canvas.drawPicture(_pics.putIfAbsent('e|${nd.id}|$mode|$n', () => _enregistrer((cv) => _etiquette(cv, nd, mode, n))));
+        _dessinerTexte(
+          canvas,
+          'e|${nd.id}|$mode|$n',
+          () =>
+              (cv, x) => _etiquette(cv, x, mode, n),
+          nd,
+          p.s * k,
+        );
       }
       canvas.restore();
     });
@@ -402,6 +440,56 @@ class Dessin {
     final rec = ui.PictureRecorder();
     f(Canvas(rec));
     return rec.endRecording();
+  }
+
+  /// Opacité affichée d'un élément : rejoint la cible en douceur (fondu des filtres et du focus).
+  double _lisse(String id, double cible) {
+    final a = _alpha[id];
+    if (a == null || _reduit || (a - cible).abs() < .03) {
+      _alpha[id] = cible;
+      return cible;
+    }
+    final na = a + (cible - a) * math.min(1.0, _dt / 110);
+    _alpha[id] = na;
+    enTransition = true;
+    return (na * 20).round() / 20; // par paliers : peu de calques différents
+  }
+
+  /// Bloc de texte (carte de question, étiquette d'espèce) enregistré une fois. À l'arrêt : dessiné en
+  /// vectoriel (net à toute taille). Pendant un mouvement, s'il est grand à l'écran : image préparée
+  /// à la bonne résolution (une par palier ×2), bien moins coûteuse que du texte qui change de taille à chaque image.
+  void _dessinerTexte(Canvas canvas, String cle, void Function(Canvas, Noeud) Function() f, Noeud nd, double echelle) {
+    final pic = _pics.putIfAbsent(cle, () {
+      _bornesEnr = null;
+      final p = _enregistrer((cv) => f()(cv, nd));
+      if (_bornesEnr != null) _bornes[cle] = _bornesEnr!;
+      return p;
+    });
+    final b = cle.startsWith('q|') ? boites[nd.id]! : _bornes[cle];
+    if (!_bouge || b == null || echelle * _dpr < 3) {
+      canvas.drawPicture(pic);
+      return;
+    }
+    final palier = math.pow(2, (math.log(echelle * _dpr) / math.ln2).ceil()).toDouble();
+    final res = math.min(palier, 2048 / math.max(b.width, b.height));
+    final cr = '$cle@${res.toStringAsFixed(2)}';
+    var img = _rasters[cr];
+    if (img == null) {
+      if (_rasters.length > 80) {
+        final k = _rasters.keys.first;
+        _rasters.remove(k)!.dispose();
+      }
+      final rec = ui.PictureRecorder();
+      Canvas(rec)
+        ..scale(res)
+        ..translate(-b.left, -b.top)
+        ..drawPicture(pic);
+      final pr = rec.endRecording();
+      img = pr.toImageSync((b.width * res).ceil(), (b.height * res).ceil());
+      pr.dispose();
+      _rasters[cr] = img;
+    }
+    canvas.drawImageRect(img, Rect.fromLTWH(0, 0, img.width.toDouble(), img.height.toDouble()), b, Paint()..filterQuality = FilterQuality.medium);
   }
 
   // ======================= Éléments =======================
@@ -552,6 +640,8 @@ class Dessin {
           ? x - w / 2
           : x - w;
       c.drawParagraph(p, Offset(dx, y - p.alphabeticBaseline));
+      final r = Rect.fromLTWH(dx - 3, y - p.alphabeticBaseline - 3, w + 6, p.height + 6);
+      _bornesEnr = _bornesEnr == null ? r : _bornesEnr!.expandToInclude(r);
     }
   }
 

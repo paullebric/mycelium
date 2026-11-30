@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
+import 'accueil.dart';
 import 'carte.dart';
 import 'ecran.dart';
 import 'etat.dart';
@@ -74,6 +75,12 @@ class AccueilState extends State<Accueil> with TickerProviderStateMixin {
   String vue = 'carte'; // 'carte', 'carnet', 'filtres', 'legende', 'reglages'
   Espece? fiche;
   Noeud? aide;
+  final tuto = Tuto();
+  late bool avert = !reglages.avertissementMasque;
+  final ecran = GlobalKey<EcranCarteState>();
+  final cleFicheTrouve = GlobalKey(), cleFicheMange = GlobalKey();
+  final effets = <(int, String, Rect)>[];
+  int _nEffet = 0;
 
   Donnees get d => widget.d;
 
@@ -82,7 +89,54 @@ class AccueilState extends State<Accueil> with TickerProviderStateMixin {
     super.initState();
     final vueF = ui.PlatformDispatcher.instance.views.first;
     final telephone = vueF.physicalSize.width / vueF.devicePixelRatio <= 820;
-    c = CarteControleur(d, reglages.disposition(telephone), this, carnet: carnet, filtres: filtres)..surAide = _ouvrirAide;
+    final reduit = ui.PlatformDispatcher.instance.accessibilityFeatures.disableAnimations;
+    c = CarteControleur(d, reglages.disposition(telephone), this, carnet: carnet, filtres: filtres, reduit: reduit)
+      ..surAide = _ouvrirAide
+      ..surSignal = tuto.signal;
+    tuto
+      ..cibleRect = _cibleTuto
+      ..exemple = (() => c.selectionnerEspece('boletus-edulis'))
+      ..demarre = (() => c.demarre)
+      ..especeChoisie = (() => c.selection?.sp != null)
+      ..avantFin = _fermerFiche
+      ..addListener(() => setState(() {}));
+    if (!avert) WidgetsBinding.instance.addPostFrameCallback((_) => _apresAccueil());
+  }
+
+  /// Après l'avertissement (ou directement) : le mycélium pousse, puis le guide s'ouvre la première fois.
+  void _apresAccueil() {
+    ecran.currentState?.lancerPousse();
+    if (!reglages.tutoVu) {
+      Future.delayed(Duration(milliseconds: c.reduit ? 300 : 1800), () {
+        if (!mounted) return;
+        reglages.tutoVu = true;
+        tuto.lancer();
+      });
+    }
+  }
+
+  Rect? _cibleTuto(String cible) {
+    final e = ecran.currentState;
+    if (e == null) return null;
+    Rect? r(GlobalKey k) {
+      final b = k.currentContext?.findRenderObject() as RenderBox?;
+      if (b == null || !b.attached || !b.hasSize) return null;
+      return b.localToGlobal(Offset.zero) & b.size;
+    }
+
+    switch (cible) {
+      case 'commencer':
+        return c.demarre ? null : r(e.cleCommencer);
+      case 'reponses':
+        return e.zoneReponses();
+      case 'fiche':
+        return fiche != null ? null : r(e.cleFiche);
+      case 'trouve':
+        return fiche != null ? r(cleFicheTrouve) : r(e.cleTrouve);
+      case 'mange':
+        return fiche != null ? r(cleFicheMange) : r(e.cleMange);
+    }
+    return null;
   }
 
   @override
@@ -111,11 +165,14 @@ class AccueilState extends State<Accueil> with TickerProviderStateMixin {
     c.panneauOuvert = fiche != null;
   });
 
-  void _ouvrirFiche(Espece sp) => setState(() {
-    vue = 'carte';
-    fiche = sp;
-    c.panneauOuvert = true;
-  });
+  void _ouvrirFiche(Espece sp) {
+    setState(() {
+      vue = 'carte';
+      fiche = sp;
+      c.panneauOuvert = true;
+    });
+    tuto.signal('fiche');
+  }
 
   void _fermerFiche() => setState(() {
     fiche = null;
@@ -126,7 +183,11 @@ class AccueilState extends State<Accueil> with TickerProviderStateMixin {
 
   /// Bouton retour d'Android : ferme ce qui est ouvert, du plus récent au plus ancien.
   bool _retour() {
-    if (aide != null) {
+    if (avert) {
+      _fermerAvert(reglages.avertissementMasque);
+    } else if (tuto.actif) {
+      tuto.finir();
+    } else if (aide != null) {
       setState(() => aide = null);
     } else if (fiche != null) {
       _fermerFiche();
@@ -141,7 +202,15 @@ class AccueilState extends State<Accueil> with TickerProviderStateMixin {
   }
 
   // ======================= Carnet =======================
-  Future<void> _carnet(String act, Espece sp) async {
+  void _fermerAvert(bool nePlus) {
+    reglages.avertissementMasque = nePlus;
+    final premier = avert && !c.demarre;
+    setState(() => avert = false);
+    if (premier) _apresAccueil();
+  }
+
+  Future<void> _carnet(String act, Espece sp, [Rect? bouton]) async {
+    final avant = act == 'trouve' ? carnet.trouve(sp.id) : carnet.mange(sp.id);
     if (act == 'trouve') {
       if (carnet.mange(sp.id)) {
         final ok = await showDialog<bool>(
@@ -175,6 +244,12 @@ class AccueilState extends State<Accueil> with TickerProviderStateMixin {
       carnet.basculerMange(sp.id);
     }
     c.rafraichir();
+    final apres = act == 'trouve' ? carnet.trouve(sp.id) : carnet.mange(sp.id);
+    tuto.comestibleChoisi = sp.statutId == 'comestible';
+    if (!avant && apres) {
+      tuto.signal(act);
+      if (bouton != null && !c.reduit) effets.add((_nEffet++, act, bouton));
+    }
     setState(() {});
   }
 
@@ -250,8 +325,18 @@ class AccueilState extends State<Accueil> with TickerProviderStateMixin {
               c: c,
               reglages: reglages,
               fermer: _fermerVue,
-              tutoriel: () => _fermerVue(),
-              avertissement: () => _fermerVue(),
+              tutoriel: () {
+                _fermerVue();
+                c.recentrerTout();
+                Future.delayed(const Duration(milliseconds: 500), () {
+                  reglages.tutoVu = true;
+                  tuto.lancer();
+                });
+              },
+              avertissement: () {
+                _fermerVue();
+                setState(() => avert = true);
+              },
               mesure: mesureVisible,
               basculerMesure: () {
                 setState(() => mesureVisible = !mesureVisible);
@@ -285,6 +370,7 @@ class AccueilState extends State<Accueil> with TickerProviderStateMixin {
       child: Stack(
         children: [
           EcranCarte(
+            key: ecran,
             c: c,
             recherche: recherche,
             vueCourante: vue,
@@ -324,6 +410,8 @@ class AccueilState extends State<Accueil> with TickerProviderStateMixin {
                   sp: fiche!,
                   fermer: _fermerFiche,
                   carnet: _carnet,
+                  cleTrouve: cleFicheTrouve,
+                  cleMange: cleFicheMange,
                   agrandir: _agrandir,
                   comparer: _comparer,
                   allerQuestion: (q) {
@@ -344,6 +432,10 @@ class AccueilState extends State<Accueil> with TickerProviderStateMixin {
               },
               agrandir: (i) => Visionneuse.ouvrir(context, Visionneuse(d: d, aide: aide, indice: i)),
             ),
+          for (final (n, act, b) in effets)
+            EffetCarnet(key: ValueKey(n), act: act, bouton: b, fini: () => setState(() => effets.removeWhere((x) => x.$1 == n))),
+          if (tuto.actif && !avert) CalqueTuto(tuto),
+          if (avert) Avertissement(nbEspeces: d.feuilles.length, masque: reglages.avertissementMasque, fermer: _fermerAvert),
         ],
       ),
     );

@@ -40,11 +40,8 @@ Widget carreFermer(VoidCallback f) => toucher(
     width: 40,
     height: 40,
     alignment: Alignment.center,
-    decoration: BoxDecoration(
-      color: const Color(0xD10C120F),
-      border: Border.all(color: ligne2),
-    ),
-    child: Text('✕', style: mono_(16, couleur: menthe)),
+    decoration: BoxDecoration(color: panneau2, shape: BoxShape.circle, border: Border.all(color: ligne2)),
+    child: Text('✕', style: mono_(15, couleur: texte)),
   ),
   label: 'Fermer',
 );
@@ -1472,6 +1469,23 @@ Rect? _rect(GlobalKey? k) {
 
 class _FicheState extends State<Fiche> {
   static String mode = 'photo';
+  final _defil = ScrollController();
+  bool _compact = false; // en-tête collant affiché
+
+  @override
+  void initState() {
+    super.initState();
+    _defil.addListener(() {
+      final v = _defil.offset > math.min(260.0, MediaQuery.sizeOf(context).height * .34) - 10;
+      if (v != _compact) setState(() => _compact = v);
+    });
+  }
+
+  @override
+  void dispose() {
+    _defil.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -1485,50 +1499,75 @@ class _FicheState extends State<Fiche> {
     final dist = (sp.j['distinguer'] as Map?) ?? const {};
     final mois = (sp.j['mois'] as List?)?.cast<int>();
     final autres = ((sp.j['autres_noms'] as List?) ?? const []).cast<String>();
-    final hautHero = math.min(330.0, mq.size.height * .42);
+    final hautHero = math.min(260.0, mq.size.height * .34);
 
-    Widget alerte(String titre, String txt, Color bord, Color fond, Color coul) => Container(
+    Widget alerte(String titre, String txt, Color bord, Color fond, Color coul, {Color? titreCoul, bool urgence = false, String? icone}) => Container(
       margin: const EdgeInsets.only(top: 14),
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
-      decoration: BoxDecoration(
-        color: fond,
-        border: Border.all(color: bord),
-      ),
-      child: Text.rich(
-        TextSpan(
-          style: mono_(11, couleur: coul, hauteur: 1.55),
-          children: [
-            TextSpan(
-              text: '$titre ',
-              style: const TextStyle(fontWeight: FontWeight.w700),
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+      decoration: BoxDecoration(color: fond, borderRadius: BorderRadius.circular(14), border: Border.all(color: bord)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              if (icone != null) ...[IconeStatut(icone, 18), const SizedBox(width: 8)],
+              Text(titre, style: mono_(12, couleur: titreCoul ?? coul, poids: FontWeight.w700, espacement: .08)),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Text(txt, style: mono_(12, couleur: coul, hauteur: 1.55)),
+          if (urgence) ...[
+            const SizedBox(height: 10),
+            Row(
+              children: [
+                Expanded(
+                  child: toucher(
+                    () => ouvrirLien('tel:15'),
+                    Container(
+                      height: 40,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(color: vermillon, borderRadius: BorderRadius.circular(10)),
+                      child: Text('Appeler le 15', style: mono_(12, couleur: nuit, poids: FontWeight.w700)),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: toucher(
+                    () => ouvrirLien('https://centres-antipoison.net/'),
+                    Container(
+                      height: 40,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(borderRadius: BorderRadius.circular(10), border: Border.all(color: vermillon)),
+                      child: Text('Centre antipoison', style: mono_(12, couleur: vermillon, poids: FontWeight.w700)),
+                    ),
+                  ),
+                ),
+              ],
             ),
-            TextSpan(text: txt),
+          ],
+        ],
+      ),
+    );
+    Widget cas(String titre, String valeur) => Expanded(
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(11, 9, 11, 10),
+        decoration: BoxDecoration(color: panneau2, borderRadius: BorderRadius.circular(12), border: Border.all(color: ligne)),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(titre.toUpperCase(), style: mono_(11, couleur: gris, espacement: .1)),
+            const SizedBox(height: 3),
+            Text(valeur, maxLines: 2, overflow: TextOverflow.ellipsis, style: mono_(13)),
           ],
         ),
       ),
     );
+    final sporee = '${sp.j['sporee'] ?? ''}';
     final corps = <Widget>[
-      Align(
-        alignment: Alignment.centerLeft,
-        child: Container(
-          height: 22,
-          padding: const EdgeInsets.symmetric(horizontal: 8),
-          color: st.couleur,
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              IconeStatut(sp.statutId, 15),
-              const SizedBox(width: 6),
-              Text(
-                st.label.toUpperCase(),
-                style: mono_(10, couleur: nuit, poids: FontWeight.w700, espacement: .12),
-              ),
-            ],
-          ),
-        ),
-      ),
+      Align(alignment: Alignment.centerLeft, child: EtiquetteStatut(sp, taille: 12)),
       const SizedBox(height: 8),
-      Text(sp.nom, style: serif_(31.9, hauteur: 1)),
+      Text(sp.nom, style: serif_(31, italique: false, hauteur: 1.05)),
       const SizedBox(height: 4),
       Text('${sp.latin} · N° ${(nd.iF + 1).toString().padLeft(3, '0')}', style: mono_(11, couleur: gris)),
       if (autres.isNotEmpty)
@@ -1552,11 +1591,21 @@ class _FicheState extends State<Fiche> {
         ),
       if (sp.j['toxicite'] != null && sp.j['toxicite'] != '')
         sp.statutId == 'mortel'
-            ? alerte('Toxicité.', sp.j['toxicite'], const Color(0x99FF5A3C), const Color(0x14FF5A3C), const Color(0xFFFFC2B6))
+            ? alerte('TOXICITÉ', sp.j['toxicite'], const Color(0x99FF5A3C), const Color(0x1AFF5A3C), const Color(0xFFFFC2B6), titreCoul: vermillon, urgence: true, icone: 'mortel')
             : sp.statutId == 'toxique'
-            ? alerte('Toxicité.', sp.j['toxicite'], const Color(0x99FF9F1C), const Color(0x14FF9F1C), const Color(0xFFFFD9A6))
-            : alerte('Toxicité.', sp.j['toxicite'], ligne2, Colors.transparent, gris3),
-      if (sp.precaution) alerte('⚠ Précaution.', '${sp.j['precaution']}', const Color(0x99FFB547), const Color(0x12FFB547), const Color(0xFFFFE2B3)),
+            ? alerte('TOXICITÉ', sp.j['toxicite'], const Color(0x99FF9F1C), const Color(0x14FF9F1C), const Color(0xFFFFD9A6), titreCoul: const Color(0xFFFF9F1C), urgence: true, icone: 'toxique')
+            : alerte('TOXICITÉ', sp.j['toxicite'], ligne2, Colors.transparent, gris3),
+      if (sp.precaution) alerte('⚠ PRÉCAUTION', '${sp.j['precaution']}', const Color(0x99FFB547), const Color(0x12FFB547), const Color(0xFFFFE2B3), titreCoul: ambre),
+      if ((mois != null && mois.isNotEmpty) || sporee.isNotEmpty) ...[
+        const SizedBox(height: 14),
+        Row(
+          children: [
+            if (mois != null && mois.isNotEmpty) cas('saison', moisLisibles(mois)),
+            if ((mois != null && mois.isNotEmpty) && sporee.isNotEmpty) const SizedBox(width: 8),
+            if (sporee.isNotEmpty) cas('sporée', sporee),
+          ],
+        ),
+      ],
       rubrique('CRITÈRES CLÉS'),
       for (final x in sp.criteres)
         Padding(
@@ -1564,23 +1613,24 @@ class _FicheState extends State<Fiche> {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('—', style: mono_(12, couleur: menthe, hauteur: 1.45)),
+              Text('✓', style: mono_(13, couleur: menthe, poids: FontWeight.w700, hauteur: 1.4)),
               const SizedBox(width: 10),
-              Expanded(child: Text(x, style: mono_(12, hauteur: 1.45))),
+              Expanded(child: Text(x, style: mono_(12.5, hauteur: 1.45))),
             ],
           ),
         ),
       if (mois != null && mois.isNotEmpty) ...[
-        rubrique('SAISON · ${plageMois(mois).toUpperCase()}', haut: 12),
+        rubrique('SAISON · ${moisLisibles(mois).toUpperCase()}', haut: 12),
         Row(
           children: [
             for (var i = 1; i <= 12; i++)
               Expanded(
                 child: Container(
-                  height: 14,
-                  margin: const EdgeInsets.symmetric(horizontal: 1),
+                  height: 16,
+                  margin: const EdgeInsets.symmetric(horizontal: 1.5),
                   decoration: BoxDecoration(
-                    color: mois.contains(i) ? st.couleur : const Color(0xFF1F2A24),
+                    color: mois.contains(i) ? st.couleur.withValues(alpha: .85) : const Color(0xFF1F2A24),
+                    borderRadius: BorderRadius.circular(4),
                     border: c.filtres.mois == i ? Border.all(color: texte) : null,
                   ),
                 ),
@@ -1595,14 +1645,14 @@ class _FicheState extends State<Fiche> {
                 child: Text(
                   l,
                   textAlign: TextAlign.center,
-                  style: mono_(8, couleur: gris2),
+                  style: mono_(11, couleur: gris2),
                 ),
               ),
           ],
         ),
       ],
       const SizedBox(height: 12),
-      for (final (dt, dd) in [('habitat', sp.j['habitat']), ('saison', sp.j['saison']), if (sp.j['sporee'] != null) ('sporée', sp.j['sporee'])])
+      for (final (dt, dd) in [('habitat', sp.j['habitat']), ('saison', sp.j['saison'])])
         Padding(
           padding: const EdgeInsets.only(bottom: 6),
           child: Row(
@@ -1620,7 +1670,7 @@ class _FicheState extends State<Fiche> {
       if (conf.isNotEmpty) ...[
         rubrique('CONFUSIONS · TOUCHER POUR COMPARER', couleur: const Color(0xFFFF8A73)),
         SizedBox(
-          height: 120,
+          height: 132,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             itemCount: conf.length,
@@ -1636,18 +1686,18 @@ class _FicheState extends State<Fiche> {
                     children: [
                       Container(
                         height: 80,
+                        clipBehavior: Clip.antiAlias,
                         decoration: BoxDecoration(
-                          border: Border.all(color: o.statut.couleur),
+                          borderRadius: BorderRadius.circular(10),
+                          border: Border.all(color: o.statut.couleur, width: 1.5),
                           color: const Color(0xFF1A221D),
                         ),
-                        child: ClipRect(child: PhotoOuSchema(d, o, cache: 240)),
+                        child: PhotoOuSchema(d, o, cache: 240),
                       ),
-                      const SizedBox(height: 4),
-                      Text(o.nom, maxLines: 2, overflow: TextOverflow.ellipsis, style: serif_(11.8, hauteur: 1.1)),
-                      Text(
-                        o.statut.label.toUpperCase(),
-                        style: mono_(8.5, couleur: o.statut.couleur, poids: FontWeight.w600, espacement: .1),
-                      ),
+                      const SizedBox(height: 5),
+                      Text(o.nom, maxLines: 1, overflow: TextOverflow.ellipsis, style: serif_(13, hauteur: 1.1)),
+                      const SizedBox(height: 3),
+                      EtiquetteStatut(o, taille: 9),
                     ],
                   ),
                 ),
@@ -1750,8 +1800,9 @@ class _FicheState extends State<Fiche> {
           height: 46,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: presse ? coul : null,
-            border: Border.all(color: coul),
+            color: presse ? coul : panneau2,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: presse ? coul : coul.withValues(alpha: .6)),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -1759,7 +1810,7 @@ class _FicheState extends State<Fiche> {
               if (ico != null) ...[ico, const SizedBox(width: 7)],
               Text(
                 t,
-                style: mono_(12, couleur: presse ? nuit : coul, poids: FontWeight.w600, espacement: .06),
+                style: mono_(13, couleur: presse ? nuit : coul, poids: FontWeight.w600, espacement: .04),
               ),
             ],
           ),
@@ -1771,6 +1822,7 @@ class _FicheState extends State<Fiche> {
       child: Stack(
         children: [
           SingleChildScrollView(
+            controller: _defil,
             child: Stack(
               clipBehavior: Clip.none,
               children: [
@@ -1797,13 +1849,13 @@ class _FicheState extends State<Fiche> {
                         if (m == 'photo')
                           Positioned(
                             right: 12,
-                            bottom: 70,
+                            bottom: 24,
                             child: SizedBox(
                               width: MediaQuery.sizeOf(context).width * .7,
                               child: Text(
                                 '© ${ph!['auteur']} · ${ph['licence']}',
                                 textAlign: TextAlign.right,
-                                style: mono_(8, couleur: const Color(0xB3E6EEE8)),
+                                style: mono_(10, couleur: const Color(0xB3E6EEE8)),
                               ),
                             ),
                           ),
@@ -1813,15 +1865,22 @@ class _FicheState extends State<Fiche> {
                           top: math.max(14, mq.padding.top),
                           child: Row(
                             children: [
-                              _boutonHaut('↓', widget.fermer),
+                              _boutonHaut('←', widget.fermer, rond: true),
                               const Spacer(),
                               if (ph != null) ...[
-                                _boutonHaut('PHOTO', () => setState(() => mode = 'photo'), presse: m == 'photo'),
-                                const SizedBox(width: 6),
-                                _boutonHaut('SCHÉMA', () => setState(() => mode = 'schema'), presse: m == 'schema'),
-                                const SizedBox(width: 6),
+                                Container(
+                                  padding: const EdgeInsets.all(3),
+                                  decoration: BoxDecoration(color: const Color(0xB30C120F), borderRadius: BorderRadius.circular(20)),
+                                  child: Row(
+                                    children: [
+                                      _boutonHaut('Photo', () => setState(() => mode = 'photo'), presse: m == 'photo', segment: true),
+                                      _boutonHaut('Schéma', () => setState(() => mode = 'schema'), presse: m == 'schema', segment: true),
+                                    ],
+                                  ),
+                                ),
+                                const SizedBox(width: 8),
                               ],
-                              _boutonHaut('⤢', () => widget.agrandir(sp, m)),
+                              _boutonHaut('⤢', () => widget.agrandir(sp, m), rond: true),
                             ],
                           ),
                         ),
@@ -1830,10 +1889,42 @@ class _FicheState extends State<Fiche> {
                   ),
                 ),
                 Padding(
-                  padding: EdgeInsets.fromLTRB(18, hautHero - 64, 18, 32 + 46 + 24 + mq.padding.bottom),
+                  padding: EdgeInsets.fromLTRB(18, hautHero - 18, 18, 32 + 46 + 24 + mq.padding.bottom),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: corps),
                 ),
               ],
+            ),
+          ),
+          // en-tête collant : apparaît quand la photo est passée
+          Positioned(
+            left: 0,
+            right: 0,
+            top: 0,
+            child: IgnorePointer(
+              ignoring: !_compact,
+              child: AnimatedSlide(
+                offset: _compact ? Offset.zero : const Offset(0, -1),
+                duration: Duration(milliseconds: c.reduit ? 0 : 220),
+                curve: Curves.easeOutCubic,
+                child: Container(
+                  padding: EdgeInsets.fromLTRB(12, 8 + mq.padding.top, 14, 8),
+                  decoration: const BoxDecoration(
+                    color: Color(0xF50C120F),
+                    border: Border(bottom: BorderSide(color: ligne)),
+                  ),
+                  child: Row(
+                    children: [
+                      _boutonHaut('←', widget.fermer, rond: true),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Text(sp.nom, maxLines: 1, overflow: TextOverflow.ellipsis, style: serif_(18, italique: false)),
+                      ),
+                      const SizedBox(width: 8),
+                      EtiquetteStatut(sp, taille: 10),
+                    ],
+                  ),
+                ),
+              ),
             ),
           ),
           Positioned(
@@ -1848,11 +1939,11 @@ class _FicheState extends State<Fiche> {
               ),
               child: Row(
                 children: [
-                  bas('★ TROUVÉ !', ambre, trouve, () => widget.carnet('trouve', sp, _rect(widget.cleTrouve)), cle: widget.cleTrouve),
+                  bas(trouve ? '★ Trouvé' : '☆ Trouvé !', ambre, trouve, () => widget.carnet('trouve', sp, _rect(widget.cleTrouve)), cle: widget.cleTrouve),
                   if (sp.statutId == 'comestible') ...[
                     const SizedBox(width: 8),
                     bas(
-                      mange ? 'MANGÉ ✓' : 'MANGÉ !',
+                      mange ? 'Mangé ✓' : 'Mangé !',
                       comestible,
                       mange,
                       () => widget.carnet('mange', sp, _rect(widget.cleMange)),
@@ -1864,10 +1955,10 @@ class _FicheState extends State<Fiche> {
                   toucher(
                     widget.fermer,
                     Container(
-                      width: 52,
+                      width: 46,
                       height: 46,
                       alignment: Alignment.center,
-                      decoration: BoxDecoration(border: Border.all(color: ligne2)),
+                      decoration: BoxDecoration(shape: BoxShape.circle, color: panneau2, border: Border.all(color: ligne2)),
                       child: Text('✕', style: mono_(12, couleur: menthe)),
                     ),
                     label: 'Fermer la fiche',
@@ -1881,20 +1972,21 @@ class _FicheState extends State<Fiche> {
     );
   }
 
-  Widget _boutonHaut(String t, VoidCallback f, {bool presse = false}) => toucher(
+  Widget _boutonHaut(String t, VoidCallback f, {bool presse = false, bool rond = false, bool segment = false}) => toucher(
     f,
     Container(
-      height: 40,
-      constraints: const BoxConstraints(minWidth: 40),
-      padding: const EdgeInsets.symmetric(horizontal: 12),
+      height: segment ? 34 : 40,
+      width: rond ? 40 : null,
+      padding: EdgeInsets.symmetric(horizontal: rond ? 0 : 14),
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: presse ? texte : const Color(0x990C120F),
-        border: Border.all(color: const Color(0x66E6EEE8)),
+        color: presse ? texte : (segment ? null : const Color(0xB30C120F)),
+        borderRadius: BorderRadius.circular(20),
+        border: segment ? null : Border.all(color: const Color(0x4DE6EEE8)),
       ),
       child: Text(
         t,
-        style: mono_(10, couleur: presse ? nuit : texte, poids: FontWeight.w600, espacement: .06),
+        style: mono_(rond ? 15 : 12, couleur: presse ? nuit : texte, poids: FontWeight.w600),
       ),
     ),
   );
@@ -2193,7 +2285,7 @@ class Visionneuse extends StatefulWidget {
   static Future<void> ouvrir(BuildContext ctx, Visionneuse v) => Navigator.of(ctx).push(
     PageRouteBuilder(
       opaque: false,
-      barrierColor: const Color(0xF7050806),
+      barrierColor: const Color(0xFF070B09),
       pageBuilder: (_, _, _) => v,
       transitionsBuilder: (_, a, _, enfant) => FadeTransition(opacity: a, child: enfant),
     ),
@@ -2204,6 +2296,8 @@ class Visionneuse extends StatefulWidget {
 }
 
 class _VisionneuseState extends State<Visionneuse> {
+  static bool _astuceVue = false; // « Pincer pour zoomer » : montré une fois par lancement
+  late final bool _astuce = !_astuceVue;
   late String mode = widget.mode;
   late Espece? comp = widget.comp;
   late int indice = widget.indice;
@@ -2221,10 +2315,37 @@ class _VisionneuseState extends State<Visionneuse> {
   }
 
   @override
+  void dispose() {
+    _astuceVue = true;
+    _zoom.dispose();
+    super.dispose();
+  }
+
+  /// Traits de progression (« 3 / 13 »).
+  Widget _traits(int n, int i, Color coul) => Padding(
+    padding: const EdgeInsets.only(top: 8),
+    child: Row(
+      children: [
+        for (var j = 0; j < n; j++) ...[
+          if (j > 0) const SizedBox(width: 4),
+          Expanded(
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 220),
+              height: 3,
+              decoration: BoxDecoration(color: j == i ? coul : const Color(0xFF2A3630), borderRadius: BorderRadius.circular(2)),
+            ),
+          ),
+        ],
+      ],
+    ),
+  );
+
+  @override
   Widget build(BuildContext context) {
     final mq = MediaQuery.of(context);
     Widget titre;
     Widget contenu;
+    Widget? tableau;
     String credit = '';
     Widget? nav;
     var boutonsMode = false;
@@ -2234,10 +2355,12 @@ class _VisionneuseState extends State<Visionneuse> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            '${(widget.aide!.groupe ?? 'COMMENT REGARDER').toUpperCase()} · ${indice + 1} / ${ex.length}',
-            style: mono_(9.5, couleur: menthe, poids: FontWeight.w500, espacement: .14),
+            (widget.aide!.groupe ?? 'COMMENT REGARDER').toUpperCase(),
+            style: mono_(11, couleur: menthe, poids: FontWeight.w500, espacement: .12),
           ),
-          Text(e.enfant.reponse ?? '', style: serif_(20.2, hauteur: 1)),
+          const SizedBox(height: 2),
+          Text(e.enfant.reponse ?? '', style: serif_(20.2, hauteur: 1.1)),
+          if (ex.length > 1) _traits(ex.length, indice, menthe),
         ],
       );
       contenu = Stack(
@@ -2255,8 +2378,10 @@ class _VisionneuseState extends State<Visionneuse> {
             child: Container(
               width: 110,
               height: 76,
+              clipBehavior: Clip.antiAlias,
               decoration: BoxDecoration(
                 color: const Color(0xF0121A15),
+                borderRadius: BorderRadius.circular(12),
                 border: Border.all(color: ligne2),
               ),
               child: schemaAide(e),
@@ -2272,19 +2397,18 @@ class _VisionneuseState extends State<Visionneuse> {
       titre = Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            'SOSIE ${i + 1} / ${conf.length}',
-            style: mono_(9.5, couleur: const Color(0xFFFF8A73), poids: FontWeight.w500, espacement: .14),
-          ),
-          Text('Ne pas confondre', style: serif_(20.2, hauteur: 1)),
+          Text('Ne pas confondre', style: serif_(21, hauteur: 1.1)),
+          if (conf.length > 1) _traits(conf.length, i, const Color(0xFFFF8A73)),
         ],
       );
       Widget fig(Espece sp) {
         final st = sp.statut, ph = d.photos[sp.id];
         return Expanded(
           child: Container(
+            clipBehavior: Clip.antiAlias,
             decoration: BoxDecoration(
-              border: Border(top: BorderSide(color: st.couleur, width: 3)),
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: st.couleur.withValues(alpha: .7), width: 1.5),
             ),
             child: Stack(
               fit: StackFit.expand,
@@ -2307,18 +2431,17 @@ class _VisionneuseState extends State<Visionneuse> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Text(
-                            st.label.toUpperCase(),
-                            style: mono_(9, couleur: st.couleur, poids: FontWeight.w700, espacement: .12),
-                          ),
-                          Text(sp.nom, style: serif_(18.5, hauteur: 1)),
+                          EtiquetteStatut(sp, taille: 10),
+                          const SizedBox(height: 4),
+                          Text(sp.nom, style: serif_(17, italique: false, hauteur: 1.1)),
                           if (mode == 'photo')
                             Padding(
                               padding: const EdgeInsets.only(top: 3),
                               child: Text(
                                 ph != null ? '© ${ph['auteur']} · ${ph['licence']}' : '(pas de photo : schéma)',
-                                maxLines: 2,
-                                style: mono_(8.5, couleur: gris),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: mono_(10, couleur: gris),
                               ),
                             ),
                         ],
@@ -2334,7 +2457,10 @@ class _VisionneuseState extends State<Visionneuse> {
 
       contenu = Stack(
         children: [
-          Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [fig(a), const SizedBox(width: 4), fig(b)]),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 6),
+            child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [fig(a), const SizedBox(width: 6), fig(b)]),
+          ),
           IgnorePointer(
             child: Center(
               child: Container(
@@ -2355,6 +2481,44 @@ class _VisionneuseState extends State<Visionneuse> {
       final distA = (a.j['distinguer'] as Map?)?[b.id], distB = (b.j['distinguer'] as Map?)?[a.id];
       final dist = distA ?? distB;
       if (dist != null) credit = '§$dist';
+      // tableau critère par critère (ce que les deux fiches renseignent)
+      String val(Espece x, String cle) => cle == 'mois' ? moisLisibles(x.j['mois'] as List?) : '${x.j[cle] ?? ''}';
+      final lignesT = [
+        for (final (lib, cle) in const [('sporée', 'sporee'), ('saison', 'mois'), ('habitat', 'habitat')])
+          if (val(a, cle).isNotEmpty || val(b, cle).isNotEmpty) (lib, val(a, cle), val(b, cle)),
+      ];
+      if (lignesT.isNotEmpty) {
+        tableau = Padding(
+          padding: const EdgeInsets.fromLTRB(14, 10, 14, 0),
+          child: Column(
+            children: [
+              for (final (lib, va, vb) in lignesT)
+                Container(
+                  padding: const EdgeInsets.symmetric(vertical: 6),
+                  decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: ligne))),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizedBox(width: 64, child: Text(lib, style: mono_(11, couleur: gris))),
+                      for (final (v, autre) in [(va, vb), (vb, va)])
+                        Expanded(
+                          child: Container(
+                            margin: const EdgeInsets.only(left: 6),
+                            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
+                            decoration: BoxDecoration(
+                              color: v != autre ? const Color(0x148DF5C0) : null,
+                              borderRadius: BorderRadius.circular(6),
+                            ),
+                            child: Text(v.isEmpty ? '—' : v, maxLines: 2, overflow: TextOverflow.ellipsis, style: mono_(11.5, hauteur: 1.35)),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+            ],
+          ),
+        );
+      }
       if (conf.length > 1) {
         nav = _nav(
           [for (final o in conf) (o == b, o, () => setState(() => comp = o))],
@@ -2363,7 +2527,7 @@ class _VisionneuseState extends State<Visionneuse> {
         );
       }
     } else {
-      final sp = widget.sp!, st = sp.statut, ph = d.photos[sp.id];
+      final sp = widget.sp!, ph = d.photos[sp.id];
       boutonsMode = ph != null;
       titre = Wrap(
         crossAxisAlignment: WrapCrossAlignment.center,
@@ -2371,14 +2535,7 @@ class _VisionneuseState extends State<Visionneuse> {
         children: [
           Text(sp.nom, style: serif_(20.2, hauteur: 1)),
           Text(sp.latin, style: mono_(10.5, couleur: gris)),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-            color: st.couleur,
-            child: Text(
-              st.label.toUpperCase(),
-              style: mono_(9, couleur: nuit, poids: FontWeight.w700, espacement: .12),
-            ),
-          ),
+          EtiquetteStatut(sp, taille: 10),
         ],
       );
       contenu = InteractiveViewer(
@@ -2396,16 +2553,13 @@ class _VisionneuseState extends State<Visionneuse> {
         _zoom.value = Matrix4.identity();
       }),
       Container(
-        height: 36,
-        padding: const EdgeInsets.symmetric(horizontal: 10),
+        height: 32,
+        padding: const EdgeInsets.symmetric(horizontal: 12),
         alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: mode == m ? menthe : null,
-          border: Border.all(color: mode == m ? menthe : ligne2),
-        ),
+        decoration: BoxDecoration(color: mode == m ? menthe : null, borderRadius: BorderRadius.circular(16)),
         child: Text(
           t,
-          style: mono_(10, couleur: mode == m ? nuit : gris, poids: FontWeight.w600, espacement: .08),
+          style: mono_(11.5, couleur: mode == m ? nuit : gris, poids: FontWeight.w600),
         ),
       ),
     );
@@ -2418,7 +2572,14 @@ class _VisionneuseState extends State<Visionneuse> {
             child: Row(
               children: [
                 Expanded(child: titre),
-                if (boutonsMode) ...[bascule('PHOTO', 'photo'), const SizedBox(width: 6), bascule('SCHÉMA', 'schema'), const SizedBox(width: 6)],
+                if (boutonsMode) ...[
+                  Container(
+                    padding: const EdgeInsets.all(3),
+                    decoration: BoxDecoration(color: panneau2, borderRadius: BorderRadius.circular(19), border: Border.all(color: ligne)),
+                    child: Row(children: [bascule('Photo', 'photo'), bascule('Schéma', 'schema')]),
+                  ),
+                  const SizedBox(width: 8),
+                ],
                 carreFermer(() => Navigator.of(context).pop()),
               ],
             ),
@@ -2429,22 +2590,24 @@ class _VisionneuseState extends State<Visionneuse> {
               child: contenu,
             ),
           ),
+          ?tableau,
           if (credit.isNotEmpty)
             Padding(
               padding: const EdgeInsets.fromLTRB(14, 8, 14, 0),
               child: credit.startsWith('§')
                   ? Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                      padding: const EdgeInsets.fromLTRB(12, 9, 12, 9),
                       decoration: BoxDecoration(
-                        color: vermillon.withValues(alpha: .07),
-                        border: Border.all(color: vermillon.withValues(alpha: .45)),
+                        color: menthe.withValues(alpha: .07),
+                        borderRadius: BorderRadius.circular(12),
+                        border: const Border(left: BorderSide(color: menthe, width: 3)),
                       ),
                       child: Text.rich(
                         TextSpan(
-                          style: mono_(11.5, couleur: const Color(0xFFFFD5CC), hauteur: 1.55),
+                          style: mono_(11.5, couleur: texte, hauteur: 1.5),
                           children: [
                             const TextSpan(
-                              text: 'Ce qui les sépare : ',
+                              text: 'À retenir : ',
                               style: TextStyle(fontWeight: FontWeight.w700),
                             ),
                             TextSpan(text: credit.substring(1)),
@@ -2461,11 +2624,7 @@ class _VisionneuseState extends State<Visionneuse> {
           ?nav,
           Padding(
             padding: EdgeInsets.fromLTRB(14, 6, 14, 10 + mq.padding.bottom),
-            child: Text(
-              'Pincer ou double-toucher pour zoomer',
-              textAlign: TextAlign.center,
-              style: mono_(9.5, couleur: gris2),
-            ),
+            child: _astuce ? Text('Pincer ou double-toucher pour zoomer', textAlign: TextAlign.center, style: mono_(11, couleur: gris2)) : null,
           ),
         ],
       ),
@@ -2481,7 +2640,7 @@ class _VisionneuseState extends State<Visionneuse> {
         alignment: Alignment.center,
         child: Text(
           t,
-          style: mono_(10, couleur: menthe, poids: FontWeight.w600, espacement: .06),
+          style: mono_(12, couleur: menthe, poids: FontWeight.w600),
         ),
       ),
     );
@@ -2493,7 +2652,7 @@ class _VisionneuseState extends State<Visionneuse> {
           scrollDirection: Axis.horizontal,
           padding: const EdgeInsets.symmetric(horizontal: 12),
           children: [
-            if (prec != null) fl('← PRÉC.', prec),
+            if (prec != null) fl('←', prec),
             for (final (actif, sp, f) in items)
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 4),
@@ -2504,16 +2663,18 @@ class _VisionneuseState extends State<Visionneuse> {
                     child: Container(
                       width: 54,
                       height: 54,
+                      clipBehavior: Clip.antiAlias,
                       decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(10),
                         border: Border.all(color: actif ? menthe : sp.statut.couleur, width: actif ? 2 : 1),
                         color: const Color(0xFF1A221D),
                       ),
-                      child: ClipRect(child: PhotoOuSchema(d, sp, cache: 160)),
+                      child: PhotoOuSchema(d, sp, cache: 160),
                     ),
                   ),
                 ),
               ),
-            if (suiv != null) fl('SUIV. →', suiv),
+            if (suiv != null) fl('→', suiv),
           ],
         ),
       ),

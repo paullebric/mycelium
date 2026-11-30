@@ -119,7 +119,7 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
       if (b == null || !b.attached || !b.hasSize) continue;
       final p = b.localToGlobal(Offset.zero) - o;
       var rect = p & b.size;
-      if (k == cleVolet) rect = Rect.fromLTRB(rect.left, rect.top + (c.selection?.sp != null ? 64 : 28), rect.right, rect.bottom);
+      if (k == cleVolet && c.selection?.sp == null) rect = Rect.fromLTRB(rect.left, rect.top + 28, rect.right, rect.bottom);
       r.add(rect);
     }
     return r;
@@ -191,7 +191,7 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
               ? 36
               : sel.sp == null
               ? 96
-              : 188,
+              : hauteurVoletEspece(sel.sp!.confusions.any(c.d.esp.containsKey)) + 12,
           child: SizedBox(key: cleMini, child: _miniCarte()),
         ),
         // Démarrer l'identification
@@ -445,9 +445,7 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
   }
 
   void _choisir(Resultat r) {
-    _champ.clear();
-    _focusChamp.unfocus();
-    setState(() => _resultats = []);
+    _fermerRecherche();
     if (r.type == 'esp') {
       c.selectionnerEspece(r.id);
     } else {
@@ -840,141 +838,185 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
     );
   }
 
+  /// Hauteur du volet d'une espèce (avec ou sans l'encart des sosies).
+  static double hauteurVoletEspece(bool sosies) => sosies ? 270 : 218;
+
   Widget _voletEspece(Noeud nd) {
     final sp = nd.sp!, st = sp.statut, cr = c.carnet;
     final conf = sp.confusions.where((x) => c.d.esp.containsKey(x)).toList();
     final nbM = conf.where((x) => c.d.esp[x]!.statutId == 'mortel').length;
-    final info = [nd.court ?? '', plageMois(sp.j['mois'] as List?)].where((x) => x.isNotEmpty).join(' · ');
     final comest = sp.statutId == 'comestible';
     final numero = 'N° ${(nd.iF + 1).toString().padLeft(3, '0')}';
-    Widget rond(String act, Widget enfant, Color coul, bool presse, {Color? fondPresse}) => Container(
-      width: 46,
-      height: 46,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: presse ? (fondPresse ?? coul) : nuit,
-        border: Border.all(color: coul),
-      ),
-      child: enfant,
-    );
     final trouve = cr.trouve(sp.id), mange = cr.mange(sp.id);
-    return SizedBox(
-      height: 228,
-      child: Stack(
-        clipBehavior: Clip.none,
+    final mois = moisLisibles(sp.j['mois'] as List?);
+    Widget action({Key? key, required VoidCallback onTap, required Widget enfant, required Color coul, required bool presse, double? largeur}) => _bouton(
+      key: key,
+      onTap: onTap,
+      child: Container(
+        width: largeur,
+        height: 46,
+        padding: EdgeInsets.symmetric(horizontal: largeur == null ? 14 : 0),
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: presse ? coul : panneau2,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: presse ? coul : coul.withValues(alpha: .55)),
+        ),
+        child: enfant,
+      ),
+    );
+    return Container(
+      height: hauteurVoletEspece(conf.isNotEmpty),
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+      decoration: const BoxDecoration(
+        color: panneau,
+        borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
+        border: Border(top: BorderSide(color: ligne2)),
+        boxShadow: [BoxShadow(color: Color(0xB3000000), blurRadius: 30, offset: Offset(0, -8))],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Positioned(left: 0, right: 0, top: 64, bottom: 0, child: _FondVolet()),
-          Positioned(
-            left: 0,
-            right: 0,
-            top: 8,
-            child: Center(
-              child: _bouton(
+          Center(
+            child: Container(
+              width: 40,
+              height: 4,
+              decoration: BoxDecoration(color: gris2, borderRadius: BorderRadius.circular(2)),
+            ),
+          ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              _bouton(
                 onTap: () => widget.actions.agrandir(sp),
                 child: Container(
-                  width: 92,
-                  height: 92,
+                  width: 84,
+                  height: 84,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     color: nuit,
-                    border: Border.all(color: st.couleur, width: 2),
-                    boxShadow: [
-                      const BoxShadow(color: panneau, spreadRadius: 5),
-                      BoxShadow(color: st.couleur.withValues(alpha: .35), blurRadius: 30),
-                    ],
+                    border: Border.all(color: st.couleur, width: 3),
+                    boxShadow: [BoxShadow(color: st.couleur.withValues(alpha: .22), spreadRadius: 5)],
                   ),
                   child: ClipOval(child: Vignette(c.d, sp)),
                 ),
               ),
-            ),
-          ),
-          Positioned(
-            left: MediaQuery.of(context).size.width * 0.06,
-            top: 72,
-            child: _bouton(
-              key: cleFiche,
-              onTap: () => widget.actions.fiche(sp),
-              child: rond(
-                'fiche',
-                Text(
-                  'FICHE',
-                  style: mono_(9, couleur: menthe, poids: FontWeight.w600, espacement: .04),
-                ),
-                menthe,
-                false,
-              ),
-            ),
-          ),
-          Positioned(
-            right: MediaQuery.of(context).size.width * (comest ? 0.22 : 0.06),
-            top: comest ? 52 : 72,
-            child: _bouton(
-              key: cleTrouve,
-              onTap: () => widget.actions.carnet('trouve', sp, rectDe(cleTrouve)),
-              child: rond('trouve', Text('★', style: TextStyle(fontSize: 18, color: trouve ? nuit : ambre)), ambre, trouve),
-            ),
-          ),
-          if (comest)
-            Positioned(
-              right: MediaQuery.of(context).size.width * 0.06,
-              top: 72,
-              child: _bouton(
-                key: cleMange,
-                onTap: () => widget.actions.carnet('mange', sp, rectDe(cleMange)),
-                child: rond('mange', IconeCouverts(22, mange ? nuit : comestible), comestible, mange),
-              ),
-            ),
-          Positioned(
-            left: 18,
-            right: 18,
-            top: 108,
-            child: Column(
-              children: [
-                Text.rich(
-                  TextSpan(
-                    style: mono_(9, couleur: gris, poids: FontWeight.w500, espacement: .12),
-                    children: [
-                      TextSpan(text: '$numero · '),
-                      TextSpan(
-                        text: st.label.toUpperCase() + (sp.precaution ? ' ⚠' : ''),
-                        style: TextStyle(color: st.couleur),
-                      ),
-                      if (sp.secondaire) const TextSpan(text: ' · HORS CERCLE'),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 3),
-                _bouton(
-                  onTap: () => widget.actions.fiche(sp),
-                  child: Text(sp.nom, maxLines: 1, overflow: TextOverflow.ellipsis, style: serif_(24.4, hauteur: 1)),
-                ),
-                const SizedBox(height: 2),
-                Text(sp.latin, style: serif_(10.9, couleur: gris)),
-                const SizedBox(height: 4),
-                Text(
-                  info,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: mono_(10.5, couleur: gris),
-                ),
-                if (conf.isNotEmpty)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 2),
-                    child: _bouton(
-                      onTap: () => widget.actions.sosies(sp),
-                      child: Text(
-                        '${conf.length} sosie${conf.length > 1 ? 's' : ''}${nbM > 0 ? ' dont $nbM mortel${nbM > 1 ? 's' : ''}' : ''} →',
-                        style: mono_(
-                          10.5,
-                          couleur: const Color(0xFFFF8A73),
-                        ).copyWith(decoration: TextDecoration.underline, decorationColor: const Color(0xFFFF8A73)),
-                      ),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        EtiquetteStatut(sp),
+                        const SizedBox(width: 8),
+                        Flexible(
+                          child: Text(
+                            numero + (sp.secondaire ? ' · hors cercle' : ''),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: mono_(11, couleur: gris),
+                          ),
+                        ),
+                      ],
                     ),
-                  ),
+                    const SizedBox(height: 6),
+                    _bouton(
+                      onTap: () => widget.actions.fiche(sp),
+                      child: Text(sp.nom, maxLines: 2, overflow: TextOverflow.ellipsis, style: serif_(23, italique: false, hauteur: 1.1)),
+                    ),
+                    const SizedBox(height: 3),
+                    Text(sp.latin, maxLines: 1, overflow: TextOverflow.ellipsis, style: serif_(13.5, couleur: gris)),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          SizedBox(
+            height: 28,
+            child: ListView(
+              scrollDirection: Axis.horizontal,
+              children: [
+                if (mois.isNotEmpty) Puce(mois),
+                if ((nd.court ?? '').isNotEmpty) ...[const SizedBox(width: 6), Puce(nd.court!)],
               ],
             ),
           ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              Expanded(
+                child: action(
+                  key: cleFiche,
+                  onTap: () => widget.actions.fiche(sp),
+                  coul: menthe,
+                  presse: true,
+                  enfant: Text('Voir la fiche', style: mono_(13, couleur: nuit, poids: FontWeight.w700, espacement: .04)),
+                ),
+              ),
+              const SizedBox(width: 8),
+              action(
+                key: cleTrouve,
+                onTap: () => widget.actions.carnet('trouve', sp, rectDe(cleTrouve)),
+                coul: ambre,
+                presse: trouve,
+                enfant: Text(trouve ? '★ Trouvé' : '☆ Trouvé', style: mono_(13, couleur: trouve ? nuit : ambre, poids: FontWeight.w600)),
+              ),
+              if (comest) ...[
+                const SizedBox(width: 8),
+                action(
+                  key: cleMange,
+                  onTap: () => widget.actions.carnet('mange', sp, rectDe(cleMange)),
+                  coul: comestible,
+                  presse: mange,
+                  largeur: 46,
+                  enfant: IconeCouverts(22, mange ? nuit : comestible),
+                ),
+              ],
+            ],
+          ),
+          if (conf.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            _bouton(
+              onTap: () => widget.actions.sosies(sp),
+              child: CustomPaint(
+                painter: CadrePointille(nbM > 0 ? vermillon : ambre),
+                child: Container(
+                  height: 40,
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  decoration: BoxDecoration(
+                    color: (nbM > 0 ? vermillon : ambre).withValues(alpha: .08),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Row(
+                    children: [
+                      IconeStatut(nbM > 0 ? 'mortel' : 'toxique', 18),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text.rich(
+                          TextSpan(
+                            style: mono_(12, couleur: texte),
+                            children: [
+                              const TextSpan(text: 'Se confond avec '),
+                              TextSpan(
+                                text: '${conf.length} espèce${conf.length > 1 ? 's' : ''}',
+                                style: const TextStyle(fontWeight: FontWeight.w700),
+                              ),
+                              if (nbM > 0) TextSpan(text: ' dont $nbM mortel${nbM > 1 ? 's' : ''}'),
+                            ],
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      Text('Comparer →', style: mono_(12, couleur: nbM > 0 ? vermillon : ambre, poids: FontWeight.w600)),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
         ],
       ),
     );
@@ -1066,6 +1108,81 @@ class IconeNav extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant IconeNav old) => old.couleur != couleur || old.vue != vue;
+}
+
+/// Plage de mois lisible (« juin → déc. », « toute l'année »).
+String moisLisibles(List? m) {
+  if (m == null || m.isEmpty) return '';
+  if (m.length >= 12) return 'toute l\'année';
+  final s = m.cast<int>().toList()..sort();
+  var deb = s.first, fin = s.last;
+  for (var i = 1; i < s.length; i++) {
+    if (s[i] - s[i - 1] > 1) {
+      deb = s[i];
+      fin = s[i - 1];
+    }
+  }
+  return deb == fin ? mois3[deb - 1] : '${mois3[deb - 1]} → ${mois3[fin - 1]}';
+}
+
+/// Étiquette de statut (☠ MORTEL, ⚠ TOXIQUE…), la même partout.
+class EtiquetteStatut extends StatelessWidget {
+  final Espece sp;
+  final double taille;
+  const EtiquetteStatut(this.sp, {super.key, this.taille = 11});
+  @override
+  Widget build(BuildContext context) {
+    final st = sp.statut;
+    return Container(
+      height: taille * 2.1,
+      padding: EdgeInsets.fromLTRB(taille * .35, 0, taille * .8, 0),
+      decoration: BoxDecoration(color: st.couleur.withValues(alpha: .16), borderRadius: BorderRadius.circular(taille * 1.05)),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          IconeStatut(st.id, taille * 1.45),
+          SizedBox(width: taille * .45),
+          Text(
+            '${st.label.toUpperCase()}${sp.precaution ? ' · PRÉCAUTION' : ''}',
+            style: mono_(taille, couleur: st.couleur, poids: FontWeight.w700, espacement: .06),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Petite puce d'information (saison, critère…).
+class Puce extends StatelessWidget {
+  final String texte_;
+  const Puce(this.texte_, {super.key});
+  @override
+  Widget build(BuildContext context) => Container(
+    height: 28,
+    padding: const EdgeInsets.symmetric(horizontal: 11),
+    decoration: BoxDecoration(color: panneau2, borderRadius: BorderRadius.circular(14), border: Border.all(color: ligne)),
+    child: Center(widthFactor: 1, child: Text(texte_, style: mono_(12, couleur: texte))),
+  );
+}
+
+/// Cadre pointillé arrondi (encart des sosies).
+class CadrePointille extends CustomPainter {
+  final Color couleur;
+  CadrePointille(this.couleur);
+  @override
+  void paint(Canvas canvas, Size size) {
+    final r = RRect.fromRectAndRadius(Offset.zero & size, const Radius.circular(12));
+    canvas.drawPath(
+      pointilles(Path()..addRRect(r), const [5, 4]),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.2
+        ..color = couleur.withValues(alpha: .7),
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant CadrePointille old) => old.couleur != couleur;
 }
 
 /// Plage de mois en chiffres romains (« ix–xi », « toute l'année »).

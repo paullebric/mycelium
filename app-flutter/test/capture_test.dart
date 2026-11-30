@@ -43,7 +43,7 @@ void main() {
     debugPrint('cam ${c.cam.x} ${c.cam.y} ${c.cam.k} taille ${c.taille}');
     await expectLater(find.byType(Carte), matchesGoldenFile('captures/eventail-1.png'));
     final r = d.racine.enfants[0];
-    final p = c.L.pos[r.id]!;
+    final p = c.courant.pos[r.id]!;
     c.cam
       ..k = 0.25
       ..x = 195 - p.x * 0.25
@@ -52,7 +52,7 @@ void main() {
     await t.runAsync(() => Future.delayed(const Duration(seconds: 2)));
     await t.pump();
     await expectLater(find.byType(Carte), matchesGoldenFile('captures/eventail-2.png'));
-    final f = d.feuilles[3], q = c.L.pos[f.id]!;
+    final f = d.feuilles[3], q = c.courant.pos[f.id]!;
     c.cam
       ..k = 0.9
       ..x = 195 - q.x * 0.9

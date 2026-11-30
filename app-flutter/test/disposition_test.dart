@@ -6,6 +6,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mycelium/modele.dart';
 import 'package:mycelium/disposition.dart';
+import 'package:mycelium/arc.dart';
 
 void main() {
   final d = Donnees.depuisTexte(File('assets/donnees/donnees.json').readAsStringSync());
@@ -52,4 +53,26 @@ void main() {
       cmp(L.rc, R['Rc'], 'Rc');
     });
   }
+
+  test('arcs des espèces identiques au site (95 questions)', () {
+    final arcs = jsonDecode(File('test/reference/arcs-eventail-390x800.json').readAsStringSync()) as Map<String, dynamic>;
+    final B = dispos.get('eventail');
+    var n = 0;
+    arcs.forEach((id, R) {
+      final z = R['zone'];
+      final L = dispositionArc(d, B, d.parId[id]!, (z['w'] as num).toDouble(), (z['h'] as num).toDouble());
+      (R['pos'] as Map).forEach((k, p) {
+        expect(L.pos[k]!.x, closeTo(p['x'], 1e-6), reason: '$id $k');
+        expect(L.pos[k]!.y, closeTo(p['y'], 1e-6), reason: '$id $k');
+        n++;
+      });
+      (R['aret'] as Map).forEach((k, e) {
+        for (var i = 0; i < 8; i++) {
+          expect(L.aret[k]![i], closeTo(e[i], 1e-6));
+        }
+      });
+      (R['rep'] as Map).forEach((k, r) => expect(L.rep[k]!.y, closeTo(r['y'], 1e-6)));
+    });
+    expect(n, greaterThan(250));
+  });
 }

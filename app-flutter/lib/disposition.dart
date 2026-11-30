@@ -31,7 +31,49 @@ class Disposition {
   late Bornes bornes;
   final Map<String, Rep> rep = {}, reg = {};
   final Map<String, List<double>> sos = {}; // quadratique : xA yA xC yC xB yB
+  String? arc; // question dont les espèces sont disposées en arc (géométrie dérivée)
   Disposition(this.nom, this.pos, this.aret, {this.r = 0, this.rc = 0, this.r2 = 0, this.plein = false, required this.hub, this.region});
+
+  /// Copie (les tables sont copiées, pas leurs éléments, qui ne sont jamais modifiés après le calcul).
+  Disposition copie({double? rc}) {
+    final c = Disposition(nom, Map.of(pos), Map.of(aret), r: r, rc: rc ?? this.rc, r2: r2, plein: plein, hub: hub, region: region)..bornes = bornes;
+    c.rep.addAll(rep);
+    c.reg.addAll(reg);
+    c.sos.addAll(sos);
+    c.arc = arc;
+    return c;
+  }
+}
+
+/// Géométrie intermédiaire entre deux dispositions (animations : arc, changement de disposition).
+Disposition interpoler(Disposition A, Disposition B, double t) {
+  if (t >= 1) return B;
+  var rc = lerp(A.rc, B.rc, t);
+  if (A.rc == 0 || B.rc == 0) rc = t < .5 ? A.rc : B.rc;
+  final R = Disposition(B.nom, {}, {}, r: B.r, rc: rc, r2: B.r2, plein: B.plein, hub: B.hub, region: B.region)..bornes = B.bornes;
+  R.arc = B.arc;
+  B.pos.forEach((k, b) {
+    final a = A.pos[k]!;
+    final dd = math.atan2(math.sin(b.d - a.d), math.cos(b.d - a.d));
+    R.pos[k] = Pos(lerp(a.x, b.x, t), lerp(a.y, b.y, t), lerp(a.s, b.s, t), r: b.r, a: b.a, d: a.d + dd * t);
+  });
+  B.aret.forEach((k, eb) {
+    final ea = A.aret[k]!;
+    R.aret[k] = [for (var i = 0; i < 8; i++) lerp(ea[i], eb[i], t)];
+  });
+  B.rep.forEach((k, rb) {
+    final ra = A.rep[k]!;
+    R.rep[k] = Rep(lerp(ra.x, rb.x, t), lerp(ra.y, rb.y, t), lerp(ra.s, rb.s, t));
+  });
+  B.reg.forEach((k, gb) {
+    final ga = A.reg[k];
+    R.reg[k] = ga == null ? gb : Rep(lerp(ga.x, gb.x, t), lerp(ga.y, gb.y, t), lerp(ga.s, gb.s, t));
+  });
+  B.sos.forEach((k, sb) {
+    final sa = A.sos[k]!;
+    R.sos[k] = [for (var j = 0; j < 6; j++) lerp(sa[j], sb[j], t)];
+  });
+  return R;
 }
 
 const espF = 165.0, tailleF = 1.4;

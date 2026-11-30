@@ -40,7 +40,7 @@ void main() {
 
   testWidgets('cadrage initial : toute la carte', (t) async {
     await monter(t);
-    expect(c.cam.k, closeTo(0.014, 0.001));
+    expect(c.cam.k, closeTo(0.011, 0.001)); // toute la carte dans la zone utile (sous l'en-tête, au-dessus du volet)
   });
 
   testWidgets('glisser déplace la carte du même nombre de pixels', (t) async {
@@ -100,16 +100,14 @@ void main() {
 
   testWidgets('toucher une espèce ouvre sa fiche et vole vers elle', (t) async {
     await monter(t);
-    Noeud? touche;
-    c.surEspece = (nd) => touche = nd;
-    final f = d.feuilles[10], p = c.L.pos[f.id]!;
+    final f = d.feuilles[10], p = c.courant.pos[f.id]!;
     c.cam
       ..k = 0.5
       ..x = 195 - p.x * 0.5
       ..y = 400 - p.y * 0.5;
     await t.tapAt(const Offset(195, 400));
     await t.pump();
-    expect(touche, f);
+    expect(c.selection, f);
     await t.pump(const Duration(seconds: 2));
     final centre = c.cam.versMonde(const Offset(195, 400));
     expect((centre - Offset(p.x, p.y)).distance, lessThan(400 * p.s));

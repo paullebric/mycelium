@@ -1,0 +1,794 @@
+// Dessin de la carte (src/carte.css, dessinerFeuille, dessinerQuestion, placerEtiquette de app.js).
+// Mêmes niveaux de détail selon le zoom que le site. Seuls les éléments à l'écran sont tracés,
+// les petites photos en un seul appel (atlas), les textes enregistrés une fois (Picture) puis réutilisés.
+import 'dart:math' as math;
+import 'dart:typed_data';
+import 'dart:ui' as ui;
+
+import 'package:material_ui/material_ui.dart';
+
+import 'carte.dart';
+import 'chemin_svg.dart';
+import 'disposition.dart';
+import 'modele.dart';
+import 'style.dart';
+
+class Dessin {
+  final Donnees d;
+  Dessin(this.d) {
+    for (final nd in d.noeuds) {
+      if (nd.sp == null) boites[nd.id] = _mesurerCarteQ(nd);
+    }
+  }
+
+  final Map<String, Rect> boites = {}; // boîte de la carte de chaque question (unités locales)
+  Path? _courbes, _maitresses;
+  Float32List? _cercleP;
+  double _rc = 0;
+  final Map<String, ui.Picture> _pics = {};
+  final Map<String, Path> _icones = {for (final e in _iconesSVG.entries) e.key: cheminSVG(e.value)};
+  final Map<String, Path> _anneaux = {for (final s in statuts.values) s.id: s.tirets.isEmpty ? cercle(0, 0, 48) : pointilles(cercle(0, 0, 48), s.tirets)};
+  final Path _etoile = cheminSVG('M0-7l2.1 4.4 4.8.6-3.5 3.3.9 4.8L0 3.7-4.3 6.1l.9-4.8-3.5-3.3 4.8-.6z');
+  double? _titreA; // angle (lissé) du titre « Champignons principaux »
+
+  /// Préparation propre à une disposition : courbes de niveau, cercle des principaux.
+  void preparer(Disposition L) {
+    _courbesDeNiveau(L);
+    _cercleP = null;
+    _rc = L.rc;
+    if (L.rc > 0) {
+      final n = (2 * math.pi * L.rc / 11).round(), pts = Float32List(n * 2);
+      for (var i = 0; i < n; i++) {
+        pts[2 * i] = math.cos(i / n * 2 * math.pi) * L.rc;
+        pts[2 * i + 1] = math.sin(i / n * 2 * math.pi) * L.rc;
+      }
+      _cercleP = pts;
+    }
+  }
+
+  int niveauF(double px) => px * 48 < 5
+      ? 0
+      : px * 14 < 6
+      ? 1
+      : px * 11 < 8
+      ? 2
+      : px * 10 < 9.5
+      ? 3
+      : 4;
+  int niveauQ(double px) => px * 17 < 6
+      ? 0
+      : px * 10 < 8.5
+      ? 2
+      : 4;
+
+  void _courbesDeNiveau(Disposition L) {
+    _courbes = _maitresses = null;
+    if (L.r == 0) return;
+    const N = 240;
+    final dens = List<double>.filled(N, 0);
+    for (final f in d.feuilles) {
+      final p = L.pos[f.id]!, a = math.atan2(p.y, p.x);
+      dens[((a + math.pi) / (2 * math.pi) * N).floor() % N] += f.sec ? 0.55 : 1;
+    }
+    const sig = 6;
+    final lis = <double>[];
+    double mx = 0, moy = 0;
+    for (var i = 0; i < N; i++) {
+      double v = 0;
+      for (var j = -3 * sig; j <= 3 * sig; j++) {
+        v += dens[(i + j + N) % N] * math.exp(-j * j / (2 * sig * sig));
+      }
+      lis.add(v);
+      mx = math.max(mx, v);
+      moy += v / N;
+    }
+    final rm = (L.r2 > 0 ? L.r2 : L.r) * 1.65;
+    const n = 20;
+    final c = Path(), m = Path();
+    for (var k = 1; k <= n; k++) {
+      final tk = k / n, r0 = rm * tk, amp = 0.04 + 1.0 * tk * tk;
+      final p = k % 4 == 0 ? m : c;
+      for (var i = 0; i <= N; i++) {
+        final ii = i % N, a2 = -math.pi + (ii + 0.5) * 2 * math.pi / N;
+        final rr = r0 * (1 + amp * (lis[ii] - moy) / mx) + r0 * 0.012 * math.sin(a2 * 7 + k * 1.7);
+        final x = (math.cos(a2) * rr).roundToDouble(), y = (math.sin(a2) * rr).roundToDouble();
+        i == 0 ? p.moveTo(x, y) : p.lineTo(x, y);
+      }
+      p.close();
+    }
+    _courbes = c;
+    _maitresses = m;
+  }
+
+  // ======================= Passe de dessin =======================
+  void dessiner(Canvas canvas, Size size, CarteControleur c) {
+    final L = c.courant, cam = c.cam, k = cam.k, loin = k < 0.08;
+    final vis = c.vis, chem = c.chemin, sel = c.selection, arc = c.arcNd;
+    canvas.drawRect(Offset.zero & size, Paint()..color = nuit);
+    final mg = 40 / k;
+    final vue = Rect.fromLTRB(-cam.x / k - mg, -cam.y / k - mg, (size.width - cam.x) / k + mg, (size.height - cam.y) / k + mg);
+    bool dehors(double x, double y, double m) => x + m < vue.left || x - m > vue.right || y + m < vue.top || y - m > vue.bottom;
+    bool estompe(Noeud n) => !(vis.visible[n.id] ?? true);
+    double alphaNoeud(Noeud n) {
+      var a = estompe(n) ? .1 : 1.0;
+      if (c.horsFocus(n)) a = loin ? .15 : .2;
+      return a;
+    }
+
+    canvas.save();
+    canvas.translate(cam.x, cam.y);
+    canvas.scale(k);
+
+    // courbes de niveau (épaisseur constante à l'écran)
+    if (_courbes != null) {
+      final pc = Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.2 / k
+        ..color = menthe.withValues(alpha: .06);
+      canvas.drawPath(_courbes!, pc);
+      canvas.drawPath(_maitresses!, pc..color = menthe.withValues(alpha: .15));
+    }
+
+    // régions (noms de groupes) : cachées pendant l'arc et hors du focus
+    if (arc == null) {
+      for (final e in L.reg.entries) {
+        final nd = d.parId[e.key]!;
+        if ((vis.masque[nd.id] ?? false) || (c.focusNd != null && (c.horsFocus(nd) || nd == c.focusNd!.parent))) continue;
+        final g = e.value, tpx = g.s * k * 60;
+        final op = tpx < 11
+            ? 0.0
+            : tpx < 16
+            ? (tpx - 11) / 5
+            : tpx < 48
+            ? 1.0
+            : tpx < 90
+            ? 1 - (tpx - 48) / 42
+            : 0.0;
+        if (op <= 0 || dehors(g.x, g.y, 600 * g.s)) continue;
+        final pic = _pics.putIfAbsent(
+          'r|${nd.id}',
+          () => _enregistrer((cv) => _texte(cv, nd.groupe!, 0, 0, styleCarte(serif, 55.4, menthe, italique: true, esp: .04 * 55.4))),
+        );
+        canvas.save();
+        canvas.translate(g.x, g.y);
+        canvas.scale(g.s);
+        canvas.saveLayer(null, Paint()..color = Color.fromRGBO(0, 0, 0, op * .85));
+        canvas.drawPicture(pic);
+        canvas.restore();
+        canvas.restore();
+      }
+    }
+
+    // arêtes
+    final pa = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round;
+    for (final nd in d.noeuds) {
+      if (nd.parent == null || (vis.masque[nd.id] ?? false)) continue;
+      final e = L.aret[nd.id]!;
+      final bx0 = math.min(math.min(e[0], e[2]), math.min(e[4], e[6])), bx1 = math.max(math.max(e[0], e[2]), math.max(e[4], e[6]));
+      final by0 = math.min(math.min(e[1], e[3]), math.min(e[5], e[7])), by1 = math.max(math.max(e[1], e[3]), math.max(e[5], e[7]));
+      if (bx1 < vue.left || bx0 > vue.right || by1 < vue.top || by0 > vue.bottom) continue;
+      final surChemin = chem.contains(nd.id);
+      var a = loin ? .5 : .32;
+      if (estompe(nd)) a = .1;
+      if (c.horsFocus(nd)) a = loin ? .05 : .06;
+      if (surChemin) a = 1;
+      pa
+        ..color = menthe.withValues(alpha: a)
+        ..strokeWidth = loin ? (surChemin ? 2.6 : 1.4) / k : 3 + math.sqrt(nd.nF) * 3.2;
+      canvas.drawPath(
+        Path()
+          ..moveTo(e[0], e[1])
+          ..cubicTo(e[2], e[3], e[4], e[5], e[6], e[7]),
+        pa,
+      );
+    }
+
+    // cercle des champignons principaux (le même que la disposition de base, qui ne change pas pendant l'arc)
+    if (_cercleP != null && c.filtres.secondaires) {
+      canvas.drawRawPoints(
+        ui.PointMode.points,
+        _cercleP!,
+        Paint()
+          ..strokeWidth = 3.4
+          ..strokeCap = StrokeCap.round
+          ..color = gris.withValues(alpha: .7),
+      );
+    }
+
+    // sosies de l'espèce sélectionnée
+    if (sel != null && sel.sp != null) _sosies(canvas, c, sel);
+
+    // ---- espèces ----
+    final visibles = <Noeud>[], niveaux = <int>[], alphas = <double>[];
+    for (final nd in d.feuilles) {
+      if (vis.masque[nd.id] ?? false) continue;
+      final p = L.pos[nd.id]!;
+      final dansArc = arc != null && nd.parent == arc;
+      if (dehors(p.x, p.y, (dansArc ? 520 : 260) * p.s)) continue;
+      visibles.add(nd);
+      niveaux.add(niveauF(p.s * k));
+      alphas.add(alphaNoeud(nd));
+    }
+    void parGroupe(void Function(int i) f) {
+      final groupes = <double, List<int>>{};
+      for (var i = 0; i < visibles.length; i++) {
+        groupes.putIfAbsent(alphas[i], () => []).add(i);
+      }
+      for (final g in groupes.entries) {
+        if (g.key < 1) canvas.saveLayer(null, Paint()..color = Color.fromRGBO(0, 0, 0, g.key));
+        g.value.forEach(f);
+        if (g.key < 1) canvas.restore();
+      }
+    }
+
+    final atlas = c.photos.atlas;
+    parGroupe((i) {
+      final nd = visibles[i], p = L.pos[nd.id]!, n = niveaux[i], st = nd.sp!.statut;
+      final dansArc = arc != null && nd.parent == arc;
+      final o = Offset(p.x, p.y);
+      if (sel == nd) {
+        canvas.drawCircle(
+          o,
+          48 * p.s,
+          Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 18 * p.s
+            ..color = ambre.withValues(alpha: .45),
+        );
+      }
+      final couleur = n == 0 && dansArc
+          ? const Color(0xFF141C17)
+          : n <= 1
+          ? st.couleur
+          : st.clair;
+      canvas.drawCircle(o, (n == 0 && !dansArc ? 72 : 48) * p.s, Paint()..color = couleur);
+      if (n == 0 && !dansArc) return;
+      // photo : grande de près, sinon l'atlas (un seul appel par groupe)
+      if (48 * p.s * k > 46) {
+        final g = c.photos.grande(nd.sp!.id);
+        if (g != null) {
+          canvas.drawImageRect(
+            g,
+            const Rect.fromLTWH(0, 0, 240, 240),
+            Rect.fromCircle(center: o, radius: 48 * p.s),
+            Paint()..filterQuality = FilterQuality.medium,
+          );
+          return;
+        }
+      }
+      final r = c.photos.cases[nd.sp!.id];
+      if (atlas != null && r != null) {
+        canvas.drawImageRect(atlas, r, Rect.fromCircle(center: o, radius: 48 * p.s), Paint()..filterQuality = FilterQuality.medium);
+      }
+    });
+    parGroupe((i) {
+      final nd = visibles[i], p = L.pos[nd.id]!, n = niveaux[i], sp = nd.sp!;
+      final dansArc = arc != null && nd.parent == arc;
+      canvas.save();
+      canvas.translate(p.x, p.y);
+      canvas.scale(p.s);
+      if (n > 0 || dansArc) {
+        canvas.drawPath(
+          _anneaux[sp.statutId]!,
+          Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = sel == nd ? 9 : 5
+            ..color = sp.statut.couleur,
+        );
+        if (sp.statutId == 'mortel') {
+          final u = c.pulsation(nd);
+          canvas.drawCircle(
+            Offset.zero,
+            55 + 16 * u,
+            Paint()
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = 2.5 + 3 * u
+              ..color = sp.statut.couleur.withValues(alpha: 1 - 0.45 * u),
+          );
+        }
+        canvas.drawPicture(_pics.putIfAbsent('b|${sp.statutId}|${sp.precaution}', () => _enregistrer((cv) => _badges(cv, sp))));
+      }
+      if (c.filtres.carnetVisible && c.carnet.trouve(sp.id)) _marqueCarnet(canvas, p.s * k);
+      canvas.restore();
+    });
+
+    // ---- questions (au-dessus des photos) ----
+    final pPast = Paint()..color = nuit;
+    final pPastB = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 3
+      ..color = menthe;
+    for (final nd in d.noeuds) {
+      if (nd.sp != null || !c.estAffiche(nd)) continue;
+      final p = L.pos[nd.id]!;
+      if (dehors(p.x, p.y, 220 * p.s)) continue;
+      final n = niveauQ(p.s * k), a = alphaNoeud(nd);
+      canvas.save();
+      canvas.translate(p.x, p.y);
+      canvas.scale(p.s);
+      if (a < 1) canvas.saveLayer(null, Paint()..color = Color.fromRGBO(0, 0, 0, a));
+      canvas.drawCircle(Offset.zero, 11, pPast);
+      canvas.drawCircle(Offset.zero, 11, pPastB);
+      if (n > 0) {
+        final anc = c.ancetreFocus(nd);
+        if (anc) canvas.saveLayer(null, Paint()..color = const Color.fromRGBO(0, 0, 0, .22));
+        canvas.drawPicture(_pics.putIfAbsent('q|${nd.id}', () => _enregistrer((cv) => _carteQ(cv, nd))));
+        final b = boites[nd.id]!, r = Rect.fromLTRB(b.left + 4, b.top + 4, b.right - 20, b.bottom - 8);
+        final selQ = sel == nd, surChemin = chem.contains(nd.id);
+        canvas.drawRect(
+          r,
+          Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = selQ
+                ? 3
+                : surChemin
+                ? 2.4
+                : 1.6
+            ..color = selQ ? ambre : menthe.withValues(alpha: surChemin ? 1 : .55),
+        );
+        // bouton « ? » (il gigote si l'on reste bloqué sur la question)
+        final (rot, ech) = c.gigote(nd);
+        canvas.save();
+        canvas.translate(r.right, 0);
+        if (rot != 0 || ech != 1) {
+          canvas.rotate(rot);
+          canvas.scale(ech);
+        }
+        canvas.drawCircle(Offset.zero, 16, Paint()..color = menthe);
+        canvas.drawPicture(_pics.putIfAbsent('?', () => _enregistrer((cv) => _texte(cv, '?', 0, 6, styleCarte(mono, 17, nuit, poids: FontWeight.w600)))));
+        canvas.restore();
+        if (anc) canvas.restore();
+      }
+      if (a < 1) canvas.restore();
+      canvas.restore();
+    }
+
+    // ---- réponses de la question en cours ----
+    for (final r in c.repsPlacees) {
+      if (r.alpha <= 0) continue;
+      canvas.save();
+      canvas.translate(r.x, r.y);
+      canvas.scale(r.s);
+      final pic = _pics.putIfAbsent('rep|${r.nd.id}|${r.chemin}', () => _enregistrer((cv) => _bourgeon(cv, r.nd, r.chemin)));
+      if (r.alpha < 1) {
+        canvas.saveLayer(null, Paint()..color = Color.fromRGBO(0, 0, 0, r.alpha));
+        canvas.drawPicture(pic);
+        canvas.restore();
+      } else {
+        canvas.drawPicture(pic);
+      }
+      canvas.restore();
+    }
+
+    // ---- noms et critères des espèces (tout en haut) ----
+    parGroupe((i) {
+      final nd = visibles[i], n = niveaux[i], p = L.pos[nd.id]!;
+      final dansArc = arc != null && nd.parent == arc;
+      if (n < 2 && !dansArc) return;
+      canvas.save();
+      canvas.translate(p.x, p.y);
+      canvas.scale(p.s);
+      if (dansArc) {
+        final mode = c.modeArc(nd), sc = c.echelleArc(p.s * k);
+        canvas.scale(sc);
+        canvas.drawPicture(_pics.putIfAbsent('a|${nd.id}|$mode', () => _enregistrer((cv) => _etiquetteArc(cv, nd, mode))));
+      } else {
+        final mode = _modeDepuisAngle(p.d);
+        canvas.drawPicture(_pics.putIfAbsent('e|${nd.id}|$mode|$n', () => _enregistrer((cv) => _etiquette(cv, nd, mode, n))));
+      }
+      canvas.restore();
+    });
+    canvas.restore();
+
+    // ---- en coordonnées écran : titre du cercle, réponse qui suit le trajet ----
+    if (arc == null && c.filtres.secondaires) _titreCercle(canvas, size, c);
+    final g = c.glisse;
+    if (g != null && g.nd.parent != null) {
+      final q = bezier(g.e, g.u), e = cam.versEcran(q[0], q[1]);
+      _volante(canvas, e, g.nd);
+    }
+  }
+
+  String _modeDepuisAngle(double a) {
+    final c = math.cos(a), s = math.sin(a);
+    if (c > 0.6) return 'droite';
+    if (c < -0.6) return 'gauche';
+    return s > 0 ? 'bas' : 'haut';
+  }
+
+  ui.Picture _enregistrer(void Function(Canvas c) f) {
+    final rec = ui.PictureRecorder();
+    f(Canvas(rec));
+    return rec.endRecording();
+  }
+
+  // ======================= Éléments =======================
+  void _sosies(Canvas canvas, CarteControleur c, Noeud sel) {
+    final id = sel.sp!.id, L = c.courant, P = L.pos[sel.id]!;
+    final liste = d.paires.where((p) => (p.a == id || p.b == id) && (c.vis.visible['sp:${p.a}'] ?? true) && (c.vis.visible['sp:${p.b}'] ?? true)).toList();
+    if (liste.isEmpty) return;
+    double rMax = 0;
+    for (final p in liste) {
+      final s = L.sos[p.cle]!;
+      rMax = math.max(rMax, math.max((Offset(s[0], s[1]) - Offset(P.x, P.y)).distance, (Offset(s[4], s[5]) - Offset(P.x, P.y)).distance));
+    }
+    final masque = c.masqueSosies(id, rMax);
+    if (masque != null && masque <= 0) return;
+    canvas.save();
+    if (masque != null) canvas.clipPath(cercle(P.x, P.y, masque));
+    for (final p in liste) {
+      final s = L.sos[p.cle]!;
+      final grave = d.esp[p.a]!.statutId == 'mortel' || d.esp[p.b]!.statutId == 'mortel';
+      final chemin = Path()
+        ..moveTo(s[0], s[1])
+        ..quadraticBezierTo(s[2], s[3], s[4], s[5]);
+      canvas.drawPath(
+        pointilles(chemin, const [14, 12]),
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 4.5
+          ..strokeCap = StrokeCap.round
+          ..color = (grave ? vermillon : const Color(0xFFFF9F1C)).withValues(alpha: .95),
+      );
+    }
+    canvas.restore();
+  }
+
+  /// Cercle pointillé jaune des espèces du carnet : garde au moins 6 px de rayon à l'écran.
+  void _marqueCarnet(Canvas c, double px) {
+    final petit = px * 63 < 6;
+    final r = petit ? 6 / px : 63.0, w = petit ? 1.6 / px : 3.0, t = petit ? 2.4 / px : 3.0, v = petit ? 2.4 / px : 5.0;
+    c.drawPath(
+      pointilles(cercle(0, 0, r), [t, v]),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = w
+        ..color = ambre,
+    );
+    if (petit) return;
+    c.save();
+    c.translate(-40, 38);
+    c.drawCircle(Offset.zero, 12, Paint()..color = nuit);
+    c.drawCircle(
+      Offset.zero,
+      12,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2
+        ..color = ambre,
+    );
+    c.drawPath(_etoile, Paint()..color = ambre);
+    c.restore();
+  }
+
+  void _badges(Canvas c, Espece sp) {
+    final st = sp.statut;
+    c.save();
+    c.translate(34, -34);
+    c.scale(1.25);
+    c.translate(-12, -12);
+    c.drawCircle(const Offset(12, 12), 13, Paint()..color = nuit);
+    c.drawCircle(const Offset(12, 12), 11, Paint()..color = st.couleur);
+    _icone(c, sp.statutId);
+    c.restore();
+    if (sp.precaution) {
+      c.save();
+      c.translate(-34, -34);
+      c.drawCircle(Offset.zero, 11, Paint()..color = nuit);
+      c.drawCircle(
+        Offset.zero,
+        11,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2
+          ..color = ambre,
+      );
+      c.drawLine(
+        const Offset(0, -6),
+        const Offset(0, .5),
+        Paint()
+          ..strokeWidth = 2.6
+          ..strokeCap = StrokeCap.round
+          ..color = ambre,
+      );
+      c.drawCircle(const Offset(0, 5.2), 1.6, Paint()..color = ambre);
+      c.restore();
+    }
+  }
+
+  void _icone(Canvas c, String statut) {
+    final noir = Paint()..color = nuit;
+    Paint trait(Color col, double w) => Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = w
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round
+      ..color = col;
+    switch (statut) {
+      case 'comestible':
+        c.drawPath(_icones['comestible']!, trait(nuit, 3));
+      case 'sans-interet':
+        c.drawPath(_icones['sans-interet']!, trait(nuit, 3));
+      case 'toxique':
+        c.drawPath(_icones['toxique']!, noir);
+        c.drawLine(const Offset(12, 9.5), const Offset(12, 14.5), trait(const Color(0xFFFF9F1C), 2.2));
+        c.drawCircle(const Offset(12, 17.2), 1.25, Paint()..color = const Color(0xFFFF9F1C));
+      case 'mortel':
+        c.drawPath(_icones['mortel']!, noir);
+        final rouge = Paint()..color = vermillon;
+        c.drawCircle(const Offset(9.1, 10.8), 1.9, rouge);
+        c.drawCircle(const Offset(14.9, 10.8), 1.9, rouge);
+        c.drawPath(_icones['nez']!, rouge);
+    }
+  }
+
+  static const _iconesSVG = {
+    'comestible': 'M5.5 12.5l4.2 4.2 8.8-9.2',
+    'sans-interet': 'M6.5 12h11',
+    'toxique': 'M12 4.2L21 19.5H3z',
+    'mortel': 'M12 3.6c-4.4 0-7.6 3-7.6 7 0 2.4 1.1 4.1 2.9 5.1v3.1h2.2v-1.9h1.4v1.9h2.2v-1.9h1.4v1.9h2.2v-3.1c1.8-1 2.9-2.7 2.9-5.1 0-4-3.2-7-7.6-7z',
+    'nez': 'M12 13.2l-1 2h2z',
+  };
+
+  // ---------- textes ----------
+  ui.Paragraph _para(String s, ui.TextStyle st) {
+    final b = ui.ParagraphBuilder(ui.ParagraphStyle(maxLines: 1))
+      ..pushStyle(st)
+      ..addText(s);
+    return b.build()..layout(const ui.ParagraphConstraints(width: double.infinity));
+  }
+
+  /// Texte posé comme en SVG : (x, y) = ligne de base ; ancre -1 début, 0 milieu, 1 fin.
+  /// Avec [contour] : liseré sombre sous le texte (paint-order: stroke).
+  void _texte(Canvas c, String s, double x, double y, ui.TextStyle st, {int ancre = 0, ui.TextStyle? contour}) {
+    for (final style in [?contour, st]) {
+      final p = _para(s, style);
+      final w = p.maxIntrinsicWidth;
+      final dx = ancre < 0
+          ? x
+          : ancre == 0
+          ? x - w / 2
+          : x - w;
+      c.drawParagraph(p, Offset(dx, y - p.alphabeticBaseline));
+    }
+  }
+
+  Rect _mesurerCarteQ(Noeud nd) {
+    final (w, h) = _tailleCarteQ(nd);
+    final hw = w / 2;
+    return Rect.fromLTRB(-hw - 4, -h / 2 - 4, hw + 20, h / 2 + 8);
+  }
+
+  (double, double) _tailleCarteQ(Noeud nd) {
+    final lignes = couper(nd.question, 24);
+    final lmax = [...lignes.map((l) => l.length.toDouble()), nd.groupe != null ? nd.groupe!.length * 0.95 : 0.0, 10.0].reduce(math.max);
+    final w = (math.max(150, lmax * 10.2 + 44)).roundToDouble();
+    final h = 22 + lignes.length * 23 + (nd.groupe != null ? 18 : 0) + 12.0;
+    return (w, h);
+  }
+
+  /// Carte d'une question, sans son cadre ni son « ? » (dessinés à part : ils changent avec la sélection).
+  void _carteQ(Canvas c, Noeud nd) {
+    final lignes = couper(nd.question, 24);
+    final (w, h) = _tailleCarteQ(nd);
+    final hw = w / 2;
+    c.drawRect(Rect.fromLTWH(-hw + 4, -h / 2 + 5, w, h), Paint()..color = const Color.fromRGBO(0, 0, 0, .35));
+    c.drawRect(Rect.fromLTWH(-hw, -h / 2, w, h), Paint()..color = panneau);
+    var y0 = -h / 2 + 27;
+    if (nd.groupe != null) {
+      _texte(c, nd.groupe!.toUpperCase(), 0, y0 - 4, styleCarte(mono, 11, menthe, poids: FontWeight.w500, esp: .14 * 11));
+      y0 += 18;
+    }
+    for (var i = 0; i < lignes.length; i++) {
+      _texte(c, lignes[i], 0, y0 + i * 23, styleCarte(serif, 18.5, texte, italique: true));
+    }
+    _texte(c, '${nd.nF} ESPÈCE${nd.nF > 1 ? 'S' : ''}', 0, y0 + lignes.length * 23 - 3, styleCarte(mono, 10, gris, poids: FontWeight.w500, esp: .8));
+  }
+
+  void _bourgeon(Canvas c, Noeud nd, bool chemin) {
+    final lg = lignesRep(nd);
+    final num = nd.parent!.enfants.indexOf(nd) + 1;
+    final coul = chemin ? ambre : menthe;
+    c.drawCircle(Offset.zero, 12, Paint()..color = coul);
+    c.drawCircle(
+      Offset.zero,
+      12,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 3
+        ..color = nuit,
+    );
+    _texte(c, '$num', 0, 4.5, styleCarte(mono, 13, nuit, poids: FontWeight.w600));
+    final poids = chemin ? FontWeight.w600 : FontWeight.w500;
+    for (var i = 0; i < lg.length; i++) {
+      _texte(
+        c,
+        lg[i],
+        0,
+        30 + i * 14.5,
+        styleCarte(mono, 13, coul, poids: poids),
+        contour: styleCarte(mono, 13, nuit, poids: poids, contour: 5),
+      );
+    }
+  }
+
+  /// Réponse qui suit la branche pendant le trajet (en pixels écran).
+  void _volante(Canvas c, Offset e, Noeud nd) {
+    final num = nd.parent!.enfants.indexOf(nd) + 1;
+    c.drawCircle(e, 14, Paint()..color = nuit);
+    c.drawCircle(e, 11, Paint()..color = ambre);
+    _texte(c, '$num', e.dx, e.dy + 4, styleCarte(mono, 11.5, nuit, poids: FontWeight.w700));
+    final lignes = couper(nd.court ?? '', 20);
+    for (var i = 0; i < lignes.length; i++) {
+      _texte(
+        c,
+        lignes[i],
+        e.dx,
+        e.dy + 30 + i * 14.4,
+        styleCarte(mono, 11.5, ambre, poids: FontWeight.w600),
+        contour: styleCarte(mono, 11.5, nuit, poids: FontWeight.w600, contour: 4),
+      );
+    }
+  }
+
+  /// « CHAMPIGNONS PRINCIPAUX » le long du cercle pointillé, à l'endroit le plus proche du centre de l'écran.
+  void _titreCercle(Canvas canvas, Size size, CarteControleur c) {
+    final rc = _rc, cam = c.cam, k = cam.k;
+    if (rc == 0 || rc * k < 120) {
+      _titreA = null;
+      return;
+    }
+    const fsPx = 15.0;
+    final fs = fsPx / k;
+    final vx0 = -cam.x / k, vy0 = -cam.y / k, vx1 = vx0 + size.width / k, vy1 = vy0 + size.height / k;
+    final cx = (vx0 + vx1) / 2, cy = (vy0 + vy1) / 2, m = 3 * fs;
+    double? meilleur, dmin;
+    var nVis = 0;
+    const N = 180;
+    for (var i = 0; i < N; i++) {
+      final a = -math.pi + i * 2 * math.pi / N, x = math.cos(a) * rc, y = math.sin(a) * rc;
+      if (x < vx0 + m || x > vx1 - m || y < vy0 + m || y > vy1 - m) continue;
+      nVis++;
+      final dd = (x - cx) * (x - cx) + (y - cy) * (y - cy);
+      if (dmin == null || dd < dmin) {
+        dmin = dd;
+        meilleur = a;
+      }
+    }
+    if (meilleur == null) {
+      _titreA = null;
+      return;
+    }
+    final cible = nVis > N * 0.9 ? -math.pi / 2 : meilleur;
+    if (_titreA == null) {
+      _titreA = cible;
+    } else {
+      final dA = math.atan2(math.sin(cible - _titreA!), math.cos(cible - _titreA!));
+      _titreA = dA.abs() > 0.0015 ? _titreA! + dA * 0.25 : cible;
+    }
+    final a0 = _titreA!, bas = math.sin(a0) > 0.05;
+    final rt = (bas ? rc - fs * 0.45 : rc - fs * 1.05) * k; // en pixels
+    const txt = 'CHAMPIGNONS PRINCIPAUX';
+    final st = styleCarte(mono, fsPx, gris, poids: FontWeight.w500);
+    final lettres = [for (final ch in txt.split('')) _pics.putIfAbsent('t|$ch', () => _enregistrer((cv) => _texte(cv, ch, 0, 0, st)))];
+    final largeurs = [for (final ch in txt.split('')) _para(ch, st).maxIntrinsicWidth + .3 * fsPx];
+    final total = largeurs.fold(0.0, (a, b) => a + b);
+    final centre = cam.versEcran(0, 0);
+    // en haut : texte lu dans le sens horaire ; en bas : anti-horaire (jamais à l'envers)
+    final dir = bas ? -1.0 : 1.0;
+    var s = -total / 2;
+    canvas.save();
+    for (var i = 0; i < lettres.length; i++) {
+      final milieu = s + largeurs[i] / 2;
+      final a = a0 + dir * milieu / rt;
+      final p = centre + Offset(math.cos(a), math.sin(a)) * rt;
+      canvas.save();
+      canvas.translate(p.dx, p.dy);
+      canvas.rotate(a + dir * math.pi / 2);
+      canvas.translate(0, bas ? -fsPx * 0.1 : fsPx * 0.8);
+      canvas.drawPicture(lettres[i]);
+      canvas.restore();
+      s += largeurs[i];
+    }
+    canvas.restore();
+  }
+
+  void _etiquette(Canvas c, Noeud nd, String mode, int n) {
+    final sp = nd.sp!, st = sp.statut;
+    final lat = mode == 'droite' || mode == 'gauche';
+    final lignes = <_Ligne>[];
+    for (final l in couper(sp.nom, lat ? 22 : 15)) {
+      lignes.add(_Ligne(2, l, 19, styleCarte(serif, 16, texte, italique: true), styleCarte(serif, 16, nuit, italique: true, contour: 5)));
+    }
+    for (final l in couper(sp.latin, lat ? 28 : 19)) {
+      lignes.add(_Ligne(3, l, 14, styleCarte(mono, 10.5, gris), styleCarte(mono, 10.5, nuit, contour: 4)));
+    }
+    lignes.add(
+      _Ligne(
+        3,
+        st.label.toUpperCase() + (sp.precaution ? ' ⚠' : ''),
+        13,
+        styleCarte(mono, 9, st.couleur, poids: FontWeight.w600, esp: 1.08),
+        styleCarte(mono, 9, nuit, poids: FontWeight.w600, esp: 1.08, contour: 4),
+      ),
+    );
+    final hTete = lignes.fold(0.0, (a, l) => a + l.h);
+    for (final l in couper('▸ ${nd.court}', lat ? 30 : 22).take(4)) {
+      lignes.add(
+        _Ligne(3, l, 13, styleCarte(mono, 10, menthe, poids: FontWeight.w500), styleCarte(mono, 10, nuit, poids: FontWeight.w500, contour: 4), crit: true),
+      );
+    }
+    for (final cr in sp.criteres.take(3)) {
+      for (final l in couper('• $cr', lat ? 30 : 22).take(2)) {
+        lignes.add(_Ligne(4, l, 12.5, styleCarte(mono, 10, const Color(0xFFB9C7C0)), styleCarte(mono, 10, nuit, contour: 4), crit: true));
+      }
+    }
+    var x = 0.0, y = 72.0, ancre = 0;
+    var ordre = lignes;
+    if (mode == 'droite') {
+      x = 62;
+      ancre = -1;
+      y = -hTete / 2 + 12;
+    } else if (mode == 'gauche') {
+      x = -62;
+      ancre = 1;
+      y = -hTete / 2 + 12;
+    } else if (mode == 'haut') {
+      final tete = lignes.where((l) => !l.crit).toList(), crit = lignes.where((l) => l.crit).toList();
+      final hc = crit.fold(0.0, (a, l) => a + l.h);
+      if (crit.isNotEmpty) crit.last.h += 8;
+      ordre = [...crit, ...tete];
+      y = -64 - hTete - hc + 6;
+    }
+    for (final l in ordre) {
+      if (l.niveau <= n) _texte(c, l.t, x, y, l.style, ancre: ancre, contour: l.contour);
+      y += l.h;
+    }
+  }
+
+  /// Espèce en arc : le nom, puis la réponse juste dessous (sous le rond, ou à côté).
+  void _etiquetteArc(Canvas c, Noeud nd, String mode) {
+    final sp = nd.sp!;
+    final cote = mode == 'arc-d'
+        ? 1
+        : mode == 'arc-g'
+        ? -1
+        : 0;
+    final nomL = couper(sp.nom, 16), repL = couper('${nd.parent!.enfants.indexOf(nd) + 1} · ${nd.court}', 24).take(4).toList();
+    final xa = cote * 64.0,
+        ancre = cote > 0
+            ? -1
+            : cote < 0
+            ? 1
+            : 0;
+    var ya = cote != 0 ? -(nomL.length * 19 + repL.length * 12.5) / 2 + 14 : 74.0;
+    for (final l in nomL) {
+      _texte(c, l, xa, ya, styleCarte(serif, 16, texte, italique: true), ancre: ancre, contour: styleCarte(serif, 16, nuit, italique: true, contour: 5));
+      ya += 19;
+    }
+    ya -= 3;
+    for (final l in repL) {
+      _texte(
+        c,
+        l,
+        xa,
+        ya,
+        styleCarte(mono, 11, ambre, poids: FontWeight.w500),
+        ancre: ancre,
+        contour: styleCarte(mono, 11, nuit, poids: FontWeight.w500, contour: 4),
+      );
+      ya += 12.5;
+    }
+  }
+}
+
+class _Ligne {
+  final int niveau;
+  final String t;
+  double h;
+  final ui.TextStyle style, contour;
+  final bool crit;
+  _Ligne(this.niveau, this.t, this.h, this.style, this.contour, {this.crit = false});
+}

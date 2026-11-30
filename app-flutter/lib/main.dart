@@ -1,23 +1,37 @@
-// mycélium — prototype Flutter (étape 2) : la carte seule, pour juger la fluidité sur téléphone.
+// mycélium — application Flutter.
 import 'dart:ui' as ui;
 
-import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'carte.dart';
-import 'disposition.dart';
+import 'ecran.dart';
+import 'etat.dart';
 import 'modele.dart';
 import 'perf.dart';
+import 'stockage_prefs.dart';
+import 'style.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
-  runApp(const AppMycelium());
+  SystemChrome.setSystemUIOverlayStyle(
+    const SystemUiOverlayStyle(
+      statusBarColor: Color(0x00000000),
+      systemNavigationBarColor: panneau,
+      statusBarIconBrightness: Brightness.light,
+      systemNavigationBarIconBrightness: Brightness.light,
+    ),
+  );
+  final st = await StockagePrefs.ouvrir();
+  final d = Donnees.depuisTexte(await rootBundle.loadString('assets/donnees/donnees.json'));
+  runApp(AppMycelium(d: d, st: st));
 }
 
 class AppMycelium extends StatelessWidget {
-  const AppMycelium({super.key});
+  final Donnees d;
+  final Stockage st;
+  const AppMycelium({super.key, required this.d, required this.st});
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -25,81 +39,86 @@ class AppMycelium extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         brightness: Brightness.dark,
-        scaffoldBackgroundColor: fond,
-        colorScheme: const ColorScheme.dark(primary: menthe, surface: Color(0xFF121A15)),
-        fontFamily: 'Plex',
+        scaffoldBackgroundColor: nuit,
+        colorScheme: const ColorScheme.dark(primary: menthe, surface: panneau),
+        fontFamily: mono,
+        textSelectionTheme: const TextSelectionThemeData(cursorColor: menthe, selectionColor: Color(0x558DF5C0), selectionHandleColor: menthe),
       ),
-      home: const Accueil(),
+      home: Accueil(d: d, st: st),
     );
   }
 }
 
 class Accueil extends StatefulWidget {
-  const Accueil({super.key});
+  final Donnees d;
+  final Stockage st;
+  const Accueil({super.key, required this.d, required this.st});
   @override
-  State<Accueil> createState() => _AccueilState();
+  State<Accueil> createState() => AccueilState();
 }
 
-class _AccueilState extends State<Accueil> with TickerProviderStateMixin {
-  CarteControleur? c;
-  String dispo = 'eventail';
-  bool perf = false;
+class AccueilState extends State<Accueil> with TickerProviderStateMixin {
+  late final Carnet carnet = Carnet(widget.d, widget.st);
+  late final Filtres filtres = Filtres(widget.d, widget.st);
+  late final Reglages reglages = Reglages(widget.st);
+  late final Recherche recherche = Recherche(widget.d);
+  late final CarteControleur c;
   final mesure = MesureImages();
+  String vue = 'carte';
 
   @override
   void initState() {
     super.initState();
-    rootBundle.loadString('assets/donnees/donnees.json').then((s) {
-      final d = Donnees.depuisTexte(s);
-      final vue = ui.PlatformDispatcher.instance.views.first;
-      final largeur = vue.physicalSize.width / vue.devicePixelRatio;
-      dispo = largeur > 820 ? 'radial' : 'eventail'; // comme le site : radiale sur ordinateur, éventail sur téléphone
-      setState(() => c = CarteControleur(d, dispo, this)..surEspece = _fiche);
-    });
-    SchedulerBinding.instance.addTimingsCallback(mesure.ajouter);
+    final vueF = ui.PlatformDispatcher.instance.views.first;
+    final telephone = vueF.physicalSize.width / vueF.devicePixelRatio <= 820;
+    c = CarteControleur(widget.d, reglages.disposition(telephone), this, carnet: carnet, filtres: filtres)..surAide = _aide;
   }
 
   @override
   void dispose() {
-    SchedulerBinding.instance.removeTimingsCallback(mesure.ajouter);
-    c?.dispose();
+    c.dispose();
     super.dispose();
   }
 
-  void _fiche(Noeud nd) {
-    final sp = nd.sp!;
-    final hd = c!.d.photos[sp.id]?['hd'] as String?;
+  // ---- actions (les panneaux complets arrivent à l'étape 5) ----
+  void _vue(String v) {
+    if (v == 'carte') {
+      setState(() => vue = 'carte');
+      return;
+    }
+    setState(() => vue = v);
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF121A15),
+      backgroundColor: panneau,
+      builder: (_) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Text('Panneau « $v » : à venir (étape 5).', style: mono_(13)),
+        ),
+      ),
+    ).whenComplete(() => setState(() => vue = 'carte'));
+  }
+
+  void _aide(Noeud q) {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: panneau,
+      isScrollControlled: true,
       builder: (_) => SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(20),
-          child: Row(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              if (hd != null) ClipOval(child: Image.asset('assets/photos-hd/$hd', width: 110, height: 110, fit: BoxFit.cover, cacheWidth: 330)),
-              const SizedBox(width: 16),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      sp.nom,
-                      style: const TextStyle(fontFamily: 'Literata', fontStyle: FontStyle.italic, fontSize: 22, color: texte),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(sp.latin, style: const TextStyle(fontSize: 13, color: gris)),
-                    const SizedBox(height: 8),
-                    Text(
-                      sp.statut.label.toUpperCase(),
-                      style: TextStyle(fontSize: 12, letterSpacing: 1.4, fontWeight: FontWeight.w600, color: sp.statut.couleur),
-                    ),
-                    const SizedBox(height: 10),
-                    const Text('Prototype : la fiche complète viendra plus tard.', style: TextStyle(fontSize: 11, color: gris)),
-                  ],
-                ),
+              Text(
+                'COMMENT REGARDER ?',
+                style: mono_(9.5, couleur: menthe, poids: FontWeight.w500, espacement: .14),
               ),
+              const SizedBox(height: 6),
+              Text(q.question, style: serif_(20)),
+              const SizedBox(height: 10),
+              Text((q.q?['aide'] as String?) ?? '', style: mono_(13, hauteur: 1.45)),
             ],
           ),
         ),
@@ -107,79 +126,41 @@ class _AccueilState extends State<Accueil> with TickerProviderStateMixin {
     );
   }
 
-  @override
-  Widget build(BuildContext context) {
-    final ctl = c;
-    return Scaffold(
-      body: ctl == null
-          ? const Center(child: CircularProgressIndicator())
-          : Stack(
-              fit: StackFit.expand,
-              children: [
-                Positioned.fill(child: Carte(ctl)),
-                Positioned(
-                  left: 0,
-                  right: 0,
-                  top: 0,
-                  child: SafeArea(
-                    child: Padding(
-                      padding: const EdgeInsets.all(12),
-                      child: Row(
-                        children: [
-                          const Text(
-                            'mycélium.',
-                            style: TextStyle(fontFamily: 'Literata', fontStyle: FontStyle.italic, fontSize: 24, color: texte),
-                          ),
-                          const SizedBox(width: 8),
-                          const Text('FLUTTER', style: TextStyle(fontSize: 10, color: menthe, letterSpacing: 1.2)),
-                          const Spacer(),
-                          _bouton(Icons.center_focus_strong, 'Recentrer', ctl.recentrer),
-                          const SizedBox(width: 8),
-                          PopupMenuButton<String>(
-                            tooltip: 'Disposition',
-                            initialValue: dispo,
-                            color: const Color(0xFF121A15),
-                            onSelected: (v) => setState(() {
-                              dispo = v;
-                              ctl.changerDisposition(v);
-                            }),
-                            itemBuilder: (_) => [for (final e in nomsDispositions.entries) PopupMenuItem(value: e.key, child: Text(e.value))],
-                            child: _icone(Icons.account_tree_outlined),
-                          ),
-                          const SizedBox(width: 8),
-                          _bouton(Icons.speed, 'Mesure de fluidité', () => setState(() => perf = !perf), actif: perf),
-                        ],
-                      ),
-                    ),
+  void _carnet(String act, Espece sp) async {
+    if (act == 'trouve') {
+      var garder = false;
+      if (carnet.mange(sp.id)) {
+        garder =
+            !(await showDialog<bool>(
+                  context: context,
+                  builder: (ctx) => AlertDialog(
+                    backgroundColor: panneau,
+                    content: Text('Retirer cette espèce du carnet (trouvée et mangée) ?', style: mono_(13)),
+                    actions: [
+                      TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('ANNULER')),
+                      TextButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('RETIRER')),
+                    ],
                   ),
-                ),
-                if (perf)
-                  Positioned(
-                    left: 12,
-                    bottom: 12 + MediaQuery.paddingOf(context).bottom,
-                    child: ListenableBuilder(listenable: mesure, builder: (_, _) => mesure.panneau()),
-                  ),
-              ],
-            ),
-    );
+                ) ??
+                false);
+      }
+      if (garder) return;
+      carnet.basculerTrouve(sp.id, confirmer: () => true);
+    } else {
+      carnet.basculerMange(sp.id);
+    }
+    c.rafraichir();
   }
 
-  Widget _icone(IconData i, {bool actif = false}) => Container(
-    width: 42,
-    height: 42,
-    decoration: BoxDecoration(
-      color: actif ? menthe : const Color(0xE6121A15),
-      border: Border.all(color: menthe.withValues(alpha: .5)),
-      borderRadius: BorderRadius.circular(8),
-    ),
-    child: Icon(i, size: 20, color: actif ? fond : menthe),
-  );
+  void _fiche(Espece sp) => _vue('fiche de ${sp.nom}');
 
-  Widget _bouton(IconData i, String aide, VoidCallback f, {bool actif = false}) => Tooltip(
-    message: aide,
-    child: GestureDetector(
-      onTap: f,
-      child: _icone(i, actif: actif),
-    ),
-  );
+  @override
+  Widget build(BuildContext context) {
+    return EcranCarte(
+      c: c,
+      recherche: recherche,
+      vueCourante: vue,
+      actions: ActionsEcran(vue: _vue, fiche: _fiche, agrandir: _fiche, sosies: _fiche, aide: _aide, carnet: _carnet),
+    );
+  }
 }

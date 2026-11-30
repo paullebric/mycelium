@@ -1,44 +1,87 @@
-// La carte : caméra, gestes (glisser, pincer, élan, double tape, molette), vols animés et dessin.
-// Le dessin reprend celui du site (src/carte.css, dessinerFeuille, dessinerQuestion, placerEtiquette)
-// avec les mêmes niveaux de détail selon le zoom. Tout est dessiné directement par la carte graphique :
-// seuls les éléments à l'écran sont tracés, les photos visibles en un seul appel (atlas).
+// La carte : caméra, gestes, vols animés, sélection (question / espèce), focus, arc des espèces,
+// réponses posées le long des branches. Port de src/app.js (parties Caméra, Sélection, Réponses glissantes).
+// Le dessin lui-même est dans dessin.dart.
+import 'dart:async';
 import 'dart:math' as math;
-import 'dart:typed_data';
-import 'dart:ui' as ui;
 
 import 'package:flutter/gestures.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:material_ui/material_ui.dart';
 
-import 'chemin_svg.dart';
+import 'arc.dart';
+import 'dessin.dart';
 import 'disposition.dart';
+import 'etat.dart';
 import 'modele.dart';
 import 'photos.dart';
 
-const fond = Color(0xFF0C120F), menthe = Color(0xFF8DF5C0), ambre = Color(0xFFFFB547), texte = Color(0xFFE6EEE8), gris = Color(0xFF8FA39A);
 const kMin = 0.008, kMax = 12.0;
 
 class Camera {
   double x, y, k;
   Camera(this.x, this.y, this.k);
   Offset versMonde(Offset e) => Offset((e.dx - x) / k, (e.dy - y) / k);
+  Offset versEcran(double wx, double wy) => Offset(x + wx * k, y + wy * k);
+}
+
+/// Boîte en coordonnées monde.
+class Boite {
+  double x0, y0, x1, y1;
+  Boite(this.x0, this.y0, this.x1, this.y1);
+  bool chevauche(Boite b) => x0 < b.x1 && x1 > b.x0 && y0 < b.y1 && y1 > b.y0;
+  bool contient(double x, double y) => x > x0 && x < x1 && y > y0 && y < y1;
+}
+
+/// Réponse posée sur la carte pour cette image.
+class RepPlacee {
+  final Noeud nd;
+  final double x, y, s, alpha;
+  final bool chemin;
+  RepPlacee(this.nd, this.x, this.y, this.s, this.alpha, this.chemin);
+}
+
+/// Ce qui est sous le doigt.
+class Cible {
+  final String type; // 'aide', 'rep', 'noeud'
+  final Noeud nd;
+  Cible(this.type, this.nd);
 }
 
 class CarteControleur extends ChangeNotifier {
   final Donnees d;
   final Dispositions dispos;
-  late Disposition L;
+  final Carnet carnet;
+  final Filtres filtres;
+  String nomDispo;
+  late Disposition courant;
+  late Visibilite vis;
   final cam = Camera(0, 0, 0.1);
   Size taille = Size.zero;
+  double margeHaut = 0; // barre d'état du téléphone
+  bool panneauOuvert = false; // grand écran : panneau à droite
   late final Photos photos;
   final Dessin dessin;
-  void Function(Noeud nd)? surEspece;
-  Ticker? _ticker;
+  final bool reduit; // animations réduites (réglage d'accessibilité du téléphone)
+
+  // ---- état de l'interface ----
+  Noeud? selection, focusNd, arcNd;
+  bool demarre = false;
+  bool bloque = false; // resté plus de 3,5 s sur une question : le « ? » gigote
+  void Function(Noeud q)? surAide;
+  void Function(String quoi)? surSignal; // pour le tutoriel : 'demarre', 'espece'
+  List<Rect> Function()? rectsInterface; // zones de l'écran couvertes par l'interface
+
+  late final Ticker _ticker;
   bool _cadre = false;
 
-  CarteControleur(this.d, String dispo, TickerProvider vsync) : dispos = Dispositions(d), dessin = Dessin(d) {
-    L = dispos.get(dispo);
-    dessin.preparer(L);
+  CarteControleur(this.d, this.nomDispo, TickerProvider vsync, {Carnet? carnet, Filtres? filtres, this.reduit = false})
+    : dispos = Dispositions(d),
+      carnet = carnet ?? Carnet(d, StockageMemoire()),
+      filtres = filtres ?? Filtres(d, StockageMemoire()),
+      dessin = Dessin(d) {
+    courant = dispos.get(nomDispo);
+    dessin.preparer(courant);
+    vis = this.filtres.calculer();
     photos = Photos(notifyListeners);
     _ticker = vsync.createTicker(_pas);
     photos.charger(d.feuilles.map((f) => f.sp!.id).where((id) => d.photos.containsKey(id)));
@@ -46,24 +89,242 @@ class CarteControleur extends ChangeNotifier {
 
   @override
   void dispose() {
-    _ticker?.dispose();
+    _ticker.dispose();
+    _minuterieBlocage?.cancel();
     super.dispose();
   }
 
-  void changerDisposition(String nom) {
-    L = dispos.get(nom);
-    dessin.preparer(L);
-    recentrer();
+  Disposition get base => dispos.get(nomDispo);
+  bool get large => taille.width > 820;
+  Noeud? get questionCourante => selection == null ? null : (selection!.sp != null ? selection!.parent : selection);
+
+  /// Après un changement de filtres ou de carnet.
+  void rafraichir() {
+    vis = filtres.calculer();
+    notifyListeners();
   }
 
-  /// Taille de la carte : tant qu'on n'a pas touché la carte, elle reste cadrée en entier
-  /// (la fenêtre peut changer de taille pendant le démarrage) ; ensuite le centre est conservé.
+  // ======================= Horloge et animations =======================
+  // Temps en ms, avancé par le ticker (donc aussi par les tests).
+  double _t = 0, _base = 0;
+  bool _tourne = false;
+  double get maintenant => _t;
+
+  void _demarrer() {
+    if (_tourne) return;
+    _tourne = true;
+    _base = _t;
+    _ticker.start();
+  }
+
+  void _pas(Duration e) {
+    _t = _base + e.inMicroseconds / 1000;
+    var actif = false;
+    actif |= _pasVol();
+    actif |= _pasGeometrie();
+    if (_apparition != null && _t > _apparition!.$2 + _apparition!.$1.enfants.length * 70 + 300) _apparition = null;
+    if (_sosies != null && _t > _sosies!.$2 + 900) _sosies = null;
+    if (_pulsation != null && _t > _pulsation!.$2 + 1700) _pulsation = null;
+    actif |= _apparition != null || _sosies != null || _pulsation != null || (bloque && !reduit) || _lisse;
+    notifyListeners();
+    if (!actif) {
+      _ticker.stop();
+      _tourne = false;
+    }
+  }
+
+  // ---- vols de caméra ----
+  List<double> Function(double)? _interp; // van Wijk & Nuij : centre x, y, largeur vue
+  double _duree = 0, _tv0 = 0;
+  Glisse? glisse; // trajet le long d'une branche
+  Offset? _elan;
+  double _tPrec = 0;
+
+  void arreter() {
+    _interp = null;
+    _elan = null;
+    if (glisse != null) _finGlisse();
+  }
+
+  bool get enVol => _interp != null || glisse != null || _elan != null;
+
+  bool _pasVol() {
+    final interp = _interp;
+    if (interp != null) {
+      final u = math.min(1.0, (_t - _tv0) / _duree);
+      final e = u < .5 ? 2 * u * u : 1 - math.pow(-2 * u + 2, 2) / 2;
+      final v = interp(e.toDouble()), k = taille.width / v[2];
+      cam
+        ..k = k
+        ..x = taille.width / 2 - v[0] * k
+        ..y = taille.height / 2 - v[1] * k;
+      if (u >= 1) _interp = null;
+      return true;
+    }
+    final g = glisse;
+    if (g != null) {
+      final t = math.min(1.0, (_t - g.t0) / g.duree), u = t < .5 ? 2 * t * t : 1 - math.pow(-2 * t + 2, 2) / 2;
+      g.u = u.toDouble();
+      final q = bezier(g.e, g.u);
+      final wx = q[0] + (1 - u) * (g.s0.dx - g.b0[0]) + u * (g.s1.dx - g.b1[0]), wy = q[1] + (1 - u) * (g.s0.dy - g.b0[1]) + u * (g.s1.dy - g.b1[1]);
+      final k = math.exp(lerp(math.log(g.k0), math.log(g.k1), g.u)) * (1 - g.recul * math.sin(math.pi * g.u));
+      cam
+        ..k = k
+        ..x = g.cx - wx * k
+        ..y = g.cy - wy * k;
+      if (t >= 1) _finGlisse();
+      return true;
+    }
+    final el = _elan;
+    if (el != null) {
+      final dt = math.min(40.0, _t - _tPrec);
+      _tPrec = _t;
+      final v = el * math.pow(0.995, dt).toDouble();
+      cam
+        ..x += v.dx * dt
+        ..y += v.dy * dt;
+      _elan = v.distance < 0.02 ? null : v;
+      return _elan != null;
+    }
+    return false;
+  }
+
+  void _finGlisse() {
+    glisse = null;
+    final L = _arcEnAttente;
+    if (L != null) {
+      _arcEnAttente = null;
+      animerGeometrie(L, 650);
+    }
+  }
+
+  void volerVers(Camera cible, [double dureeMax = 1600]) {
+    _cadre = true;
+    arreter();
+    final T = taille;
+    final p0 = [(T.width / 2 - cam.x) / cam.k, (T.height / 2 - cam.y) / cam.k, T.width / cam.k];
+    final p1 = [(T.width / 2 - cible.x) / cible.k, (T.height / 2 - cible.y) / cible.k, T.width / cible.k];
+    const rho = math.sqrt2, rho2 = 2.0, rho4 = 4.0;
+    final ux0 = p0[0], uy0 = p0[1], w0 = p0[2], ux1 = p1[0], uy1 = p1[1], w1 = p1[2];
+    final dx = ux1 - ux0, dy = uy1 - uy0, d2 = dx * dx + dy * dy;
+    double S;
+    if (d2 < 1e-12) {
+      S = math.log(w1 / w0) / rho;
+      _interp = (t) => [ux0 + t * dx, uy0 + t * dy, w0 * math.exp(rho * t * S)];
+    } else {
+      final d1 = math.sqrt(d2);
+      final b0 = (w1 * w1 - w0 * w0 + rho4 * d2) / (2 * w0 * rho2 * d1), b1 = (w1 * w1 - w0 * w0 - rho4 * d2) / (2 * w1 * rho2 * d1);
+      final r0 = math.log(math.sqrt(b0 * b0 + 1) - b0), r1 = math.log(math.sqrt(b1 * b1 + 1) - b1);
+      S = (r1 - r0) / rho;
+      _interp = (t) {
+        final s = t * S, c0 = _cosh(r0), uu = w0 / (rho2 * d1) * (c0 * _tanh(rho * s + r0) - _sinh(r0));
+        return [ux0 + uu * dx, uy0 + uu * dy, w0 * c0 / _cosh(rho * s + r0)];
+      };
+    }
+    _duree = math.max(350, math.min(dureeMax, S.abs() * 650));
+    if (!_duree.isFinite) _duree = 500;
+    if (reduit) _duree = 1;
+    _tv0 = _t;
+    _demarrer();
+  }
+
+  /// Vol « en glissant » : la caméra suit la branche jusqu'à l'étape suivante.
+  void glisserVers(Noeud nd, Camera cible) {
+    final e = courant.aret[nd.id];
+    if (e == null || reduit) return volerVers(cible);
+    arreter();
+    _cadre = true;
+    final Z = zoneUtile();
+    final cx = Z.w / 2, cy = Z.haut + Z.h / 2, k0 = cam.k, k1 = cible.k;
+    final s0 = Offset((cx - cam.x) / k0, (cy - cam.y) / k0), s1 = Offset((cx - cible.x) / k1, (cy - cible.y) / k1);
+    final b0 = bezier(e, 0), b1 = bezier(e, 1);
+    final dist = math.sqrt(math.pow(b1[0] - b0[0], 2) + math.pow(b1[1] - b0[1], 2)) * math.sqrt(k0 * k1);
+    glisse = Glisse(nd, e, s0, s1, b0, b1, k0, k1, cx, cy, math.min(0.45, dist / 2500), math.max(700, math.min(1700, 500 + dist * 0.9)), _t);
+    _demarrer();
+  }
+
+  // ---- géométrie (arc, changement de disposition) ----
+  Disposition? _geoA, _geoB, _arcEnAttente;
+  double _tg0 = 0, _dureeG = 0;
+
+  void animerGeometrie(Disposition L, double duree) {
+    _geoA = courant;
+    _geoB = L;
+    _tg0 = _t;
+    _dureeG = reduit ? 1 : duree;
+    _demarrer();
+  }
+
+  bool _pasGeometrie() {
+    final A = _geoA, B = _geoB;
+    if (A == null || B == null) return false;
+    final t = math.min(1.0, (_t - _tg0) / _dureeG), e = t < .5 ? 4 * t * t * t : 1 - math.pow(-2 * t + 2, 3) / 2;
+    courant = t < 1 ? interpoler(A, B, e.toDouble()) : B;
+    if (t >= 1) _geoA = _geoB = null;
+    return true;
+  }
+
+  // ---- effets ----
+  (Noeud, double)? _apparition; // réponses de la question qui apparaissent l'une après l'autre
+  (String, double)? _sosies; // traits des sosies dévoilés depuis l'espèce
+  (Noeud, double)? _pulsation; // double cercle d'une espèce mortelle
+  double _tBloque = 0;
+  Timer? _minuterieBlocage;
+  bool _lisse = false; // une réponse glisse encore vers sa place
+
+  double opaciteApparition(Noeud P, Noeud c) {
+    final a = _apparition;
+    if (a == null || a.$1 != P) return 1;
+    final t = (_t - a.$2 - P.enfants.indexOf(c) * 70) / 260;
+    return t >= 1
+        ? 1
+        : t <= 0
+        ? 0
+        : t;
+  }
+
+  /// Rayon (monde) du cercle qui dévoile les sosies, ou null s'ils sont tous visibles.
+  double? masqueSosies(String id, double rMax) {
+    final s = _sosies;
+    if (s == null || s.$1 != id) return null;
+    final k = ((_t - s.$2 - 250) / 650).clamp(0.0, 1.0), u = 1 - math.pow(1 - k, 3);
+    return k >= 1 ? null : rMax * 1.05 * u;
+  }
+
+  /// Pulsation (0 → 1 → 0) du double cercle d'une espèce mortelle.
+  double pulsation(Noeud nd) {
+    final p = _pulsation;
+    if (p == null || p.$1 != nd) return 0;
+    final k = (_t - p.$2 - 350) / 1300;
+    return k <= 0 || k >= 1 ? 0 : math.sin(math.pi * k);
+  }
+
+  /// Gigue du « ? » de la question où l'on est bloqué : (rotation en radians, échelle).
+  (double, double) gigote(Noeud nd) {
+    if (!bloque || reduit || selection != nd) return (0, 1);
+    return gigue((_t - _tBloque) / 2600);
+  }
+
+  void _surveillerBlocage(Noeud? nd) {
+    _minuterieBlocage?.cancel();
+    bloque = false;
+    if (nd == null) return;
+    _minuterieBlocage = Timer(const Duration(milliseconds: 3500), () {
+      bloque = true;
+      _tBloque = _t;
+      _demarrer();
+      notifyListeners();
+    });
+  }
+
+  // ======================= Taille, zone utile, cadrages =======================
   void dimensionner(Size s) {
     if (s == taille || s.isEmpty) return;
     final ancienne = taille;
     taille = s;
+    SchedulerBinding.instance.addPostFrameCallback((_) => notifyListeners()); // l'interface posée sur la carte suit
     if (!_cadre) {
-      final c = camPour(L.bornes, 0.02);
+      final c = camDans(courant.bornes, 0.02);
       cam
         ..x = c.x
         ..y = c.y
@@ -75,16 +336,300 @@ class CarteControleur extends ChangeNotifier {
     }
   }
 
-  Camera camPour(Bornes b, [double marge = 0.06]) {
-    final T = taille;
-    var k = math.min(T.width / (b.w * (1 + marge * 2)), T.height / (b.h * (1 + marge * 2)));
-    k = k.clamp(kMin, kMax);
-    return Camera(T.width / 2 - (b.x + b.w / 2) * k, T.height / 2 - (b.y + b.h / 2) * k, k);
+  /// Zone de la carte réellement visible : sous l'en-tête, au-dessus du volet, à gauche de la mini-carte.
+  ({double haut, double bas, double droite, double w, double h}) zoneUtile() {
+    final haut = (focusNd != null ? 150.0 : 100.0) + margeHaut;
+    final bas = selection == null
+        ? 96.0
+        : selection!.sp != null
+        ? 236.0
+        : 184.0;
+    final droite = !large
+        ? 84.0
+        : panneauOuvert
+        ? 440.0
+        : 0.0;
+    return (haut: haut, bas: bas, droite: droite, w: taille.width - droite, h: math.max(120.0, taille.height - haut - bas));
   }
 
-  void recentrer() => volerVers(camPour(L.bornes, 0.02));
+  Camera camDans(Bornes b, [double marge = 0.04]) {
+    final Z = zoneUtile();
+    var k = math.min(Z.w / (b.w * (1 + 2 * marge)), Z.h / (b.h * (1 + 2 * marge)));
+    k = k.clamp(kMin, kMax);
+    return Camera(Z.w / 2 - (b.x + b.w / 2) * k, Z.haut + Z.h / 2 - (b.y + b.h / 2) * k, k);
+  }
 
-  // ---------- gestes ----------
+  void recentrer() => volerVers(camDans(courant.bornes, 0.02));
+
+  /// Bouton Recentrer : désélectionne tout, recentre et remet « Démarrer ».
+  void recentrerTout() {
+    quitterFocus();
+    recentrer();
+    demarre = false;
+    notifyListeners();
+  }
+
+  Bornes bornesNoeud(Noeud nd, [Disposition? L]) {
+    final D = L ?? courant;
+    var x0 = double.infinity, y0 = double.infinity, x1 = -double.infinity, y1 = -double.infinity;
+    void parcours(Noeud n) {
+      final p = D.pos[n.id]!, m = (n.sp != null ? 120 : 140) * p.s;
+      x0 = math.min(x0, p.x - m);
+      y0 = math.min(y0, p.y - m);
+      x1 = math.max(x1, p.x + m);
+      y1 = math.max(y1, p.y + m * (n.sp != null ? 1.25 : 1));
+      n.enfants.forEach(parcours);
+    }
+
+    parcours(nd);
+    return Bornes(x0, y0, x1 - x0, y1 - y0);
+  }
+
+  Bornes bornesQuestion(Noeud nd) {
+    final P = courant.pos[nd.id]!, bx = dessin.boites[nd.id]!;
+    final pts = <List<double>>[
+      [P.x + bx.left * P.s, P.y + bx.top * P.s],
+      [P.x + bx.right * P.s, P.y + bx.bottom * P.s],
+    ];
+    final dists = nd.enfants.map((c) {
+      final C = courant.pos[c.id]!;
+      return math.sqrt(math.pow(C.x - P.x, 2) + math.pow(C.y - P.y, 2));
+    }).toList();
+    final D = math.max(330 * P.s, dists.reduce(math.min) * 1.1);
+    for (var i = 0; i < nd.enfants.length; i++) {
+      final c = nd.enfants[i], C = courant.pos[c.id]!, e = courant.aret[c.id]!;
+      if (dists[i] <= D) {
+        final m = (c.sp != null ? 95 : 150) * C.s;
+        pts.add([C.x - m, C.y - m]);
+        pts.add([C.x + m, C.y + 150 * C.s]);
+        continue;
+      }
+      for (var t = 0.04; t <= 1; t += 0.04) {
+        final q = bezier(e, t);
+        if (math.sqrt(math.pow(q[0] - P.x, 2) + math.pow(q[1] - P.y, 2)) >= D) {
+          pts.add(q);
+          break;
+        }
+      }
+    }
+    double dx = 0, dy = 0;
+    for (final q in pts) {
+      dx = math.max(dx, (q[0] - P.x).abs());
+      dy = math.max(dy, (q[1] - P.y).abs());
+    }
+    return Bornes(P.x - dx, P.y - dy, 2 * dx, 2 * dy);
+  }
+
+  Bornes bornesArc(Noeud nd, Disposition L) {
+    final P = L.pos[nd.id]!, bx = dessin.boites[nd.id]!;
+    var x0 = P.x + bx.left * P.s, x1 = P.x + bx.right * P.s, y0 = P.y + bx.top * P.s, y1 = P.y + bx.bottom * P.s;
+    double rmax = 0;
+    for (final c in nd.enfants) {
+      if (c.sp == null) continue;
+      final C = L.pos[c.id]!;
+      rmax = math.max(rmax, math.sqrt(math.pow(C.x - P.x, 2) + math.pow(C.y - P.y, 2)));
+    }
+    for (final c in nd.enfants) {
+      var C = L.pos[c.id]!;
+      if (c.sp == null) {
+        final e = L.aret[c.id]!;
+        for (var t = 0.05; t <= 1; t += 0.05) {
+          final q = bezier(e, t);
+          if (math.sqrt(math.pow(q[0] - P.x, 2) + math.pow(q[1] - P.y, 2)) > rmax) break;
+          C = Pos(q[0], q[1], P.s);
+        }
+        x0 = math.min(x0, C.x - 60 * C.s);
+        x1 = math.max(x1, C.x + 60 * C.s);
+        y0 = math.min(y0, C.y - 60 * C.s);
+        y1 = math.max(y1, C.y + 60 * C.s);
+        continue;
+      }
+      final ca = math.cos(math.atan2(C.y - P.y, C.x - P.x)),
+          cote = ca > 0.55
+              ? 1
+              : ca < -0.55
+              ? -1
+              : 0;
+      if (cote != 0) {
+        x0 = math.min(x0, C.x - (cote < 0 ? 380 : 75) * C.s);
+        x1 = math.max(x1, C.x + (cote > 0 ? 380 : 75) * C.s);
+        y0 = math.min(y0, C.y - 80 * C.s);
+        y1 = math.max(y1, C.y + 80 * C.s);
+      } else {
+        x0 = math.min(x0, C.x - 150 * C.s);
+        x1 = math.max(x1, C.x + 150 * C.s);
+        y0 = math.min(y0, C.y - 70 * C.s);
+        y1 = math.max(y1, C.y + 230 * C.s);
+      }
+    }
+    return Bornes(x0, y0, x1 - x0, y1 - y0);
+  }
+
+  // ======================= Sélection, focus =======================
+  void activerNoeud(Noeud nd) {
+    final glisser = selection != null && nd.parent == selection; // réponse de la question en cours : on glisse le long de la branche
+    if (nd.sp != null) {
+      selectionnerEspece(nd.sp!.id, voler: true, glisser: glisser);
+    } else {
+      selectionnerQuestion(nd, glisser: glisser);
+    }
+  }
+
+  void demarrer() {
+    _marquerDemarre();
+    selectionnerQuestion(d.racine);
+  }
+
+  void _marquerDemarre() {
+    if (demarre) return;
+    demarre = true;
+    surSignal?.call('demarre');
+  }
+
+  void selectionnerQuestion(Noeud nd, {bool glisser = false}) {
+    _marquerDemarre();
+    _surveillerBlocage(nd);
+    selection = nd;
+    _sosies = null;
+    appliquerFocus(nd.prof > 0 ? nd : null);
+    _apparition = reduit ? null : (nd, _t + (glisser ? 350 : 150));
+    final lc = majArc(nd, differer: glisser);
+    if (arcNd == nd) {
+      final ca = camDans(bornesArc(nd, lc), 0.04);
+      glisser ? glisserVers(nd, ca) : volerVers(ca);
+      notifyListeners();
+      return;
+    }
+    var c = camDans(bornesQuestion(nd), 0.06);
+    final P = courant.pos[nd.id]!, Z = zoneUtile();
+    final kLisible = (large ? 1.0 : 0.85) / P.s, kMx = 1.4 / P.s;
+    if (c.k < kLisible || c.k > kMx) {
+      final k = (c.k < kLisible ? kLisible : kMx).clamp(kMin, kMax);
+      c = Camera(Z.w / 2 - P.x * k, Z.haut + Z.h / 2 - P.y * k, k);
+    }
+    glisser ? glisserVers(nd, c) : volerVers(c);
+    notifyListeners();
+  }
+
+  void selectionnerEspece(String id, {bool voler = true, bool glisser = false}) {
+    _surveillerBlocage(null);
+    _marquerDemarre();
+    surSignal?.call('espece');
+    final nd = d.parId['sp:$id'];
+    if (nd == null) return;
+    if (!dansFocus(nd)) appliquerFocus(null);
+    final lc = arcNd == nd.parent ? (_geoB ?? _arcEnAttente ?? courant) : majArc(null);
+    selection = nd;
+    _sosies = reduit ? null : (id, _t);
+    if (nd.sp!.statutId == 'mortel' && !reduit) _pulsation = (nd, _t);
+    if (voler) {
+      final p = lc.pos[nd.id]!, Z = zoneUtile();
+      final k = math.min(kMax, math.max(math.min(cam.k, 2.2 / p.s), 1.5 / p.s * math.min(1, Z.h / 700)));
+      final cible = Camera(Z.w / 2 - p.x * k, Z.haut + Z.h / 2 - (p.y + 30 * p.s) * k, k);
+      glisser ? glisserVers(nd, cible) : volerVers(cible);
+    }
+    _demarrer();
+    notifyListeners();
+  }
+
+  void appliquerFocus(Noeud? nd) {
+    focusNd = nd != null && nd.prof > 0 ? nd : null;
+    _dedans.clear();
+    final f = focusNd;
+    if (f != null) {
+      void m(Noeud n) {
+        _dedans[n.id] = 1;
+        n.enfants.forEach(m);
+      }
+
+      m(f);
+      var a = f.parent;
+      while (a != null) {
+        _dedans[a.id] = 2;
+        a = a.parent;
+      }
+    }
+  }
+
+  final Map<String, int> _dedans = {};
+  bool horsFocus(Noeud n) => focusNd != null && !_dedans.containsKey(n.id);
+  bool ancetreFocus(Noeud n) => focusNd != null && n.sp == null && _dedans[n.id] == 2;
+  bool dansFocus(Noeud? nd) {
+    if (focusNd == null) return true;
+    while (nd != null) {
+      if (nd == focusNd) return true;
+      nd = nd.parent;
+    }
+    return false;
+  }
+
+  /// Quitter le focus : sort de la question en cours, sans bouger la carte.
+  void quitterFocus() {
+    appliquerFocus(null);
+    deselectionner();
+  }
+
+  void deselectionner() {
+    _surveillerBlocage(null);
+    majArc(null);
+    selection = null;
+    _sosies = null;
+    notifyListeners();
+  }
+
+  /// Nœuds du chemin depuis la racine jusqu'à la sélection.
+  Set<String> get chemin {
+    final s = <String>{};
+    var n = selection;
+    while (n != null) {
+      s.add(n.id);
+      n = n.parent;
+    }
+    return s;
+  }
+
+  Disposition majArc(Noeud? nd, {bool differer = false}) {
+    if (!aDesFeuilles(nd)) nd = null;
+    if (nd != null && arcNd != null && nd != arcNd) {
+      arcNd = null;
+      courant = base;
+      _geoA = _geoB = null;
+    }
+    if (nd == arcNd) return _geoB ?? courant;
+    arcNd = nd;
+    final Z = zoneUtile();
+    final L = nd != null ? dispositionArc(d, base, nd, Z.w, Z.h) : base;
+    _arcEnAttente = null;
+    if (differer) {
+      _arcEnAttente = L;
+    } else {
+      animerGeometrie(L, 650);
+    }
+    return L;
+  }
+
+  void changerDisposition(String nom) {
+    if (nom == nomDispo) return;
+    arcNd = null;
+    _arcEnAttente = null;
+    final A = courant;
+    nomDispo = nom;
+    final B = base;
+    dessin.preparer(B);
+    courant = A;
+    animerGeometrie(B, 900);
+    final sel = selection;
+    if (sel != null) {
+      selection = null;
+      courant = B; // les cadrages se calculent sur la nouvelle disposition
+      activerNoeud(sel);
+      courant = A;
+    } else {
+      volerVers(camDans(B.bornes, 0.02));
+    }
+  }
+
+  // ======================= Gestes =======================
   Camera? _cam0;
   Offset _focal0 = Offset.zero;
   void debutGeste(Offset focal) {
@@ -108,14 +653,16 @@ class CarteControleur extends ChangeNotifier {
 
   void finGeste(Offset vitesse) {
     _cam0 = null;
-    if (vitesse.distance > 120) {
-      _elan = vitesse / 1000; // px par ms
+    if (vitesse.distance > 120 && !reduit) {
+      _elan = vitesse / 1000;
+      _tPrec = _t;
       _demarrer();
     }
   }
 
   void zoomerEn(Offset p, double f) {
     arreter();
+    _cadre = true;
     final k2 = (cam.k * f).clamp(kMin, kMax), r = k2 / cam.k;
     cam
       ..x = p.dx - (p.dx - cam.x) * r
@@ -129,16 +676,25 @@ class CarteControleur extends ChangeNotifier {
     volerVers(Camera(p.dx - (p.dx - cam.x) * r, p.dy - (p.dy - cam.y) * r, k2), 450);
   }
 
+  /// Mini-carte : amène ce point du monde au centre de l'écran.
+  void centrerSur(Offset monde) {
+    arreter();
+    _cadre = true;
+    cam
+      ..x = taille.width / 2 - monde.dx * cam.k
+      ..y = taille.height / 2 - monde.dy * cam.k;
+    notifyListeners();
+  }
+
   DateTime _derniereTape = DateTime(0);
   void tape(Offset e) {
-    final nd = toucher(e);
+    final c = toucher(e);
     final maintenant = DateTime.now();
-    if (nd != null) {
-      if (nd.sp != null) {
-        volerVers(camPourNoeud(nd, feuilleSeule: true));
-        surEspece?.call(nd);
+    if (c != null) {
+      if (c.type == 'aide') {
+        surAide?.call(c.nd);
       } else {
-        volerVers(camPourNoeud(nd));
+        activerNoeud(c.nd);
       }
     } else if (maintenant.difference(_derniereTape).inMilliseconds < 320) {
       zoomerEnAnime(e, 2.2);
@@ -146,148 +702,238 @@ class CarteControleur extends ChangeNotifier {
     _derniereTape = maintenant;
   }
 
-  /// Nœud sous le doigt (espèce : son rond ; question : sa carte ou sa pastille).
-  Noeud? toucher(Offset e) {
-    final w = cam.versMonde(e);
+  bool estAffiche(Noeud nd) => !(vis.masque[nd.id] ?? false) && !(nd == d.racine && !demarre);
+
+  /// Ce qui est sous le doigt : « ? » d'une question, réponse, puis question ou espèce.
+  Cible? toucher(Offset e) {
+    final w = cam.versMonde(e), k = cam.k;
+    for (final nd in d.noeuds) {
+      if (nd.sp != null || !estAffiche(nd) || horsFocus(nd)) continue;
+      final p = courant.pos[nd.id]!;
+      if (dessin.niveauQ(p.s * k) == 0) continue;
+      final b = dessin.boites[nd.id]!;
+      final ax = p.x + (b.right - 20) * p.s, r = math.max(20 * p.s, 20 / k);
+      if ((Offset(ax, p.y) - w).distance < r) return Cible('aide', nd);
+    }
+    for (final r in repsPlacees.reversed) {
+      final hw = math.max(60 * r.s, 22 / k), hh = math.max(30 * r.s, 22 / k);
+      if (w.dx > r.x - hw && w.dx < r.x + hw && w.dy > r.y - 16 * r.s && w.dy < r.y + hh + 14 * r.s) return Cible('rep', r.nd);
+    }
     Noeud? meilleur;
     var dmin = double.infinity;
     for (final nd in d.noeuds) {
-      final p = L.pos[nd.id]!;
-      final px = p.s * cam.k;
+      if (!estAffiche(nd)) continue;
+      final p = courant.pos[nd.id]!;
+      final px = p.s * k;
       double rayon;
       if (nd.sp != null) {
-        rayon = (px * 48 < 5 ? 72 : 60) * p.s;
+        rayon = (dessin.niveauF(px) == 0 && arcNd != nd.parent ? 72 : 60) * p.s;
       } else {
         final b = dessin.boites[nd.id]!;
-        if (dessin.niveauQ(px) > 0 &&
-            (w.dx - p.x) / p.s >= b.left &&
-            (w.dx - p.x) / p.s <= b.right &&
-            (w.dy - p.y) / p.s >= b.top &&
-            (w.dy - p.y) / p.s <= b.bottom) {
-          return nd;
-        }
+        final lx = (w.dx - p.x) / p.s, ly = (w.dy - p.y) / p.s;
+        if (dessin.niveauQ(px) > 0 && lx >= b.left && lx <= b.right && ly >= b.top && ly <= b.bottom) return Cible('noeud', nd);
         rayon = 16 * p.s;
       }
-      rayon = math.max(rayon, 22 / cam.k); // cible tactile d'au moins ~44 px
+      rayon = math.max(rayon, 22 / k);
       final dd = (Offset(p.x, p.y) - w).distance;
       if (dd < rayon && dd < dmin) {
         dmin = dd;
         meilleur = nd;
       }
     }
-    return meilleur;
+    return meilleur == null ? null : Cible('noeud', meilleur);
   }
 
-  Camera camPourNoeud(Noeud nd, {bool feuilleSeule = false}) {
-    var x0 = double.infinity, y0 = double.infinity, x1 = -double.infinity, y1 = -double.infinity;
-    void ajoute(Noeud n) {
-      final p = L.pos[n.id]!, m = (n.sp != null ? 120 : 140) * p.s;
-      x0 = math.min(x0, p.x - m);
-      y0 = math.min(y0, p.y - m);
-      x1 = math.max(x1, p.x + m);
-      y1 = math.max(y1, p.y + m * (n.sp != null ? 1.25 : 1));
-    }
+  // ======================= Réponses posées le long des branches =======================
+  List<RepPlacee> repsPlacees = [];
+  final Map<String, double> _tCur = {};
+  final Map<String, (double, double)> _tailleRep = {};
 
-    void parcours(Noeud n) {
-      ajoute(n);
-      if (!feuilleSeule) n.enfants.forEach(parcours);
-    }
+  /// Largeur et hauteur (sous le bourgeon) de l'étiquette d'une réponse, en unités locales.
+  (double, double) dimRep(Noeud c) => _tailleRep.putIfAbsent(c.id, () {
+    final lg = lignesRep(c);
+    final lw = lg.map((l) => l.length).fold(0, math.max) * 7.6 + 10;
+    return (math.max(lw, 30), 36 + (lg.length - 1) * 14.5);
+  });
 
-    parcours(nd);
-    if (feuilleSeule) {
-      final p = L.pos[nd.id]!;
-      x0 = p.x - 260 * p.s;
-      x1 = p.x + 260 * p.s;
-      y0 = p.y - 200 * p.s;
-      y1 = p.y + 320 * p.s;
-    }
-    return camPour(Bornes(x0, y0, x1 - x0, y1 - y0), 0.04);
+  Boite boiteQ(Noeud nd) {
+    final p = courant.pos[nd.id]!, s = p.s;
+    if (nd.sp != null) return Boite(p.x - 60 * s, p.y - 60 * s, p.x + 60 * s, p.y + 60 * s);
+    if (dessin.niveauQ(s * cam.k) == 0) return Boite(p.x - 14 * s, p.y - 14 * s, p.x + 14 * s, p.y + 14 * s);
+    final b = dessin.boites[nd.id]!;
+    return Boite(p.x + b.left * s, p.y + b.top * s, p.x + b.right * s, p.y + b.bottom * s);
   }
 
-  // ---------- animations (vol de van Wijk & Nuij, élan) ----------
-  List<double> Function(double)? _interp;
-  double _duree = 0;
-  Duration _t0 = Duration.zero;
-  bool _t0Pose = false;
-  Offset? _elan;
-  Duration _prec = Duration.zero;
-
-  void arreter() {
-    _interp = null;
-    _elan = null;
-    _ticker?.stop();
-  }
-
-  void _demarrer() {
-    _ticker?.stop();
-    _t0Pose = false;
-    _ticker?.start();
-  }
-
-  void volerVers(Camera cible, [double dureeMax = 1600]) {
-    _cadre = true;
-    arreter();
-    final T = taille;
-    final p0 = [(T.width / 2 - cam.x) / cam.k, (T.height / 2 - cam.y) / cam.k, T.width / cam.k];
-    final p1 = [(T.width / 2 - cible.x) / cible.k, (T.height / 2 - cible.y) / cible.k, T.width / cible.k];
-    const rho = math.sqrt2, rho2 = 2.0, rho4 = 4.0;
-    final ux0 = p0[0], uy0 = p0[1], w0 = p0[2], ux1 = p1[0], uy1 = p1[1], w1 = p1[2];
-    final dx = ux1 - ux0, dy = uy1 - uy0, d2 = dx * dx + dy * dy;
-    double S;
-    if (d2 < 1e-12) {
-      S = math.log(w1 / w0) / rho;
-      _interp = (t) => [ux0 + t * dx, uy0 + t * dy, w0 * math.exp(rho * t * S)];
-    } else {
-      final d1 = math.sqrt(d2);
-      final b0 = (w1 * w1 - w0 * w0 + rho4 * d2) / (2 * w0 * rho2 * d1), b1 = (w1 * w1 - w0 * w0 - rho4 * d2) / (2 * w1 * rho2 * d1);
-      final r0 = math.log(math.sqrt(b0 * b0 + 1) - b0), r1 = math.log(math.sqrt(b1 * b1 + 1) - b1);
-      S = (r1 - r0) / rho;
-      double cosh(double v) => (math.exp(v) + math.exp(-v)) / 2;
-      double sinh(double v) => (math.exp(v) - math.exp(-v)) / 2;
-      double tanh(double v) => sinh(v) / cosh(v);
-      _interp = (t) {
-        final s = t * S, c0 = cosh(r0), uu = w0 / (rho2 * d1) * (c0 * tanh(rho * s + r0) - sinh(r0));
-        return [ux0 + uu * dx, uy0 + uu * dy, w0 * c0 / cosh(rho * s + r0)];
-      };
-    }
-    _duree = math.max(350, math.min(dureeMax, S.abs() * 650));
-    if (!_duree.isFinite) _duree = 500;
-    _demarrer();
-  }
-
-  void _pas(Duration t) {
-    if (!_t0Pose) {
-      _t0 = t;
-      _prec = t;
-      _t0Pose = true;
-    }
-    final interp = _interp;
-    if (interp != null) {
-      final u = math.min(1.0, (t - _t0).inMicroseconds / 1000 / _duree);
-      final e = u < .5 ? 2 * u * u : 1 - math.pow(-2 * u + 2, 2) / 2;
-      final v = interp(e.toDouble()), k = taille.width / v[2];
-      cam
-        ..k = k
-        ..x = taille.width / 2 - v[0] * k
-        ..y = taille.height / 2 - v[1] * k;
-      if (u >= 1) arreter();
-      notifyListeners();
+  /// Calcule où se posent les réponses de la question en cours pour cette image (appelé avant chaque dessin).
+  void placerReponses() {
+    final qCour = questionCourante;
+    final out = <RepPlacee>[];
+    _lisse = false;
+    if (qCour == null || taille.isEmpty) {
+      repsPlacees = out;
       return;
     }
-    final el = _elan;
-    if (el != null) {
-      final dt = math.min(40.0, (t - _prec).inMicroseconds / 1000);
-      _prec = t;
-      final v = el * math.pow(0.995, dt).toDouble();
-      cam
-        ..x += v.dx * dt
-        ..y += v.dy * dt;
-      _elan = v;
-      if (v.distance < 0.02) arreter();
-      notifyListeners();
+    final k = cam.k, m = 8 / k;
+    final vx0 = -cam.x / k, vy0 = -cam.y / k, vx1 = vx0 + taille.width / k, vy1 = vy0 + taille.height / k;
+    final caches = <Boite>[
+      for (final r in rectsInterface?.call() ?? const <Rect>[]) Boite((r.left - cam.x) / k, (r.top - cam.y) / k, (r.right - cam.x) / k, (r.bottom - cam.y) / k),
+    ];
+    final cartes = <(String, Boite)>[];
+    for (final n in d.noeuds) {
+      if (n.sp != null || !estAffiche(n) || horsFocus(n) || dessin.niveauQ(courant.pos[n.id]!.s * k) == 0) continue;
+      final bq = boiteQ(n);
+      if (bq.x1 < vx0 || bq.x0 > vx1 || bq.y1 < vy0 || bq.y0 > vy1) continue;
+      cartes.add((n.id, bq));
+      caches.add(bq);
     }
+    for (final f in d.feuilles) {
+      if (!estAffiche(f) || horsFocus(f)) continue;
+      final p = courant.pos[f.id]!;
+      final dansArc = arcNd != null && f.parent == arcNd;
+      if (dessin.niveauF(p.s * k) < 1 && !dansArc) continue;
+      final sc = (dansArc ? echelleArc(p.s * k) : 1) * p.s;
+      final mode = dansArc ? modeArc(f) : '';
+      final bf = Boite(p.x - 70 * sc, p.y - 60 * p.s, p.x + 70 * sc, p.y + (mode == 'arc' ? 150 : 60) * sc);
+      if (dansArc && mode != 'arc') {
+        if (mode == 'arc-d') {
+          bf.x1 += 190 * sc;
+        } else {
+          bf.x0 -= 190 * sc;
+        }
+      }
+      if (bf.x1 < vx0 || bf.x0 > vx1 || bf.y1 < vy0 || bf.y0 > vy1) continue;
+      caches.add(bf);
+    }
+    final poses = <Boite>[];
+    final P = qCour;
+    final enf = P.enfants.where((c) => estAffiche(c) && (c.sp == null || !aDesFeuilles(P))).toList();
+    final bp = boiteQ(P);
+    final chem = chemin;
+    for (final c in enf) {
+      final e = courant.aret[c.id]!;
+      var s = math.max(math.max(courant.rep[c.id]!.s, courant.pos[P.id]!.s * 0.9), 0.9 / k);
+      final (repW, repBas) = dimRep(c);
+      const repHaut = 15.0;
+      final bc = boiteQ(c);
+      (List<double>, Boite, double, bool)? choix; // point (x, y, t), boîte, facteur, posée à côté
+      for (final f in const [1.0, 0.8]) {
+        if (choix != null) break;
+        final hw = repW * s * f / 2, hh = (repHaut + repBas) * s * f / 2, dyb = (repBas - repHaut) * s * f / 2;
+        for (var i = 1; i < 48; i++) {
+          final t = i / 48, q = bezier(e, t);
+          final b = Boite(q[0] - hw, q[1] + dyb - hh, q[0] + hw, q[1] + dyb + hh);
+          if (!(b.x0 > vx0 + m && b.x1 < vx1 - m && b.y0 > vy0 + m && b.y1 < vy1 - m)) continue;
+          if (cartes.any((x) => x.$1 != P.id && x.$2.contient(q[0], q[1]))) break;
+          if (b.chevauche(bc) || b.chevauche(bp)) continue;
+          if (caches.any(b.chevauche) || poses.any(b.chevauche)) continue;
+          choix = ([q[0], q[1], t], b, f, false);
+          break;
+        }
+      }
+      if (choix == null) {
+        final cxc = (bc.x0 + bc.x1) / 2, cyc = (bc.y0 + bc.y1) / 2, g = 6 / k, sp2 = s * 0.75, hw2 = repW * sp2 / 2;
+        final pp = courant.pos[P.id]!, dEnf = math.sqrt(math.pow(cxc - pp.x, 2) + math.pow(cyc - pp.y, 2));
+        double dist(List<double> c2) => math.sqrt(math.pow(c2[0] - pp.x, 2) + math.pow(c2[1] - pp.y, 2));
+        final cands = [
+          [cxc, bc.y1 + repHaut * sp2 + g],
+          [cxc, bc.y0 - repBas * sp2 - g],
+          [bc.x1 + hw2 + g, cyc],
+          [bc.x0 - hw2 - g, cyc],
+        ].where((c2) => dist(c2) < dEnf).toList()..sort((a, b) => dist(a).compareTo(dist(b)));
+        for (final c2 in cands) {
+          final b2 = Boite(c2[0] - hw2, c2[1] - repHaut * sp2, c2[0] + hw2, c2[1] + repBas * sp2);
+          if (!(b2.x0 > vx0 + m && b2.x1 < vx1 - m && b2.y0 > vy0 + m && b2.y1 < vy1 - m)) continue;
+          if (b2.chevauche(bp) || caches.any(b2.chevauche) || poses.any(b2.chevauche)) continue;
+          choix = ([c2[0], c2[1], -1], b2, 0.75, true);
+          break;
+        }
+      }
+      if (choix == null) {
+        _tCur.remove(c.id);
+        continue; // pas de place : la réponse se cache
+      }
+      s *= choix.$3;
+      poses.add(choix.$2);
+      final alpha = opaciteApparition(P, c);
+      if (choix.$4) {
+        _tCur.remove(c.id);
+        out.add(RepPlacee(c, choix.$1[0], choix.$1[1], s, alpha, chem.contains(c.id)));
+        continue;
+      }
+      final cible = choix.$1[2], prec = _tCur[c.id];
+      var tc = prec == null ? cible : prec + (cible - prec) * 0.3;
+      if ((cible - tc).abs() < 0.002) {
+        tc = cible;
+      } else {
+        _lisse = true;
+      }
+      _tCur[c.id] = tc;
+      final qa = bezier(e, tc);
+      out.add(RepPlacee(c, qa[0], qa[1], s, alpha, chem.contains(c.id)));
+    }
+    if (_lisse) _demarrer();
+    repsPlacees = out;
+  }
+
+  /// Étiquettes des espèces en arc : toujours lisibles (≈ 12 px).
+  double echelleArc(double px) => math.min(2, math.max(1, 12 / (19 * px)));
+
+  String modeArc(Noeud f) {
+    final p = courant.pos[f.id]!, q = courant.pos[f.parent!.id]!;
+    final ca = math.cos(math.atan2(p.y - q.y, p.x - q.x));
+    return ca > 0.55
+        ? 'arc-d'
+        : ca < -0.55
+        ? 'arc-g'
+        : 'arc';
+  }
+
+  /// Position à l'écran de la première question (bouton « Démarrer »).
+  Offset positionRacine() {
+    final P = courant.pos[d.racine.id]!;
+    return cam.versEcran(P.x, P.y);
   }
 }
+
+/// Lignes du texte d'une réponse (au plus 3).
+List<String> lignesRep(Noeud c) {
+  var lg = couper(c.court ?? '', 14);
+  if (lg.length > 3) lg = [...lg.sublist(0, 2), lg.sublist(2).join(' ')];
+  return lg;
+}
+
+/// Gigue d'un « ? » (u : position dans le cycle de 2,6 s) : rotation (radians) et échelle.
+(double, double) gigue(double u) {
+  const K = [
+    [0.0, 0.0, 1.0],
+    [.06, -14.0, 1.1],
+    [.12, 11.0, 1.1],
+    [.18, -8.0, 1.06],
+    [.24, 5.0, 1.03],
+    [.30, 0.0, 1.0],
+    [1.0, 0.0, 1.0],
+  ];
+  u %= 1;
+  var i = 0;
+  while (K[i + 1][0] < u) {
+    i++;
+  }
+  final a = K[i], b = K[i + 1], f = (u - a[0]) / (b[0] - a[0]), e = f < .5 ? 2 * f * f : 1 - math.pow(-2 * f + 2, 2) / 2;
+  return ((a[1] + (b[1] - a[1]) * e) * math.pi / 180, a[2] + (b[2] - a[2]) * e);
+}
+
+class Glisse {
+  final Noeud nd;
+  final List<double> e, b0, b1;
+  final Offset s0, s1;
+  final double k0, k1, cx, cy, recul, duree, t0;
+  double u = 0;
+  Glisse(this.nd, this.e, this.s0, this.s1, this.b0, this.b1, this.k0, this.k1, this.cx, this.cy, this.recul, this.duree, this.t0);
+}
+
+double _cosh(double v) => (math.exp(v) + math.exp(-v)) / 2;
+double _sinh(double v) => (math.exp(v) - math.exp(-v)) / 2;
+double _tanh(double v) => _sinh(v) / _cosh(v);
 
 /// Widget de la carte : gestes + peintre.
 class Carte extends StatelessWidget {
@@ -323,556 +969,11 @@ class Peintre extends CustomPainter {
   final CarteControleur c;
   Peintre(this.c) : super(repaint: c);
   @override
-  void paint(Canvas canvas, Size size) => c.dessin.dessiner(canvas, size, c.L, c.cam, c.photos);
+  void paint(Canvas canvas, Size size) {
+    c.placerReponses();
+    c.dessin.dessiner(canvas, size, c);
+  }
+
   @override
   bool shouldRepaint(covariant Peintre old) => false;
-}
-
-// ======================= Dessin =======================
-
-class Dessin {
-  final Donnees d;
-  Dessin(this.d) {
-    for (final nd in d.noeuds) {
-      if (nd.sp == null) boites[nd.id] = _mesurerCarteQ(nd);
-    }
-  }
-
-  final Map<String, Path> _aretes = {};
-  final Map<String, double> _largeurs = {};
-  Path? _courbes, _maitresses;
-  Float32List? _cercleP; // points du cercle pointillé (un point rond tous les 11 unités)
-  final Map<String, ui.Picture> _pics = {};
-  final Map<String, Rect> boites = {};
-  final Map<String, Path> _icones = {for (final e in _iconesSVG.entries) e.key: cheminSVG(e.value)};
-
-  void preparer(Disposition L) {
-    _aretes.clear();
-    for (final nd in d.noeuds) {
-      if (nd.parent == null) continue;
-      final e = L.aret[nd.id]!;
-      _aretes[nd.id] = Path()
-        ..moveTo(e[0], e[1])
-        ..cubicTo(e[2], e[3], e[4], e[5], e[6], e[7]);
-      _largeurs[nd.id] = 3 + math.sqrt(nd.nF) * 3.2;
-    }
-    _courbesDeNiveau(L);
-    _cercleP = null;
-    if (L.rc > 0) {
-      final n = (2 * math.pi * L.rc / 11).round(), pts = Float32List(n * 2);
-      for (var i = 0; i < n; i++) {
-        pts[2 * i] = math.cos(i / n * 2 * math.pi) * L.rc;
-        pts[2 * i + 1] = math.sin(i / n * 2 * math.pi) * L.rc;
-      }
-      _cercleP = pts;
-    }
-    // les étiquettes dépendent de l'orientation : on les refait
-    _pics.removeWhere((k, v) {
-      if (k.startsWith('e|')) v.dispose();
-      return k.startsWith('e|');
-    });
-  }
-
-  int niveauF(double px) => px * 48 < 5
-      ? 0
-      : px * 14 < 6
-      ? 1
-      : px * 11 < 8
-      ? 2
-      : px * 10 < 9.5
-      ? 3
-      : 4;
-  int niveauQ(double px) => px * 17 < 6
-      ? 0
-      : px * 10 < 8.5
-      ? 2
-      : 4;
-
-  void _courbesDeNiveau(Disposition L) {
-    _courbes = _maitresses = null;
-    if (L.r == 0) return;
-    const N = 240;
-    final dens = List<double>.filled(N, 0);
-    for (final f in d.feuilles) {
-      final p = L.pos[f.id]!, a = math.atan2(p.y, p.x);
-      dens[((a + math.pi) / (2 * math.pi) * N).floor() % N] += f.sec ? 0.55 : 1;
-    }
-    const sig = 6;
-    final lis = <double>[];
-    double mx = 0, moy = 0;
-    for (var i = 0; i < N; i++) {
-      double v = 0;
-      for (var j = -3 * sig; j <= 3 * sig; j++) {
-        v += dens[(i + j + N) % N] * math.exp(-j * j / (2 * sig * sig));
-      }
-      lis.add(v);
-      mx = math.max(mx, v);
-      moy += v / N;
-    }
-    final rm = (L.r2 > 0 ? L.r2 : L.r) * 1.65;
-    const n = 20;
-    final c = Path(), m = Path();
-    for (var k = 1; k <= n; k++) {
-      final tk = k / n, r0 = rm * tk, amp = 0.04 + 1.0 * tk * tk;
-      final p = k % 4 == 0 ? m : c;
-      for (var i = 0; i <= N; i++) {
-        final ii = i % N, a2 = -math.pi + (ii + 0.5) * 2 * math.pi / N;
-        final rr = r0 * (1 + amp * (lis[ii] - moy) / mx) + r0 * 0.012 * math.sin(a2 * 7 + k * 1.7);
-        final x = (math.cos(a2) * rr).roundToDouble(), y = (math.sin(a2) * rr).roundToDouble();
-        i == 0 ? p.moveTo(x, y) : p.lineTo(x, y);
-      }
-      p.close();
-    }
-    _courbes = c;
-    _maitresses = m;
-  }
-
-  // ---------- passe de dessin ----------
-  void dessiner(Canvas canvas, Size size, Disposition L, Camera cam, Photos photos) {
-    canvas.drawRect(Offset.zero & size, Paint()..color = fond);
-    final k = cam.k, loin = k < 0.08;
-    // zone visible en coordonnées monde (avec une petite marge)
-    final mg = 40 / k;
-    final vue = Rect.fromLTRB(-cam.x / k - mg, -cam.y / k - mg, (size.width - cam.x) / k + mg, (size.height - cam.y) / k + mg);
-    canvas.save();
-    canvas.translate(cam.x, cam.y);
-    canvas.scale(k);
-
-    // courbes de niveau (épaisseur constante à l'écran)
-    if (_courbes != null) {
-      final pc = Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.2 / k
-        ..color = menthe.withValues(alpha: .06);
-      canvas.drawPath(_courbes!, pc);
-      canvas.drawPath(_maitresses!, pc..color = menthe.withValues(alpha: .15));
-    }
-
-    // régions (noms de groupes)
-    for (final e in L.reg.entries) {
-      final g = e.value, tpx = g.s * k * 60;
-      var op = tpx < 11
-          ? 0.0
-          : tpx < 16
-          ? (tpx - 11) / 5
-          : tpx < 48
-          ? 1.0
-          : tpx < 90
-          ? 1 - (tpx - 48) / 42
-          : 0.0;
-      if (op <= 0) continue;
-      if (!vue.inflate(600 * g.s).contains(Offset(g.x, g.y))) continue;
-      final nd = d.parId[e.key]!;
-      final pic = _pics.putIfAbsent(
-        'r|${nd.id}',
-        () => _enregistrer((c) => _texte(c, nd.groupe!, 0, 0, _st(_lit, 55.4, menthe, italique: true, esp: .04 * 55.4), ancre: 0)),
-      );
-      canvas.save();
-      canvas.translate(g.x, g.y);
-      canvas.scale(g.s);
-      canvas.saveLayer(null, Paint()..color = Color.fromRGBO(0, 0, 0, op * .85));
-      canvas.drawPicture(pic);
-      canvas.restore();
-      canvas.restore();
-    }
-
-    // arêtes
-    final pa = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round
-      ..color = menthe.withValues(alpha: loin ? .5 : .32);
-    for (final nd in d.noeuds) {
-      if (nd.parent == null) continue;
-      final e = L.aret[nd.id]!;
-      final bx0 = math.min(math.min(e[0], e[2]), math.min(e[4], e[6])), bx1 = math.max(math.max(e[0], e[2]), math.max(e[4], e[6]));
-      final by0 = math.min(math.min(e[1], e[3]), math.min(e[5], e[7])), by1 = math.max(math.max(e[1], e[3]), math.max(e[5], e[7]));
-      if (bx1 < vue.left || bx0 > vue.right || by1 < vue.top || by0 > vue.bottom) continue;
-      pa.strokeWidth = loin ? 1.4 / k : _largeurs[nd.id]!;
-      canvas.drawPath(_aretes[nd.id]!, pa);
-    }
-
-    // cercle des champignons principaux
-    if (_cercleP != null) {
-      canvas.drawRawPoints(
-        ui.PointMode.points,
-        _cercleP!,
-        Paint()
-          ..strokeWidth = 3.4
-          ..strokeCap = StrokeCap.round
-          ..color = gris.withValues(alpha: .7),
-      );
-    }
-
-    // espèces : disques, puis toutes les petites photos en un appel, puis anneaux, badges et noms
-    final visibles = <Noeud>[];
-    final niveaux = <int>[];
-    final pDisque = Paint();
-    for (final nd in d.feuilles) {
-      final p = L.pos[nd.id]!, m = 260 * p.s;
-      if (p.x + m < vue.left || p.x - m > vue.right || p.y + m < vue.top || p.y - m > vue.bottom) continue;
-      final n = niveauF(p.s * k);
-      visibles.add(nd);
-      niveaux.add(n);
-      final st = nd.sp!.statut;
-      pDisque.color = n <= 1 ? st.couleur : st.clair;
-      canvas.drawCircle(Offset(p.x, p.y), (n == 0 ? 72 : 48) * p.s, pDisque);
-    }
-    final atlas = photos.atlas;
-    final trans = <RSTransform>[], rects = <Rect>[];
-    final grandes = <(Noeud, ui.Image)>[];
-    for (var i = 0; i < visibles.length; i++) {
-      if (niveaux[i] == 0) continue;
-      final nd = visibles[i], p = L.pos[nd.id]!, id = nd.sp!.id;
-      final rayonEcran = 48 * p.s * k;
-      if (rayonEcran > 46) {
-        final g = photos.grande(id);
-        if (g != null) {
-          grandes.add((nd, g));
-          continue;
-        }
-      }
-      final r = photos.cases[id];
-      if (atlas == null || r == null) continue;
-      trans.add(
-        RSTransform.fromComponents(
-          rotation: 0,
-          scale: 96 * p.s / Photos.cellule,
-          anchorX: Photos.cellule / 2,
-          anchorY: Photos.cellule / 2,
-          translateX: p.x,
-          translateY: p.y,
-        ),
-      );
-      rects.add(r);
-    }
-    if (atlas != null && trans.isNotEmpty) {
-      canvas.drawAtlas(atlas, trans, rects, null, null, null, Paint()..filterQuality = FilterQuality.medium);
-    }
-    for (final (nd, img) in grandes) {
-      final p = L.pos[nd.id]!;
-      canvas.drawImageRect(
-        img,
-        const Rect.fromLTWH(0, 0, 240, 240),
-        Rect.fromCircle(center: Offset(p.x, p.y), radius: 48 * p.s),
-        Paint()..filterQuality = FilterQuality.medium,
-      );
-    }
-    for (var i = 0; i < visibles.length; i++) {
-      final nd = visibles[i], p = L.pos[nd.id]!, n = niveaux[i];
-      canvas.save();
-      canvas.translate(p.x, p.y);
-      canvas.scale(p.s);
-      canvas.drawPicture(_pics.putIfAbsent('f|${nd.id}|${n == 0 ? 0 : 1}', () => _enregistrer((c) => _decorFeuille(c, nd, n))));
-      canvas.restore();
-    }
-
-    // questions (au-dessus des photos)
-    final pPast = Paint()..color = fond;
-    final pPastB = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 3
-      ..color = menthe;
-    for (final nd in d.noeuds) {
-      if (nd.sp != null) continue;
-      final p = L.pos[nd.id]!, m = 220 * p.s;
-      if (p.x + m < vue.left || p.x - m > vue.right || p.y + m < vue.top || p.y - m > vue.bottom) continue;
-      final n = niveauQ(p.s * k);
-      canvas.save();
-      canvas.translate(p.x, p.y);
-      canvas.scale(p.s);
-      canvas.drawCircle(Offset.zero, 11, pPast);
-      canvas.drawCircle(Offset.zero, 11, pPastB);
-      if (n > 0) canvas.drawPicture(_pics.putIfAbsent('q|${nd.id}', () => _enregistrer((c) => _carteQ(c, nd))));
-      canvas.restore();
-    }
-
-    // réponses (bourgeons numérotés sur les branches) : visibles de près seulement
-    for (final nd in d.noeuds) {
-      if (nd.parent == null || nd.sp != null) continue;
-      final rp = L.rep[nd.id]!, pr = rp.s * k * 13;
-      if (pr < 11) continue;
-      if (!vue.inflate(200 * rp.s).contains(Offset(rp.x, rp.y))) continue;
-      canvas.save();
-      canvas.translate(rp.x, rp.y);
-      canvas.scale(rp.s);
-      final pic = _pics.putIfAbsent('b|${nd.id}', () => _enregistrer((c) => _bourgeon(c, nd)));
-      if (pr > 60) {
-        canvas.saveLayer(null, Paint()..color = const Color.fromRGBO(0, 0, 0, .15));
-        canvas.drawPicture(pic);
-        canvas.restore();
-      } else {
-        canvas.drawPicture(pic);
-      }
-      canvas.restore();
-    }
-
-    // noms et critères des espèces (tout en haut)
-    for (var i = 0; i < visibles.length; i++) {
-      final n = niveaux[i];
-      if (n < 2) continue;
-      final nd = visibles[i], p = L.pos[nd.id]!;
-      final mode = _modeDepuisAngle(p.d);
-      canvas.save();
-      canvas.translate(p.x, p.y);
-      canvas.scale(p.s);
-      canvas.drawPicture(_pics.putIfAbsent('e|${nd.id}|$mode|$n', () => _enregistrer((c) => _etiquette(c, nd, mode, n))));
-      canvas.restore();
-    }
-    canvas.restore();
-  }
-
-  String _modeDepuisAngle(double a) {
-    final c = math.cos(a), s = math.sin(a);
-    if (c > 0.6) return 'droite';
-    if (c < -0.6) return 'gauche';
-    return s > 0 ? 'bas' : 'haut';
-  }
-
-  ui.Picture _enregistrer(void Function(Canvas c) f) {
-    final rec = ui.PictureRecorder();
-    f(Canvas(rec));
-    return rec.endRecording();
-  }
-
-  // ---------- éléments ----------
-  void _decorFeuille(Canvas c, Noeud nd, int n) {
-    final sp = nd.sp!, st = sp.statut;
-    if (n == 0) return; // de loin : le disque de couleur suffit
-    final anneau = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 5
-      ..color = st.couleur;
-    final rond = cercle(0, 0, 48);
-    c.drawPath(st.tirets.isEmpty ? rond : pointilles(rond, st.tirets), anneau);
-    if (sp.statutId == 'mortel') c.drawCircle(Offset.zero, 55, anneau..strokeWidth = 2.5);
-    // badge du statut
-    c.save();
-    c.translate(34, -34);
-    c.scale(1.25);
-    c.translate(-12, -12);
-    c.drawCircle(const Offset(12, 12), 13, Paint()..color = fond);
-    c.drawCircle(const Offset(12, 12), 11, Paint()..color = st.couleur);
-    _icone(c, sp.statutId);
-    c.restore();
-    if (sp.precaution) {
-      c.save();
-      c.translate(-34, -34);
-      c.drawCircle(Offset.zero, 11, Paint()..color = fond);
-      c.drawCircle(
-        Offset.zero,
-        11,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 2
-          ..color = ambre,
-      );
-      c.drawLine(
-        const Offset(0, -6),
-        const Offset(0, .5),
-        Paint()
-          ..strokeWidth = 2.6
-          ..strokeCap = StrokeCap.round
-          ..color = ambre,
-      );
-      c.drawCircle(const Offset(0, 5.2), 1.6, Paint()..color = ambre);
-      c.restore();
-    }
-  }
-
-  void _icone(Canvas c, String statut) {
-    final noir = Paint()..color = fond;
-    Paint trait(Color col, double w) => Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = w
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round
-      ..color = col;
-    switch (statut) {
-      case 'comestible':
-        c.drawPath(_icones['comestible']!, trait(fond, 3));
-      case 'sans-interet':
-        c.drawPath(_icones['sans-interet']!, trait(fond, 3));
-      case 'toxique':
-        c.drawPath(_icones['toxique']!, noir);
-        c.drawLine(const Offset(12, 9.5), const Offset(12, 14.5), trait(const Color(0xFFFF9F1C), 2.2));
-        c.drawCircle(const Offset(12, 17.2), 1.25, Paint()..color = const Color(0xFFFF9F1C));
-      case 'mortel':
-        c.drawPath(_icones['mortel']!, noir);
-        final rouge = Paint()..color = const Color(0xFFFF5A3C);
-        c.drawCircle(const Offset(9.1, 10.8), 1.9, rouge);
-        c.drawCircle(const Offset(14.9, 10.8), 1.9, rouge);
-        c.drawPath(_icones['nez']!, rouge);
-    }
-  }
-
-  static const _iconesSVG = {
-    'comestible': 'M5.5 12.5l4.2 4.2 8.8-9.2',
-    'sans-interet': 'M6.5 12h11',
-    'toxique': 'M12 4.2L21 19.5H3z',
-    'mortel': 'M12 3.6c-4.4 0-7.6 3-7.6 7 0 2.4 1.1 4.1 2.9 5.1v3.1h2.2v-1.9h1.4v1.9h2.2v-1.9h1.4v1.9h2.2v-3.1c1.8-1 2.9-2.7 2.9-5.1 0-4-3.2-7-7.6-7z',
-    'nez': 'M12 13.2l-1 2h2z',
-  };
-
-  // ---------- textes ----------
-  static const _lit = 'Literata', _plex = 'Plex';
-  ui.TextStyle _st(String famille, double taille, Color couleur, {bool italique = false, FontWeight poids = FontWeight.w400, double esp = 0, double? contour}) {
-    return ui.TextStyle(
-      fontFamily: famille,
-      fontSize: taille,
-      fontStyle: italique ? FontStyle.italic : FontStyle.normal,
-      fontWeight: poids,
-      letterSpacing: esp,
-      foreground: contour == null
-          ? (Paint()..color = couleur)
-          : (Paint()
-              ..style = PaintingStyle.stroke
-              ..strokeWidth = contour
-              ..strokeJoin = StrokeJoin.round
-              ..color = fond),
-    );
-  }
-
-  ui.Paragraph _para(String s, ui.TextStyle st) {
-    final b = ui.ParagraphBuilder(ui.ParagraphStyle(maxLines: 1))
-      ..pushStyle(st)
-      ..addText(s);
-    return b.build()..layout(const ui.ParagraphConstraints(width: double.infinity));
-  }
-
-  /// Texte posé comme en SVG : (x, y) = ligne de base ; ancre -1 début, 0 milieu, 1 fin.
-  /// Avec [contour] : liseré sombre sous le texte (paint-order: stroke).
-  void _texte(Canvas c, String s, double x, double y, ui.TextStyle st, {int ancre = 0, ui.TextStyle? contour}) {
-    for (final style in [?contour, st]) {
-      final p = _para(s, style);
-      final w = p.maxIntrinsicWidth;
-      final dx = ancre < 0
-          ? x
-          : ancre == 0
-          ? x - w / 2
-          : x - w;
-      c.drawParagraph(p, Offset(dx, y - p.alphabeticBaseline));
-    }
-  }
-
-  Rect _mesurerCarteQ(Noeud nd) {
-    final lignes = couper(nd.question, 24);
-    final lmax = [...lignes.map((l) => l.length.toDouble()), nd.groupe != null ? nd.groupe!.length * 0.95 : 0.0, 10.0].reduce(math.max);
-    final w = (math.max(150, lmax * 10.2 + 44)).roundToDouble(), hw = w / 2;
-    final h = 22 + lignes.length * 23 + (nd.groupe != null ? 18 : 0) + 12.0;
-    return Rect.fromLTRB(-hw - 4, -h / 2 - 4, hw + 20, h / 2 + 8);
-  }
-
-  void _carteQ(Canvas c, Noeud nd) {
-    final lignes = couper(nd.question, 24);
-    final lmax = [...lignes.map((l) => l.length.toDouble()), nd.groupe != null ? nd.groupe!.length * 0.95 : 0.0, 10.0].reduce(math.max);
-    final w = (math.max(150, lmax * 10.2 + 44)).roundToDouble(), hw = w / 2;
-    final h = 22 + lignes.length * 23 + (nd.groupe != null ? 18 : 0) + 12.0;
-    c.drawRect(Rect.fromLTWH(-hw + 4, -h / 2 + 5, w, h), Paint()..color = const Color.fromRGBO(0, 0, 0, .35));
-    final r = Rect.fromLTWH(-hw, -h / 2, w, h);
-    c.drawRect(r, Paint()..color = const Color(0xFF121A15));
-    c.drawRect(
-      r,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.6
-        ..color = menthe.withValues(alpha: .55),
-    );
-    var y0 = -h / 2 + 27;
-    if (nd.groupe != null) {
-      _texte(c, nd.groupe!.toUpperCase(), 0, y0 - 4, _st(_plex, 11, menthe, poids: FontWeight.w500, esp: .14 * 11));
-      y0 += 18;
-    }
-    for (var i = 0; i < lignes.length; i++) {
-      _texte(c, lignes[i], 0, y0 + i * 23, _st(_lit, 18.5, texte, italique: true));
-    }
-    _texte(c, '${nd.nF} ESPÈCE${nd.nF > 1 ? 'S' : ''}', 0, y0 + lignes.length * 23 - 3, _st(_plex, 10, gris, poids: FontWeight.w500, esp: .8));
-    c.drawCircle(Offset(hw, 0), 16, Paint()..color = menthe);
-    _texte(c, '?', hw, 6, _st(_plex, 17, fond, poids: FontWeight.w600));
-  }
-
-  void _bourgeon(Canvas c, Noeud nd) {
-    var lg = couper(nd.court ?? '', 14);
-    if (lg.length > 3) lg = [...lg.sublist(0, 2), lg.sublist(2).join(' ')];
-    final num = nd.parent!.enfants.indexOf(nd) + 1;
-    c.drawCircle(Offset.zero, 12, Paint()..color = menthe);
-    c.drawCircle(
-      Offset.zero,
-      12,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 3
-        ..color = fond,
-    );
-    _texte(c, '$num', 0, 4.5, _st(_plex, 13, fond, poids: FontWeight.w600));
-    for (var i = 0; i < lg.length; i++) {
-      _texte(
-        c,
-        lg[i],
-        0,
-        30 + i * 14.5,
-        _st(_plex, 13, menthe, poids: FontWeight.w500),
-        contour: _st(_plex, 13, fond, poids: FontWeight.w500, contour: 5),
-      );
-    }
-  }
-
-  void _etiquette(Canvas c, Noeud nd, String mode, int n) {
-    final sp = nd.sp!, st = sp.statut;
-    final lat = mode == 'droite' || mode == 'gauche';
-    final lignes = <_Ligne>[];
-    for (final l in couper(sp.nom, lat ? 22 : 15)) {
-      lignes.add(_Ligne(2, l, 19, _st(_lit, 16, texte, italique: true), _st(_lit, 16, fond, italique: true, contour: 5)));
-    }
-    for (final l in couper(sp.latin, lat ? 28 : 19)) {
-      lignes.add(_Ligne(3, l, 14, _st(_plex, 10.5, gris), _st(_plex, 10.5, fond, contour: 4)));
-    }
-    lignes.add(
-      _Ligne(
-        3,
-        st.label.toUpperCase() + (sp.precaution ? ' ⚠' : ''),
-        13,
-        _st(_plex, 9, st.couleur, poids: FontWeight.w600, esp: 1.08),
-        _st(_plex, 9, fond, poids: FontWeight.w600, esp: 1.08, contour: 4),
-      ),
-    );
-    final hTete = lignes.fold(0.0, (a, l) => a + l.h);
-    for (final l in couper('▸ ${nd.court}', lat ? 30 : 22).take(4)) {
-      lignes.add(_Ligne(3, l, 13, _st(_plex, 10, menthe, poids: FontWeight.w500), _st(_plex, 10, fond, poids: FontWeight.w500, contour: 4), crit: true));
-    }
-    for (final cr in sp.criteres.take(3)) {
-      for (final l in couper('• $cr', lat ? 30 : 22).take(2)) {
-        lignes.add(_Ligne(4, l, 12.5, _st(_plex, 10, const Color(0xFFB9C7C0)), _st(_plex, 10, fond, contour: 4), crit: true));
-      }
-    }
-    var x = 0.0, y = 72.0, ancre = 0;
-    var ordre = lignes;
-    if (mode == 'droite') {
-      x = 62;
-      ancre = -1;
-      y = -hTete / 2 + 12;
-    } else if (mode == 'gauche') {
-      x = -62;
-      ancre = 1;
-      y = -hTete / 2 + 12;
-    } else if (mode == 'haut') {
-      final tete = lignes.where((l) => !l.crit).toList(), crit = lignes.where((l) => l.crit).toList();
-      final hc = crit.fold(0.0, (a, l) => a + l.h);
-      if (crit.isNotEmpty) crit.last.h += 8;
-      ordre = [...crit, ...tete];
-      y = -64 - hTete - hc + 6;
-    }
-    for (final l in ordre) {
-      if (l.niveau <= n) _texte(c, l.t, x, y, l.style, ancre: ancre, contour: l.contour);
-      y += l.h;
-    }
-  }
-}
-
-class _Ligne {
-  final int niveau;
-  final String t;
-  double h;
-  final ui.TextStyle style, contour;
-  final bool crit;
-  _Ligne(this.niveau, this.t, this.h, this.style, this.contour, {this.crit = false});
 }

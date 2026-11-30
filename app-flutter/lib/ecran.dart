@@ -1,0 +1,1140 @@
+// Écran principal : en-tête (réglages, logo, recherche, mois), fil d'Ariane, carte, mini-carte,
+// « Quitter le focus », « Démarrer l'identification », volet du bas, navigation basse.
+// Mise en page reprise du site (src/template.html, src/page.css).
+import 'dart:math' as math;
+
+import 'package:material_ui/material_ui.dart';
+
+import 'carte.dart';
+import 'chemin_svg.dart';
+import 'etat.dart';
+import 'modele.dart';
+import 'style.dart';
+
+/// ActionsEcran de l'écran confiées à l'application (panneaux, fiche, aide).
+class ActionsEcran {
+  final void Function(String vue) vue; // 'carnet', 'filtres', 'legende', 'reglages'
+  final void Function(Espece sp) fiche;
+  final void Function(Espece sp) agrandir;
+  final void Function(Espece sp) sosies;
+  final void Function(Noeud q) aide;
+  final void Function(String act, Espece sp) carnet; // 'trouve' ou 'mange'
+  const ActionsEcran({required this.vue, required this.fiche, required this.agrandir, required this.sosies, required this.aide, required this.carnet});
+}
+
+class EcranCarte extends StatefulWidget {
+  final CarteControleur c;
+  final Recherche recherche;
+  final ActionsEcran actions;
+  final String vueCourante;
+  final Widget? superposition; // panneau ouvert, etc.
+  const EcranCarte({super.key, required this.c, required this.recherche, required this.actions, this.vueCourante = 'carte', this.superposition});
+  @override
+  State<EcranCarte> createState() => EcranCarteState();
+}
+
+class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
+  CarteControleur get c => widget.c;
+  final cleCarte = GlobalKey(),
+      cleBarre = GlobalKey(),
+      cleAriane = GlobalKey(),
+      cleMini = GlobalKey(),
+      cleFocus = GlobalKey(),
+      cleVolet = GlobalKey(),
+      cleCommencer = GlobalKey();
+  late final AnimationController _respire = AnimationController(vsync: this, duration: const Duration(milliseconds: 3200))..repeat();
+  late final AnimationController _gigue = AnimationController(vsync: this, duration: const Duration(milliseconds: 2600));
+  late final AnimationController _spore = AnimationController(vsync: this, duration: const Duration(milliseconds: 900));
+  final _champ = TextEditingController();
+  final _focusChamp = FocusNode();
+  List<Resultat> _resultats = [];
+
+  @override
+  void initState() {
+    super.initState();
+    c.rectsInterface = _rectsInterface;
+    c.addListener(_majGigue);
+    _champ.addListener(() => setState(() => _resultats = widget.recherche.chercher(_champ.text)));
+  }
+
+  @override
+  void dispose() {
+    c.removeListener(_majGigue);
+    _respire.dispose();
+    _gigue.dispose();
+    _spore.dispose();
+    _champ.dispose();
+    _focusChamp.dispose();
+    super.dispose();
+  }
+
+  void _majGigue() {
+    final doit = c.bloque && !c.reduit && c.selection != null && c.selection!.sp == null;
+    if (doit && !_gigue.isAnimating) _gigue.repeat();
+    if (!doit && _gigue.isAnimating) _gigue.reset();
+  }
+
+  /// Zones couvertes par l'interface, en coordonnées de la carte (les réponses ne s'y posent pas).
+  List<Rect> _rectsInterface() {
+    final carte = cleCarte.currentContext?.findRenderObject() as RenderBox?;
+    if (carte == null || !carte.attached) return const [];
+    final o = carte.localToGlobal(Offset.zero);
+    final r = <Rect>[];
+    for (final k in [cleBarre, cleAriane, cleMini, cleFocus, cleVolet, cleCommencer]) {
+      final b = k.currentContext?.findRenderObject() as RenderBox?;
+      if (b == null || !b.attached || !b.hasSize) continue;
+      final p = b.localToGlobal(Offset.zero) - o;
+      var rect = p & b.size;
+      if (k == cleVolet) rect = Rect.fromLTRB(rect.left, rect.top + (c.selection?.sp != null ? 64 : 28), rect.right, rect.bottom);
+      r.add(rect);
+    }
+    return r;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final mq = MediaQuery.of(context);
+    c.margeHaut = mq.padding.top;
+    return Scaffold(
+      resizeToAvoidBottomInset: false,
+      body: Column(
+        children: [
+          Expanded(
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                Carte(c, key: cleCarte),
+                ListenableBuilder(listenable: c, builder: (_, _) => _surCarte(context)),
+                if (widget.superposition != null) widget.superposition!,
+              ],
+            ),
+          ),
+          _nav(mq.padding.bottom),
+        ],
+      ),
+    );
+  }
+
+  // ======================= Éléments posés sur la carte =======================
+  Widget _surCarte(BuildContext context) {
+    final mq = MediaQuery.of(context), haut = mq.padding.top;
+    final sel = c.selection;
+    return Stack(
+      children: [
+        // volet du bas
+        Positioned(
+          left: 0,
+          right: 0,
+          bottom: 0,
+          child: Center(
+            child: SizedBox(key: cleVolet, width: math.min(560, mq.size.width), child: _volet()),
+          ),
+        ),
+        // version
+        Positioned(
+          left: 6,
+          bottom: 3,
+          child: IgnorePointer(
+            child: Opacity(
+              opacity: .75,
+              child: Text('v${c.d.version['version'] ?? ''}', style: mono_(8.5, couleur: gris2, espacement: .06)),
+            ),
+          ),
+        ),
+        // mini-carte et Recentrer
+        Positioned(
+          right: 10,
+          top: 110 + haut,
+          child: SizedBox(key: cleMini, width: 72, child: _miniCarte()),
+        ),
+        // Quitter le focus
+        if (c.focusNd != null)
+          Positioned(
+            top: 112 + haut,
+            left: 0,
+            right: 0,
+            child: Center(
+              child: _bouton(
+                key: cleFocus,
+                onTap: c.quitterFocus,
+                child: Container(
+                  height: 36,
+                  padding: const EdgeInsets.symmetric(horizontal: 14),
+                  decoration: BoxDecoration(
+                    color: nuit,
+                    border: Border.all(color: ambre),
+                    boxShadow: const [BoxShadow(color: Color(0x80000000), blurRadius: 20, offset: Offset(0, 6))],
+                  ),
+                  child: Center(
+                    widthFactor: 1,
+                    child: Text(
+                      '✕ QUITTER LE FOCUS',
+                      style: mono_(11, couleur: ambre, poids: FontWeight.w600, espacement: .08),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        // Démarrer l'identification
+        if (!c.demarre) _commencer(),
+        // fil d'Ariane
+        if (sel != null) Positioned(left: 0, right: 0, top: 58 + haut, child: _ariane(sel)),
+        // en-tête
+        Positioned(left: 0, right: 0, top: 0, child: _barre(haut)),
+        if (_resultats.isNotEmpty || (_champ.text.isNotEmpty && _focusChamp.hasFocus))
+          Positioned(left: 12, right: 12, top: 56 + haut, child: _listeResultats()),
+      ],
+    );
+  }
+
+  Widget _bouton({Key? key, required VoidCallback onTap, required Widget child}) =>
+      GestureDetector(key: key, behavior: HitTestBehavior.opaque, onTap: onTap, child: child);
+
+  Widget _carre(Widget enfant, VoidCallback f, {Color bord = ligne2, String? aide}) => Semantics(
+    button: true,
+    label: aide,
+    child: _bouton(
+      onTap: f,
+      child: Container(
+        width: 40,
+        height: 40,
+        decoration: BoxDecoration(
+          color: const Color(0xD10C120F),
+          border: Border.all(color: bord),
+        ),
+        alignment: Alignment.center,
+        child: enfant,
+      ),
+    ),
+  );
+
+  Widget _barre(double haut) {
+    final v = c.vis, f = c.filtres;
+    final tout = f.mois == 0 && v.nb == c.d.feuilles.length;
+    return Container(
+      key: cleBarre,
+      padding: EdgeInsets.fromLTRB(12, math.max(10, haut), 12, 8),
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, stops: [.7, 1], colors: [nuit, Color(0x000C120F)]),
+      ),
+      child: Row(
+        children: [
+          _carre(
+            CustomPaint(size: const Size(26, 26), painter: _Roue()),
+            () => widget.actions.vue('reglages'),
+            bord: const Color(0x738FA39A),
+            aide: 'Réglages',
+          ),
+          const SizedBox(width: 8),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 4),
+            child: Text.rich(
+              TextSpan(
+                text: 'mycélium',
+                style: serif_(21.8, hauteur: 1),
+                children: [
+                  TextSpan(
+                    text: '.',
+                    style: serif_(21.8, couleur: menthe, hauteur: 1),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Align(
+              alignment: Alignment.centerRight,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 420),
+                child: Container(
+                  height: 40,
+                  decoration: BoxDecoration(
+                    color: const Color(0xD90C120F),
+                    border: Border.all(color: ligne2),
+                  ),
+                  child: Row(
+                    children: [
+                      const SizedBox(width: 11),
+                      CustomPaint(size: const Size(15, 15), painter: _Loupe()),
+                      const SizedBox(width: 7),
+                      Expanded(
+                        child: TextField(
+                          controller: _champ,
+                          focusNode: _focusChamp,
+                          style: mono_(13),
+                          cursorColor: menthe,
+                          textInputAction: TextInputAction.search,
+                          onSubmitted: (_) => _resultats.isNotEmpty ? _choisir(_resultats.first) : null,
+                          decoration: InputDecoration(
+                            isDense: true,
+                            border: InputBorder.none,
+                            hintText: 'Chercher',
+                            hintStyle: mono_(13, couleur: gris2),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(width: 8),
+          _bouton(
+            onTap: () => widget.actions.vue('filtres'),
+            child: Container(
+              height: 40,
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: const Color(0xD90C120F),
+                border: Border.all(color: tout ? ligne2 : ambre),
+              ),
+              child: Text(
+                f.pastille(v.nb),
+                style: mono_(10.5, couleur: tout ? gris : ambre, poids: FontWeight.w600, espacement: .06),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _listeResultats() {
+    return Material(
+      color: panneau,
+      child: Container(
+        decoration: BoxDecoration(border: Border.all(color: ligne2)),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (_resultats.isEmpty)
+              Padding(
+                padding: const EdgeInsets.all(12),
+                child: Text('Aucun résultat', style: mono_(12, couleur: gris)),
+              ),
+            for (final r in _resultats)
+              InkWell(
+                onTap: () => _choisir(r),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+                  child: Row(
+                    children: [
+                      if (r.statut != null) IconeStatut(r.statut!, 16) else Text('◆', style: mono_(12, couleur: menthe)),
+                      const SizedBox(width: 8),
+                      Flexible(
+                        child: Text(r.label, overflow: TextOverflow.ellipsis, style: mono_(13)),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          r.sous,
+                          overflow: TextOverflow.ellipsis,
+                          style: serif_(11.5, couleur: gris),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _choisir(Resultat r) {
+    _champ.clear();
+    _focusChamp.unfocus();
+    setState(() => _resultats = []);
+    if (r.type == 'esp') {
+      c.selectionnerEspece(r.id);
+    } else {
+      c.activerNoeud(c.d.parId[r.id]!);
+    }
+  }
+
+  Widget _ariane(Noeud sel) {
+    final ch = Donnees.ancetres(sel);
+    final morceaux = <Widget>[];
+    for (var i = 0; i < ch.length; i++) {
+      final n = ch[i], dernier = i == ch.length - 1;
+      if (i > 0)
+        morceaux.add(
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 4),
+            child: Text('›', style: mono_(12, couleur: gris)),
+          ),
+        );
+      final lib = n.sp != null
+          ? n.sp!.nom
+          : i == 0
+          ? 'Départ'
+          : (n.groupe ?? couper(n.question, 26).first);
+      morceaux.add(
+        _bouton(
+          onTap: () => c.activerNoeud(n),
+          child: Container(
+            constraints: const BoxConstraints(maxWidth: 220),
+            padding: EdgeInsets.symmetric(horizontal: n.sp != null ? 8 : 7, vertical: 3),
+            decoration: BoxDecoration(
+              color: const Color(0xD90C120F),
+              border: Border.all(color: dernier ? menthe : ligne2),
+            ),
+            child: Text(
+              n.sp != null ? lib : lib.toUpperCase(),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: n.sp != null ? serif_(11.8, hauteur: 1.2) : mono_(9.5, couleur: dernier ? menthe : gris, poids: FontWeight.w500, espacement: .06),
+            ),
+          ),
+        ),
+      );
+    }
+    return SizedBox(
+      key: cleAriane,
+      height: 30,
+      child: LayoutBuilder(
+        builder: (_, cons) => SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          reverse: true, // le bout du chemin reste visible
+          padding: const EdgeInsets.fromLTRB(12, 0, 12, 6),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minWidth: cons.maxWidth - 24),
+            child: Row(children: morceaux),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _commencer() {
+    final p = c.positionRacine(), w = c.taille.width;
+    final x = p.dx.clamp(110.0, math.max(110.0, w - 110));
+    return Positioned(
+      left: x - 150,
+      top: p.dy - 19,
+      width: 300,
+      child: Center(
+        child: AnimatedBuilder(
+          animation: Listenable.merge([_respire, _spore]),
+          builder: (_, _) {
+            final r = c.reduit ? 0.0 : (1 - math.cos(_respire.value * 2 * math.pi)) / 2;
+            final s = _spore.value;
+            final ech = s == 0
+                ? 1.0
+                : s < .42
+                ? 1 - s / .42 * .95
+                : 0.05;
+            return Stack(
+              alignment: Alignment.center,
+              clipBehavior: Clip.none,
+              children: [
+                for (var i = 0; i < 3; i++)
+                  if (s > .37 + i * .12)
+                    Opacity(
+                      opacity: (1 - (s - .37 - i * .12) / .5).clamp(0, 1),
+                      child: Transform.scale(
+                        scale: .3 + (s - .37 - i * .12) / .5 * (8 + i * 3),
+                        child: Container(
+                          width: 20,
+                          height: 20,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            border: Border.all(color: i == 0 ? ambre : menthe, width: 1.5),
+                          ),
+                        ),
+                      ),
+                    ),
+                Opacity(
+                  opacity: s < .42 ? 1 : 0,
+                  child: Transform.scale(
+                    scale: ech,
+                    child: _bouton(
+                      key: cleCommencer,
+                      onTap: _demarrer,
+                      child: Container(
+                        height: c.large ? 38 : 34,
+                        padding: EdgeInsets.symmetric(horizontal: c.large ? 16 : 13),
+                        decoration: BoxDecoration(
+                          color: const Color(0xE60C120F),
+                          borderRadius: BorderRadius.circular(19),
+                          border: Border.all(color: const Color(0xB38DF5C0)),
+                          boxShadow: [
+                            BoxShadow(
+                              color: menthe.withValues(alpha: .07 - .04 * r),
+                              spreadRadius: 6 + 4 * r,
+                            ),
+                            BoxShadow(
+                              color: menthe.withValues(alpha: .18 + .1 * r),
+                              blurRadius: 30 + 10 * r,
+                            ),
+                          ],
+                        ),
+                        child: Text.rich(
+                          textAlign: TextAlign.center,
+                          TextSpan(
+                            children: [
+                              TextSpan(
+                                text: '▶  ',
+                                style: mono_(9, couleur: menthe),
+                              ),
+                              TextSpan(
+                                text: 'DÉMARRER L\'IDENTIFICATION',
+                                style: mono_(c.large ? 10.5 : 9.5, couleur: menthe, poids: FontWeight.w600, espacement: c.large ? .1 : .08),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  Future<void> _demarrer() async {
+    if (_spore.isAnimating) return;
+    if (!c.reduit) {
+      await _spore.animateTo(.42, duration: const Duration(milliseconds: 380), curve: Curves.easeIn);
+      _spore.animateTo(1, duration: const Duration(milliseconds: 520));
+    }
+    c.demarrer();
+    Future.delayed(const Duration(milliseconds: 600), () {
+      if (mounted) _spore.value = 0;
+    });
+  }
+
+  // ======================= Mini-carte =======================
+  Widget _miniCarte() {
+    return Column(
+      children: [
+        GestureDetector(
+          onPanDown: (e) => _miniVers(e.localPosition),
+          onPanUpdate: (e) => _miniVers(e.localPosition),
+          child: Container(
+            width: 72,
+            height: 62,
+            decoration: BoxDecoration(
+              color: const Color(0xEB121A15),
+              border: Border.all(color: ligne2),
+            ),
+            child: CustomPaint(painter: MiniCarte(c)),
+          ),
+        ),
+        const SizedBox(height: 4),
+        _bouton(
+          onTap: c.recentrerTout,
+          child: Container(
+            width: 72,
+            height: 28,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: const Color(0xEB121A15),
+              border: Border.all(color: ligne2),
+            ),
+            child: Text(
+              '◎ RECENTRER',
+              style: mono_(8.5, couleur: menthe, poids: FontWeight.w600, espacement: .08),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  void _miniVers(Offset p) {
+    final t = MiniCarte.transfo(c, const Size(70, 60));
+    c.centrerSur(Offset((p.dx - 1 - t.$1) / t.$3, (p.dy - 1 - t.$2) / t.$3));
+  }
+
+  // ======================= Volet du bas =======================
+  Widget _volet() {
+    final sel = c.selection;
+    final Widget contenu;
+    if (sel == null) {
+      contenu = SizedBox(
+        height: 92,
+        child: Stack(
+          children: [
+            const Positioned(left: 0, right: 0, top: 18, bottom: 0, child: _FondVolet()),
+            Positioned(
+              left: 0,
+              right: 0,
+              top: 26,
+              child: Center(child: Container(width: 36, height: 3, color: const Color(0xFF2C3A33))),
+            ),
+            Positioned(
+              left: 0,
+              right: 0,
+              top: 40,
+              child: Text(
+                'Touchez une question ou une espèce',
+                textAlign: TextAlign.center,
+                style: serif_(15.1, couleur: const Color(0xFFB9C7C0), hauteur: 1),
+              ),
+            ),
+            Positioned(
+              left: 0,
+              right: 0,
+              top: 66,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  for (final s in ['comestible', 'sans-interet', 'toxique', 'mortel']) ...[
+                    Container(width: 7, height: 7, color: statuts[s]!.couleur),
+                    const SizedBox(width: 3),
+                    Text(
+                      statuts[s]!.court,
+                      style: mono_(9, couleur: gris, poids: FontWeight.w500, espacement: .06),
+                    ),
+                    const SizedBox(width: 12),
+                  ],
+                ],
+              ),
+            ),
+          ],
+        ),
+      );
+    } else if (sel.sp == null) {
+      contenu = SizedBox(
+        height: 84,
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            const Positioned(left: 0, right: 0, top: 28, bottom: 0, child: _FondVolet()),
+            Positioned(
+              left: 0,
+              right: 0,
+              top: 0,
+              child: Center(
+                child: AnimatedBuilder(
+                  animation: _gigue,
+                  builder: (_, child) {
+                    final (rot, ech) = _gigue.isAnimating ? gigue(_gigue.value) : (0.0, 1.0);
+                    return Transform.rotate(
+                      angle: rot,
+                      child: Transform.scale(scale: ech, child: child),
+                    );
+                  },
+                  child: _bouton(
+                    onTap: () => widget.actions.aide(sel),
+                    child: Container(
+                      width: 54,
+                      height: 54,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: menthe,
+                        boxShadow: const [BoxShadow(color: nuit, spreadRadius: 6)],
+                      ),
+                      child: Text(
+                        '?',
+                        style: mono_(22, couleur: nuit, poids: FontWeight.w700),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            Positioned(
+              left: 0,
+              right: 0,
+              top: 60,
+              child: _bouton(
+                onTap: () => widget.actions.aide(sel),
+                child: Text(
+                  'Plus d\'info sur la question ?',
+                  textAlign: TextAlign.center,
+                  style: mono_(10, couleur: menthe, poids: FontWeight.w600, espacement: .06),
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
+    } else {
+      contenu = _voletEspece(sel);
+    }
+    return AnimatedSwitcher(
+      duration: Duration(milliseconds: c.reduit ? 0 : 320),
+      switchInCurve: const Cubic(.2, .8, .3, 1.15),
+      transitionBuilder: (enfant, a) => FadeTransition(
+        opacity: a,
+        child: SlideTransition(
+          position: Tween(begin: const Offset(0, .04), end: Offset.zero).animate(a),
+          child: enfant,
+        ),
+      ),
+      layoutBuilder: (actuel, anciens) => Stack(alignment: Alignment.bottomCenter, children: [...anciens, ?actuel]),
+      child: KeyedSubtree(key: ValueKey(sel?.id ?? ''), child: contenu),
+    );
+  }
+
+  Widget _voletEspece(Noeud nd) {
+    final sp = nd.sp!, st = sp.statut, cr = c.carnet;
+    final conf = sp.confusions.where((x) => c.d.esp.containsKey(x)).toList();
+    final nbM = conf.where((x) => c.d.esp[x]!.statutId == 'mortel').length;
+    final info = [nd.court ?? '', plageMois(sp.j['mois'] as List?)].where((x) => x.isNotEmpty).join(' · ');
+    final comest = sp.statutId == 'comestible';
+    final numero = 'N° ${(nd.iF + 1).toString().padLeft(3, '0')}';
+    Widget rond(String act, Widget enfant, Color coul, bool presse, {Color? fondPresse}) => Container(
+      width: 46,
+      height: 46,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: presse ? (fondPresse ?? coul) : nuit,
+        border: Border.all(color: coul),
+      ),
+      child: enfant,
+    );
+    final trouve = cr.trouve(sp.id), mange = cr.mange(sp.id);
+    return SizedBox(
+      height: 228,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          const Positioned(left: 0, right: 0, top: 64, bottom: 0, child: _FondVolet()),
+          Positioned(
+            left: 0,
+            right: 0,
+            top: 8,
+            child: Center(
+              child: _bouton(
+                onTap: () => widget.actions.agrandir(sp),
+                child: Container(
+                  width: 92,
+                  height: 92,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: nuit,
+                    border: Border.all(color: st.couleur, width: 2),
+                    boxShadow: [
+                      const BoxShadow(color: panneau, spreadRadius: 5),
+                      BoxShadow(color: st.couleur.withValues(alpha: .35), blurRadius: 30),
+                    ],
+                  ),
+                  child: ClipOval(child: Vignette(c.d, sp)),
+                ),
+              ),
+            ),
+          ),
+          Positioned(
+            left: MediaQuery.of(context).size.width * 0.06,
+            top: 72,
+            child: _bouton(
+              onTap: () => widget.actions.fiche(sp),
+              child: rond(
+                'fiche',
+                Text(
+                  'FICHE',
+                  style: mono_(9, couleur: menthe, poids: FontWeight.w600, espacement: .04),
+                ),
+                menthe,
+                false,
+              ),
+            ),
+          ),
+          Positioned(
+            right: MediaQuery.of(context).size.width * (comest ? 0.22 : 0.06),
+            top: comest ? 52 : 72,
+            child: _bouton(
+              onTap: () => widget.actions.carnet('trouve', sp),
+              child: rond('trouve', Text('★', style: TextStyle(fontSize: 18, color: trouve ? nuit : ambre)), ambre, trouve),
+            ),
+          ),
+          if (comest)
+            Positioned(
+              right: MediaQuery.of(context).size.width * 0.06,
+              top: 72,
+              child: _bouton(
+                onTap: () => widget.actions.carnet('mange', sp),
+                child: rond('mange', IconeCouverts(22, mange ? nuit : comestible), comestible, mange),
+              ),
+            ),
+          Positioned(
+            left: 18,
+            right: 18,
+            top: 108,
+            child: Column(
+              children: [
+                Text.rich(
+                  TextSpan(
+                    style: mono_(9, couleur: gris, poids: FontWeight.w500, espacement: .12),
+                    children: [
+                      TextSpan(text: '$numero · '),
+                      TextSpan(
+                        text: st.label.toUpperCase() + (sp.precaution ? ' ⚠' : ''),
+                        style: TextStyle(color: st.couleur),
+                      ),
+                      if (sp.secondaire) const TextSpan(text: ' · HORS CERCLE'),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 3),
+                _bouton(
+                  onTap: () => widget.actions.fiche(sp),
+                  child: Text(sp.nom, maxLines: 1, overflow: TextOverflow.ellipsis, style: serif_(24.4, hauteur: 1)),
+                ),
+                const SizedBox(height: 2),
+                Text(sp.latin, style: serif_(10.9, couleur: gris)),
+                const SizedBox(height: 4),
+                Text(
+                  info,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: mono_(10.5, couleur: gris),
+                ),
+                if (conf.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 2),
+                    child: _bouton(
+                      onTap: () => widget.actions.sosies(sp),
+                      child: Text(
+                        '${conf.length} sosie${conf.length > 1 ? 's' : ''}${nbM > 0 ? ' dont $nbM mortel${nbM > 1 ? 's' : ''}' : ''} →',
+                        style: mono_(
+                          10.5,
+                          couleur: const Color(0xFFFF8A73),
+                        ).copyWith(decoration: TextDecoration.underline, decorationColor: const Color(0xFFFF8A73)),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // ======================= Navigation basse =======================
+  Widget _nav(double bas) {
+    const vues = [('carte', 'CARTE'), ('carnet', 'CARNET'), ('filtres', 'FILTRES'), ('legende', 'LÉGENDE')];
+    return Container(
+      height: 54 + bas,
+      padding: EdgeInsets.only(bottom: bas),
+      decoration: const BoxDecoration(
+        color: panneau,
+        border: Border(top: BorderSide(color: Color(0x1F8DF5C0))),
+      ),
+      child: Row(
+        children: [
+          for (final (v, lib) in vues)
+            Expanded(
+              child: _bouton(
+                onTap: () => widget.actions.vue(v),
+                child: Center(
+                  child: Text(
+                    (widget.vueCourante == v ? '● ' : '') + lib,
+                    style: mono_(
+                      11,
+                      couleur: widget.vueCourante == v ? (v == 'carnet' ? ambre : menthe) : gris,
+                      poids: widget.vueCourante == v ? FontWeight.w600 : FontWeight.w500,
+                      espacement: .08,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Plage de mois en chiffres romains (« ix–xi », « toute l'année »).
+String plageMois(List? m) {
+  if (m == null || m.isEmpty) return '';
+  if (m.length >= 12) return 'toute l\'année';
+  const romains = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x', 'xi', 'xii'];
+  final s = m.cast<int>().toList()..sort();
+  var deb = s.first, fin = s.last;
+  for (var i = 1; i < s.length; i++) {
+    if (s[i] - s[i - 1] > 1) {
+      deb = s[i];
+      fin = s[i - 1];
+    }
+  }
+  return '${romains[deb - 1]}–${romains[fin - 1]}';
+}
+
+/// Fond du volet : arrondi en haut (ellipse), trait menthe et pointillé au-dessus.
+class _FondVolet extends StatelessWidget {
+  const _FondVolet();
+  @override
+  Widget build(BuildContext context) => CustomPaint(painter: _PeintreVolet());
+}
+
+class _PeintreVolet extends CustomPainter {
+  Path _forme(Size s, double dy) {
+    final w = s.width, r = math.min(64.0, s.height);
+    return Path()
+      ..moveTo(0, s.height)
+      ..lineTo(0, dy + r)
+      ..arcToPoint(Offset(w / 2, dy), radius: Radius.elliptical(w / 2, r))
+      ..arcToPoint(Offset(w, dy + r), radius: Radius.elliptical(w / 2, r))
+      ..lineTo(w, s.height)
+      ..close();
+  }
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final f = _forme(size, 0);
+    canvas.drawPath(f, Paint()..color = panneau);
+    canvas.drawPath(
+      f,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.2
+        ..color = const Color(0x8C8DF5C0),
+    );
+    final w = size.width, r = 64.0;
+    final haut = Path()
+      ..moveTo(-1, r - 11)
+      ..arcToPoint(Offset(w / 2, -11), radius: Radius.elliptical(w / 2 + 1, r))
+      ..arcToPoint(Offset(w + 1, r - 11), radius: Radius.elliptical(w / 2 + 1, r));
+    canvas.drawPath(
+      pointilles(haut, const [3, 3]),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1
+        ..color = const Color(0x2E8DF5C0),
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter old) => false;
+}
+
+/// Mini-carte : la branche en cours (ou toute la carte) et le cadre de la vue.
+class MiniCarte extends CustomPainter {
+  final CarteControleur c;
+  MiniCarte(this.c) : super(repaint: c);
+
+  static Noeud? baseMini(CarteControleur c) {
+    final sel = c.selection;
+    var b = c.focusNd ?? (sel == null ? null : (sel.sp != null ? sel.parent : sel));
+    if (b != null && b.sp != null) b = b.parent;
+    if (b != null && sel != null && sel.sp != null && b.nF < 6 && b.parent != null && b.parent!.prof > 0) b = b.parent;
+    return b != null && b.prof > 0 ? b : null;
+  }
+
+  /// (décalage x, décalage y, échelle) du monde vers la mini-carte.
+  static (double, double, double, Bornesm) transfo(CarteControleur c, Size s) {
+    final base = baseMini(c);
+    final b = base != null ? c.bornesNoeud(base) : c.courant.bornes;
+    final m = math.max(b.w, b.h) * 0.04;
+    final bx = b.x - m, by = b.y - m, bw = b.w + 2 * m, bh = b.h + 2 * m;
+    final k = math.min(s.width / bw, s.height / bh);
+    return (s.width / 2 - (bx + bw / 2) * k, s.height / 2 - (by + bh / 2) * k, k, (base: base, lw: math.max(b.w, b.h) / 160));
+  }
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final (ox, oy, k, info) = transfo(c, size);
+    final base = info.base, lw = info.lw, L = c.courant;
+    final dans = <String>{};
+    if (base != null) {
+      void m(Noeud n) {
+        dans.add(n.id);
+        n.enfants.forEach(m);
+      }
+
+      m(base);
+    }
+    final chem = c.chemin;
+    canvas.save();
+    canvas.clipRect(Offset.zero & size);
+    canvas.translate(ox, oy);
+    canvas.scale(k);
+    final p = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round;
+    for (final nd in c.d.noeuds) {
+      if (nd.parent == null || (base != null && !dans.contains(nd.id)) || !(c.vis.visible[nd.id] ?? true) || (c.vis.masque[nd.id] ?? false)) continue;
+      final e = L.aret[nd.id]!;
+      final surChemin = chem.contains(nd.id) && nd != base;
+      p
+        ..color = surChemin ? ambre : menthe.withValues(alpha: .7)
+        ..strokeWidth = lw * (base != null ? 1.2 : 0.5 + math.sqrt(nd.nF) * .25) * (surChemin ? 1.8 : 1);
+      canvas.drawPath(
+        Path()
+          ..moveTo(e[0], e[1])
+          ..cubicTo(e[2], e[3], e[4], e[5], e[6], e[7]),
+        p,
+      );
+    }
+    for (final f in c.d.feuilles) {
+      if (!(c.vis.visible[f.id] ?? true) || (c.vis.masque[f.id] ?? false) || (base != null && !dans.contains(f.id))) continue;
+      final q = L.pos[f.id]!;
+      canvas.drawCircle(Offset(q.x, q.y), lw * (base != null ? 4 : 2.6) * (chem.contains(f.id) ? 1.6 : 1), Paint()..color = f.sp!.statut.couleur);
+    }
+    // vue courante
+    final cam = c.cam, T = c.taille;
+    final r = Rect.fromLTWH(-cam.x / cam.k, -cam.y / cam.k, T.width / cam.k, T.height / cam.k);
+    canvas.drawRect(r, Paint()..color = const Color(0x1AFFB547));
+    canvas.drawRect(
+      r,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = lw * 1.6
+        ..color = ambre,
+    );
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(covariant MiniCarte old) => false;
+}
+
+typedef Bornesm = ({Noeud? base, double lw});
+
+/// Vignette ronde d'une espèce (photo ou disque de couleur).
+class Vignette extends StatelessWidget {
+  final Donnees d;
+  final Espece sp;
+  final double? cache;
+  const Vignette(this.d, this.sp, {super.key, this.cache});
+  @override
+  Widget build(BuildContext context) {
+    final ph = d.photos[sp.id];
+    if (ph == null) return Container(color: sp.statut.clair);
+    final hd = ph['hd'] as String?;
+    return Image.asset(hd != null ? 'assets/photos-hd/$hd' : 'assets/photos/${sp.id}.jpg', fit: BoxFit.cover, cacheWidth: 300, gaplessPlayback: true);
+  }
+}
+
+/// Pastille de statut (icône dans un disque de couleur).
+class IconeStatut extends StatelessWidget {
+  final String statut;
+  final double taille;
+  const IconeStatut(this.statut, this.taille, {super.key});
+  @override
+  Widget build(BuildContext context) => CustomPaint(size: Size.square(taille), painter: _PeintreIcone(statut));
+}
+
+class _PeintreIcone extends CustomPainter {
+  final String statut;
+  _PeintreIcone(this.statut);
+  static final _chemins = {
+    'comestible': cheminSVG('M5.5 12.5l4.2 4.2 8.8-9.2'),
+    'sans-interet': cheminSVG('M6.5 12h11'),
+    'toxique': cheminSVG('M12 4.2L21 19.5H3z'),
+    'mortel': cheminSVG(
+      'M12 3.6c-4.4 0-7.6 3-7.6 7 0 2.4 1.1 4.1 2.9 5.1v3.1h2.2v-1.9h1.4v1.9h2.2v-1.9h1.4v1.9h2.2v-3.1c1.8-1 2.9-2.7 2.9-5.1 0-4-3.2-7-7.6-7z',
+    ),
+  };
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.scale(size.width / 24);
+    final st = statuts[statut]!;
+    canvas.drawCircle(const Offset(12, 12), 12, Paint()..color = st.couleur);
+    final trait = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 3
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round
+      ..color = nuit;
+    switch (statut) {
+      case 'comestible':
+      case 'sans-interet':
+        canvas.drawPath(_chemins[statut]!, trait);
+      case 'toxique':
+        canvas.drawPath(_chemins[statut]!, Paint()..color = nuit);
+        canvas.drawLine(
+          const Offset(12, 9.5),
+          const Offset(12, 14.5),
+          trait
+            ..color = st.couleur
+            ..strokeWidth = 2.2,
+        );
+        canvas.drawCircle(const Offset(12, 17.2), 1.25, Paint()..color = st.couleur);
+      case 'mortel':
+        canvas.drawPath(_chemins[statut]!, Paint()..color = nuit);
+        final r = Paint()..color = st.couleur;
+        canvas.drawCircle(const Offset(9.1, 10.8), 1.9, r);
+        canvas.drawCircle(const Offset(14.9, 10.8), 1.9, r);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _PeintreIcone old) => old.statut != statut;
+}
+
+/// Fourchette et couteau au trait (bouton « Mangé ! »).
+class IconeCouverts extends StatelessWidget {
+  final double taille;
+  final Color couleur;
+  const IconeCouverts(this.taille, this.couleur, {super.key});
+  @override
+  Widget build(BuildContext context) => CustomPaint(size: Size.square(taille), painter: _PeintreCouverts(couleur));
+}
+
+class _PeintreCouverts extends CustomPainter {
+  final Color couleur;
+  _PeintreCouverts(this.couleur);
+  static final _p = [cheminSVG('M7 3v7M4.5 3v4.5a2.5 2.5 0 0 0 5 0V3M7 10v11'), cheminSVG('M17 21V3c-2.2 1.3-3.2 4-3.2 7.2 0 1.6.9 2.8 3.2 2.8')];
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.scale(size.width / 24);
+    final p = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.8
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round
+      ..color = couleur;
+    for (final x in _p) {
+      canvas.drawPath(x, p);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _PeintreCouverts old) => old.couleur != couleur;
+}
+
+class _Roue extends CustomPainter {
+  static final _p = cheminSVG(
+    'M10.08 4.65 L10.55 1.90 L13.45 1.90 L13.92 4.65 A7.6 7.6 0 0 1 15.84 5.44 L15.84 5.44 L18.11 3.83 L20.17 5.89 L18.56 8.16 A7.6 7.6 0 0 1 19.35 10.08 L19.35 10.08 L22.10 10.55 L22.10 13.45 L19.35 13.92 A7.6 7.6 0 0 1 18.56 15.84 L18.56 15.84 L20.17 18.11 L18.11 20.17 L15.84 18.56 A7.6 7.6 0 0 1 13.92 19.35 L13.92 19.35 L13.45 22.10 L10.55 22.10 L10.08 19.35 A7.6 7.6 0 0 1 8.16 18.56 L8.16 18.56 L5.89 20.17 L3.83 18.11 L5.44 15.84 A7.6 7.6 0 0 1 4.65 13.92 L4.65 13.92 L1.90 13.45 L1.90 10.55 L4.65 10.08 A7.6 7.6 0 0 1 5.44 8.16 L5.44 8.16 L3.83 5.89 L5.89 3.83 L8.16 5.44 A7.6 7.6 0 0 1 10.08 4.65Z',
+  );
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.scale(size.width / 24);
+    final p = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.5
+      ..strokeJoin = StrokeJoin.round
+      ..color = gris;
+    canvas.drawPath(_p, p);
+    canvas.drawCircle(const Offset(12, 12), 3, p);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter old) => false;
+}
+
+class _Loupe extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.scale(size.width / 24);
+    final p = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.8
+      ..strokeCap = StrokeCap.round
+      ..color = menthe;
+    canvas.drawCircle(const Offset(11, 11), 7, p);
+    canvas.drawLine(const Offset(16.5, 16.5), const Offset(21, 21), p);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter old) => false;
+}

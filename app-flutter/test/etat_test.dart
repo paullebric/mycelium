@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mycelium/etat.dart';
+import 'package:mycelium/migration.dart';
 import 'package:mycelium/modele.dart';
 
 void main() {
@@ -155,5 +156,22 @@ void main() {
     final nd = d.parId['sp:amanita-phalloides']!;
     expect(chemin(nd).first, d.racine);
     expect(ariane(nd).first, 'Chapeau et pied');
+  });
+
+  test('reprise des données de l\'ancienne app : carnet fusionné, réglages copiés sans écraser', () {
+    final st = StockageMemoire({cleCarnet: '{"amanita-muscaria":{"t":"2026-11-01"}}', cleDispo: 'bouquets'});
+    final n = appliquerReprise(d, st, {
+      cleCarnet: '{"boletus-edulis":{"t":"2025-09-01","m":"2025-09-02"},"amanita-muscaria":{"t":"2026-10-01"}}',
+      cleTuto: '1',
+      cleAvert: '1',
+      cleDispo: 'radial',
+    });
+    expect(n, 2);
+    final c = Carnet(d, st);
+    expect(c.e['amanita-muscaria']!.t, '2026-10-01');
+    expect(c.mange('boletus-edulis'), isTrue);
+    expect(st.lire(cleTuto), '1');
+    expect(st.lire(cleDispo), 'bouquets'); // déjà choisi dans la nouvelle app : gardé
+    expect(st.lire(cleMigration), 'fait 2');
   });
 }

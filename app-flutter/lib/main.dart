@@ -13,6 +13,7 @@ import 'accueil.dart';
 import 'carte.dart';
 import 'ecran.dart';
 import 'etat.dart';
+import 'migration.dart';
 import 'modele.dart';
 import 'panneaux.dart';
 import 'perf.dart';
@@ -51,7 +52,7 @@ class AppMycelium extends StatelessWidget {
         fontFamily: mono,
         textSelectionTheme: const TextSelectionThemeData(cursorColor: menthe, selectionColor: Color(0x558DF5C0), selectionHandleColor: menthe),
       ),
-      home: Accueil(d: d, st: st),
+      home: Reprise(d: d, st: st, ensuite: Accueil(d: d, st: st)),
     );
   }
 }

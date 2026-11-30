@@ -1,4 +1,4 @@
-package fr.mycelium.mycelium
+package fr.mycelium.carte
 
 import io.flutter.embedding.android.FlutterActivity
 

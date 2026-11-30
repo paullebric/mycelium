@@ -7,11 +7,16 @@ les deux lisent les mêmes données (`data/`).
 ## Préparer et construire
 
 ```bash
-node app-flutter/donnees.js          # depuis la racine : copie données et photos dans assets/
-cd app-flutter
-flutter test                         # dispositions identiques au site, dessin, gestes
-flutter build apk --release --split-per-abi
+./app-flutter/construire.sh          # AAB signé pour le Play Store (fr.mycelium.carte), version de version.json
+./app-flutter/construire.sh test     # APK de test (fr.mycelium.carte.proto), s'installe à côté de l'app du Play Store
 ```
+
+Le script copie données, photos et schémas (`node app-flutter/donnees.js`), lance les tests (dispositions et arcs
+identiques au site, recherche, carnet, dessin, gestes), puis construit. La signature est lue dans
+`app-android/signature/` (jamais publiée) : c'est la même clé que l'ancienne app, la 2.0 est donc une mise à jour.
+
+Au premier lancement après la mise à jour, l'app relit une fois le carnet et les réglages de l'ancienne version
+(stockage du navigateur intégré, origine `https://localhost`) : voir `lib/migration.dart`.
 
 `test/reference/dispositions.json` : positions calculées par le site (`CARTE.dispo()`), qui servent
 de référence. Captures d'écran sans téléphone : `CAPTURES=1 flutter test test/capture_test.dart --update-goldens`.
@@ -25,5 +30,5 @@ de référence. Captures d'écran sans téléphone : `CAPTURES=1 flutter test te
 4. ✅ Carte complète (mode question, réponses sur les branches, arc, sosies, cercles du carnet, mini-carte, recherche, Démarrer)
 5. ✅ Panneaux (fiche, comparaison des sosies, visionneuse, carnet et stats, import/export, filtres, légende, réglages, aide)
 6. ✅ Finitions (avertissement, tutoriel, animations du carnet et du démarrage, fondus, textes à très fort zoom)
-7. Android (identifiant `fr.mycelium.carte`, reprise du carnet, signature, AAB)
+7. ✅ Android (identifiant `fr.mycelium.carte`, reprise du carnet, signature, AAB)
 8. Comparaison écran par écran avec le site, puis test fermé

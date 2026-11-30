@@ -1,11 +1,23 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// Signature de la version publiée : la même clé que l'app actuelle (app-android/signature, jamais publiée).
+val dossierSignature = rootProject.file("../../app-android/signature")
+val signature = Properties().apply {
+    val f = File(dossierSignature, "keystore.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
+}
+// APK de test : -Pproto=true → identifiant à part, s'installe à côté de l'app du Play Store
+val proto = (project.findProperty("proto") as String?) == "true"
+
 android {
-    namespace = "fr.mycelium.mycelium"
+    namespace = "fr.mycelium.carte"
+    buildFeatures { resValues = true }
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -16,7 +28,8 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "fr.mycelium.carte.proto" // prototype : s'installe à côté de l'app actuelle (fr.mycelium.carte)
+        applicationId = if (proto) "fr.mycelium.carte.proto" else "fr.mycelium.carte"
+        resValue("string", "nom_app", if (proto) "mycélium Flutter" else "mycélium")
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
@@ -29,11 +42,20 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        create("publication") {
+            if (signature.getProperty("storeFile") != null) {
+                storeFile = File(dossierSignature, File(signature.getProperty("storeFile")).name)
+                storePassword = signature.getProperty("storePassword")
+                keyAlias = signature.getProperty("keyAlias")
+                keyPassword = signature.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = if (signature.getProperty("storeFile") != null) signingConfigs.getByName("publication") else signingConfigs.getByName("debug")
         }
     }
 }

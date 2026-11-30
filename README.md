@@ -26,7 +26,8 @@ mycélium présente la clé d'identification comme une **carte que l'on explore*
 | `icones/` | icônes de l'app (générées par `scripts/icones.js`) |
 | `build.js` | construit l'app |
 | `verifier.js` | vérifie la cohérence des données (statuts, sosies réciproques, mois, sources) |
-| `app-android/` | projet Android (Capacitor), fiche Play Store, guides |
+| `app-flutter/` | application Android (Flutter, depuis la 2.0) : la carte dessinée directement par la carte graphique |
+| `app-android/` | ancienne application Android (Capacitor, jusqu'à la 1.22), fiche Play Store, guides, clé de signature (non versionnée) |
 | `.github/workflows/pages.yml` | publie automatiquement la version web sur GitHub Pages |
 
 ## Construire
@@ -42,7 +43,7 @@ node build.js --pwa         # dist/pwa/ (version web installable, celle de GitHu
 
 **Publication web** : chaque envoi sur `main` reconstruit et publie la PWA (GitHub Actions → Pages).
 
-**Android** : voir [`app-android/LISEZMOI-APK.md`](app-android/LISEZMOI-APK.md) et [`app-android/GUIDE-PLAY-STORE.md`](app-android/GUIDE-PLAY-STORE.md). Les fichiers `.aab` / `.apk` sont publiés dans les **Releases**, pas dans le dépôt. La clé de signature n'est **jamais** versionnée.
+**Android** (2.0 et suivantes) : `./app-flutter/construire.sh` (AAB signé) ou `./app-flutter/construire.sh test` (APK de test) ; voir [`app-flutter/README.md`](app-flutter/README.md). Anciennes versions : [`app-android/LISEZMOI-APK.md`](app-android/LISEZMOI-APK.md) et [`app-android/GUIDE-PLAY-STORE.md`](app-android/GUIDE-PLAY-STORE.md). Les fichiers `.aab` / `.apk` sont publiés dans les **Releases**, pas dans le dépôt. La clé de signature n'est **jamais** versionnée.
 
 ## Crédits
 

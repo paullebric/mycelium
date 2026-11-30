@@ -26,6 +26,9 @@ const app = fs.readFileSync(R('src', 'app.js'), 'utf8'), debSch = app.indexOf('v
 const SCH = eval('(' + app.slice(debSch + 'var SCH = '.length, finSch + 1) + ')');
 for (const [n, svg] of Object.entries(SCH)) fs.writeFileSync(A('schemas', 'aide-' + n + '.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 84">${svg}</svg>`);
 const version = lire('version.json');
+// numéro de version de l'app (le même que le site) : version.json → pubspec.yaml
+const pubspec = path.join(__dirname, 'pubspec.yaml');
+fs.writeFileSync(pubspec, fs.readFileSync(pubspec, 'utf8').replace(/^version: .*$/m, `version: ${version.version}.0+${version.versionCode}`));
 const aide = fs.existsSync(R('data/aide_photos.json')) ? lire('data/aide_photos.json') : {};
 fs.mkdirSync(A('donnees'), { recursive: true });
 fs.writeFileSync(A('donnees', 'donnees.json'), JSON.stringify({ cle, especes, photos, aide, version }));

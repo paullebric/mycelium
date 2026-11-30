@@ -1,0 +1,2407 @@
+// Panneaux : filtres, légende, réglages, carnet (et statistiques), fiche d'une espèce, aide « Comment regarder ? »,
+// visionneuse (photo en grand, comparaison avec les sosies, exemples de l'aide).
+// Reprend src/app.js (montrerVue, rendreCarnet, statsCarnet, ouvrirFiche, ouvrirAide, rendreVisionneuse) et src/page.css.
+import 'dart:math' as math;
+
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+import 'carte.dart';
+import 'disposition.dart';
+import 'ecran.dart';
+import 'etat.dart';
+import 'modele.dart';
+import 'style.dart';
+
+const ordreStatuts = ['mortel', 'toxique', 'sans-interet', 'comestible'];
+const gris3 = Color(0xFFB9C7C0);
+
+// ======================= Éléments communs =======================
+
+Widget toucher(VoidCallback? f, Widget enfant, {String? label}) => Semantics(
+  button: true,
+  label: label,
+  child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: f, child: enfant),
+);
+
+Widget rubrique(String t, {Color couleur = gris, double haut = 18}) => Padding(
+  padding: EdgeInsets.only(top: haut, bottom: 8),
+  child: Text(
+    t,
+    style: mono_(9.5, couleur: couleur, poids: FontWeight.w500, espacement: .14),
+  ),
+);
+
+Widget carreFermer(VoidCallback f) => toucher(
+  f,
+  Container(
+    width: 40,
+    height: 40,
+    alignment: Alignment.center,
+    decoration: BoxDecoration(
+      color: const Color(0xD10C120F),
+      border: Border.all(color: ligne2),
+    ),
+    child: Text('✕', style: mono_(16, couleur: menthe)),
+  ),
+  label: 'Fermer',
+);
+
+Widget tete(String surTitre, String titre, VoidCallback fermer, {Color couleur = menthe, Widget? sous, Widget? droite, double taille = 28.6}) => Row(
+  crossAxisAlignment: CrossAxisAlignment.start,
+  children: [
+    Expanded(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            surTitre,
+            style: mono_(9.5, couleur: couleur, poids: FontWeight.w500, espacement: .14),
+          ),
+          const SizedBox(height: 2),
+          Text(titre, style: serif_(taille, hauteur: 1)),
+          ?sous,
+        ],
+      ),
+    ),
+    if (droite != null) ...[droite, const SizedBox(width: 12)],
+    carreFermer(fermer),
+  ],
+);
+
+/// Ligne d'option (bouton ou réglage) bordée.
+Widget ligneOpt(Widget gauche, Widget droite, {VoidCallback? onTap}) => toucher(
+  onTap,
+  Container(
+    constraints: const BoxConstraints(minHeight: 44),
+    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+    decoration: BoxDecoration(border: Border.all(color: const Color(0x338DF5C0))),
+    child: Row(
+      children: [
+        Expanded(child: gauche),
+        const SizedBox(width: 10),
+        droite,
+      ],
+    ),
+  ),
+);
+
+Widget etatOuiNon(bool oui) => Text(
+  oui ? '● OUI' : 'NON',
+  style: mono_(12, couleur: oui ? menthe : gris2, poids: FontWeight.w600),
+);
+
+/// Schéma dessiné d'une espèce (mêmes dessins que le site).
+class SchemaEspece extends StatelessWidget {
+  final String id;
+  final Color fond;
+  const SchemaEspece(this.id, {super.key, this.fond = const Color(0xFF141C17)});
+  @override
+  Widget build(BuildContext context) => Container(
+    color: fond,
+    child: SvgPicture.asset('assets/schemas/$id.svg', fit: BoxFit.contain),
+  );
+}
+
+/// Photo (miniature 240 px ou HD) ou schéma s'il n'y a pas de photo.
+class PhotoOuSchema extends StatelessWidget {
+  final Donnees d;
+  final Espece sp;
+  final bool hd;
+  final BoxFit fit;
+  final int? cache;
+  const PhotoOuSchema(this.d, this.sp, {super.key, this.hd = false, this.fit = BoxFit.cover, this.cache});
+  @override
+  Widget build(BuildContext context) {
+    final ph = d.photos[sp.id];
+    if (ph == null) return SchemaEspece(sp.id);
+    final f = hd && ph['hd'] != null ? 'assets/photos-hd/${ph['hd']}' : 'assets/photos/${sp.id}.jpg';
+    return Image.asset(f, fit: fit, cacheWidth: cache, gaplessPlayback: true, width: double.infinity, height: double.infinity);
+  }
+}
+
+String sourcePhoto(Map ph) => (ph['url'] as String? ?? '').contains('inaturalist') ? 'iNaturalist' : 'Wikimedia Commons';
+
+Future<void> ouvrirLien(String url) async {
+  final u = Uri.tryParse(url);
+  if (u != null) await launchUrl(u, mode: LaunchMode.externalApplication);
+}
+
+// ======================= Cadres des panneaux =======================
+
+/// Panneau plein (carnet) : occupe la zone de la carte ; sur grand écran, 440 px à droite.
+class CadrePlein extends StatelessWidget {
+  final Widget enfant;
+  final bool large;
+  const CadrePlein({super.key, required this.enfant, required this.large});
+  @override
+  Widget build(BuildContext context) {
+    final haut = MediaQuery.paddingOf(context).top;
+    final corps = Material(
+      color: nuit,
+      child: SingleChildScrollView(padding: EdgeInsets.fromLTRB(18, math.max(18, haut), 18, 24), child: enfant),
+    );
+    if (!large) return Positioned.fill(child: corps);
+    return Positioned(
+      top: 0,
+      bottom: 0,
+      right: 0,
+      width: 440,
+      child: DecoratedBox(
+        decoration: const BoxDecoration(
+          border: Border(left: BorderSide(color: ligne2)),
+        ),
+        child: corps,
+      ),
+    );
+  }
+}
+
+/// Demi-volet (filtres, légende, réglages) : la carte reste visible au-dessus.
+class CadreDemi extends StatelessWidget {
+  final Widget enfant;
+  final bool large;
+  final VoidCallback fermer;
+  const CadreDemi({super.key, required this.enfant, required this.large, required this.fermer});
+  @override
+  Widget build(BuildContext context) {
+    if (large) return CadrePlein(large: true, enfant: enfant);
+    final h = MediaQuery.sizeOf(context).height;
+    return Positioned.fill(
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: GestureDetector(onTap: fermer, behavior: HitTestBehavior.opaque, child: const SizedBox()),
+          ),
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
+            child: ConstrainedBox(
+              constraints: BoxConstraints(maxHeight: math.min(h * .62, 600)),
+              child: Material(
+                color: panneau,
+                elevation: 24,
+                shadowColor: Colors.black,
+                shape: const _BordDemi(),
+                child: Stack(
+                  children: [
+                    SingleChildScrollView(padding: const EdgeInsets.fromLTRB(18, 30, 18, 18), child: enfant),
+                    Positioned(
+                      left: 0,
+                      right: 0,
+                      top: 10,
+                      child: Center(child: Container(width: 36, height: 3, color: const Color(0xFF2C3A33))),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Bord du demi-volet : arrondi elliptique en haut (26 px), trait menthe, ombre.
+class _BordDemi extends ShapeBorder {
+  const _BordDemi();
+  @override
+  EdgeInsetsGeometry get dimensions => EdgeInsets.zero;
+  Path _p(Rect r) {
+    final w = r.width;
+    return Path()
+      ..moveTo(r.left, r.bottom)
+      ..lineTo(r.left, r.top + 26)
+      ..arcToPoint(Offset(r.left + w / 2, r.top), radius: Radius.elliptical(w / 2, 26))
+      ..arcToPoint(Offset(r.right, r.top + 26), radius: Radius.elliptical(w / 2, 26))
+      ..lineTo(r.right, r.bottom)
+      ..close();
+  }
+
+  @override
+  Path getInnerPath(Rect rect, {TextDirection? textDirection}) => _p(rect);
+  @override
+  Path getOuterPath(Rect rect, {TextDirection? textDirection}) => _p(rect);
+  @override
+  void paint(Canvas canvas, Rect rect, {TextDirection? textDirection}) {
+    final w = rect.width;
+    canvas.drawPath(
+      Path()
+        ..moveTo(rect.left, rect.top + 26)
+        ..arcToPoint(Offset(rect.left + w / 2, rect.top), radius: Radius.elliptical(w / 2, 26))
+        ..arcToPoint(Offset(rect.right, rect.top + 26), radius: Radius.elliptical(w / 2, 26)),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.2
+        ..color = const Color(0x8C8DF5C0),
+    );
+  }
+
+  @override
+  ShapeBorder scale(double t) => this;
+}
+
+// ======================= Filtres =======================
+
+class PanneauFiltres extends StatelessWidget {
+  final CarteControleur c;
+  final VoidCallback fermer;
+  const PanneauFiltres({super.key, required this.c, required this.fermer});
+
+  @override
+  Widget build(BuildContext context) {
+    final f = c.filtres, v = c.vis, d = c.d;
+    final compte = {for (final s in ordreStatuts) s: d.esp.values.where((e) => e.statutId == s).length};
+    void maj(VoidCallback x) {
+      x();
+      c.rafraichir();
+    }
+
+    Widget moisBtn(int m, String lib, {bool tout = false}) {
+      final on = f.mois == m;
+      return toucher(
+        () => maj(() => f.choisirMois(m)),
+        Container(
+          height: tout ? 34 : 40,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: on ? ambre : null,
+            border: Border.all(color: on ? ambre : const Color(0x338DF5C0)),
+          ),
+          child: Text(
+            lib,
+            style: mono_(11, couleur: on ? nuit : gris, poids: on ? FontWeight.w600 : FontWeight.w500),
+          ),
+        ),
+      );
+    }
+
+    return ListenableBuilder(
+      listenable: c,
+      builder: (_, _) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          tete(
+            'FILTRES',
+            'Que montrer ?',
+            fermer,
+            taille: 28,
+            sous: Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Text.rich(
+                TextSpan(
+                  style: mono_(11, couleur: gris),
+                  children: [
+                    TextSpan(
+                      text: '${v.nb}',
+                      style: mono_(11, poids: FontWeight.w500),
+                    ),
+                    TextSpan(text: f.compte(v.nb).substring('${v.nb}'.length)),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          rubrique('MOIS DE CUEILLETTE', haut: 14),
+          GridView.count(
+            crossAxisCount: 6,
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            mainAxisSpacing: 4,
+            crossAxisSpacing: 4,
+            childAspectRatio: 1.4,
+            children: [for (var i = 0; i < 12; i++) moisBtn(i + 1, moisCourts[i])],
+          ),
+          const SizedBox(height: 4),
+          moisBtn(0, 'TOUTE L\'ANNÉE', tout: true),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 6),
+            child: Text('Tranches larges : la pousse varie selon la météo, l\'altitude et la région.', style: mono_(11, couleur: gris2)),
+          ),
+          rubrique('STATUT', haut: 14),
+          for (final s in ['comestible', 'sans-interet', 'toxique', 'mortel']) ...[
+            _filtreStatut(s, compte[s]!, f.statuts.contains(s), s == 'mortel' ? null : () => maj(() => f.basculerStatut(s))),
+            const SizedBox(height: 4),
+          ],
+          rubrique('AFFICHAGE', haut: 14),
+          ligneOpt(
+            Text('Espèces hors du cercle (${d.nbSec})', style: mono_(12)),
+            etatOuiNon(f.secondaires),
+            onTap: () => maj(() => f.secondaires = !f.secondaires),
+          ),
+          const SizedBox(height: 4),
+          ligneOpt(Text('Surligner mon carnet', style: mono_(12)), etatOuiNon(f.carnetVisible), onTap: () => maj(f.basculerCarnet)),
+        ],
+      ),
+    );
+  }
+
+  Widget _filtreStatut(String s, int n, bool on, VoidCallback? f) {
+    final st = statuts[s]!;
+    return toucher(
+      f,
+      Container(
+        height: 48,
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        decoration: BoxDecoration(
+          color: on ? st.couleur.withValues(alpha: .08) : null,
+          border: Border.all(color: on ? st.couleur : const Color(0x338DF5C0)),
+        ),
+        child: Row(
+          children: [
+            IconeStatut(s, 16),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(st.pluriel, style: serif_(16, couleur: on ? texte : gris)),
+            ),
+            Text(
+              '$n',
+              style: mono_(10, couleur: gris, poids: FontWeight.w500),
+            ),
+            const SizedBox(width: 12),
+            if (f == null)
+              Text(
+                'TOUJOURS',
+                style: mono_(8, couleur: vermillon, poids: FontWeight.w600, espacement: .08),
+              )
+            else
+              AnimatedContainer(
+                duration: const Duration(milliseconds: 150),
+                width: 34,
+                height: 18,
+                padding: const EdgeInsets.all(2),
+                alignment: on ? Alignment.centerRight : Alignment.centerLeft,
+                decoration: BoxDecoration(color: on ? st.couleur : const Color(0xFF2C3A33), borderRadius: BorderRadius.circular(9)),
+                child: Container(
+                  width: 14,
+                  height: 14,
+                  decoration: BoxDecoration(color: on ? nuit : gris, shape: BoxShape.circle),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+// ======================= Légende =======================
+
+class PanneauLegende extends StatelessWidget {
+  final Donnees d;
+  final VoidCallback fermer;
+  const PanneauLegende({super.key, required this.d, required this.fermer});
+
+  @override
+  Widget build(BuildContext context) {
+    const desc = {
+      'mortel': 'peut tuer · double cercle, tête de mort',
+      'toxique': 'intoxication · cercle tireté, triangle',
+      'sans-interet': 'non toxique mais sans valeur · pointillés, tiret',
+      'comestible': 'bon comestible · trait plein, coche',
+    };
+    Widget ligne(Widget ico, String t) => Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Row(
+        children: [
+          ico,
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(t, style: mono_(11.5, couleur: gris3)),
+          ),
+        ],
+      ),
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        tete('LÉGENDE', 'Lire la carte', fermer, taille: 28),
+        const SizedBox(height: 16),
+        for (final s in ordreStatuts)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Row(
+              children: [
+                CustomPaint(size: const Size(34, 34), painter: _IconeLegende(s)),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text.rich(
+                    TextSpan(
+                      children: [
+                        TextSpan(text: '${statuts[s]!.label}\n', style: serif_(15.1)),
+                        TextSpan(
+                          text: desc[s],
+                          style: mono_(11.5, couleur: gris3),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ligne(CustomPaint(size: const Size(40, 10), painter: _TraitLegende()), 'Sosies de l\'espèce sélectionnée'),
+        ligne(CustomPaint(size: const Size(22, 22), painter: _PrecLegende()), 'Comestible seulement avec précautions'),
+        ligne(CustomPaint(size: const Size(22, 22), painter: _CarnetLegende()), 'Espèce de mon carnet (trouvée)'),
+        ligne(
+          CustomPaint(size: const Size(40, 22), painter: _CourbesLegende()),
+          'Courbes de niveau : plus elles se resserrent et s\'écartent, plus la branche compte d\'espèces',
+        ),
+        Padding(
+          padding: const EdgeInsets.only(top: 10),
+          child: Text(
+            'Photos : Wikimedia Commons et iNaturalist (licences CC BY, CC BY-SA, CC BY-NC, CC BY-NC-SA ou domaine public) ; auteur et licence dans chaque fiche. '
+            'Polices : Literata et IBM Plex Mono (SIL Open Font License). Application réalisée avec Flutter (licence BSD). Version ${d.version['version'] ?? ''}.',
+            style: mono_(8.5, couleur: gris2, hauteur: 1.35),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _IconeLegende extends CustomPainter {
+  final String s;
+  _IconeLegende(this.s);
+  @override
+  void paint(Canvas canvas, Size size) {
+    final st = statuts[s]!;
+    canvas.translate(17, 17);
+    canvas.drawCircle(Offset.zero, 12, Paint()..color = st.clair);
+    final p = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 3
+      ..color = st.couleur;
+    final c = Path()..addOval(Rect.fromCircle(center: Offset.zero, radius: 12));
+    canvas.drawPath(st.tirets.isEmpty ? c : _pointilles(c, st.tirets.map((v) => v / 3).toList()), p);
+    if (s == 'mortel') canvas.drawCircle(Offset.zero, 15.5, p..strokeWidth = 1.4);
+    canvas.save();
+    canvas.translate(-7, -7);
+    canvas.scale(.58);
+    peindrePastille(canvas, s);
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter old) => false;
+}
+
+Path _pointilles(Path source, List<double> tirets) {
+  final out = Path();
+  for (final m in source.computeMetrics()) {
+    var dd = 0.0, k = 0;
+    while (dd < m.length) {
+      final l = tirets[k % tirets.length];
+      if (k.isEven) out.addPath(m.extractPath(dd, math.min(dd + l, m.length)), Offset.zero);
+      dd += l;
+      k++;
+    }
+  }
+  return out;
+}
+
+class _TraitLegende extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) => canvas.drawPath(
+    _pointilles(
+      Path()
+        ..moveTo(2, 5)
+        ..lineTo(38, 5),
+      const [6, 4],
+    ),
+    Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.5
+      ..color = vermillon,
+  );
+  @override
+  bool shouldRepaint(covariant CustomPainter old) => false;
+}
+
+class _PrecLegende extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.translate(11, 11);
+    canvas.drawCircle(Offset.zero, 9, Paint()..color = nuit);
+    canvas.drawCircle(
+      Offset.zero,
+      9,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2
+        ..color = ambre,
+    );
+    canvas.drawLine(
+      const Offset(0, -5),
+      Offset.zero,
+      Paint()
+        ..strokeWidth = 2.4
+        ..strokeCap = StrokeCap.round
+        ..color = ambre,
+    );
+    canvas.drawCircle(const Offset(0, 4.2), 1.4, Paint()..color = ambre);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter old) => false;
+}
+
+class _CarnetLegende extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.translate(11, 11);
+    canvas.drawCircle(
+      Offset.zero,
+      9,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2
+        ..color = ambre,
+    );
+    final e = Path();
+    for (var i = 0; i < 10; i++) {
+      final r = i.isEven ? 5.0 : 2.3, a = -math.pi / 2 + i * math.pi / 5;
+      i == 0 ? e.moveTo(math.cos(a) * r, math.sin(a) * r) : e.lineTo(math.cos(a) * r, math.sin(a) * r);
+    }
+    canvas.drawPath(e..close(), Paint()..color = ambre);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter old) => false;
+}
+
+class _CourbesLegende extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final p = Paint()
+      ..style = PaintingStyle.stroke
+      ..color = menthe.withValues(alpha: .5);
+    canvas.drawPath(
+      Path()
+        ..moveTo(2, 11)
+        ..quadraticBezierTo(20, 2, 38, 11)
+        ..moveTo(2, 17)
+        ..quadraticBezierTo(20, 8, 38, 17),
+      p,
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter old) => false;
+}
+
+// ======================= Réglages =======================
+
+class PanneauReglages extends StatelessWidget {
+  final CarteControleur c;
+  final Reglages reglages;
+  final VoidCallback fermer, tutoriel, avertissement;
+  final bool mesure;
+  final VoidCallback basculerMesure;
+  const PanneauReglages({
+    super.key,
+    required this.c,
+    required this.reglages,
+    required this.fermer,
+    required this.tutoriel,
+    required this.avertissement,
+    required this.mesure,
+    required this.basculerMesure,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        tete('RÉGLAGES', 'Paramètres', fermer, taille: 28),
+        const SizedBox(height: 14),
+        toucher(
+          avertissement,
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+            decoration: BoxDecoration(
+              color: vermillon.withValues(alpha: .08),
+              border: Border.all(color: vermillon.withValues(alpha: .55)),
+            ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  width: 28,
+                  height: 28,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(border: Border.all(color: vermillon, width: 1.5)),
+                  child: Text(
+                    '!',
+                    style: mono_(15, couleur: vermillon, poids: FontWeight.w700),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'OUTIL PÉDAGOGIQUE',
+                        style: mono_(11, couleur: const Color(0xFFFF8A73), poids: FontWeight.w600, espacement: .08),
+                      ),
+                      const SizedBox(height: 4),
+                      Text.rich(
+                        TextSpan(
+                          style: mono_(12.5, hauteur: 1.45),
+                          children: [
+                            const TextSpan(text: 'Ne mangez jamais un champignon sur la seule base de cette carte : '),
+                            TextSpan(
+                              text: 'faites vérifier toute récolte par un pharmacien ou un mycologue.',
+                              style: mono_(12.5, poids: FontWeight.w600, hauteur: 1.45),
+                            ),
+                            const TextSpan(text: ' En cas d\'intoxication : '),
+                            TextSpan(
+                              text: '15',
+                              style: mono_(12.5, poids: FontWeight.w600, hauteur: 1.45),
+                            ),
+                            const TextSpan(text: ' ou un centre antipoison.'),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        rubrique('GUIDE', haut: 14),
+        ligneOpt(
+          Text('Revoir le tutoriel', style: mono_(12)),
+          Text(
+            '▶',
+            style: mono_(12, couleur: menthe, poids: FontWeight.w600),
+          ),
+          onTap: tutoriel,
+        ),
+        rubrique('CARTE', haut: 14),
+        ligneOpt(
+          Text('Disposition', style: mono_(12)),
+          DropdownButton<String>(
+            value: c.nomDispo,
+            dropdownColor: panneau,
+            underline: const SizedBox(),
+            isDense: true,
+            style: mono_(12, couleur: menthe, poids: FontWeight.w500),
+            items: [for (final e in nomsDispositions.entries) DropdownMenuItem(value: e.key, child: Text(e.value))],
+            onChanged: (v) {
+              if (v == null) return;
+              reglages.dispositionChoisie = v;
+              c.changerDisposition(v);
+              (context as Element).markNeedsBuild();
+            },
+          ),
+        ),
+        const SizedBox(height: 4),
+        ligneOpt(Text('Afficher la mesure de fluidité', style: mono_(12)), etatOuiNon(mesure), onTap: basculerMesure),
+      ],
+    );
+  }
+}
+
+// ======================= Carnet =======================
+
+class PanneauCarnet extends StatefulWidget {
+  final CarteControleur c;
+  final VoidCallback fermer;
+  final void Function(String id) choisir;
+  final VoidCallback exporter, importer;
+  const PanneauCarnet({super.key, required this.c, required this.fermer, required this.choisir, required this.exporter, required this.importer});
+  @override
+  State<PanneauCarnet> createState() => _PanneauCarnetState();
+}
+
+class _PanneauCarnetState extends State<PanneauCarnet> {
+  static String onglet = 'trouves';
+  int limite = 40;
+  int anim = 0; // relance les animations des statistiques
+
+  static const libBranches = {
+    'volve': 'LAMES',
+    'bolets': 'TUBES',
+    'hydnes': 'AIGUIL.',
+    'chanterelles': 'PLIS',
+    'ascos': 'MORILLES',
+    'boules': 'BOULES',
+    'coraux': 'CORAUX',
+    'consoles': 'CONSOLES',
+    'gelatineux': 'GÉLAT.',
+    'etranges': 'ÉTRANGES',
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final c = widget.c, cr = c.carnet, d = c.d;
+    return ListenableBuilder(
+      listenable: c,
+      builder: (_, _) {
+        final ids = cr.e.keys.toList(), nbT = ids.length, nbM = ids.where((i) => cr.e[i]!.m != null).length;
+        final branches = <Noeud>[];
+        for (final n in d.racine.enfants) {
+          if (n.id == 'dessous') {
+            branches.addAll(n.enfants);
+          } else {
+            branches.add(n);
+          }
+        }
+        final enfants = <Widget>[
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'CARNET',
+                      style: mono_(9.5, couleur: ambre, poids: FontWeight.w500, espacement: .14),
+                    ),
+                    const SizedBox(height: 2),
+                    Text('Mes trouvailles', style: serif_(28.6, hauteur: 1)),
+                  ],
+                ),
+              ),
+              Compteur(
+                nbT,
+                cle: anim,
+                construire: (n) => Text.rich(
+                  TextSpan(
+                    children: [
+                      TextSpan(
+                        text: '$n',
+                        style: serif_(35.3, couleur: ambre, hauteur: 1),
+                      ),
+                      TextSpan(
+                        text: '/${d.feuilles.length}',
+                        style: serif_(20, couleur: gris2, hauteur: 1),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              carreFermer(widget.fermer),
+            ],
+          ),
+          const SizedBox(height: 16),
+          Row(
+            children: [
+              for (final b in branches)
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 2),
+                    child: Column(
+                      children: [
+                        Container(
+                          height: 40,
+                          decoration: BoxDecoration(border: Border.all(color: const Color(0x338DF5C0))),
+                          alignment: Alignment.bottomCenter,
+                          child: FractionallySizedBox(
+                            heightFactor: () {
+                              var n = 0;
+                              for (var i = b.f0; i <= b.f1; i++) {
+                                if (cr.trouve(d.feuilles[i].sp!.id)) n++;
+                              }
+                              return n == 0 ? 0.0 : math.max(4, (100 * n / b.nF).round()) / 100;
+                            }(),
+                            widthFactor: 1,
+                            child: Container(color: ambre.withValues(alpha: .85)),
+                          ),
+                        ),
+                        const SizedBox(height: 3),
+                        Text(
+                          libBranches[b.id] ?? b.groupe ?? couper(b.reponse ?? '', 8).first,
+                          maxLines: 1,
+                          overflow: TextOverflow.clip,
+                          style: mono_(7.5, couleur: gris, poids: FontWeight.w500, espacement: .04),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+            ],
+          ),
+          const SizedBox(height: 14),
+          Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            children: [
+              _onglet('trouves', '★ TROUVÉS $nbT', ambre),
+              _onglet('manges', 'MANGÉS $nbM', comestible),
+              _onglet('atrouver', 'À TROUVER ${d.feuilles.length - nbT}', ambre),
+              _onglet('stats', '▤ STATS', ambre),
+            ],
+          ),
+        ];
+        if (onglet == 'stats') {
+          enfants.add(StatsVue(c, cle: anim));
+        } else {
+          enfants.addAll(_liste(nbT));
+        }
+        enfants.add(
+          Padding(
+            padding: const EdgeInsets.only(top: 16),
+            child: Row(
+              children: [
+                Expanded(child: _bouton('↑ EXPORTER', widget.exporter)),
+                const SizedBox(width: 6),
+                Expanded(child: _bouton('↓ IMPORTER', widget.importer)),
+              ],
+            ),
+          ),
+        );
+        if (onglet != 'stats') {
+          enfants.add(
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Text(
+                'Le carnet est enregistré sur cet appareil seulement. Exportez-le pour le sauvegarder ou le passer sur un autre appareil.',
+                style: mono_(11, couleur: gris2),
+              ),
+            ),
+          );
+        }
+        return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: enfants);
+      },
+    );
+  }
+
+  Widget _bouton(String t, VoidCallback f) => toucher(
+    f,
+    Container(
+      height: 40,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(border: Border.all(color: ligne2)),
+      child: Text(
+        t,
+        style: mono_(10, couleur: menthe, poids: FontWeight.w600, espacement: .06),
+      ),
+    ),
+  );
+
+  Widget _onglet(String id, String lib, Color coul) {
+    final on = onglet == id;
+    return toucher(
+      () => setState(() {
+        onglet = id;
+        limite = 40;
+        anim++;
+      }),
+      Container(
+        height: 30,
+        padding: const EdgeInsets.symmetric(horizontal: 10),
+        decoration: BoxDecoration(
+          color: on ? coul : null,
+          border: Border.all(color: on ? coul : ligne2),
+        ),
+        child: Center(
+          widthFactor: 1,
+          child: Text(
+            lib,
+            style: mono_(10, couleur: on ? nuit : gris, poids: FontWeight.w600, espacement: .06),
+          ),
+        ),
+      ),
+    );
+  }
+
+  List<Widget> _liste(int nbT) {
+    final c = widget.c, cr = c.carnet, d = c.d;
+    List<Espece> liste;
+    if (onglet == 'atrouver') {
+      liste = d.feuilles.map((f) => f.sp!).where((s) => !cr.trouve(s.id)).toList();
+      int b(bool x) => x ? 1 : 0;
+      liste.sort((a, bb) {
+        final x = b(c.filtres.enSaison(bb)) - b(c.filtres.enSaison(a));
+        if (x != 0) return x;
+        final y = b(a.secondaire) - b(bb.secondaire);
+        return y != 0 ? y : normaliser(a.nom).compareTo(normaliser(bb.nom));
+      });
+    } else {
+      liste = cr.e.keys.where((i) => onglet == 'trouves' || cr.e[i]!.m != null).map((i) => d.esp[i]!).toList();
+      String date(Espece s) => cr.e[s.id]!.m != null && onglet == 'manges' ? cr.e[s.id]!.m! : cr.e[s.id]!.t;
+      liste.sort((a, b) {
+        final x = date(b).compareTo(date(a));
+        return x != 0 ? x : normaliser(a.nom).compareTo(normaliser(b.nom));
+      });
+    }
+    if (liste.isEmpty) {
+      return [
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 20),
+          child: Text(
+            onglet == 'atrouver' ? 'Bravo, tout est trouvé !' : 'Rien pour l\'instant. Sur la carte, touchez une espèce puis « ★ Trouvé ! ».',
+            textAlign: TextAlign.center,
+            style: mono_(12, couleur: gris),
+          ),
+        ),
+      ];
+    }
+    final out = <Widget>[const SizedBox(height: 12), Container(height: 1, color: const Color(0x1F8DF5C0))];
+    for (final s in liste.take(limite)) {
+      final e = cr.e[s.id], st = s.statut;
+      final dl = e != null
+          ? (e.m != null ? 'mangé le ${dateLisible(e.m)}' : 'trouvé le ${dateLisible(e.t)}')
+          : 'pas encore trouvé${(s.j['mois'] as List?)?.isNotEmpty == true ? ' · saison ${plageMois(s.j['mois'] as List?)}' : ''}';
+      final danger = s.statutId == 'mortel' || s.statutId == 'toxique';
+      out.add(
+        toucher(
+          () => widget.choisir(s.id),
+          Opacity(
+            opacity: e == null ? .55 : 1,
+            child: Container(
+              padding: const EdgeInsets.symmetric(vertical: 10),
+              decoration: const BoxDecoration(
+                border: Border(bottom: BorderSide(color: Color(0x1F8DF5C0))),
+              ),
+              child: Row(
+                children: [
+                  Container(
+                    width: 52,
+                    height: 52,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      border: Border.all(color: st.couleur, width: 2),
+                      color: const Color(0xFF1A221D),
+                    ),
+                    child: ClipOval(child: PhotoOuSchema(d, s, cache: 160)),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(s.nom, maxLines: 1, overflow: TextOverflow.ellipsis, style: serif_(16.8, hauteur: 1.1)),
+                        Text(
+                          (danger ? (s.statutId == 'mortel' ? '✕ mortel · ' : '⚠ toxique · ') : '') + dl,
+                          style: mono_(10, couleur: danger ? const Color(0xFFFF8A73) : gris),
+                        ),
+                      ],
+                    ),
+                  ),
+                  if (e?.m != null)
+                    Container(
+                      height: 22,
+                      padding: const EdgeInsets.symmetric(horizontal: 7),
+                      alignment: Alignment.center,
+                      color: comestible,
+                      child: Text(
+                        'MANGÉ',
+                        style: mono_(9, couleur: nuit, poids: FontWeight.w700),
+                      ),
+                    ),
+                  if (e != null)
+                    Padding(
+                      padding: const EdgeInsets.only(left: 8),
+                      child: Text('★', style: TextStyle(color: ambre, fontSize: 16)),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+    if (liste.length > limite) {
+      out.add(
+        Center(
+          child: TextButton(
+            onPressed: () => setState(() => limite += 40),
+            child: Text(
+              'AFFICHER ${math.min(40, liste.length - limite)} DE PLUS (${liste.length - limite} RESTANTES)',
+              style: mono_(10, couleur: menthe, poids: FontWeight.w600, espacement: .06),
+            ),
+          ),
+        ),
+      );
+    }
+    return out;
+  }
+}
+
+/// Nombre qui défile de 0 à sa valeur (700 ms), relancé quand [cle] change.
+class Compteur extends StatelessWidget {
+  final int valeur, cle;
+  final Widget Function(int n) construire;
+  const Compteur(this.valeur, {super.key, required this.cle, required this.construire});
+  @override
+  Widget build(BuildContext context) {
+    if (MediaQuery.of(context).disableAnimations || valeur <= 1) return construire(valeur);
+    return TweenAnimationBuilder<double>(
+      key: ValueKey('$cle-$valeur'),
+      tween: Tween(begin: 0, end: valeur.toDouble()),
+      duration: const Duration(milliseconds: 700),
+      curve: Curves.easeOutCubic,
+      builder: (_, v, _) => construire(v.round()),
+    );
+  }
+}
+
+/// Onglet « Stats » du carnet.
+class StatsVue extends StatelessWidget {
+  final CarteControleur c;
+  final int cle;
+  const StatsVue(this.c, {super.key, required this.cle});
+
+  @override
+  Widget build(BuildContext context) {
+    final s = c.carnet.stats(), d = c.d;
+    if (s.nbTrouvees == 0) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 20),
+        child: Text(
+          'Les statistiques apparaîtront dès votre première trouvaille.\nSur la carte, touchez une espèce puis « ★ Trouvé ! ».',
+          textAlign: TextAlign.center,
+          style: mono_(12, couleur: gris),
+        ),
+      );
+    }
+    final reduit = MediaQuery.of(context).disableAnimations;
+    Widget chiffre(int n, String suffixe, String lib, {Color couleur = ambre}) => Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      decoration: BoxDecoration(border: Border.all(color: const Color(0x298DF5C0))),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Compteur(
+            n,
+            cle: cle,
+            construire: (v) => Text.rich(
+              TextSpan(
+                children: [
+                  TextSpan(
+                    text: '$v',
+                    style: serif_(28, couleur: couleur, hauteur: 1).copyWith(fontWeight: FontWeight.w600),
+                  ),
+                  if (suffixe.isNotEmpty)
+                    TextSpan(
+                      text: suffixe,
+                      style: serif_(16, couleur: couleur),
+                    ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            lib.toUpperCase(),
+            style: mono_(9, couleur: gris, poids: FontWeight.w500, espacement: .04),
+          ),
+        ],
+      ),
+    );
+    Widget titre(String t) => Padding(
+      padding: const EdgeInsets.only(top: 22, bottom: 8),
+      child: Text(
+        t.toUpperCase(),
+        style: mono_(10, couleur: gris, poids: FontWeight.w600, espacement: .1),
+      ),
+    );
+    Widget anime(int i, Widget Function(double t) f) => reduit
+        ? f(1)
+        : TweenAnimationBuilder<double>(
+            key: ValueKey('$cle-$i'),
+            tween: Tween(begin: 0, end: 1),
+            duration: Duration(milliseconds: 600 + i * 40),
+            curve: const Cubic(.2, .7, .3, 1),
+            builder: (_, t, _) => f(t),
+          );
+    final mmax = math.max(1, s.mois.map((m) => m.$2).reduce(math.max));
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const SizedBox(height: 16),
+        Row(
+          children: [
+            Expanded(child: chiffre(s.pct, ' %', 'de la carte trouvée')),
+            const SizedBox(width: 8),
+            Expanded(child: chiffre(s.nbJours, '', 'jour${s.nbJours > 1 ? 's' : ''} de cueillette')),
+          ],
+        ),
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            Expanded(child: chiffre(s.record, '', 'record en un jour · ${dateLisible(s.recordJour)}')),
+            const SizedBox(width: 8),
+            Expanded(child: chiffre(s.nbMangees, '', 'espèce${s.nbMangees > 1 ? 's' : ''} mangée${s.nbMangees > 1 ? 's' : ''}', couleur: comestible)),
+          ],
+        ),
+        Padding(
+          padding: const EdgeInsets.only(top: 10),
+          child: Text.rich(
+            TextSpan(
+              style: mono_(12, couleur: gris),
+              children: [
+                const TextSpan(text: 'Dernière trouvaille : '),
+                TextSpan(text: s.derniere!.nom, style: serif_(12.5)),
+                TextSpan(text: ', le ${dateLisible(c.carnet.e[s.derniere!.id]!.t)}'),
+              ],
+            ),
+          ),
+        ),
+        titre('Espèces au fil du temps'),
+        Row(
+          children: [
+            Text(
+              '★ trouvées · ${s.nbTrouvees}',
+              style: mono_(9, couleur: ambre, poids: FontWeight.w600),
+            ),
+            const SizedBox(width: 14),
+            if (s.nbMangees > 0)
+              Text(
+                'mangées · ${s.nbMangees}',
+                style: mono_(9, couleur: comestible, poids: FontWeight.w600),
+              ),
+          ],
+        ),
+        const SizedBox(height: 4),
+        anime(
+          0,
+          (t) => AspectRatio(
+            aspectRatio: 300 / 120,
+            child: CustomPaint(painter: _Courbe(s, c.carnet.aujourdhui, t)),
+          ),
+        ),
+        titre('Nouvelles espèces par mois'),
+        SizedBox(
+          height: 92,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              for (var i = 0; i < 12; i++)
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 2),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        Text(
+                          s.mois[i].$2 > 0 ? '${s.mois[i].$2}' : '',
+                          style: mono_(9, couleur: ambre, poids: FontWeight.w600),
+                        ),
+                        const SizedBox(height: 3),
+                        anime(
+                          i + 1,
+                          (t) => Container(height: (s.mois[i].$2 == 0 ? 0 : math.max(6, 60 * s.mois[i].$2 / mmax)) * t, color: ambre.withValues(alpha: .85)),
+                        ),
+                        const SizedBox(height: 3),
+                        Text(
+                          s.mois[i].$1,
+                          style: mono_(8, couleur: gris, poids: FontWeight.w500),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+        titre('Par statut'),
+        for (final (i, st) in ['comestible', 'sans-interet', 'toxique', 'mortel'].indexed)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 7),
+            child: Row(
+              children: [
+                SizedBox(
+                  width: 88,
+                  child: Text(
+                    statuts[st]!.pluriel,
+                    style: mono_(10, couleur: gris, poids: FontWeight.w500),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Container(
+                    height: 8,
+                    color: const Color(0x148DF5C0),
+                    alignment: Alignment.centerLeft,
+                    child: anime(
+                      20 + i * 2,
+                      (t) => FractionallySizedBox(
+                        widthFactor: t * s.parStatut[st]!.$1 / math.max(1, s.parStatut[st]!.$2),
+                        child: Container(color: statuts[st]!.couleur),
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                SizedBox(
+                  width: 52,
+                  child: Text.rich(
+                    textAlign: TextAlign.right,
+                    TextSpan(
+                      children: [
+                        TextSpan(
+                          text: '${s.parStatut[st]!.$1}',
+                          style: mono_(11, poids: FontWeight.w600),
+                        ),
+                        TextSpan(
+                          text: '/${s.parStatut[st]!.$2}',
+                          style: mono_(11, couleur: gris2),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        if (d.feuilles.isEmpty) const SizedBox(),
+      ],
+    );
+  }
+}
+
+/// Courbe cumulée des espèces trouvées (et mangées) du premier jour à aujourd'hui (boîte 300 × 120).
+class _Courbe extends CustomPainter {
+  final StatsCarnet s;
+  final String aujourdhui;
+  final double t;
+  _Courbe(this.s, this.aujourdhui, this.t);
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.scale(size.width / 300);
+    const W = 300.0, H = 120.0, g = 26.0;
+    final d0 = joursDe(s.datesTrouvees.first), d1 = math.max(joursDe(aujourdhui), d0 + 1), ymax = math.max(5, s.nbTrouvees);
+    double X(int dd) => g + (W - g - 8) * (dd - d0) / (d1 - d0);
+    double Y(num n) => H - 16 - (H - 28) * n / ymax;
+    List<Offset> escalier(List<String> dates) {
+      var n = 0;
+      final pts = [Offset(X(d0), Y(0))];
+      for (final dd in [...dates]..sort()) {
+        final x = X(joursDe(dd));
+        pts.add(Offset(x, Y(n)));
+        n++;
+        pts.add(Offset(x, Y(n)));
+      }
+      pts.add(Offset(X(d1), Y(n)));
+      return pts;
+    }
+
+    void texte(String txt, Offset o, {TextAlign al = TextAlign.left}) {
+      final tp = TextPainter(
+        text: TextSpan(
+          text: txt,
+          style: mono_(7, couleur: gris),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout();
+      tp.paint(canvas, Offset(al == TextAlign.right ? o.dx - tp.width : o.dx, o.dy - 7));
+      tp.dispose();
+    }
+
+    for (final f in [0, .5, 1]) {
+      final n = (ymax * f).round(), y = Y(n);
+      canvas.drawLine(
+        Offset(g, y),
+        Offset(W - 8, y),
+        Paint()
+          ..color = const Color(0x1F8DF5C0)
+          ..strokeWidth = .6,
+      );
+      texte('$n', Offset(g - 4, y + 3), al: TextAlign.right);
+    }
+    // dévoilement de gauche à droite
+    canvas.save();
+    canvas.clipRect(Rect.fromLTWH(0, 0, g + (W - g) * t, H));
+    final lt = escalier(s.datesTrouvees);
+    final ligne = Path()..addPolygon(lt, false);
+    final aire = Path()..addPolygon([...lt, Offset(X(d1), Y(0))], true);
+    canvas.drawPath(aire, Paint()..color = const Color(0x24FFB547));
+    canvas.drawPath(
+      ligne,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.6
+        ..strokeJoin = StrokeJoin.round
+        ..color = ambre,
+    );
+    if (s.datesMangees.isNotEmpty) {
+      final lm = Path()..addPolygon(escalier(s.datesMangees), false);
+      canvas.drawPath(
+        _pointilles(lm, const [3, 2]),
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.6
+          ..color = comestible,
+      );
+    }
+    canvas.restore();
+    if (t > .9) canvas.drawCircle(Offset(X(d1), Y(s.nbTrouvees)), 3, Paint()..color = ambre.withValues(alpha: (t - .9) * 10));
+    texte(dateLisible(s.datesTrouvees.first), Offset(g, H - 3));
+    texte('aujourd\'hui', Offset(W - 8, H - 3), al: TextAlign.right);
+  }
+
+  @override
+  bool shouldRepaint(covariant _Courbe old) => old.t != t || old.s != s;
+}
+
+// ======================= Fiche d'une espèce =======================
+
+class Fiche extends StatefulWidget {
+  final CarteControleur c;
+  final Espece sp;
+  final VoidCallback fermer;
+  final void Function(String act, Espece sp) carnet;
+  final void Function(Espece sp, String mode) agrandir;
+  final void Function(Espece sp, Espece comp) comparer;
+  final void Function(Noeud q) allerQuestion;
+  const Fiche({
+    super.key,
+    required this.c,
+    required this.sp,
+    required this.fermer,
+    required this.carnet,
+    required this.agrandir,
+    required this.comparer,
+    required this.allerQuestion,
+  });
+  @override
+  State<Fiche> createState() => _FicheState();
+}
+
+class _FicheState extends State<Fiche> {
+  static String mode = 'photo';
+
+  @override
+  Widget build(BuildContext context) {
+    final c = widget.c, d = c.d, sp = widget.sp, st = sp.statut;
+    final ph = d.photos[sp.id] as Map?;
+    final m = ph != null && mode == 'photo' ? 'photo' : 'schema';
+    final nd = d.parId['sp:${sp.id}']!, chemin = Donnees.ancetres(nd);
+    final mq = MediaQuery.of(context);
+    final conf = sp.confusions.map((x) => d.esp[x]).whereType<Espece>().toList()
+      ..sort((a, b) => ordreStatuts.indexOf(a.statutId).compareTo(ordreStatuts.indexOf(b.statutId)));
+    final dist = (sp.j['distinguer'] as Map?) ?? const {};
+    final mois = (sp.j['mois'] as List?)?.cast<int>();
+    final autres = ((sp.j['autres_noms'] as List?) ?? const []).cast<String>();
+    final hautHero = math.min(330.0, mq.size.height * .42);
+
+    Widget alerte(String titre, String txt, Color bord, Color fond, Color coul) => Container(
+      margin: const EdgeInsets.only(top: 14),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+      decoration: BoxDecoration(
+        color: fond,
+        border: Border.all(color: bord),
+      ),
+      child: Text.rich(
+        TextSpan(
+          style: mono_(11, couleur: coul, hauteur: 1.55),
+          children: [
+            TextSpan(
+              text: '$titre ',
+              style: const TextStyle(fontWeight: FontWeight.w700),
+            ),
+            TextSpan(text: txt),
+          ],
+        ),
+      ),
+    );
+    final corps = <Widget>[
+      Align(
+        alignment: Alignment.centerLeft,
+        child: Container(
+          height: 22,
+          padding: const EdgeInsets.symmetric(horizontal: 8),
+          color: st.couleur,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              IconeStatut(sp.statutId, 15),
+              const SizedBox(width: 6),
+              Text(
+                st.label.toUpperCase(),
+                style: mono_(10, couleur: nuit, poids: FontWeight.w700, espacement: .12),
+              ),
+            ],
+          ),
+        ),
+      ),
+      const SizedBox(height: 8),
+      Text(sp.nom, style: serif_(31.9, hauteur: 1)),
+      const SizedBox(height: 4),
+      Text('${sp.latin} · N° ${(nd.iF + 1).toString().padLeft(3, '0')}', style: mono_(11, couleur: gris)),
+      if (autres.isNotEmpty)
+        Padding(
+          padding: const EdgeInsets.only(top: 2),
+          child: Text('Aussi : ${autres.join(', ')}', style: mono_(11, couleur: gris2)),
+        ),
+      if (sp.secondaire)
+        Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: CustomPaint(
+              painter: _CadrePointille(gris),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                child: Text('Espèce secondaire (hors du cercle principal)', style: mono_(10, couleur: gris)),
+              ),
+            ),
+          ),
+        ),
+      if (sp.j['toxicite'] != null && sp.j['toxicite'] != '')
+        sp.statutId == 'mortel'
+            ? alerte('Toxicité.', sp.j['toxicite'], const Color(0x99FF5A3C), const Color(0x14FF5A3C), const Color(0xFFFFC2B6))
+            : sp.statutId == 'toxique'
+            ? alerte('Toxicité.', sp.j['toxicite'], const Color(0x99FF9F1C), const Color(0x14FF9F1C), const Color(0xFFFFD9A6))
+            : alerte('Toxicité.', sp.j['toxicite'], ligne2, Colors.transparent, gris3),
+      if (sp.precaution) alerte('⚠ Précaution.', '${sp.j['precaution']}', const Color(0x99FFB547), const Color(0x12FFB547), const Color(0xFFFFE2B3)),
+      rubrique('CRITÈRES CLÉS'),
+      for (final x in sp.criteres)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 6),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('—', style: mono_(12, couleur: menthe, hauteur: 1.45)),
+              const SizedBox(width: 10),
+              Expanded(child: Text(x, style: mono_(12, hauteur: 1.45))),
+            ],
+          ),
+        ),
+      if (mois != null && mois.isNotEmpty) ...[
+        rubrique('SAISON · ${plageMois(mois).toUpperCase()}', haut: 12),
+        Row(
+          children: [
+            for (var i = 1; i <= 12; i++)
+              Expanded(
+                child: Container(
+                  height: 14,
+                  margin: const EdgeInsets.symmetric(horizontal: 1),
+                  decoration: BoxDecoration(
+                    color: mois.contains(i) ? st.couleur : const Color(0xFF1F2A24),
+                    border: c.filtres.mois == i ? Border.all(color: texte) : null,
+                  ),
+                ),
+              ),
+          ],
+        ),
+        const SizedBox(height: 2),
+        Row(
+          children: [
+            for (final l in 'JFMAMJJASOND'.split(''))
+              Expanded(
+                child: Text(
+                  l,
+                  textAlign: TextAlign.center,
+                  style: mono_(8, couleur: gris2),
+                ),
+              ),
+          ],
+        ),
+      ],
+      const SizedBox(height: 12),
+      for (final (dt, dd) in [('habitat', sp.j['habitat']), ('saison', sp.j['saison']), if (sp.j['sporee'] != null) ('sporée', sp.j['sporee'])])
+        Padding(
+          padding: const EdgeInsets.only(bottom: 6),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(
+                width: 76,
+                child: Text(dt, style: mono_(12, couleur: gris)),
+              ),
+              const SizedBox(width: 10),
+              Expanded(child: Text('${dd ?? ''}', style: mono_(12))),
+            ],
+          ),
+        ),
+      if (conf.isNotEmpty) ...[
+        rubrique('CONFUSIONS · TOUCHER POUR COMPARER', couleur: const Color(0xFFFF8A73)),
+        SizedBox(
+          height: 120,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            itemCount: conf.length,
+            separatorBuilder: (_, _) => const SizedBox(width: 8),
+            itemBuilder: (_, i) {
+              final o = conf[i];
+              return toucher(
+                () => widget.comparer(sp, o),
+                SizedBox(
+                  width: 118,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        height: 80,
+                        decoration: BoxDecoration(
+                          border: Border.all(color: o.statut.couleur),
+                          color: const Color(0xFF1A221D),
+                        ),
+                        child: ClipRect(child: PhotoOuSchema(d, o, cache: 240)),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(o.nom, maxLines: 2, overflow: TextOverflow.ellipsis, style: serif_(11.8, hauteur: 1.1)),
+                      Text(
+                        o.statut.label.toUpperCase(),
+                        style: mono_(8.5, couleur: o.statut.couleur, poids: FontWeight.w600, espacement: .1),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+        for (final o in conf.where((o) => dist[o.id] != null))
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Text.rich(
+              TextSpan(
+                style: mono_(11, couleur: gris3, hauteur: 1.5),
+                children: [
+                  TextSpan(text: o.nom, style: serif_(12.6)),
+                  TextSpan(text: ' — ${dist[o.id]}'),
+                ],
+              ),
+            ),
+          ),
+      ],
+      rubrique('CHEMIN DANS LA CLÉ'),
+      for (var i = 0; i < chemin.length - 1; i++)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 4, left: 4),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(
+                width: 18,
+                child: Text('${i + 1}.', style: mono_(11.5, couleur: gris)),
+              ),
+              Expanded(
+                child: Text.rich(
+                  TextSpan(
+                    style: mono_(11.5),
+                    children: [
+                      WidgetSpan(
+                        child: toucher(
+                          () => widget.allerQuestion(chemin[i]),
+                          Text(
+                            chemin[i].question,
+                            style: mono_(11.5, couleur: menthe).copyWith(decoration: TextDecoration.underline, decorationColor: menthe),
+                          ),
+                        ),
+                      ),
+                      TextSpan(text: ' → ${chemin[i + 1].reponse}'),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      rubrique('SOURCES'),
+      for (final s in ((sp.j['sources'] as List?) ?? const []).cast<Map>())
+        Padding(
+          padding: const EdgeInsets.only(bottom: 4, left: 4),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('•  ', style: mono_(11)),
+              Expanded(
+                child: s['url'] != null
+                    ? toucher(
+                        () => ouvrirLien(s['url']),
+                        Text(
+                          '${s['titre']}',
+                          style: mono_(11, couleur: menthe).copyWith(decoration: TextDecoration.underline, decorationColor: menthe),
+                        ),
+                      )
+                    : Text('${s['titre']}', style: mono_(11)),
+              ),
+            ],
+          ),
+        ),
+      if (ph != null)
+        Padding(
+          padding: const EdgeInsets.only(top: 12),
+          child: toucher(
+            () => ouvrirLien(ph['url']),
+            Text('Photo : ${ph['auteur']} — ${ph['licence']}, via ${sourcePhoto(ph)} (${ph['fichier']})', style: mono_(10, couleur: gris2)),
+          ),
+        ),
+      Padding(
+        padding: const EdgeInsets.only(top: 14),
+        child: Text(
+          'Outil pédagogique : ne consommez jamais un champignon sur la base de cette fiche.',
+          style: mono_(10.5, couleur: vermillon, poids: FontWeight.w600),
+        ),
+      ),
+    ];
+
+    final trouve = c.carnet.trouve(sp.id), mange = c.carnet.mange(sp.id);
+    Widget bas(String t, Color coul, bool presse, VoidCallback f, {Widget? ico}) => Expanded(
+      child: toucher(
+        f,
+        Container(
+          height: 46,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: presse ? coul : null,
+            border: Border.all(color: coul),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (ico != null) ...[ico, const SizedBox(width: 7)],
+              Text(
+                t,
+                style: mono_(12, couleur: presse ? nuit : coul, poids: FontWeight.w600, espacement: .06),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    return Material(
+      color: panneau,
+      child: Stack(
+        children: [
+          SingleChildScrollView(
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  top: 0,
+                  child: SizedBox(
+                    height: hautHero,
+                    child: Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        if (m == 'photo') PhotoOuSchema(d, sp, hd: true, cache: 900) else Padding(padding: const EdgeInsets.all(8), child: SchemaEspece(sp.id)),
+                        const DecoratedBox(
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              begin: Alignment.topCenter,
+                              end: Alignment.bottomCenter,
+                              stops: [0, .3, .55, 1],
+                              colors: [Color(0x8C0C120F), Color(0x000C120F), Color(0x000C120F), panneau],
+                            ),
+                          ),
+                        ),
+                        if (m == 'photo')
+                          Positioned(
+                            right: 12,
+                            bottom: 70,
+                            child: SizedBox(
+                              width: MediaQuery.sizeOf(context).width * .7,
+                              child: Text(
+                                '© ${ph!['auteur']} · ${ph['licence']}',
+                                textAlign: TextAlign.right,
+                                style: mono_(8, couleur: const Color(0xB3E6EEE8)),
+                              ),
+                            ),
+                          ),
+                        Positioned(
+                          left: 14,
+                          right: 14,
+                          top: math.max(14, mq.padding.top),
+                          child: Row(
+                            children: [
+                              _boutonHaut('↓', widget.fermer),
+                              const Spacer(),
+                              if (ph != null) ...[
+                                _boutonHaut('PHOTO', () => setState(() => mode = 'photo'), presse: m == 'photo'),
+                                const SizedBox(width: 6),
+                                _boutonHaut('SCHÉMA', () => setState(() => mode = 'schema'), presse: m == 'schema'),
+                                const SizedBox(width: 6),
+                              ],
+                              _boutonHaut('⤢', () => widget.agrandir(sp, m)),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: EdgeInsets.fromLTRB(18, hautHero - 64, 18, 32 + 46 + 24 + mq.padding.bottom),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: corps),
+                ),
+              ],
+            ),
+          ),
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
+            child: Container(
+              padding: EdgeInsets.fromLTRB(18, 12, 18, 12 + mq.padding.bottom),
+              decoration: const BoxDecoration(
+                color: nuit,
+                border: Border(top: BorderSide(color: ligne)),
+              ),
+              child: Row(
+                children: [
+                  bas('★ TROUVÉ !', ambre, trouve, () => widget.carnet('trouve', sp)),
+                  if (sp.statutId == 'comestible') ...[
+                    const SizedBox(width: 8),
+                    bas(mange ? 'MANGÉ ✓' : 'MANGÉ !', comestible, mange, () => widget.carnet('mange', sp), ico: IconeCouverts(16, mange ? nuit : comestible)),
+                  ],
+                  const SizedBox(width: 8),
+                  toucher(
+                    widget.fermer,
+                    Container(
+                      width: 52,
+                      height: 46,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(border: Border.all(color: ligne2)),
+                      child: Text('✕', style: mono_(12, couleur: menthe)),
+                    ),
+                    label: 'Fermer la fiche',
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _boutonHaut(String t, VoidCallback f, {bool presse = false}) => toucher(
+    f,
+    Container(
+      height: 40,
+      constraints: const BoxConstraints(minWidth: 40),
+      padding: const EdgeInsets.symmetric(horizontal: 12),
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: presse ? texte : const Color(0x990C120F),
+        border: Border.all(color: const Color(0x66E6EEE8)),
+      ),
+      child: Text(
+        t,
+        style: mono_(10, couleur: presse ? nuit : texte, poids: FontWeight.w600, espacement: .06),
+      ),
+    ),
+  );
+}
+
+class _CadrePointille extends CustomPainter {
+  final Color c;
+  _CadrePointille(this.c);
+  @override
+  void paint(Canvas canvas, Size size) => canvas.drawPath(
+    _pointilles(Path()..addRect(Offset.zero & size), const [3, 2]),
+    Paint()
+      ..style = PaintingStyle.stroke
+      ..color = c,
+  );
+  @override
+  bool shouldRepaint(covariant CustomPainter old) => false;
+}
+
+// ======================= Aide « Comment regarder ? » =======================
+
+class ExempleAide {
+  final Noeud enfant;
+  final Espece sp;
+  final String? sch, pos;
+  final double? t;
+  final bool sansPhoto;
+  ExempleAide(this.enfant, this.sp, this.sch, this.pos, this.t, this.sansPhoto);
+}
+
+List<ExempleAide> exemplesAide(Donnees d, Noeud nd) {
+  final spec = (d.aide[nd.id] as Map?) ?? const {};
+  Espece representant(Noeud n) {
+    final fs = <Espece>[];
+    void m(Noeud x) => x.sp != null ? fs.add(x.sp!) : x.enfants.forEach(m);
+    m(n);
+    bool avec(Espece s) => d.photos.containsKey(s.id);
+    return fs.where((s) => !s.secondaire && avec(s)).firstOrNull ?? fs.where(avec).firstOrNull ?? fs.first;
+  }
+
+  return [
+    for (final (i, c) in nd.enfants.indexed)
+      () {
+        final x = spec['$i'] as Map?;
+        final sp = x != null && d.esp[x['p']] != null ? d.esp[x['p']]! : representant(c);
+        final t = x?['t'] is String ? double.tryParse((x!['t'] as String).replaceAll('%', '')) : null;
+        return ExempleAide(c, sp, x?['s'] as String?, x?['pos'] as String?, t, x != null && x.containsKey('p') && x['p'] == null);
+      }(),
+  ];
+}
+
+/// Schéma « ce qu'il faut repérer » d'une réponse (ou le schéma de l'espèce d'exemple).
+Widget schemaAide(ExempleAide e) => e.sch != null
+    ? SvgPicture.asset('assets/schemas/aide-${e.sch}.svg', fit: BoxFit.contain)
+    : SvgPicture.asset('assets/schemas/${e.sp.id}.svg', fit: BoxFit.contain, alignment: Alignment.centerLeft);
+
+/// Alignement Flutter d'une « object-position » CSS en pourcentages (« 80% 45% »).
+Alignment alignementCss(String? pos) {
+  if (pos == null) return Alignment.center;
+  final p = pos.split(' ').map((v) => double.tryParse(v.replaceAll('%', '')) ?? 50).toList();
+  return Alignment(p[0] / 50 - 1, (p.length > 1 ? p[1] : 50) / 50 - 1);
+}
+
+class AideQuestion extends StatelessWidget {
+  final Donnees d;
+  final Noeud nd;
+  final VoidCallback fermer;
+  final void Function(Noeud n) aller;
+  final void Function(int i) agrandir;
+  const AideQuestion({super.key, required this.d, required this.nd, required this.fermer, required this.aller, required this.agrandir});
+
+  @override
+  Widget build(BuildContext context) {
+    final ex = exemplesAide(d, nd);
+    final court = ex.every((e) => (e.enfant.reponse ?? '').length < 60) && ex.length > 1;
+    final mq = MediaQuery.of(context);
+    Widget cas(int i, ExempleAide e) {
+      final avecPhoto = !e.sansPhoto && d.photos.containsKey(e.sp.id);
+      return Container(
+        color: panneau,
+        padding: const EdgeInsets.all(12),
+        constraints: const BoxConstraints(minHeight: 150),
+        child: Stack(
+          children: [
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(width: 108, height: 70, child: schemaAide(e)),
+                const SizedBox(height: 6),
+                Padding(
+                  padding: EdgeInsets.only(right: avecPhoto && !court ? 70 : 0),
+                  child: Text(e.enfant.court ?? '', style: serif_(14.3, hauteur: 1.15)),
+                ),
+                if (e.enfant.court != e.enfant.reponse)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 3),
+                    child: Text(e.enfant.reponse ?? '', style: mono_(10.5, couleur: gris3, hauteur: 1.45)),
+                  ),
+                Padding(
+                  padding: const EdgeInsets.only(top: 3),
+                  child: Text('ex. : ${e.sp.nom} · ${e.enfant.nF} espèce${e.enfant.nF > 1 ? 's' : ''}', style: mono_(9, couleur: gris)),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(top: 6),
+                  child: toucher(
+                    () => aller(e.enfant),
+                    Text(
+                      'VOIR CETTE BRANCHE →',
+                      style: mono_(9.5, couleur: menthe, poids: FontWeight.w600, espacement: .06),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            if (avecPhoto)
+              Positioned(
+                right: -2,
+                top: -2,
+                child: toucher(
+                  () => agrandir(i),
+                  Container(
+                    width: 60,
+                    height: 60,
+                    decoration: BoxDecoration(
+                      border: Border.all(color: const Color(0x738DF5C0)),
+                      color: const Color(0xFF1A221D),
+                    ),
+                    child: Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        ClipRect(
+                          child: Transform.scale(
+                            scale: e.t != null ? e.t! / 100 / 1.6 : 1,
+                            alignment: alignementCss(e.pos),
+                            child: Image.asset('assets/photos/${e.sp.id}.jpg', fit: BoxFit.cover, alignment: alignementCss(e.pos)),
+                          ),
+                        ),
+                        Positioned(
+                          right: 0,
+                          bottom: 0,
+                          child: Container(
+                            width: 16,
+                            height: 16,
+                            color: nuit,
+                            alignment: Alignment.center,
+                            child: Text(
+                              '⤢',
+                              style: mono_(10, couleur: menthe, poids: FontWeight.w600),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  label: 'Agrandir la photo',
+                ),
+              ),
+          ],
+        ),
+      );
+    }
+
+    final lignes = <Widget>[];
+    if (court) {
+      for (var i = 0; i < ex.length; i += 2) {
+        lignes.add(
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(child: cas(i, ex[i])),
+                const SizedBox(width: 1),
+                Expanded(child: i + 1 < ex.length ? cas(i + 1, ex[i + 1]) : Container(color: panneau)),
+              ],
+            ),
+          ),
+        );
+        lignes.add(const SizedBox(height: 1));
+      }
+    } else {
+      for (var i = 0; i < ex.length; i++) {
+        lignes.add(cas(i, ex[i]));
+        lignes.add(const SizedBox(height: 1));
+      }
+    }
+    return Positioned.fill(
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: GestureDetector(
+              onTap: fermer,
+              child: Container(color: const Color(0x99050806)),
+            ),
+          ),
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
+            top: 84,
+            child: Material(
+              color: panneau,
+              shape: const Border(top: BorderSide(color: menthe)),
+              child: ListView(
+                padding: EdgeInsets.only(bottom: 20 + mq.padding.bottom),
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(18, 16, 18, 10),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Container(
+                          width: 30,
+                          height: 30,
+                          alignment: Alignment.center,
+                          decoration: const BoxDecoration(shape: BoxShape.circle, color: menthe),
+                          child: Text(
+                            '?',
+                            style: mono_(15, couleur: nuit, poids: FontWeight.w700),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'COMMENT REGARDER${nd.groupe != null ? ' · ${nd.groupe!.toUpperCase()}' : ''}',
+                                style: mono_(9.5, couleur: menthe, poids: FontWeight.w500, espacement: .14),
+                              ),
+                              const SizedBox(height: 2),
+                              Text(nd.question, style: serif_(21.8, hauteur: 1.05)),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        carreFermer(fermer),
+                      ],
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(18, 0, 18, 14),
+                    child: Text(
+                      (nd.q?['aide'] as String?) ??
+                          'Comparez votre champignon à chaque réponse. Le schéma montre ce qu\'il faut repérer ; la photo, un exemple réel tiré de la branche.',
+                      style: mono_(11.5, couleur: gris3, hauteur: 1.55),
+                    ),
+                  ),
+                  Container(
+                    color: ligne,
+                    padding: const EdgeInsets.symmetric(vertical: 1),
+                    child: Column(children: lignes),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(18, 14, 18, 0),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 22,
+                          height: 22,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(border: Border.all(color: menthe)),
+                          child: Text('⤢', style: mono_(11, couleur: menthe)),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Text(
+                            'Toucher une photo pour l\'agrandir. Schéma = ce qu\'il faut repérer ; photo = à quoi ça ressemble en vrai.',
+                            style: mono_(10.5, couleur: gris3, hauteur: 1.5),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// ======================= Visionneuse =======================
+
+/// Photo en grand d'une espèce, comparaison avec un sosie, ou exemples de l'aide.
+class Visionneuse extends StatefulWidget {
+  final Donnees d;
+  final Espece? sp;
+  final String mode; // 'photo' ou 'schema'
+  final Espece? comp; // sosie comparé
+  final Noeud? aide; // exemples de l'aide d'une question
+  final int indice;
+  const Visionneuse({super.key, required this.d, this.sp, this.mode = 'photo', this.comp, this.aide, this.indice = 0});
+
+  static Future<void> ouvrir(BuildContext ctx, Visionneuse v) => Navigator.of(ctx).push(
+    PageRouteBuilder(
+      opaque: false,
+      barrierColor: const Color(0xF7050806),
+      pageBuilder: (_, _, _) => v,
+      transitionsBuilder: (_, a, _, enfant) => FadeTransition(opacity: a, child: enfant),
+    ),
+  );
+
+  @override
+  State<Visionneuse> createState() => _VisionneuseState();
+}
+
+class _VisionneuseState extends State<Visionneuse> {
+  late String mode = widget.mode;
+  late Espece? comp = widget.comp;
+  late int indice = widget.indice;
+  final _zoom = TransformationController();
+
+  Donnees get d => widget.d;
+
+  List<Espece> _sosies(Espece sp) =>
+      sp.confusions.map((x) => d.esp[x]).whereType<Espece>().toList()
+        ..sort((a, b) => ordreStatuts.indexOf(a.statutId).compareTo(ordreStatuts.indexOf(b.statutId)));
+
+  Widget _image(Espece sp, String m, {BoxFit fit = BoxFit.contain}) {
+    if (m == 'photo' && d.photos.containsKey(sp.id)) return PhotoOuSchema(d, sp, hd: true, fit: fit, cache: 1400);
+    return Container(color: const Color(0xFF141C17), child: SchemaEspece(sp.id));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final mq = MediaQuery.of(context);
+    Widget titre;
+    Widget contenu;
+    String credit = '';
+    Widget? nav;
+    var boutonsMode = false;
+    if (widget.aide != null) {
+      final ex = exemplesAide(d, widget.aide!), e = ex[indice], sp = e.sp, ph = d.photos[sp.id];
+      titre = Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            '${(widget.aide!.groupe ?? 'COMMENT REGARDER').toUpperCase()} · ${indice + 1} / ${ex.length}',
+            style: mono_(9.5, couleur: menthe, poids: FontWeight.w500, espacement: .14),
+          ),
+          Text(e.enfant.reponse ?? '', style: serif_(20.2, hauteur: 1)),
+        ],
+      );
+      contenu = Stack(
+        children: [
+          Positioned.fill(
+            child: InteractiveViewer(
+              transformationController: _zoom,
+              maxScale: 6,
+              child: Center(child: _image(sp, 'photo')),
+            ),
+          ),
+          Positioned(
+            right: 16,
+            bottom: 10,
+            child: Container(
+              width: 110,
+              height: 76,
+              decoration: BoxDecoration(
+                color: const Color(0xF0121A15),
+                border: Border.all(color: ligne2),
+              ),
+              child: schemaAide(e),
+            ),
+          ),
+        ],
+      );
+      credit = 'Exemple : ${sp.nom} (${sp.latin})${ph != null ? ' · © ${ph['auteur']} · ${ph['licence']}' : ''}';
+      nav = _nav([for (final (j, x) in ex.indexed) (j == indice, x.sp, () => setState(() => indice = j))]);
+    } else if (comp != null) {
+      final a = widget.sp!, b = comp!, conf = _sosies(a), i = conf.indexOf(b);
+      boutonsMode = true;
+      titre = Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'SOSIE ${i + 1} / ${conf.length}',
+            style: mono_(9.5, couleur: const Color(0xFFFF8A73), poids: FontWeight.w500, espacement: .14),
+          ),
+          Text('Ne pas confondre', style: serif_(20.2, hauteur: 1)),
+        ],
+      );
+      Widget fig(Espece sp) {
+        final st = sp.statut, ph = d.photos[sp.id];
+        return Expanded(
+          child: Container(
+            decoration: BoxDecoration(
+              border: Border(top: BorderSide(color: st.couleur, width: 3)),
+            ),
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                Container(color: const Color(0xFF0A0F0C), child: _image(sp, mode)),
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  child: Container(
+                    padding: const EdgeInsets.fromLTRB(10, 30, 10, 8),
+                    decoration: const BoxDecoration(
+                      gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x00050806), Color(0xF2050806)]),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          st.label.toUpperCase(),
+                          style: mono_(9, couleur: st.couleur, poids: FontWeight.w700, espacement: .12),
+                        ),
+                        Text(sp.nom, style: serif_(18.5, hauteur: 1)),
+                        if (mode == 'photo')
+                          Padding(
+                            padding: const EdgeInsets.only(top: 3),
+                            child: Text(
+                              ph != null ? '© ${ph['auteur']} · ${ph['licence']}' : '(pas de photo : schéma)',
+                              maxLines: 2,
+                              style: mono_(8.5, couleur: gris),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      }
+
+      contenu = Stack(
+        children: [
+          Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [fig(a), const SizedBox(width: 4), fig(b)]),
+          Center(
+            child: Container(
+              width: 42,
+              height: 42,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: nuit,
+                border: Border.all(color: menthe),
+              ),
+              child: Text('vs', style: serif_(16, couleur: menthe)),
+            ),
+          ),
+        ],
+      );
+      final distA = (a.j['distinguer'] as Map?)?[b.id], distB = (b.j['distinguer'] as Map?)?[a.id];
+      final dist = distA ?? distB;
+      if (dist != null) credit = '§$dist';
+      if (conf.length > 1) {
+        nav = _nav(
+          [for (final o in conf) (o == b, o, () => setState(() => comp = o))],
+          prec: () => setState(() => comp = conf[(i - 1 + conf.length) % conf.length]),
+          suiv: () => setState(() => comp = conf[(i + 1) % conf.length]),
+        );
+      }
+    } else {
+      final sp = widget.sp!, st = sp.statut, ph = d.photos[sp.id];
+      boutonsMode = ph != null;
+      titre = Wrap(
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: 8,
+        children: [
+          Text(sp.nom, style: serif_(20.2, hauteur: 1)),
+          Text(sp.latin, style: mono_(10.5, couleur: gris)),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+            color: st.couleur,
+            child: Text(
+              st.label.toUpperCase(),
+              style: mono_(9, couleur: nuit, poids: FontWeight.w700, espacement: .12),
+            ),
+          ),
+        ],
+      );
+      contenu = InteractiveViewer(
+        transformationController: _zoom,
+        maxScale: 6,
+        child: Center(child: _image(sp, mode)),
+      );
+      credit = mode == 'photo' && ph != null
+          ? 'Photo : ${ph['auteur']} — ${ph['licence']}, ${sourcePhoto(ph)}'
+          : 'Schéma dessiné à partir des critères (non à l\'échelle).';
+    }
+    Widget bascule(String t, String m) => toucher(
+      () => setState(() {
+        mode = m;
+        _zoom.value = Matrix4.identity();
+      }),
+      Container(
+        height: 36,
+        padding: const EdgeInsets.symmetric(horizontal: 10),
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: mode == m ? menthe : null,
+          border: Border.all(color: mode == m ? menthe : ligne2),
+        ),
+        child: Text(
+          t,
+          style: mono_(10, couleur: mode == m ? nuit : gris, poids: FontWeight.w600, espacement: .08),
+        ),
+      ),
+    );
+    return Material(
+      color: Colors.transparent,
+      child: Column(
+        children: [
+          Padding(
+            padding: EdgeInsets.fromLTRB(14, math.max(12, mq.padding.top), 14, 12),
+            child: Row(
+              children: [
+                Expanded(child: titre),
+                if (boutonsMode) ...[bascule('PHOTO', 'photo'), const SizedBox(width: 6), bascule('SCHÉMA', 'schema'), const SizedBox(width: 6)],
+                carreFermer(() => Navigator.of(context).pop()),
+              ],
+            ),
+          ),
+          Expanded(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: comp != null ? 0 : 12),
+              child: contenu,
+            ),
+          ),
+          if (credit.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(14, 8, 14, 0),
+              child: credit.startsWith('§')
+                  ? Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                      decoration: BoxDecoration(
+                        color: vermillon.withValues(alpha: .07),
+                        border: Border.all(color: vermillon.withValues(alpha: .45)),
+                      ),
+                      child: Text.rich(
+                        TextSpan(
+                          style: mono_(11.5, couleur: const Color(0xFFFFD5CC), hauteur: 1.55),
+                          children: [
+                            const TextSpan(
+                              text: 'Ce qui les sépare : ',
+                              style: TextStyle(fontWeight: FontWeight.w700),
+                            ),
+                            TextSpan(text: credit.substring(1)),
+                          ],
+                        ),
+                      ),
+                    )
+                  : Text(
+                      credit,
+                      textAlign: TextAlign.center,
+                      style: mono_(10.5, couleur: gris),
+                    ),
+            ),
+          ?nav,
+          Padding(
+            padding: EdgeInsets.fromLTRB(14, 6, 14, 10 + mq.padding.bottom),
+            child: Text(
+              'Pincer ou double-toucher pour zoomer',
+              textAlign: TextAlign.center,
+              style: mono_(9.5, couleur: gris2),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _nav(List<(bool, Espece, VoidCallback)> items, {VoidCallback? prec, VoidCallback? suiv}) {
+    Widget fl(String t, VoidCallback f) => toucher(
+      f,
+      Container(
+        height: 54,
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        alignment: Alignment.center,
+        child: Text(
+          t,
+          style: mono_(10, couleur: menthe, poids: FontWeight.w600, espacement: .06),
+        ),
+      ),
+    );
+    return Padding(
+      padding: const EdgeInsets.only(top: 10),
+      child: SizedBox(
+        height: 54,
+        child: ListView(
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          children: [
+            if (prec != null) fl('← PRÉC.', prec),
+            for (final (actif, sp, f) in items)
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 4),
+                child: toucher(
+                  f,
+                  Opacity(
+                    opacity: actif ? 1 : .55,
+                    child: Container(
+                      width: 54,
+                      height: 54,
+                      decoration: BoxDecoration(
+                        border: Border.all(color: actif ? menthe : sp.statut.couleur, width: actif ? 2 : 1),
+                        color: const Color(0xFF1A221D),
+                      ),
+                      child: ClipRect(child: PhotoOuSchema(d, sp, cache: 160)),
+                    ),
+                  ),
+                ),
+              ),
+            if (suiv != null) fl('SUIV. →', suiv),
+          ],
+        ),
+      ),
+    );
+  }
+}

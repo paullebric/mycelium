@@ -2,6 +2,8 @@
 // côté calcul (UI) et côté carte graphique (raster), sur les 2 dernières secondes d'animation.
 import 'dart:ui';
 
+import 'package:flutter/scheduler.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 class MesureImages extends ChangeNotifier {
@@ -46,4 +48,10 @@ class MesureImages extends ChangeNotifier {
       ),
     );
   }
+}
+
+/// Branche / débranche la mesure (elle ne coûte rien quand elle est éteinte).
+class SchedulerBindingMesure {
+  static void demarrer(MesureImages m) => SchedulerBinding.instance.addTimingsCallback(m.ajouter);
+  static void arreter(MesureImages m) => SchedulerBinding.instance.removeTimingsCallback(m.ajouter);
 }

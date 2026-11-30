@@ -1026,49 +1026,54 @@ class IconeStatut extends StatelessWidget {
 class _PeintreIcone extends CustomPainter {
   final String statut;
   _PeintreIcone(this.statut);
-  static final _chemins = {
-    'comestible': cheminSVG('M5.5 12.5l4.2 4.2 8.8-9.2'),
-    'sans-interet': cheminSVG('M6.5 12h11'),
-    'toxique': cheminSVG('M12 4.2L21 19.5H3z'),
-    'mortel': cheminSVG(
-      'M12 3.6c-4.4 0-7.6 3-7.6 7 0 2.4 1.1 4.1 2.9 5.1v3.1h2.2v-1.9h1.4v1.9h2.2v-1.9h1.4v1.9h2.2v-3.1c1.8-1 2.9-2.7 2.9-5.1 0-4-3.2-7-7.6-7z',
-    ),
-  };
   @override
   void paint(Canvas canvas, Size size) {
     canvas.scale(size.width / 24);
-    final st = statuts[statut]!;
-    canvas.drawCircle(const Offset(12, 12), 12, Paint()..color = st.couleur);
-    final trait = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 3
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round
-      ..color = nuit;
-    switch (statut) {
-      case 'comestible':
-      case 'sans-interet':
-        canvas.drawPath(_chemins[statut]!, trait);
-      case 'toxique':
-        canvas.drawPath(_chemins[statut]!, Paint()..color = nuit);
-        canvas.drawLine(
-          const Offset(12, 9.5),
-          const Offset(12, 14.5),
-          trait
-            ..color = st.couleur
-            ..strokeWidth = 2.2,
-        );
-        canvas.drawCircle(const Offset(12, 17.2), 1.25, Paint()..color = st.couleur);
-      case 'mortel':
-        canvas.drawPath(_chemins[statut]!, Paint()..color = nuit);
-        final r = Paint()..color = st.couleur;
-        canvas.drawCircle(const Offset(9.1, 10.8), 1.9, r);
-        canvas.drawCircle(const Offset(14.9, 10.8), 1.9, r);
-    }
+    peindrePastille(canvas, statut);
   }
 
   @override
   bool shouldRepaint(covariant _PeintreIcone old) => old.statut != statut;
+}
+
+final _cheminsPastille = {
+  'comestible': cheminSVG('M5.5 12.5l4.2 4.2 8.8-9.2'),
+  'sans-interet': cheminSVG('M6.5 12h11'),
+  'toxique': cheminSVG('M12 4.2L21 19.5H3z'),
+  'mortel': cheminSVG('M12 3.6c-4.4 0-7.6 3-7.6 7 0 2.4 1.1 4.1 2.9 5.1v3.1h2.2v-1.9h1.4v1.9h2.2v-1.9h1.4v1.9h2.2v-3.1c1.8-1 2.9-2.7 2.9-5.1 0-4-3.2-7-7.6-7z'),
+};
+
+/// Pastille d'un statut (disque de couleur et icône) dans une boîte 24 × 24.
+void peindrePastille(Canvas canvas, String statut) {
+  final st = statuts[statut]!;
+  canvas.drawCircle(const Offset(12, 12), 12, Paint()..color = st.couleur);
+  final trait = Paint()
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = 3
+    ..strokeCap = StrokeCap.round
+    ..strokeJoin = StrokeJoin.round
+    ..color = nuit;
+  switch (statut) {
+    case 'comestible':
+    case 'sans-interet':
+      canvas.drawPath(_cheminsPastille[statut]!, trait);
+    case 'toxique':
+      canvas.drawPath(_cheminsPastille[statut]!, Paint()..color = nuit);
+      canvas.drawLine(
+        const Offset(12, 9.5),
+        const Offset(12, 14.5),
+        trait
+          ..color = st.couleur
+          ..strokeWidth = 2.2,
+      );
+      canvas.drawCircle(const Offset(12, 17.2), 1.25, Paint()..color = st.couleur);
+    case 'mortel':
+      canvas.drawPath(_cheminsPastille[statut]!, Paint()..color = nuit);
+      final r = Paint()..color = st.couleur;
+      canvas.drawCircle(const Offset(9.1, 10.8), 1.9, r);
+      canvas.drawCircle(const Offset(14.9, 10.8), 1.9, r);
+      canvas.drawPath(cheminSVG('M12 13.2l-1 2h2z'), r);
+  }
 }
 
 /// Fourchette et couteau au trait (bouton « Mangé ! »).

@@ -18,8 +18,15 @@ for (const [id, p] of Object.entries(meta)) {
     if (fs.existsSync(h)) { fs.copyFileSync(h, A('photos-hd', id + '.' + ext)); photos[id].hd = id + '.' + ext; break; }
   }
 }
+// Schémas dessinés (les mêmes que le site : src/schema.js), un fichier SVG par espèce, et ceux de l'aide « Comment regarder ? »
+const Schema = require(R('src', 'schema.js'));
+fs.rmSync(A('schemas'), { recursive: true, force: true }); fs.mkdirSync(A('schemas'), { recursive: true });
+for (const e of especes) fs.writeFileSync(A('schemas', e.id + '.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 110 110">${Schema.dessiner(e.schema, e.id)}</svg>`);
+const app = fs.readFileSync(R('src', 'app.js'), 'utf8'), debSch = app.indexOf('var SCH = {'), finSch = app.indexOf('};', debSch);
+const SCH = eval('(' + app.slice(debSch + 'var SCH = '.length, finSch + 1) + ')');
+for (const [n, svg] of Object.entries(SCH)) fs.writeFileSync(A('schemas', 'aide-' + n + '.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 84">${svg}</svg>`);
 const version = lire('version.json');
 const aide = fs.existsSync(R('data/aide_photos.json')) ? lire('data/aide_photos.json') : {};
 fs.mkdirSync(A('donnees'), { recursive: true });
 fs.writeFileSync(A('donnees', 'donnees.json'), JSON.stringify({ cle, especes, photos, aide, version }));
-console.log(`app-flutter : ${especes.length} espèces, ${Object.keys(photos).length} photos, version ${version.version}`);
+console.log(`app-flutter : ${especes.length} espèces, ${Object.keys(photos).length} photos, ${especes.length} schémas + ${Object.keys(SCH).length} d'aide, version ${version.version}`);

@@ -62,6 +62,7 @@ class Donnees {
   final List<Paire> paires = [];
   final Map<String, dynamic> photos;
   final Map<String, dynamic> version;
+  final Map<String, dynamic> aide; // photos d'aide validées (data/aide_photos.json)
   late final Noeud racine;
   late final List<double> u0;
   late final double uTot0;
@@ -69,7 +70,8 @@ class Donnees {
 
   Donnees(Map<String, dynamic> j)
     : photos = (j['photos'] as Map?)?.cast<String, dynamic>() ?? {},
-      version = (j['version'] as Map?)?.cast<String, dynamic>() ?? {} {
+      version = (j['version'] as Map?)?.cast<String, dynamic>() ?? {},
+      aide = (j['aide'] as Map?)?.cast<String, dynamic>() ?? {} {
     for (final e in j['especes'] as List) {
       final s = Espece((e as Map).cast<String, dynamic>());
       esp[s.id] = s;

@@ -71,7 +71,9 @@ class _AppMyceliumState extends State<AppMycelium> {
     return MaterialApp(
       title: 'mycélium',
       debugShowCheckedModeBanner: false,
+      scrollBehavior: const DefilementMycelium(),
       theme: ThemeData(
+        scrollbarTheme: themeDefilement,
         brightness: Brightness.dark,
         scaffoldBackgroundColor: nuit,
         colorScheme: const ColorScheme.dark(primary: menthe, surface: panneau),

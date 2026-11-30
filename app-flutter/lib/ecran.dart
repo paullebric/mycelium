@@ -182,17 +182,6 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
             child: SizedBox(key: cleVolet, width: math.min(560, mq.size.width), child: _volet()),
           ),
         ),
-        // version
-        Positioned(
-          left: 6,
-          bottom: 3,
-          child: IgnorePointer(
-            child: Opacity(
-              opacity: .75,
-              child: Text('v${c.d.version['version'] ?? ''}', style: mono_(8.5, couleur: gris2, espacement: .06)),
-            ),
-          ),
-        ),
         // mini-carte et Recentrer
         Positioned(
           right: 10,
@@ -243,7 +232,7 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
   Widget _bouton({Key? key, required VoidCallback onTap, required Widget child}) =>
       GestureDetector(key: key, behavior: HitTestBehavior.opaque, onTap: onTap, child: child);
 
-  Widget _carre(Widget enfant, VoidCallback f, {Color bord = ligne2, String? aide}) => Semantics(
+  Widget _rond(Widget enfant, VoidCallback f, {String? aide, Color bord = ligne}) => Semantics(
     button: true,
     label: aide,
     child: _bouton(
@@ -251,19 +240,34 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
       child: Container(
         width: 40,
         height: 40,
-        decoration: BoxDecoration(
-          color: const Color(0xD10C120F),
-          border: Border.all(color: bord),
-        ),
+        decoration: BoxDecoration(color: fondBouton, shape: BoxShape.circle, border: Border.all(color: bord)),
         alignment: Alignment.center,
         child: enfant,
       ),
     ),
   );
 
+  bool _rechOuverte = false;
+
+  void _ouvrirRecherche() {
+    setState(() => _rechOuverte = true);
+    _focusChamp.requestFocus();
+  }
+
+  void _fermerRecherche() {
+    _champ.clear();
+    _focusChamp.unfocus();
+    setState(() {
+      _rechOuverte = false;
+      _resultats = [];
+    });
+  }
+
   Widget _barre(double haut) {
     final v = c.vis, f = c.filtres;
     final tout = f.mois == 0 && v.nb == c.d.feuilles.length;
+    final ouverte = _rechOuverte || _champ.text.isNotEmpty;
+    final duree = Duration(milliseconds: c.reduit ? 0 : 320);
     return Container(
       key: cleBarre,
       padding: EdgeInsets.fromLTRB(12, math.max(10, haut), 12, 8),
@@ -272,81 +276,130 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
       ),
       child: Row(
         children: [
-          _carre(
-            CustomPaint(size: const Size(26, 26), painter: _Roue()),
-            () => widget.actions.vue('reglages'),
-            bord: const Color(0x738FA39A),
-            aide: 'Réglages',
-          ),
-          const SizedBox(width: 8),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 4),
-            child: Text.rich(
-              TextSpan(
-                text: 'mycélium',
-                style: serif_(21.8, hauteur: 1),
-                children: [
-                  TextSpan(
-                    text: '.',
-                    style: serif_(21.8, couleur: menthe, hauteur: 1),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(width: 8),
+          _rond(CustomPaint(size: const Size(22, 22), painter: _Roue()), () => widget.actions.vue('reglages'), aide: 'Réglages'),
+          const SizedBox(width: 10),
           Expanded(
-            child: Align(
-              alignment: Alignment.centerRight,
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 420),
-                child: Container(
-                  height: 40,
-                  decoration: BoxDecoration(
-                    color: const Color(0xD90C120F),
-                    border: Border.all(color: ligne2),
-                  ),
-                  child: Row(
-                    children: [
-                      const SizedBox(width: 11),
-                      CustomPaint(size: const Size(15, 15), painter: _Loupe()),
-                      const SizedBox(width: 7),
-                      Expanded(
-                        child: TextField(
-                          controller: _champ,
-                          focusNode: _focusChamp,
-                          style: mono_(13),
-                          cursorColor: menthe,
-                          textInputAction: TextInputAction.search,
-                          onSubmitted: (_) => _resultats.isNotEmpty ? _choisir(_resultats.first) : null,
-                          decoration: InputDecoration(
-                            isDense: true,
-                            border: InputBorder.none,
-                            hintText: 'Chercher',
-                            hintStyle: mono_(13, couleur: gris2),
+            child: LayoutBuilder(
+              builder: (_, cons) => SizedBox(
+                height: 40,
+                child: Stack(
+                  children: [
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: AnimatedOpacity(
+                        opacity: ouverte ? 0 : 1,
+                        duration: duree,
+                        child: Text.rich(
+                          TextSpan(
+                            text: 'mycélium',
+                            style: serif_(21.8, hauteur: 1),
+                            children: [TextSpan(text: '.', style: serif_(21.8, couleur: menthe, hauteur: 1))],
                           ),
                         ),
                       ),
-                    ],
-                  ),
+                    ),
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: AnimatedContainer(
+                        duration: duree,
+                        curve: const Cubic(.2, .9, .3, 1.1),
+                        width: ouverte ? math.min(cons.maxWidth, 420) : 40,
+                        height: 40,
+                        clipBehavior: Clip.antiAlias,
+                        decoration: BoxDecoration(
+                          color: fondBouton,
+                          borderRadius: BorderRadius.circular(20),
+                          border: Border.all(color: ouverte ? ligne2 : ligne),
+                        ),
+                        child: GestureDetector(
+                          behavior: HitTestBehavior.opaque,
+                          onTap: ouverte ? null : _ouvrirRecherche,
+                          child: Row(
+                            children: [
+                              const SizedBox(width: 12),
+                              CustomPaint(size: const Size(15, 15), painter: _Loupe()),
+                              if (ouverte) ...[
+                                const SizedBox(width: 8),
+                                Expanded(
+                                  child: TextField(
+                                    controller: _champ,
+                                    focusNode: _focusChamp,
+                                    style: mono_(13),
+                                    cursorColor: menthe,
+                                    textInputAction: TextInputAction.search,
+                                    onSubmitted: (_) => _resultats.isNotEmpty ? _choisir(_resultats.first) : null,
+                                    onTapOutside: (_) {
+                                      if (_champ.text.isEmpty) _fermerRecherche();
+                                    },
+                                    decoration: InputDecoration(
+                                      isDense: true,
+                                      border: InputBorder.none,
+                                      hintText: 'Nom, latin, couleur…',
+                                      hintStyle: mono_(13, couleur: gris2),
+                                    ),
+                                  ),
+                                ),
+                                _bouton(
+                                  onTap: _fermerRecherche,
+                                  child: SizedBox(
+                                    width: 36,
+                                    height: 40,
+                                    child: Center(child: Text('✕', style: mono_(13, couleur: gris))),
+                                  ),
+                                ),
+                              ],
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),
           ),
           const SizedBox(width: 8),
-          _bouton(
-            onTap: () => widget.actions.vue('filtres'),
-            child: Container(
-              height: 40,
-              padding: const EdgeInsets.symmetric(horizontal: 10),
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: const Color(0xD90C120F),
-                border: Border.all(color: tout ? ligne2 : ambre),
-              ),
-              child: Text(
-                f.pastille(v.nb),
-                style: mono_(10.5, couleur: tout ? gris : ambre, poids: FontWeight.w600, espacement: .06),
+          Semantics(
+            button: true,
+            label: 'Filtres',
+            child: _bouton(
+              onTap: () => widget.actions.vue('filtres'),
+              child: SizedBox(
+                width: 44,
+                height: 44,
+                child: Stack(
+                  clipBehavior: Clip.none,
+                  alignment: Alignment.center,
+                  children: [
+                    Container(
+                      width: 40,
+                      height: 40,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: fondBouton,
+                        shape: BoxShape.circle,
+                        border: Border.all(color: tout ? ligne : ambre),
+                      ),
+                      child: CustomPaint(size: const Size(18, 18), painter: IconeNav('filtres', tout ? texte : ambre)),
+                    ),
+                    Positioned(
+                      right: -6,
+                      top: -3,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
+                        decoration: BoxDecoration(
+                          color: tout ? panneau2 : ambre,
+                          borderRadius: BorderRadius.circular(8),
+                          border: Border.all(color: tout ? ligne2 : ambre),
+                        ),
+                        child: Text(
+                          f.mois == 0 ? '${v.nb}' : '${moisCourts[f.mois - 1]} ${v.nb}',
+                          style: mono_(10, couleur: tout ? gris : nuit, poids: FontWeight.w700),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
@@ -668,13 +721,17 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   for (final s in ['comestible', 'sans-interet', 'toxique', 'mortel']) ...[
-                    Container(width: 7, height: 7, color: statuts[s]!.couleur),
-                    const SizedBox(width: 3),
+                    Container(
+                      width: 8,
+                      height: 8,
+                      decoration: BoxDecoration(color: statuts[s]!.couleur, shape: BoxShape.circle),
+                    ),
+                    const SizedBox(width: 4),
                     Text(
                       statuts[s]!.court,
                       style: mono_(9, couleur: gris, poids: FontWeight.w500, espacement: .06),
                     ),
-                    const SizedBox(width: 12),
+                    const SizedBox(width: 10),
                   ],
                 ],
               ),
@@ -899,29 +956,48 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
 
   // ======================= Navigation basse =======================
   Widget _nav(double bas) {
-    const vues = [('carte', 'CARTE'), ('carnet', 'CARNET'), ('filtres', 'FILTRES'), ('legende', 'LÉGENDE')];
+    const vues = [('carte', 'Carte'), ('carnet', 'Carnet'), ('filtres', 'Filtres'), ('legende', 'Légende')];
+    final duree = Duration(milliseconds: c.reduit ? 0 : 260);
     return Container(
-      height: 54 + bas,
+      height: 62 + bas,
       padding: EdgeInsets.only(bottom: bas),
       decoration: const BoxDecoration(
         color: panneau,
-        border: Border(top: BorderSide(color: Color(0x1F8DF5C0))),
+        border: Border(top: BorderSide(color: ligne)),
       ),
       child: Row(
         children: [
           for (final (v, lib) in vues)
             Expanded(
-              child: _bouton(
-                onTap: () => widget.actions.vue(v),
-                child: Center(
-                  child: Text(
-                    (widget.vueCourante == v ? '● ' : '') + lib,
-                    style: mono_(
-                      11,
-                      couleur: widget.vueCourante == v ? (v == 'carnet' ? ambre : menthe) : gris,
-                      poids: widget.vueCourante == v ? FontWeight.w600 : FontWeight.w500,
-                      espacement: .08,
-                    ),
+              child: Semantics(
+                button: true,
+                selected: widget.vueCourante == v,
+                child: _bouton(
+                  onTap: () => widget.actions.vue(v),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      AnimatedContainer(
+                        duration: duree,
+                        curve: Curves.easeOutCubic,
+                        width: widget.vueCourante == v ? 52 : 40,
+                        height: 28,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: widget.vueCourante == v ? (v == 'carnet' ? const Color(0x2EFFB547) : const Color(0x2E8DF5C0)) : const Color(0x008DF5C0),
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                        child: CustomPaint(
+                          size: const Size(20, 20),
+                          painter: IconeNav(v, widget.vueCourante == v ? (v == 'carnet' ? ambre : menthe) : gris),
+                        ),
+                      ),
+                      const SizedBox(height: 3),
+                      Text(
+                        lib,
+                        style: mono_(11, couleur: widget.vueCourante == v ? texte : gris, poids: widget.vueCourante == v ? FontWeight.w600 : FontWeight.w500),
+                      ),
+                    ],
                   ),
                 ),
               ),
@@ -930,6 +1006,43 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
       ),
     );
   }
+}
+
+/// Icônes de la navigation (et du bouton Filtres), au trait, dans une boîte 24 × 24.
+class IconeNav extends CustomPainter {
+  final String vue;
+  final Color couleur;
+  IconeNav(this.vue, this.couleur);
+  static final _chemins = {
+    'carte': [cheminSVG('M12 9.2V4.6M9.6 13.4 5.2 17M14.4 13.4 18.8 17')],
+    'carnet': [cheminSVG('M5 4.5h10.5a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z'), cheminSVG('M5 17a3 3 0 0 1 3-3h10.5')],
+    'filtres': [cheminSVG('M4 6.5h16M7 12h10M10 17.5h4')],
+    'legende': [cheminSVG('M12 11v6M12 7.6v.4')],
+  };
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.scale(size.width / 24);
+    final p = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.8
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round
+      ..color = couleur;
+    for (final x in _chemins[vue]!) {
+      canvas.drawPath(x, p);
+    }
+    if (vue == 'carte') {
+      canvas.drawCircle(const Offset(12, 12), 2.8, p);
+      for (final o in const [Offset(12, 3.2), Offset(4.2, 17.8), Offset(19.8, 17.8)]) {
+        canvas.drawCircle(o, 1.6, Paint()..color = couleur);
+      }
+    } else if (vue == 'legende') {
+      canvas.drawCircle(const Offset(12, 12), 9, p);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant IconeNav old) => old.couleur != couleur || old.vue != vue;
 }
 
 /// Plage de mois en chiffres romains (« ix–xi », « toute l'année »).

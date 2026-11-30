@@ -9,11 +9,14 @@ const gris = Color(0xFF8FA39A), gris2 = Color(0xFF5F7269), comestible = Color(0x
 const ligne = Color(0x298DF5C0), ligne2 = Color(0x528DF5C0); // rgba(141,245,192,.16) et .32
 const serif = 'Literata', mono = 'Plex';
 
+/// Plus petite taille de texte de l'interface (lisibilité).
+const tailleMin = 11.0;
+
 TextStyle mono_(double taille, {Color couleur = texte, FontWeight poids = FontWeight.w400, double espacement = 0, double? hauteur}) =>
-    TextStyle(fontFamily: mono, fontSize: taille, color: couleur, fontWeight: poids, letterSpacing: espacement * taille, height: hauteur);
+    TextStyle(fontFamily: mono, fontSize: taille < tailleMin ? tailleMin : taille, color: couleur, fontWeight: poids, letterSpacing: espacement * taille, height: hauteur);
 
 TextStyle serif_(double taille, {Color couleur = texte, bool italique = true, double? hauteur}) =>
-    TextStyle(fontFamily: serif, fontSize: taille, color: couleur, fontStyle: italique ? FontStyle.italic : FontStyle.normal, height: hauteur);
+    TextStyle(fontFamily: serif, fontSize: taille < tailleMin ? tailleMin : taille, color: couleur, fontStyle: italique ? FontStyle.italic : FontStyle.normal, height: hauteur);
 
 /// Style de texte pour le dessin de la carte (dart:ui).
 ui.TextStyle styleCarte(
@@ -39,4 +42,27 @@ ui.TextStyle styleCarte(
             ..strokeJoin = StrokeJoin.round
             ..color = nuit),
   );
+}
+
+/// Fond des pastilles, boutons ronds et champs posés sur la carte.
+const fondBouton = Color(0xEB17211B);
+
+/// Barre de défilement fine aux couleurs de l'app.
+const themeDefilement = ScrollbarThemeData(
+  thumbColor: WidgetStatePropertyAll(Color(0x808FA39A)),
+  thickness: WidgetStatePropertyAll(4),
+  radius: Radius.circular(2),
+  crossAxisMargin: 3,
+  mainAxisMargin: 6,
+  thumbVisibility: WidgetStatePropertyAll(false),
+);
+
+/// Défilement : barre fine visible sur toutes les plateformes, sans halo bleu en bout de liste.
+class DefilementMycelium extends MaterialScrollBehavior {
+  const DefilementMycelium();
+  @override
+  Widget buildScrollbar(BuildContext context, Widget child, ScrollableDetails details) {
+    if (axisDirectionToAxis(details.direction) != Axis.vertical) return child;
+    return Scrollbar(controller: details.controller, child: child);
+  }
 }

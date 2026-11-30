@@ -623,22 +623,36 @@ class PanneauReglages extends StatelessWidget {
     listenable: pack,
     builder: (_, _) {
       final mo = ((pack.total > 0 ? pack.total : octetsPack) / 1048576).toStringAsFixed(0);
-      final titre = Text.rich(TextSpan(style: mono_(12), children: [
-        TextSpan(text: '$nbPack espèces de plus'),
-        TextSpan(text: '\nPack « plus » · environ $mo Mo', style: mono_(10, couleur: gris)),
-      ]));
+      final titre = Text.rich(
+        TextSpan(
+          style: mono_(12),
+          children: [
+            TextSpan(text: '$nbPack espèces de plus'),
+            TextSpan(
+              text: '\nPack « plus » · environ $mo Mo',
+              style: mono_(10, couleur: gris),
+            ),
+          ],
+        ),
+      );
       switch (pack.statut) {
         case 'installe':
-          return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            ligneOpt(titre, etatOuiNon(pack.affiche), onTap: () => pack.affiche = !pack.affiche),
-            Align(
-              alignment: Alignment.centerRight,
-              child: TextButton(
-                onPressed: pack.supprimer,
-                child: Text('SUPPRIMER LE PACK DU TÉLÉPHONE', style: mono_(9.5, couleur: gris, poids: FontWeight.w600, espacement: .06)),
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              ligneOpt(titre, etatOuiNon(pack.affiche), onTap: () => pack.affiche = !pack.affiche),
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton(
+                  onPressed: pack.supprimer,
+                  child: Text(
+                    'SUPPRIMER LE PACK DU TÉLÉPHONE',
+                    style: mono_(9.5, couleur: gris, poids: FontWeight.w600, espacement: .06),
+                  ),
+                ),
               ),
-            ),
-          ]);
+            ],
+          );
         case 'telechargement':
         case 'confirmation':
           final pct = pack.total > 0 ? (100 * pack.octets / pack.total).round() : 0;
@@ -646,22 +660,41 @@ class PanneauReglages extends StatelessWidget {
             titre,
             SizedBox(
               width: 90,
-              child: Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-                Text(pack.total > 0 ? '$pct %' : '…', style: mono_(12, couleur: menthe, poids: FontWeight.w600)),
-                const SizedBox(height: 4),
-                LinearProgressIndicator(value: pack.total > 0 ? pack.octets / pack.total : null, color: menthe, backgroundColor: ligne2, minHeight: 3),
-              ]),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text(
+                    pack.total > 0 ? '$pct %' : '…',
+                    style: mono_(12, couleur: menthe, poids: FontWeight.w600),
+                  ),
+                  const SizedBox(height: 4),
+                  LinearProgressIndicator(value: pack.total > 0 ? pack.octets / pack.total : null, color: menthe, backgroundColor: ligne2, minHeight: 3),
+                ],
+              ),
             ),
           );
         case 'indisponible':
-          return ligneOpt(titre, SizedBox(width: 130, child: Text('Disponible avec l\'app installée depuis Google Play', textAlign: TextAlign.right, style: mono_(9.5, couleur: gris))));
+          return ligneOpt(
+            titre,
+            SizedBox(
+              width: 130,
+              child: Text(
+                'Disponible avec l\'app installée depuis Google Play',
+                textAlign: TextAlign.right,
+                style: mono_(9.5, couleur: gris),
+              ),
+            ),
+          );
         default:
           return ligneOpt(
             titre,
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
               color: menthe,
-              child: Text(pack.statut == 'echec' ? 'RÉESSAYER' : 'TÉLÉCHARGER', style: mono_(10, couleur: nuit, poids: FontWeight.w600, espacement: .06)),
+              child: Text(
+                pack.statut == 'echec' ? 'RÉESSAYER' : 'TÉLÉCHARGER',
+                style: mono_(10, couleur: nuit, poids: FontWeight.w600, espacement: .06),
+              ),
             ),
             onTap: pack.telecharger,
           );
@@ -2256,35 +2289,40 @@ class _VisionneuseState extends State<Visionneuse> {
             child: Stack(
               fit: StackFit.expand,
               children: [
-                Container(color: const Color(0xFF0A0F0C), child: _image(sp, mode)),
+                ZoomImage(
+                  key: ValueKey('${sp.id}-$mode'),
+                  child: Container(color: const Color(0xFF0A0F0C), child: _image(sp, mode)),
+                ),
                 Positioned(
                   left: 0,
                   right: 0,
                   bottom: 0,
-                  child: Container(
-                    padding: const EdgeInsets.fromLTRB(10, 30, 10, 8),
-                    decoration: const BoxDecoration(
-                      gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x00050806), Color(0xF2050806)]),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          st.label.toUpperCase(),
-                          style: mono_(9, couleur: st.couleur, poids: FontWeight.w700, espacement: .12),
-                        ),
-                        Text(sp.nom, style: serif_(18.5, hauteur: 1)),
-                        if (mode == 'photo')
-                          Padding(
-                            padding: const EdgeInsets.only(top: 3),
-                            child: Text(
-                              ph != null ? '© ${ph['auteur']} · ${ph['licence']}' : '(pas de photo : schéma)',
-                              maxLines: 2,
-                              style: mono_(8.5, couleur: gris),
-                            ),
+                  child: IgnorePointer(
+                    child: Container(
+                      padding: const EdgeInsets.fromLTRB(10, 30, 10, 8),
+                      decoration: const BoxDecoration(
+                        gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x00050806), Color(0xF2050806)]),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            st.label.toUpperCase(),
+                            style: mono_(9, couleur: st.couleur, poids: FontWeight.w700, espacement: .12),
                           ),
-                      ],
+                          Text(sp.nom, style: serif_(18.5, hauteur: 1)),
+                          if (mode == 'photo')
+                            Padding(
+                              padding: const EdgeInsets.only(top: 3),
+                              child: Text(
+                                ph != null ? '© ${ph['auteur']} · ${ph['licence']}' : '(pas de photo : schéma)',
+                                maxLines: 2,
+                                style: mono_(8.5, couleur: gris),
+                              ),
+                            ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
@@ -2297,17 +2335,19 @@ class _VisionneuseState extends State<Visionneuse> {
       contenu = Stack(
         children: [
           Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [fig(a), const SizedBox(width: 4), fig(b)]),
-          Center(
-            child: Container(
-              width: 42,
-              height: 42,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: nuit,
-                border: Border.all(color: menthe),
+          IgnorePointer(
+            child: Center(
+              child: Container(
+                width: 42,
+                height: 42,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: nuit,
+                  border: Border.all(color: menthe),
+                ),
+                child: Text('vs', style: serif_(16, couleur: menthe)),
               ),
-              child: Text('vs', style: serif_(16, couleur: menthe)),
             ),
           ),
         ],
@@ -2479,4 +2519,46 @@ class _VisionneuseState extends State<Visionneuse> {
       ),
     );
   }
+}
+
+/// Image que l'on agrandit en pinçant (jusqu'à ×6) et que l'on déplace au doigt ; double tape : ×2,5 ou retour.
+class ZoomImage extends StatefulWidget {
+  final Widget child;
+  const ZoomImage({super.key, required this.child});
+  @override
+  State<ZoomImage> createState() => _ZoomImageState();
+}
+
+class _ZoomImageState extends State<ZoomImage> {
+  final _t = TransformationController();
+  Offset _tape = Offset.zero;
+
+  @override
+  void dispose() {
+    _t.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => ClipRect(
+    child: GestureDetector(
+      onDoubleTapDown: (e) => _tape = e.localPosition,
+      onDoubleTap: () {
+        if (_t.value.getMaxScaleOnAxis() > 1.01) {
+          _t.value = Matrix4.identity();
+        } else {
+          const k = 2.5;
+          _t.value = Matrix4.identity()
+            ..translateByDouble(-_tape.dx * (k - 1), -_tape.dy * (k - 1), 0, 1)
+            ..scaleByDouble(k, k, 1, 1);
+        }
+      },
+      child: InteractiveViewer(
+        transformationController: _t,
+        minScale: 1,
+        maxScale: 6,
+        child: SizedBox.expand(child: widget.child),
+      ),
+    ),
+  );
 }

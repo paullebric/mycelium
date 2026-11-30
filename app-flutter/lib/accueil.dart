@@ -203,7 +203,7 @@ class EtapeTuto {
 
 const etapesTuto = [
   EtapeTuto('Bienvenue dans mycélium', 'Identifions un champignon ensemble. Cela prend moins d\'une minute.', ok: 'C\'EST PARTI'),
-  EtapeTuto('Démarrez', 'Touchez « Démarrer l\'identification ».', cible: 'commencer', attend: 'demarre'),
+  EtapeTuto('Démarrez', 'Touchez le bouton rond « Démarrer » posé sur la carte.', cible: 'commencer', attend: 'demarre'),
   EtapeTuto(
     'Répondez sur la carte',
     'Touchez sur la carte le numéro de la réponse qui décrit votre champignon, question après question, jusqu\'à une espèce. Bloqué ? Le « ? » explique comment regarder.',

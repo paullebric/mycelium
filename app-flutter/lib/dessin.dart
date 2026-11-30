@@ -318,6 +318,17 @@ class Dessin {
       canvas.restore();
     });
 
+    // ---- réponse qui suit la branche pendant le trajet : dessinée avant les questions, elle passe derrière elles ----
+    final g = c.glisse;
+    if (g != null && g.nd.parent != null) {
+      final q = bezier(g.e, g.u);
+      canvas.save();
+      canvas.translate(q[0], q[1]);
+      canvas.scale(1 / k); // taille fixe à l'écran
+      _volante(canvas, Offset.zero, g.nd);
+      canvas.restore();
+    }
+
     // ---- questions (au-dessus des photos) ----
     final pPast = Paint()..color = nuit;
     final pPastB = Paint()
@@ -420,13 +431,8 @@ class Dessin {
     });
     canvas.restore();
 
-    // ---- en coordonnées écran : titre du cercle, réponse qui suit le trajet ----
+    // ---- en coordonnées écran : titre du cercle ----
     if (arc == null && c.filtres.secondaires) _titreCercle(canvas, size, c);
-    final g = c.glisse;
-    if (g != null && g.nd.parent != null) {
-      final q = bezier(g.e, g.u), e = cam.versEcran(q[0], q[1]);
-      _volante(canvas, e, g.nd);
-    }
   }
 
   String _modeDepuisAngle(double a) {

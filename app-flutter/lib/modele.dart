@@ -27,6 +27,7 @@ class Espece {
   String get statutId => j['statut'];
   Statut get statut => statuts[statutId]!;
   bool get secondaire => j['rang'] == 'secondaire';
+
   /// Espèce d'un pack en option (null : toujours présente).
   String? get pack => j['pack'] as String?;
   bool get precaution => j['precaution'] != null && j['precaution'] != false && j['precaution'] != '';

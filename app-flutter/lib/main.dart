@@ -78,7 +78,11 @@ class _AppMyceliumState extends State<AppMycelium> {
         fontFamily: mono,
         textSelectionTheme: const TextSelectionThemeData(cursorColor: menthe, selectionColor: Color(0x558DF5C0), selectionHandleColor: menthe),
       ),
-      home: Reprise(d: d, st: st, ensuite: Accueil(key: ValueKey(avecPack), d: d, st: st, pack: widget.pack)),
+      home: Reprise(
+        d: d,
+        st: st,
+        ensuite: Accueil(key: ValueKey(avecPack), d: d, st: st, pack: widget.pack),
+      ),
     );
   }
 }

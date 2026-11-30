@@ -464,92 +464,117 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
     );
   }
 
+  /// « Démarrer l'identification » : une spore ronde posée sur la première question, d'où partent deux ondes.
   Widget _commencer() {
     final p = c.positionRacine(), w = c.taille.width;
-    final x = p.dx.clamp(110.0, math.max(110.0, w - 110));
+    final x = p.dx.clamp(44.0, math.max(44.0, w - 44));
     return Positioned(
-      left: x - 150,
-      top: p.dy - 19,
-      width: 300,
-      child: Center(
-        child: AnimatedBuilder(
-          animation: Listenable.merge([_respire, _spore]),
-          builder: (_, _) {
-            final r = c.reduit ? 0.0 : (1 - math.cos(_respire.value * 2 * math.pi)) / 2;
-            final s = _spore.value;
-            final ech = s == 0
-                ? 1.0
-                : s < .42
-                ? 1 - s / .42 * .95
-                : 0.05;
-            return Stack(
-              alignment: Alignment.center,
-              clipBehavior: Clip.none,
-              children: [
-                for (var i = 0; i < 3; i++)
-                  if (s > .37 + i * .12)
-                    Opacity(
-                      opacity: (1 - (s - .37 - i * .12) / .5).clamp(0, 1),
-                      child: Transform.scale(
-                        scale: .3 + (s - .37 - i * .12) / .5 * (8 + i * 3),
-                        child: Container(
-                          width: 20,
-                          height: 20,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            border: Border.all(color: i == 0 ? ambre : menthe, width: 1.5),
-                          ),
-                        ),
-                      ),
-                    ),
-                Opacity(
-                  opacity: s < .42 ? 1 : 0,
-                  child: Transform.scale(
-                    scale: ech,
-                    child: _bouton(
-                      key: cleCommencer,
-                      onTap: _demarrer,
-                      child: Container(
-                        height: c.large ? 38 : 34,
-                        padding: EdgeInsets.symmetric(horizontal: c.large ? 16 : 13),
-                        decoration: BoxDecoration(
-                          color: const Color(0xE60C120F),
-                          borderRadius: BorderRadius.circular(19),
-                          border: Border.all(color: const Color(0xB38DF5C0)),
-                          boxShadow: [
-                            BoxShadow(
-                              color: menthe.withValues(alpha: .07 - .04 * r),
-                              spreadRadius: 6 + 4 * r,
-                            ),
-                            BoxShadow(
-                              color: menthe.withValues(alpha: .18 + .1 * r),
-                              blurRadius: 30 + 10 * r,
-                            ),
-                          ],
-                        ),
-                        child: Text.rich(
-                          textAlign: TextAlign.center,
-                          TextSpan(
-                            children: [
-                              TextSpan(
-                                text: '▶  ',
-                                style: mono_(9, couleur: menthe),
-                              ),
-                              TextSpan(
-                                text: 'DÉMARRER L\'IDENTIFICATION',
-                                style: mono_(c.large ? 10.5 : 9.5, couleur: menthe, poids: FontWeight.w600, espacement: c.large ? .1 : .08),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
+      left: x - 70,
+      top: p.dy - 29,
+      width: 140,
+      child: AnimatedBuilder(
+        animation: Listenable.merge([_respire, _spore]),
+        builder: (_, _) {
+          final s = _spore.value;
+          final ech = s == 0
+              ? 1.0
+              : s < .42
+              ? 1 - s / .42 * .95
+              : 0.05;
+          Widget onde(double phase) {
+            final u = c.reduit ? 0.0 : (_respire.value * 2 + phase) % 1; // deux ondes par cycle de 3,2 s
+            return IgnorePointer(
+              child: Opacity(
+                opacity: (0.8 * (1 - u)).clamp(0, 1),
+                child: Transform.scale(
+                  scale: 1 + 1.1 * u,
+                  child: Container(
+                    width: 58,
+                    height: 58,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      border: Border.all(color: menthe, width: 1.5),
                     ),
                   ),
                 ),
-              ],
+              ),
             );
-          },
-        ),
+          }
+
+          return Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SizedBox(
+                width: 58,
+                height: 58,
+                child: Stack(
+                  alignment: Alignment.center,
+                  clipBehavior: Clip.none,
+                  children: [
+                    if (s == 0 && !c.reduit) ...[onde(0), onde(.5)],
+                    for (var i = 0; i < 3; i++)
+                      if (s > .37 + i * .12)
+                        IgnorePointer(
+                          child: Opacity(
+                            opacity: (1 - (s - .37 - i * .12) / .5).clamp(0, 1),
+                            child: Transform.scale(
+                              scale: .3 + (s - .37 - i * .12) / .5 * (8 + i * 3),
+                              child: Container(
+                                width: 20,
+                                height: 20,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  border: Border.all(color: i == 0 ? ambre : menthe, width: 1.5),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                    Opacity(
+                      opacity: s < .42 ? 1 : 0,
+                      child: Transform.scale(
+                        scale: ech,
+                        child: _bouton(
+                          key: cleCommencer,
+                          onTap: _demarrer,
+                          child: Container(
+                            width: 58,
+                            height: 58,
+                            alignment: Alignment.center,
+                            decoration: const BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: menthe,
+                              boxShadow: [BoxShadow(color: nuit, spreadRadius: 6)],
+                            ),
+                            child: Padding(
+                              padding: const EdgeInsets.only(left: 3),
+                              child: Text('▶', style: mono_(18, couleur: nuit)),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 10),
+              Opacity(
+                opacity: s == 0 ? 1 : 0,
+                child: _bouton(
+                  onTap: _demarrer,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                    color: const Color(0xD90C120F),
+                    child: Text(
+                      'DÉMARRER',
+                      style: mono_(9.5, couleur: menthe, poids: FontWeight.w600, espacement: .1),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          );
+        },
       ),
     );
   }
@@ -1065,7 +1090,11 @@ class Vignette extends StatelessWidget {
     final ph = d.photos[sp.id];
     if (ph == null) return Container(color: sp.statut.clair);
     final hd = ph['hd'] as String?;
-    return Image(image: ResizeImage.resizeIfNeeded(300, null, SourcesPhotos.image(sp.id, hd: hd)), fit: BoxFit.cover, gaplessPlayback: true);
+    return Image(
+      image: ResizeImage.resizeIfNeeded(300, null, SourcesPhotos.image(sp.id, hd: hd)),
+      fit: BoxFit.cover,
+      gaplessPlayback: true,
+    );
   }
 }
 

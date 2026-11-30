@@ -6,9 +6,11 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io' show Platform;
+
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
 import 'package:webview_flutter/webview_flutter.dart';
+
 import 'etat.dart';
 import 'modele.dart';
 
@@ -67,13 +69,18 @@ class _RepriseState extends State<Reprise> {
       _wv = wv;
       setState(() {});
       final charge = Completer<void>();
-      await wv.setNavigationDelegate(NavigationDelegate(onPageFinished: (_) {
-        if (!charge.isCompleted) charge.complete();
-      }));
+      await wv.setNavigationDelegate(
+        NavigationDelegate(
+          onPageFinished: (_) {
+            if (!charge.isCompleted) charge.complete();
+          },
+        ),
+      );
       await wv.loadHtmlString('<!doctype html><title>reprise</title>', baseUrl: 'https://localhost/');
       await charge.future.timeout(const Duration(seconds: 3));
       final brut = await wv.runJavaScriptReturningResult(
-          'JSON.stringify(Object.fromEntries(Object.keys(localStorage).filter(function(k){return k.indexOf("mycelium-")===0||k==="cc-dispo2"}).map(function(k){return [k,localStorage.getItem(k)]})))');
+        'JSON.stringify(Object.fromEntries(Object.keys(localStorage).filter(function(k){return k.indexOf("mycelium-")===0||k==="cc-dispo2"}).map(function(k){return [k,localStorage.getItem(k)]})))',
+      );
       var texte = brut is String ? brut : '$brut';
       dynamic j = jsonDecode(texte);
       if (j is String) j = jsonDecode(j); // selon la version d'Android, le résultat est encodé une ou deux fois
@@ -90,9 +97,18 @@ class _RepriseState extends State<Reprise> {
     if (fini) return widget.ensuite;
     return ColoredBox(
       color: const Color(0xFF0C120F),
-      child: Stack(children: [
-        if (_wv != null) Positioned(left: 0, top: 0, width: 1, height: 1, child: Opacity(opacity: 0.01, child: WebViewWidget(controller: _wv!))),
-      ]),
+      child: Stack(
+        children: [
+          if (_wv != null)
+            Positioned(
+              left: 0,
+              top: 0,
+              width: 1,
+              height: 1,
+              child: Opacity(opacity: 0.01, child: WebViewWidget(controller: _wv!)),
+            ),
+        ],
+      ),
     );
   }
 }

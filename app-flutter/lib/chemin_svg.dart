@@ -95,13 +95,15 @@ Path cheminSVG(String d) {
 Path cercle(double cx, double cy, double r) => Path()..addOval(Rect.fromCircle(center: Offset(cx, cy), radius: r));
 
 /// Chemin pointillé (tirets [plein, vide, ...]) le long d'un chemin, en unités du chemin.
-Path pointilles(Path source, List<double> tirets) {
+/// [decalage] fait glisser les tirets le long du chemin (« fourmis » qui avancent).
+Path pointilles(Path source, List<double> tirets, {double decalage = 0}) {
   final out = Path();
+  final periode = tirets.length.isEven ? tirets.fold(0.0, (a, b) => a + b) : 0.0;
   for (final m in source.computeMetrics()) {
-    var d = 0.0, k = 0;
+    var d = periode > 0 ? -(decalage % periode) : 0.0, k = 0;
     while (d < m.length) {
       final l = tirets[k % tirets.length];
-      if (k.isEven) out.addPath(m.extractPath(d, math.min(d + l, m.length)), Offset.zero);
+      if (k.isEven && d + l > 0) out.addPath(m.extractPath(math.max(0, d), math.min(d + l, m.length)), Offset.zero);
       d += l;
       k++;
     }

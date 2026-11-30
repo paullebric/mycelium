@@ -200,11 +200,75 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
         if (!c.demarre) _commencer(),
         // fil d'Ariane
         if (sel != null || c.focusNd != null) Positioned(left: 0, right: 0, top: 60 + haut, child: _ariane(sel)),
+        // aperçu d'une espèce (appui long)
+        if (c.apercu != null) _apercu(c.apercu!.$1, c.apercu!.$2),
         // en-tête
         Positioned(left: 0, right: 0, top: 0, child: _barre(haut)),
         if (_resultats.isNotEmpty || (_champ.text.isNotEmpty && _focusChamp.hasFocus))
           Positioned(left: 12, right: 12, top: 56 + haut, child: _listeResultats()),
       ],
+    );
+  }
+
+  /// Carte flottante au-dessus du doigt pendant un appui long sur une espèce.
+  Widget _apercu(Espece sp, Offset doigt) {
+    const lw = 250.0, lh = 112.0;
+    final w = c.taille.width;
+    final x = (doigt.dx - lw / 2).clamp(10.0, math.max(10.0, w - lw - 10)).toDouble();
+    var y = doigt.dy - lh - 34;
+    if (y < 70 + MediaQuery.of(context).padding.top) y = doigt.dy + 34;
+    final mois = moisLisibles(sp.j['mois'] as List?);
+    return Positioned(
+      left: x,
+      top: y,
+      child: IgnorePointer(
+        child: TweenAnimationBuilder<double>(
+          tween: Tween(begin: 0, end: 1),
+          duration: Duration(milliseconds: c.reduit ? 0 : 220),
+          curve: const Cubic(.2, .9, .3, 1.2),
+          builder: (_, t, enfant) => Opacity(
+            opacity: t.clamp(0, 1),
+            child: Transform.scale(scale: .85 + .15 * t, alignment: Alignment.bottomCenter, child: enfant),
+          ),
+          child: Container(
+            width: lw,
+            height: lh,
+            padding: const EdgeInsets.all(10),
+            decoration: BoxDecoration(
+              color: panneau,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: sp.statut.couleur.withValues(alpha: .7)),
+              boxShadow: const [BoxShadow(color: Color(0xB3000000), blurRadius: 24, offset: Offset(0, 8))],
+            ),
+            child: Row(
+              children: [
+                Container(
+                  width: 90,
+                  height: 90,
+                  clipBehavior: Clip.antiAlias,
+                  decoration: BoxDecoration(borderRadius: BorderRadius.circular(12), color: nuit),
+                  child: Vignette(c.d, sp),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      EtiquetteStatut(sp, taille: 10),
+                      const SizedBox(height: 6),
+                      Text(sp.nom, maxLines: 2, overflow: TextOverflow.ellipsis, style: serif_(16, italique: false, hauteur: 1.1)),
+                      const SizedBox(height: 2),
+                      Text(sp.latin, maxLines: 1, overflow: TextOverflow.ellipsis, style: serif_(12, couleur: gris)),
+                      if (mois.isNotEmpty) ...[const SizedBox(height: 3), Text(mois, style: mono_(11, couleur: gris))],
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 
@@ -1076,7 +1140,8 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
   // ======================= Navigation basse =======================
   Widget _nav(double bas) {
     const vues = [('carte', 'Carte'), ('carnet', 'Carnet'), ('filtres', 'Filtres'), ('legende', 'Légende')];
-    final duree = Duration(milliseconds: c.reduit ? 0 : 260);
+    final i = vues.indexWhere((v) => v.$1 == widget.vueCourante);
+    final duree = Duration(milliseconds: c.reduit ? 0 : 380);
     return Container(
       height: 62 + bas,
       padding: EdgeInsets.only(bottom: bas),
@@ -1084,41 +1149,74 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
         color: panneau,
         border: Border(top: BorderSide(color: ligne)),
       ),
-      child: Row(
-        children: [
-          for (final (v, lib) in vues)
-            Expanded(
-              child: Semantics(
-                button: true,
-                selected: widget.vueCourante == v,
-                child: _bouton(
-                  onTap: () => widget.actions.vue(v),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      AnimatedContainer(
-                        duration: duree,
-                        curve: Curves.easeOutCubic,
-                        width: widget.vueCourante == v ? 52 : 40,
-                        height: 28,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: widget.vueCourante == v ? (v == 'carnet' ? const Color(0x2EFFB547) : const Color(0x2E8DF5C0)) : const Color(0x008DF5C0),
-                          borderRadius: BorderRadius.circular(14),
-                        ),
-                        child: CustomPaint(size: const Size(20, 20), painter: IconeNav(v, widget.vueCourante == v ? (v == 'carnet' ? ambre : menthe) : gris)),
-                      ),
-                      const SizedBox(height: 3),
-                      Text(
-                        lib,
-                        style: mono_(11, couleur: widget.vueCourante == v ? texte : gris, poids: widget.vueCourante == v ? FontWeight.w600 : FontWeight.w500),
-                      ),
-                    ],
+      child: LayoutBuilder(
+        builder: (_, cons) {
+          final lc = cons.maxWidth / vues.length;
+          return Stack(
+            children: [
+              // pastille de l'onglet actif : glisse d'un onglet à l'autre
+              AnimatedPositioned(
+                duration: duree,
+                curve: const Cubic(.3, 1.3, .4, 1), // petit dépassement à l'arrivée
+                left: (i < 0 ? 0 : i) * lc + (lc - 54) / 2,
+                top: 8,
+                width: 54,
+                height: 28,
+                child: AnimatedOpacity(
+                  duration: duree,
+                  opacity: i < 0 ? 0 : 1,
+                  child: AnimatedContainer(
+                    duration: duree,
+                    decoration: BoxDecoration(
+                      color: widget.vueCourante == 'carnet' ? const Color(0x2EFFB547) : const Color(0x2E8DF5C0),
+                      borderRadius: BorderRadius.circular(14),
+                    ),
                   ),
                 ),
               ),
-            ),
-        ],
+              Row(
+                children: [
+                  for (final (v, lib) in vues)
+                    Expanded(
+                      child: Semantics(
+                        button: true,
+                        selected: widget.vueCourante == v,
+                        child: _bouton(
+                          onTap: () => widget.actions.vue(v),
+                          child: Padding(
+                            padding: const EdgeInsets.only(top: 8),
+                            child: Column(
+                              children: [
+                                SizedBox(
+                                  height: 28,
+                                  child: Center(
+                                    child: TweenAnimationBuilder<Color?>(
+                                      tween: ColorTween(end: widget.vueCourante == v ? (v == 'carnet' ? ambre : menthe) : gris),
+                                      duration: duree,
+                                      builder: (_, coul, _) => CustomPaint(size: const Size(20, 20), painter: IconeNav(v, coul ?? gris)),
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(height: 3),
+                                Text(
+                                  lib,
+                                  style: mono_(
+                                    11,
+                                    couleur: widget.vueCourante == v ? texte : gris,
+                                    poids: widget.vueCourante == v ? FontWeight.w600 : FontWeight.w500,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ],
+          );
+        },
       ),
     );
   }

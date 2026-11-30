@@ -531,7 +531,7 @@ class Dessin {
         ..moveTo(s[0], s[1])
         ..quadraticBezierTo(s[2], s[3], s[4], s[5]);
       canvas.drawPath(
-        pointilles(chemin, const [14, 12]),
+        pointilles(chemin, const [14, 12], decalage: c.reduit ? 0 : -c.maintenant * .026),
         Paint()
           ..style = PaintingStyle.stroke
           ..strokeWidth = 4.5

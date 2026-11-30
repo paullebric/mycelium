@@ -108,9 +108,14 @@ void main() {
     await t.tapAt(const Offset(195, 400));
     await t.pump();
     expect(c.selection, f);
-    await t.pumpAndSettle();
+    // le trait des sosies est animé tant que l'espèce est sélectionnée : on avance le temps à la main
+    for (var i = 0; i < 40; i++) {
+      await t.pump(const Duration(milliseconds: 100));
+    }
     final centre = c.cam.versMonde(const Offset(195, 400));
     expect((centre - Offset(p.x, p.y)).distance, lessThan(400 * p.s));
+    c.selection = null;
+    await t.pumpAndSettle();
   });
 
   testWidgets('double tape dans le vide : zoom ×2,2', (t) async {

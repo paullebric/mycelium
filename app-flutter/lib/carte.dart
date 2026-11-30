@@ -106,6 +106,32 @@ class CarteControleur extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Trait des sosies animé (« fourmis ») : une espèce avec des sosies est sélectionnée.
+  bool get fourmis {
+    final sp = selection?.sp;
+    if (reduit || sp == null) return false;
+    return d.paires.any((p) => p.a == sp.id || p.b == sp.id);
+  }
+
+  // ======================= Aperçu sur appui long =======================
+  /// Espèce montrée en aperçu (appui long) et position du doigt, ou null.
+  (Espece, Offset)? apercu;
+
+  void debutApercu(Offset e) {
+    final c = toucher(e);
+    final sp = c?.nd.sp;
+    if (sp == null || c!.type != 'noeud') return;
+    HapticFeedback.mediumImpact();
+    apercu = (sp, e);
+    notifyListeners();
+  }
+
+  void finApercu() {
+    if (apercu == null) return;
+    apercu = null;
+    notifyListeners();
+  }
+
   /// La carte bouge (geste ou vol) : les grands textes sont dessinés à partir d'images prêtes.
   bool get enMouvement => _cam0 != null || enVol;
 
@@ -130,7 +156,7 @@ class CarteControleur extends ChangeNotifier {
     if (_apparition != null && _t > _apparition!.$2 + _apparition!.$1.enfants.length * 70 + 300) _apparition = null;
     if (_sosies != null && _t > _sosies!.$2 + 900) _sosies = null;
     if (_pulsation != null && _t > _pulsation!.$2 + 1700) _pulsation = null;
-    actif |= _apparition != null || _sosies != null || _pulsation != null || (bloque && !reduit) || _lisse || dessin.enTransition;
+    actif |= _apparition != null || _sosies != null || _pulsation != null || (bloque && !reduit) || _lisse || dessin.enTransition || fourmis;
     notifyListeners();
     if (!actif) {
       _ticker.stop();
@@ -963,6 +989,9 @@ class Carte extends StatelessWidget {
             onScaleUpdate: (e) => c.geste(e.localFocalPoint, e.scale),
             onScaleEnd: (e) => c.finGeste(e.pointerCount == 0 ? e.velocity.pixelsPerSecond : Offset.zero),
             onTapUp: (e) => c.tape(e.localPosition),
+            onLongPressStart: (e) => c.debutApercu(e.localPosition),
+            onLongPressEnd: (_) => c.finApercu(),
+            onLongPressCancel: c.finApercu,
             child: RepaintBoundary(
               child: CustomPaint(painter: Peintre(c), size: Size.infinite),
             ),

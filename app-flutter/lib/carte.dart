@@ -757,7 +757,7 @@ class CarteControleur extends ChangeNotifier {
   /// Largeur et hauteur (sous le bourgeon) de l'étiquette d'une réponse, en unités locales.
   (double, double) dimRep(Noeud c) => _tailleRep.putIfAbsent(c.id, () {
     final lg = lignesRep(c);
-    final lw = lg.map((l) => l.length).fold(0, math.max) * 7.6 + 10;
+    final lw = lg.map((l) => l.length).fold(0, math.max) * 7.9 + 20;
     return (math.max(lw, 30), 36 + (lg.length - 1) * 14.5);
   });
 
@@ -880,8 +880,8 @@ class CarteControleur extends ChangeNotifier {
     repsPlacees = out;
   }
 
-  /// Étiquettes des espèces en arc : toujours lisibles (≈ 12 px).
-  double echelleArc(double px) => math.min(2, math.max(1, 12 / (19 * px)));
+  /// Étiquettes des espèces en arc : toujours lisibles (noms ≈ 14 px).
+  double echelleArc(double px) => math.min(2.6, math.max(1, 16.5 / (19 * px)));
 
   String modeArc(Noeud f) {
     final p = courant.pos[f.id]!, q = courant.pos[f.parent!.id]!;

@@ -689,10 +689,24 @@ class Dessin {
     _texte(c, '${nd.nF} ESPÈCE${nd.nF > 1 ? 'S' : ''}', 0, y0 + lignes.length * 23 - 3, styleCarte(mono, 10, gris, poids: FontWeight.w500, esp: .8));
   }
 
+  /// Réponse : numéro posé sur la branche, et texte dans une pastille opaque juste dessous.
   void _bourgeon(Canvas c, Noeud nd, bool chemin) {
     final lg = lignesRep(nd);
     final num = nd.parent!.enfants.indexOf(nd) + 1;
     final coul = chemin ? ambre : menthe;
+    final poids = chemin ? FontWeight.w600 : FontWeight.w500;
+    final st = styleCarte(mono, 13, chemin ? ambre : texte, poids: poids);
+    final lw = lg.map((l) => _para(l, st).maxIntrinsicWidth).fold(0.0, math.max);
+    final pastille = RRect.fromRectAndRadius(Rect.fromLTRB(-lw / 2 - 9, 15, lw / 2 + 9, 36 + (lg.length - 1) * 14.5), const Radius.circular(10));
+    c.drawRRect(pastille.shift(const Offset(0, 2)), Paint()..color = const Color(0x59000000));
+    c.drawRRect(pastille, Paint()..color = const Color(0xF2121A15));
+    c.drawRRect(
+      pastille,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1
+        ..color = chemin ? const Color(0xB3FFB547) : ligne2,
+    );
     c.drawCircle(Offset.zero, 12, Paint()..color = coul);
     c.drawCircle(
       Offset.zero,
@@ -703,16 +717,8 @@ class Dessin {
         ..color = nuit,
     );
     _texte(c, '$num', 0, 4.5, styleCarte(mono, 13, nuit, poids: FontWeight.w600));
-    final poids = chemin ? FontWeight.w600 : FontWeight.w500;
     for (var i = 0; i < lg.length; i++) {
-      _texte(
-        c,
-        lg[i],
-        0,
-        30 + i * 14.5,
-        styleCarte(mono, 13, coul, poids: poids),
-        contour: styleCarte(mono, 13, nuit, poids: poids, contour: 5),
-      );
+      _texte(c, lg[i], 0, 30 + i * 14.5, st);
     }
   }
 
@@ -865,7 +871,7 @@ class Dessin {
             : cote < 0
             ? 1
             : 0;
-    var ya = cote != 0 ? -(nomL.length * 19 + repL.length * 12.5) / 2 + 14 : 74.0;
+    var ya = cote != 0 ? -(nomL.length * 19 + repL.length * 14) / 2 + 14 : 74.0;
     for (final l in nomL) {
       _texte(c, l, xa, ya, styleCarte(serif, 16, texte, italique: true), ancre: ancre, contour: styleCarte(serif, 16, nuit, italique: true, contour: 5));
       ya += 19;
@@ -877,11 +883,11 @@ class Dessin {
         l,
         xa,
         ya,
-        styleCarte(mono, 11, ambre, poids: FontWeight.w500),
+        styleCarte(mono, 12.5, ambre, poids: FontWeight.w500),
         ancre: ancre,
-        contour: styleCarte(mono, 11, nuit, poids: FontWeight.w500, contour: 4),
+        contour: styleCarte(mono, 12.5, nuit, poids: FontWeight.w500, contour: 4),
       );
-      ya += 12.5;
+      ya += 14;
     }
   }
 }

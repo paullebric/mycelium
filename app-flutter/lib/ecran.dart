@@ -182,45 +182,22 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
             child: SizedBox(key: cleVolet, width: math.min(560, mq.size.width), child: _volet()),
           ),
         ),
-        // mini-carte et Recentrer
-        Positioned(
+        // mini-carte et Recentrer, en bas à droite au-dessus du volet
+        AnimatedPositioned(
+          duration: Duration(milliseconds: c.reduit ? 0 : 320),
+          curve: Curves.easeOutCubic,
           right: 10,
-          top: 110 + haut,
-          child: SizedBox(key: cleMini, width: 72, child: _miniCarte()),
+          bottom: sel == null
+              ? 36
+              : sel.sp == null
+              ? 96
+              : 188,
+          child: SizedBox(key: cleMini, child: _miniCarte()),
         ),
-        // Quitter le focus
-        if (c.focusNd != null)
-          Positioned(
-            top: 112 + haut,
-            left: 0,
-            right: 0,
-            child: Center(
-              child: _bouton(
-                key: cleFocus,
-                onTap: c.quitterFocus,
-                child: Container(
-                  height: 36,
-                  padding: const EdgeInsets.symmetric(horizontal: 14),
-                  decoration: BoxDecoration(
-                    color: nuit,
-                    border: Border.all(color: ambre),
-                    boxShadow: const [BoxShadow(color: Color(0x80000000), blurRadius: 20, offset: Offset(0, 6))],
-                  ),
-                  child: Center(
-                    widthFactor: 1,
-                    child: Text(
-                      '✕ QUITTER LE FOCUS',
-                      style: mono_(11, couleur: ambre, poids: FontWeight.w600, espacement: .08),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
         // Démarrer l'identification
         if (!c.demarre) _commencer(),
         // fil d'Ariane
-        if (sel != null) Positioned(left: 0, right: 0, top: 58 + haut, child: _ariane(sel)),
+        if (sel != null || c.focusNd != null) Positioned(left: 0, right: 0, top: 60 + haut, child: _ariane(sel)),
         // en-tête
         Positioned(left: 0, right: 0, top: 0, child: _barre(haut)),
         if (_resultats.isNotEmpty || (_champ.text.isNotEmpty && _focusChamp.hasFocus))
@@ -240,7 +217,11 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
       child: Container(
         width: 40,
         height: 40,
-        decoration: BoxDecoration(color: fondBouton, shape: BoxShape.circle, border: Border.all(color: bord)),
+        decoration: BoxDecoration(
+          color: fondBouton,
+          shape: BoxShape.circle,
+          border: Border.all(color: bord),
+        ),
         alignment: Alignment.center,
         child: enfant,
       ),
@@ -276,7 +257,11 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
       ),
       child: Row(
         children: [
-          _rond(CustomPaint(size: const Size(22, 22), painter: _Roue()), () => widget.actions.vue('reglages'), aide: 'Réglages'),
+          _rond(
+            CustomPaint(size: const Size(22, 22), painter: _Roue()),
+            () => widget.actions.vue('reglages'),
+            aide: 'Réglages',
+          ),
           const SizedBox(width: 10),
           Expanded(
             child: LayoutBuilder(
@@ -293,7 +278,12 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
                           TextSpan(
                             text: 'mycélium',
                             style: serif_(21.8, hauteur: 1),
-                            children: [TextSpan(text: '.', style: serif_(21.8, couleur: menthe, hauteur: 1))],
+                            children: [
+                              TextSpan(
+                                text: '.',
+                                style: serif_(21.8, couleur: menthe, hauteur: 1),
+                              ),
+                            ],
                           ),
                         ),
                       ),
@@ -344,7 +334,9 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
                                   child: SizedBox(
                                     width: 36,
                                     height: 40,
-                                    child: Center(child: Text('✕', style: mono_(13, couleur: gris))),
+                                    child: Center(
+                                      child: Text('✕', style: mono_(13, couleur: gris)),
+                                    ),
                                   ),
                                 ),
                               ],
@@ -463,51 +455,77 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
     }
   }
 
-  Widget _ariane(Noeud sel) {
-    final ch = Donnees.ancetres(sel);
+  bool _arianeComplete = false;
+
+  Widget _puce(String lib, VoidCallback f, {Color? coul, Color? fond, Color? bord, bool serifNom = false, double? largeur, Key? key}) => _bouton(
+    key: key,
+    onTap: f,
+    child: Container(
+      height: 30,
+      width: largeur,
+      constraints: const BoxConstraints(maxWidth: 210),
+      padding: EdgeInsets.symmetric(horizontal: largeur != null ? 0 : 11),
+      alignment: largeur != null ? Alignment.center : null,
+      decoration: BoxDecoration(
+        color: fond ?? fondBouton,
+        borderRadius: BorderRadius.circular(15),
+        border: Border.all(color: bord ?? ligne),
+      ),
+      child: Center(
+        widthFactor: 1,
+        child: Text(
+          lib,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: serifNom ? serif_(13, couleur: coul ?? texte, hauteur: 1.2) : mono_(11.5, couleur: coul ?? texte, poids: FontWeight.w500),
+        ),
+      ),
+    ),
+  );
+
+  Widget _ariane(Noeud? sel) {
+    final ch = sel == null ? <Noeud>[] : Donnees.ancetres(sel);
     final morceaux = <Widget>[];
-    for (var i = 0; i < ch.length; i++) {
-      final n = ch[i], dernier = i == ch.length - 1;
-      if (i > 0)
-        morceaux.add(
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 4),
-            child: Text('›', style: mono_(12, couleur: gris)),
-          ),
-        );
-      final lib = n.sp != null
-          ? n.sp!.nom
-          : i == 0
-          ? 'Départ'
-          : (n.groupe ?? couper(n.question, 26).first);
-      morceaux.add(
-        _bouton(
-          onTap: () => c.activerNoeud(n),
-          child: Container(
-            constraints: const BoxConstraints(maxWidth: 220),
-            padding: EdgeInsets.symmetric(horizontal: n.sp != null ? 8 : 7, vertical: 3),
-            decoration: BoxDecoration(
-              color: const Color(0xD90C120F),
-              border: Border.all(color: dernier ? menthe : ligne2),
-            ),
-            child: Text(
-              n.sp != null ? lib : lib.toUpperCase(),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: n.sp != null ? serif_(11.8, hauteur: 1.2) : mono_(9.5, couleur: dernier ? menthe : gris, poids: FontWeight.w500, espacement: .06),
-            ),
-          ),
+    void ajoute(Widget w) {
+      if (morceaux.isNotEmpty) morceaux.add(const SizedBox(width: 6));
+      morceaux.add(w);
+    }
+
+    if (sel?.parent != null) ajoute(_puce('←', () => c.activerNoeud(sel!.parent!), largeur: 34));
+    if (ch.isNotEmpty) ajoute(_puce('⌂', () => c.activerNoeud(ch.first), largeur: 34, coul: ch.length == 1 ? menthe : null));
+    final milieu = ch.length > 1 ? ch.sublist(1) : <Noeud>[];
+    final cache = !_arianeComplete && milieu.length > 2;
+    if (cache) ajoute(_puce('…', () => setState(() => _arianeComplete = true), largeur: 34));
+    for (final n in cache ? milieu.sublist(milieu.length - 2) : milieu) {
+      final dernier = n == ch.last;
+      final lib = n.sp != null ? n.sp!.nom : (n.groupe ?? couper(n.question, 26).first);
+      ajoute(
+        _puce(
+          lib,
+          () => c.activerNoeud(n),
+          serifNom: n.sp != null,
+          coul: dernier ? menthe : gris,
+          fond: dernier ? const Color(0xF0182A21) : null,
+          bord: dernier ? ligne2 : null,
+        ),
+      );
+    }
+    if (c.focusNd != null) {
+      ajoute(
+        Semantics(
+          label: 'Quitter le focus',
+          child: _puce('✕', c.quitterFocus, key: cleFocus, largeur: 34, coul: ambre, fond: const Color(0xF0241C0E), bord: const Color(0x99FFB547)),
         ),
       );
     }
     return SizedBox(
       key: cleAriane,
-      height: 30,
+      height: 34,
       child: LayoutBuilder(
         builder: (_, cons) => SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           reverse: true, // le bout du chemin reste visible
-          padding: const EdgeInsets.fromLTRB(12, 0, 12, 6),
+          padding: const EdgeInsets.fromLTRB(12, 0, 12, 4),
           child: ConstrainedBox(
             constraints: BoxConstraints(minWidth: cons.maxWidth - 24),
             child: Row(children: morceaux),
@@ -646,36 +664,41 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
 
   // ======================= Mini-carte =======================
   Widget _miniCarte() {
-    return Column(
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.end,
       children: [
+        Semantics(
+          button: true,
+          label: 'Recentrer',
+          child: _bouton(
+            onTap: c.recentrerTout,
+            child: Container(
+              width: 40,
+              height: 40,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: fondBouton,
+                shape: BoxShape.circle,
+                border: Border.all(color: ligne2),
+              ),
+              child: CustomPaint(size: const Size(18, 18), painter: _Cible()),
+            ),
+          ),
+        ),
+        const SizedBox(width: 8),
         GestureDetector(
           onPanDown: (e) => _miniVers(e.localPosition),
           onPanUpdate: (e) => _miniVers(e.localPosition),
           child: Container(
-            width: 72,
-            height: 62,
+            width: 66,
+            height: 66,
+            clipBehavior: Clip.antiAlias,
             decoration: BoxDecoration(
               color: const Color(0xEB121A15),
+              borderRadius: BorderRadius.circular(14),
               border: Border.all(color: ligne2),
             ),
             child: CustomPaint(painter: MiniCarte(c)),
-          ),
-        ),
-        const SizedBox(height: 4),
-        _bouton(
-          onTap: c.recentrerTout,
-          child: Container(
-            width: 72,
-            height: 28,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: const Color(0xEB121A15),
-              border: Border.all(color: ligne2),
-            ),
-            child: Text(
-              '◎ RECENTRER',
-              style: mono_(8.5, couleur: menthe, poids: FontWeight.w600, espacement: .08),
-            ),
           ),
         ),
       ],
@@ -683,7 +706,7 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
   }
 
   void _miniVers(Offset p) {
-    final t = MiniCarte.transfo(c, const Size(70, 60));
+    final t = MiniCarte.transfo(c, const Size(64, 64));
     c.centrerSur(Offset((p.dx - 1 - t.$1) / t.$3, (p.dy - 1 - t.$2) / t.$3));
   }
 
@@ -749,47 +772,50 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
             Positioned(
               left: 0,
               right: 0,
-              top: 0,
+              top: 2,
               child: Center(
-                child: AnimatedBuilder(
-                  animation: _gigue,
-                  builder: (_, child) {
-                    final (rot, ech) = _gigue.isAnimating ? gigue(_gigue.value) : (0.0, 1.0);
-                    return Transform.rotate(
-                      angle: rot,
-                      child: Transform.scale(scale: ech, child: child),
-                    );
-                  },
-                  child: _bouton(
-                    onTap: () => widget.actions.aide(sel),
-                    child: Container(
-                      width: 54,
-                      height: 54,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: menthe,
-                        boxShadow: const [BoxShadow(color: nuit, spreadRadius: 6)],
-                      ),
-                      child: Text(
-                        '?',
-                        style: mono_(22, couleur: nuit, poids: FontWeight.w700),
-                      ),
+                child: _bouton(
+                  onTap: () => widget.actions.aide(sel),
+                  child: Container(
+                    height: 50,
+                    padding: const EdgeInsets.fromLTRB(6, 0, 18, 0),
+                    decoration: BoxDecoration(
+                      color: panneau2,
+                      borderRadius: BorderRadius.circular(25),
+                      border: Border.all(color: ligne2),
+                      boxShadow: const [BoxShadow(color: Color(0x99000000), blurRadius: 18, offset: Offset(0, 6))],
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        AnimatedBuilder(
+                          animation: _gigue,
+                          builder: (_, child) {
+                            final (rot, ech) = _gigue.isAnimating ? gigue(_gigue.value) : (0.0, 1.0);
+                            return Transform.rotate(
+                              angle: rot,
+                              child: Transform.scale(scale: ech, child: child),
+                            );
+                          },
+                          child: Container(
+                            width: 38,
+                            height: 38,
+                            alignment: Alignment.center,
+                            decoration: const BoxDecoration(shape: BoxShape.circle, color: menthe),
+                            child: Text(
+                              '?',
+                              style: mono_(18, couleur: nuit, poids: FontWeight.w700),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Text(
+                          'Plus d\'info sur la question',
+                          style: mono_(12.5, couleur: texte, poids: FontWeight.w500),
+                        ),
+                      ],
                     ),
                   ),
-                ),
-              ),
-            ),
-            Positioned(
-              left: 0,
-              right: 0,
-              top: 60,
-              child: _bouton(
-                onTap: () => widget.actions.aide(sel),
-                child: Text(
-                  'Plus d\'info sur la question ?',
-                  textAlign: TextAlign.center,
-                  style: mono_(10, couleur: menthe, poids: FontWeight.w600, espacement: .06),
                 ),
               ),
             ),
@@ -987,10 +1013,7 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
                           color: widget.vueCourante == v ? (v == 'carnet' ? const Color(0x2EFFB547) : const Color(0x2E8DF5C0)) : const Color(0x008DF5C0),
                           borderRadius: BorderRadius.circular(14),
                         ),
-                        child: CustomPaint(
-                          size: const Size(20, 20),
-                          painter: IconeNav(v, widget.vueCourante == v ? (v == 'carnet' ? ambre : menthe) : gris),
-                        ),
+                        child: CustomPaint(size: const Size(20, 20), painter: IconeNav(v, widget.vueCourante == v ? (v == 'carnet' ? ambre : menthe) : gris)),
                       ),
                       const SizedBox(height: 3),
                       Text(
@@ -1335,6 +1358,31 @@ class _Loupe extends CustomPainter {
       ..color = menthe;
     canvas.drawCircle(const Offset(11, 11), 7, p);
     canvas.drawLine(const Offset(16.5, 16.5), const Offset(21, 21), p);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter old) => false;
+}
+
+class _Cible extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.scale(size.width / 24);
+    final p = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.8
+      ..strokeCap = StrokeCap.round
+      ..color = menthe;
+    canvas.drawCircle(const Offset(12, 12), 7, p);
+    for (final (a, b) in const [
+      (Offset(12, 1.5), Offset(12, 5)),
+      (Offset(12, 19), Offset(12, 22.5)),
+      (Offset(1.5, 12), Offset(5, 12)),
+      (Offset(19, 12), Offset(22.5, 12)),
+    ]) {
+      canvas.drawLine(a, b, p);
+    }
+    canvas.drawCircle(const Offset(12, 12), 2.2, Paint()..color = menthe);
   }
 
   @override

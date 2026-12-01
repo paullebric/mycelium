@@ -2384,7 +2384,7 @@ class AideQuestion extends StatelessWidget {
     final mq = MediaQuery.of(context);
     Widget cas(int i, ExempleAide e) {
       final avecPhoto = !e.sansPhoto && d.photos.containsKey(e.sp.id);
-      final num = e.enfant.numero;
+      final num = (e.enfant.parent?.enfants.indexOf(e.enfant) ?? i) + 1;
       return Container(
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(

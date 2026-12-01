@@ -725,7 +725,7 @@ class Dessin {
   /// Réponse : numéro posé sur la branche, et texte dans une pastille opaque juste dessous.
   void _bourgeon(Canvas c, Noeud nd, bool chemin) {
     final lg = lignesRep(nd);
-    final num = nd.numero;
+    final num = nd.parent!.enfants.indexOf(nd) + 1;
     final coul = chemin ? ambre : menthe;
     final poids = chemin ? FontWeight.w600 : FontWeight.w500;
     final st = styleCarte(mono, 13, chemin ? ambre : texte, poids: poids);
@@ -757,7 +757,7 @@ class Dessin {
 
   /// Réponse qui suit la branche pendant le trajet (en pixels écran).
   void _volante(Canvas c, Offset e, Noeud nd) {
-    final num = nd.numero;
+    final num = nd.parent!.enfants.indexOf(nd) + 1;
     c.drawCircle(e, 14, Paint()..color = nuit);
     c.drawCircle(e, 11, Paint()..color = ambre);
     _texte(c, '$num', e.dx, e.dy + 4, styleCarte(mono, 11.5, nuit, poids: FontWeight.w700));
@@ -897,7 +897,7 @@ class Dessin {
         : mode == 'arc-g'
         ? -1
         : 0;
-    final nomL = couper(sp.nom, 16), repL = couper('${nd.numero} · ${nd.court}', 24).take(4).toList();
+    final nomL = couper(sp.nom, 16), repL = couper('${nd.parent!.enfants.indexOf(nd) + 1} · ${nd.court}', 24).take(4).toList();
     final xa = cote * 64.0,
         ancre = cote > 0
             ? -1

@@ -41,7 +41,6 @@ class Noeud {
   final String? reponse, court;
   final int prof;
   final List<Noeud> enfants = [];
-  int numero = 1; // numéro de la réponse dans la clé (l'ordre d'affichage peut différer)
   final Map<String, dynamic>? q; // question (null pour une espèce)
   final Espece? sp;
   int iF = -1; // rang parmi les feuilles
@@ -81,11 +80,7 @@ class Donnees {
 
   /// [avecPack] : false → les espèces des packs en option sont retirées de la clé
   /// (une question qui n'a plus aucune réponse disparaît aussi).
-  /// Ordre des branches sur la carte : 'cle' (celui de la clé), 'alterne' (une profondeur sur deux
-  /// inversée : les branches terminales partent tantôt d'un côté, tantôt de l'autre), 'centre'
-  /// (grosses branches au milieu, petites de part et d'autre).
-  final String ordre;
-  Donnees(Map<String, dynamic> j, {this.avecPack = true, this.ordre = 'cle'})
+  Donnees(Map<String, dynamic> j, {this.avecPack = true})
     : photos = (j['photos'] as Map?)?.cast<String, dynamic>() ?? {},
       version = (j['version'] as Map?)?.cast<String, dynamic>() ?? {},
       aide = (j['aide'] as Map?)?.cast<String, dynamic>() ?? {},
@@ -121,8 +116,7 @@ class Donnees {
     }
   }
 
-  static Donnees depuisTexte(String s, {bool avecPack = true, String ordre = 'cle'}) =>
-      Donnees(jsonDecode(s) as Map<String, dynamic>, avecPack: avecPack, ordre: ordre);
+  static Donnees depuisTexte(String s, {bool avecPack = true}) => Donnees(jsonDecode(s) as Map<String, dynamic>, avecPack: avecPack);
 
   /// Branche de la clé sans les espèces absentes (null si elle n'en contient plus aucune).
   Map<String, dynamic>? _elaguer(Map<String, dynamic> n) {
@@ -156,20 +150,9 @@ class Donnees {
       nd.iF = feuilles.length;
       feuilles.add(nd);
     } else {
-      final opts = [for (final (i, o) in (n['options'] as List).indexed) (i + 1, (o as Map).cast<String, dynamic>())];
-      if (ordre == 'alterne' && prof.isOdd) {
-        opts.setAll(0, opts.reversed.toList());
-      } else if (ordre == 'centre' && opts.length > 1) {
-        int taille(Map<String, dynamic> s) => s['espece'] != null ? 1 : (s['options'] as List).fold(0, (t, o) => t + taille(((o as Map)['suite'] as Map).cast<String, dynamic>()));
-        final tri = [...opts]..sort((a, b) => taille((b.$2['suite'] as Map).cast<String, dynamic>()).compareTo(taille((a.$2['suite'] as Map).cast<String, dynamic>())));
-        final out = <(int, Map<String, dynamic>)>[];
-        for (final (i, o) in tri.indexed) {
-          i.isOdd ? out.insert(0, o) : out.add(o);
-        }
-        opts.setAll(0, out);
-      }
-      for (final (num, om) in opts) {
-        _construire((om['suite'] as Map).cast<String, dynamic>(), nd, om, prof + 1).numero = num;
+      for (final o in n['options'] as List) {
+        final om = (o as Map).cast<String, dynamic>();
+        _construire((om['suite'] as Map).cast<String, dynamic>(), nd, om, prof + 1);
       }
     }
     return nd;

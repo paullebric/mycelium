@@ -55,7 +55,7 @@ class _AppMyceliumState extends State<AppMycelium> {
   final Map<bool, Donnees> _d = {};
   late bool avecPack = widget.pack.affiche;
 
-  Donnees donnees(bool avec) => _d[avec] ??= Donnees.depuisTexte(widget.texte, avecPack: avec, ordre: const String.fromEnvironment('ORDRE', defaultValue: 'cle'));
+  Donnees donnees(bool avec) => _d[avec] ??= Donnees.depuisTexte(widget.texte, avecPack: avec);
 
   @override
   void initState() {

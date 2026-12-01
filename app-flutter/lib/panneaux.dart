@@ -325,7 +325,7 @@ class PanneauFiltres extends StatelessWidget {
                 : toucher(
                     () => maj(() {
                       f.mois = 0;
-                      f.secondaires = true;
+                      f.principales = f.secondaires = f.pack = true;
                       for (final st in ordreStatuts) {
                         if (!f.statuts.contains(st)) f.statuts.add(st);
                       }
@@ -371,13 +371,15 @@ class PanneauFiltres extends StatelessWidget {
             _filtreStatut(s, compte[s]!, f.statuts.contains(s), s == 'mortel' ? null : () => maj(() => f.basculerStatut(s))),
             const SizedBox(height: 8),
           ],
-          rubrique('AFFICHAGE', haut: 14),
-          ligneOpt(
-            Text('Espèces hors du cercle (${d.nbSec})', style: mono_(12)),
-            etatOuiNon(f.secondaires),
-            onTap: () => maj(() => f.secondaires = !f.secondaires),
-          ),
+          rubrique('RARETÉ', haut: 14),
+          _filtreCercle(1, 'Courantes', '1er cercle', d.feuilles.where((x) => !x.sec).length, f.principales, () => maj(() => f.principales = !f.principales)),
           const SizedBox(height: 8),
+          _filtreCercle(2, 'Plus rares', '2e cercle', d.feuilles.where((x) => x.sec && !x.pk).length, f.secondaires, () => maj(() => f.secondaires = !f.secondaires)),
+          if (d.nbPack > 0) ...[
+            const SizedBox(height: 8),
+            _filtreCercle(3, 'Pack « plus »', '3e cercle', d.nbPack, f.pack, () => maj(() => f.pack = !f.pack)),
+          ],
+          rubrique('AFFICHAGE', haut: 14),
           ligneOpt(Text('Surligner mon carnet', style: mono_(12)), etatOuiNon(f.carnetVisible), onTap: () => maj(f.basculerCarnet)),
         ],
       ),
@@ -429,6 +431,39 @@ class PanneauFiltres extends StatelessWidget {
     );
   }
 
+  /// Ligne d'un cercle de rareté : petit schéma des cercles, nom, nombre d'espèces, interrupteur.
+  Widget _filtreCercle(int rang, String nom, String sous, int n, bool on, VoidCallback f) => toucher(
+    f,
+    AnimatedOpacity(
+      duration: const Duration(milliseconds: 180),
+      opacity: on ? 1 : .55,
+      child: Container(
+        height: 50,
+        padding: const EdgeInsets.symmetric(horizontal: 14),
+        decoration: BoxDecoration(color: panneau2, borderRadius: BorderRadius.circular(14), border: Border.all(color: ligne)),
+        child: Row(
+          children: [
+            CustomPaint(size: const Size(22, 22), painter: _IconeCercle(rang)),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text.rich(
+                TextSpan(
+                  children: [
+                    TextSpan(text: nom, style: serif_(16)),
+                    TextSpan(text: '  $sous', style: mono_(11, couleur: gris)),
+                  ],
+                ),
+              ),
+            ),
+            Text('$n', style: mono_(12, couleur: gris, poids: FontWeight.w500)),
+            const SizedBox(width: 12),
+            Interrupteur(on),
+          ],
+        ),
+      ),
+    ),
+  );
+
   /// Bouton fixé en bas du panneau : nombre d'espèces affichées, ferme le panneau.
   static Widget pied(CarteControleur c, VoidCallback fermer) => ListenableBuilder(
     listenable: c,
@@ -445,6 +480,31 @@ class PanneauFiltres extends StatelessWidget {
       ),
     ),
   );
+}
+
+/// Trois arcs concentriques, celui du cercle [rang] en menthe.
+class _IconeCercle extends CustomPainter {
+  final int rang;
+  _IconeCercle(this.rang);
+  @override
+  void paint(Canvas canvas, Size size) {
+    for (var i = 1; i <= 3; i++) {
+      canvas.drawArc(
+        Rect.fromCircle(center: Offset(2, size.height / 2), radius: 5.0 + i * 5),
+        -1.0,
+        2.0,
+        false,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = i == rang ? 2.6 : 1.2
+          ..strokeCap = StrokeCap.round
+          ..color = i == rang ? menthe : gris2,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _IconeCercle old) => old.rang != rang;
 }
 
 String moisMaj(int i) {

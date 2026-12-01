@@ -189,7 +189,8 @@ class Filtres {
   final Stockage st;
   final Set<String> statuts = {'mortel', 'toxique', 'sans-interet', 'comestible'};
   int mois = 0; // 0 = toute l'année
-  bool secondaires = true;
+  // rareté (cercles) : courantes (1er cercle), plus rares (2e), pack « plus » (3e)
+  bool principales = true, secondaires = true, pack = true;
   bool carnetVisible; // cercles des espèces trouvées
   Filtres(this.d, this.st) : carnetVisible = st.lire(cleOptCarnet) != '0';
 
@@ -205,7 +206,7 @@ class Filtres {
     return mois == 0 || m == null || m.isEmpty || m.contains(mois);
   }
 
-  bool get toutVisible => mois == 0 && secondaires && statuts.length == 4;
+  bool get toutVisible => mois == 0 && principales && secondaires && pack && statuts.length == 4;
 
   /// visible : à afficher normalement (sinon estompé) ; masque : retiré de la carte (secondaires cachées).
   Visibilite calculer() {
@@ -213,7 +214,11 @@ class Filtres {
     var nb = 0;
     for (final nd in d.noeuds.reversed) {
       if (nd.sp != null) {
-        mq[nd.id] = !secondaires && nd.sec;
+        mq[nd.id] = nd.pk
+            ? !pack
+            : nd.sec
+            ? !secondaires
+            : !principales;
         v[nd.id] = !mq[nd.id]! && statuts.contains(nd.sp!.statutId) && enSaison(nd.sp!);
         if (v[nd.id]!) nb++;
       } else {

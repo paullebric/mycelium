@@ -56,7 +56,9 @@ void main() {
       expect(v.visible['sp:boletus-edulis'], isFalse);
     });
     test('sans les secondaires : 76 espèces, branches vides masquées', () {
-      final f = Filtres(d, StockageMemoire())..secondaires = false;
+      final f = Filtres(d, StockageMemoire())
+        ..secondaires = false
+        ..pack = false;
       final v = f.calculer();
       expect(v.nb, d.feuilles.where((x) => !x.sec).length);
       expect(v.masque.values.where((x) => x).length, greaterThan(300));

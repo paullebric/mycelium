@@ -7,6 +7,8 @@ import 'dart:math' as math;
 import 'dart:ui';
 import 'dart:ui' as ui;
 
+import 'package:flutter/scheduler.dart';
+
 import 'pack.dart';
 
 class Photos {
@@ -29,7 +31,7 @@ class Photos {
       final lot = liste.sublist(i, math.min(i + 16, liste.length));
       final imgs = await Future.wait(lot.map((id) => _decoder(id, cellule.toInt())));
       for (var j = 0; j < lot.length; j++) {
-        final img = imgs[j];
+        final img = imgs[j] ?? await _decoder(lot[j], cellule.toInt()); // une seconde chance
         if (img == null) continue;
         final n = i + j, x = (n % colonnes) * cellule, y = (n ~/ colonnes) * cellule;
         final r = Rect.fromLTWH(x, y, cellule, cellule);
@@ -47,16 +49,30 @@ class Photos {
     quandPret();
   }
 
+  final Map<String, double> _usage = {}; // dernière utilisation (ms), pour ne jamais jeter une photo à l'écran
+  final Map<String, int> _echecs = {};
+  final _horloge = Stopwatch()..start();
+
   /// Photo 240 px découpée en rond (null tant qu'elle n'est pas prête : la demande est lancée).
+  /// Un échec de décodage est retenté (jusqu'à 3 fois) au lieu de laisser l'espèce sans photo.
   ui.Image? grande(String id) {
+    final t = _horloge.elapsedMilliseconds.toDouble();
+    _usage[id] = t;
     final img = _grandes.remove(id);
     if (img != null) {
       _grandes[id] = img; // la plus récemment utilisée en dernier
       return img;
     }
-    if (_enCours.add(id)) {
+    if ((_echecs[id] ?? 0) < 3 && _enCours.add(id)) {
       _decoder(id, 240).then((src) async {
-        if (src == null) return;
+        if (src == null) {
+          _echecs[id] = (_echecs[id] ?? 0) + 1;
+          Future.delayed(const Duration(seconds: 2), () {
+            _enCours.remove(id);
+            quandPret(); // redessine : la photo sera redemandée
+          });
+          return;
+        }
         final rec = ui.PictureRecorder();
         final c = Canvas(rec);
         const r = Rect.fromLTWH(0, 0, 240, 240);
@@ -68,14 +84,32 @@ class Photos {
         src.dispose();
         _grandes[id] = rond;
         _enCours.remove(id);
-        while (_grandes.length > 60) {
-          final vieille = _grandes.keys.first;
-          _grandes.remove(vieille)!.dispose();
-        }
+        _elaguer();
         quandPret();
       });
     }
     return null;
+  }
+
+  /// Garde au plus 90 photos ; ne jette jamais une photo utilisée il y a moins de 2 s
+  /// (sinon, quand beaucoup de grandes photos sont à l'écran, elles se chassent l'une l'autre).
+  /// La libération attend la fin de l'image en cours de dessin.
+  void _elaguer() {
+    if (_grandes.length <= 90) return;
+    final t = _horloge.elapsedMilliseconds.toDouble();
+    final aJeter = <ui.Image>[];
+    for (final id in _grandes.keys.toList()) {
+      if (_grandes.length - aJeter.length <= 90) break;
+      if (t - (_usage[id] ?? 0) < 2000) continue;
+      aJeter.add(_grandes.remove(id)!);
+    }
+    if (aJeter.isNotEmpty) {
+      SchedulerBinding.instance.addPostFrameCallback((_) {
+        for (final i in aJeter) {
+          i.dispose();
+        }
+      });
+    }
   }
 
   Rect _carre(ui.Image img) {

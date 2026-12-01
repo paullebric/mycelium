@@ -276,9 +276,10 @@ class Dessin {
             ..color = ambre.withValues(alpha: .45),
         );
       }
+      // de près, en attendant la photo : fond sombre teinté plutôt qu'un aplat de couleur vive
       final couleur = n == 0 && dansArc
           ? const Color(0xFF141C17)
-          : n <= 1
+          : n <= 1 && 48 * ps * k <= 46
           ? st.couleur
           : st.clair;
       canvas.drawCircle(o, (n == 0 && !dansArc ? 72 : 48) * ps, Paint()..color = couleur);

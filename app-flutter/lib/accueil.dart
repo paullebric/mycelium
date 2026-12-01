@@ -7,7 +7,8 @@ import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'ecran.dart' show IconeStatut;
-import 'panneaux.dart' show toucher, ouvrirLien;
+import 'don.dart';
+import 'panneaux.dart' show toucher, ouvrirLien, PanneauReglages;
 import 'style.dart';
 
 // ======================= Avertissement =======================
@@ -16,7 +17,8 @@ class Avertissement extends StatefulWidget {
   final int nbEspeces;
   final bool masque; // « Ne plus m'avertir » déjà coché
   final void Function(bool nePlus) fermer;
-  const Avertissement({super.key, required this.nbEspeces, required this.masque, required this.fermer});
+  final Dons? dons;
+  const Avertissement({super.key, required this.nbEspeces, required this.masque, required this.fermer, this.dons});
   @override
   State<Avertissement> createState() => _AvertissementState();
 }
@@ -153,6 +155,11 @@ class _AvertissementState extends State<Avertissement> {
                         ),
                       ),
                     ),
+                  if (widget.dons != null) ...[
+                    const SizedBox(height: 10),
+                    Apparition(delai: 450, child: PanneauReglages.soutien(widget.dons!)),
+                    const SizedBox(height: 4),
+                  ],
                   const SizedBox(height: 8),
                   GestureDetector(
                     onTap: () => setState(() => nePlus = !nePlus),

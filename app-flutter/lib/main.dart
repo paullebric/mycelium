@@ -511,7 +511,7 @@ class AccueilState extends State<Accueil> with TickerProviderStateMixin {
           for (final (n, act, b) in effets)
             EffetCarnet(key: ValueKey(n), act: act, bouton: b, fini: () => setState(() => effets.removeWhere((x) => x.$1 == n))),
           if (tuto.actif && !avert) CalqueTuto(tuto),
-          if (avert) Avertissement(nbEspeces: d.feuilles.length, masque: reglages.avertissementMasque, fermer: _fermerAvert),
+          if (avert) Avertissement(nbEspeces: d.feuilles.length, masque: reglages.avertissementMasque, fermer: _fermerAvert, dons: dons),
         ],
       ),
     );

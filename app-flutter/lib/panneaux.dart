@@ -758,7 +758,7 @@ class PanneauReglages extends StatelessWidget {
   });
 
   /// « Soutenir mycélium » : dons par la facturation Google Play.
-  Widget _soutenir(Dons dons) => ListenableBuilder(
+  static Widget soutien(Dons dons) => ListenableBuilder(
     listenable: dons,
     builder: (_, _) {
       final st = dons.statut;
@@ -992,7 +992,7 @@ class PanneauReglages extends StatelessWidget {
             ),
           ),
         ),
-        if (dons != null) ...[rubrique('SOUTENIR', haut: 14), _soutenir(dons!)],
+        if (dons != null) ...[rubrique('SOUTENIR', haut: 14), soutien(dons!)],
         rubrique('GUIDE', haut: 14),
         ligneOpt(
           Text('Revoir le tutoriel', style: mono_(12)),

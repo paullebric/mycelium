@@ -101,14 +101,46 @@ const nomsDispositions = {'radial': 'Radiale', 'eventail': 'Éventail', 'bouquet
 class Dispositions {
   final Donnees d;
   final Map<String, Disposition> _calc = {};
-  Dispositions(this.d);
+
+  /// Espèces voisines d'un même anneau décalées une sur deux vers l'intérieur / l'extérieur :
+  /// deux fois plus de place pour chaque photo (l'app). Sans : disposition identique au site (tests).
+  final bool quinconce;
+  Dispositions(this.d, {this.quinconce = false});
 
   Disposition get(String nom) => _calc[nom] ??= switch (nom) {
-    'radial' => polaire_(-math.pi / 2, math.pi * 1.5, 'radial'),
-    'eventail' => polaire_(-math.pi * 0.6, math.pi * 0.6, 'eventail'),
+    'radial' => _quinconce(polaire_(-math.pi / 2, math.pi * 1.5, 'radial')),
+    'eventail' => _quinconce(polaire_(-math.pi * 0.6, math.pi * 0.6, 'eventail')),
     'bouquets' => horizontale(true),
     _ => horizontale(false),
   };
+
+  Disposition _quinconce(Disposition L) {
+    if (!quinconce) return L;
+    final parite = <int, int>{};
+    for (final f in d.feuilles) {
+      final p = L.pos[f.id]!;
+      final anneau = p.r.round(), k = parite[anneau] = (parite[anneau] ?? 0) + 1;
+      final dr = (k.isEven ? 1 : -1) * 62 * p.s;
+      final dx = math.cos(p.a) * dr, dy = math.sin(p.a) * dr;
+      p
+        ..x += dx
+        ..y += dy
+        ..r += dr;
+      final e = L.aret[f.id];
+      if (e != null) {
+        e[4] += dx;
+        e[5] += dy;
+        e[6] = p.x;
+        e[7] = p.y;
+      }
+    }
+    for (final p in d.paires) {
+      final A = L.pos['sp:${p.a}']!, B = L.pos['sp:${p.b}']!;
+      final m = [(A.x + B.x) / 2, (A.y + B.y) / 2], h = L.hub([A.x, A.y], [B.x, B.y]);
+      L.sos[p.cle] = [A.x, A.y, lerp(m[0], h[0], .5), lerp(m[1], h[1], .5), B.x, B.y];
+    }
+    return L;
+  }
 
   Disposition polaire_(double amin, double amax, String nom) {
     final noeuds = d.noeuds;

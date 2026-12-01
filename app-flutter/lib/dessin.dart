@@ -264,7 +264,8 @@ class Dessin {
       final nd = visibles[i], p = L.pos[nd.id]!, n = niveaux[i], st = nd.sp!.statut;
       final dansArc = arc != null && nd.parent == arc;
       final o = Offset(p.x, p.y);
-      final ps = p.s * (dansArc ? c.echelleArcPhoto(p.s * k) : 1); // en arc : photo grossie comme le nom
+      // en arc : photo grossie comme le nom ; ailleurs : elle occupe la place libre autour d'elle
+      final ps = p.s * (dansArc ? c.echelleArcPhoto(p.s * k) : (n == 0 ? 1.0 : c.facteurFeuille(nd)));
       if (sel == nd) {
         canvas.drawCircle(
           o,
@@ -305,7 +306,7 @@ class Dessin {
       final dansArc = arc != null && nd.parent == arc;
       canvas.save();
       canvas.translate(p.x, p.y);
-      canvas.scale(p.s * (dansArc ? c.echelleArcPhoto(p.s * k) : 1));
+      canvas.scale(p.s * (dansArc ? c.echelleArcPhoto(p.s * k) : (n == 0 ? 1.0 : c.facteurFeuille(nd))));
       if (n > 0 || dansArc) {
         canvas.drawPath(
           _anneaux[sp.statutId]!,
@@ -431,6 +432,22 @@ class Dessin {
         );
       } else {
         final mode = _modeDepuisAngle(p.d);
+        // le nom s'écarte d'autant que la photo a grossi
+        final ec = 48 * (c.facteurFeuille(nd) - 1);
+        if (ec > 0) {
+          canvas.translate(
+            mode == 'droite'
+                ? ec
+                : mode == 'gauche'
+                ? -ec
+                : 0,
+            mode == 'bas'
+                ? ec
+                : mode == 'haut'
+                ? -ec
+                : 0,
+          );
+        }
         _dessinerTexte(
           canvas,
           'e|${nd.id}|$mode|$n',

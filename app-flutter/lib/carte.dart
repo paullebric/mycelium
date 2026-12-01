@@ -86,7 +86,7 @@ class CarteControleur extends ChangeNotifier {
   bool _cadre = false;
 
   CarteControleur(this.d, this.nomDispo, TickerProvider vsync, {Carnet? carnet, Filtres? filtres, this.reduit = false})
-    : dispos = Dispositions(d),
+    : dispos = Dispositions(d, quinconce: true),
       carnet = carnet ?? Carnet(d, StockageMemoire()),
       filtres = filtres ?? Filtres(d, StockageMemoire()),
       dessin = Dessin(d) {
@@ -771,7 +771,7 @@ class CarteControleur extends ChangeNotifier {
       final px = p.s * k;
       double rayon;
       if (nd.sp != null) {
-        rayon = (dessin.niveauF(px) == 0 && arcNd != nd.parent ? 72 : 60) * p.s * (arcNd == nd.parent ? echelleArcPhoto(px) : 1);
+        rayon = dessin.niveauF(px) == 0 && arcNd != nd.parent ? 72 * p.s : 60 * p.s * (arcNd == nd.parent ? echelleArcPhoto(px) : facteurFeuille(nd));
       } else {
         final b = dessin.boites[nd.id]!;
         final lx = (w.dx - p.x) / p.s, ly = (w.dy - p.y) / p.s;
@@ -835,7 +835,7 @@ class CarteControleur extends ChangeNotifier {
       final p = courant.pos[f.id]!;
       final dansArc = arcNd != null && f.parent == arcNd;
       if (dessin.niveauF(p.s * k) < 1 && !dansArc) continue;
-      final sc = (dansArc ? echelleArc(p.s * k) : 1) * p.s;
+      final sc = (dansArc ? echelleArc(p.s * k) : facteurFeuille(f)) * p.s;
       final mode = dansArc ? modeArc(f) : '';
       final bf = Boite(p.x - 70 * sc, p.y - 60 * p.s, p.x + 70 * sc, p.y + (mode == 'arc' ? 150 : 60) * sc);
       if (dansArc && mode != 'arc') {
@@ -920,6 +920,33 @@ class CarteControleur extends ChangeNotifier {
   }
 
   /// Étiquettes des espèces en arc : toujours lisibles (noms ≈ 14 px).
+  // ======================= Taille des photos d'espèces =======================
+  final _places = Expando<Map<String, double>>();
+
+  /// Agrandissement de la photo d'une espèce (1 à 3) : elle occupe la place libre autour d'elle
+  /// (moins de vide entre les ronds quand on zoome). Calculé une fois par disposition.
+  double facteurFeuille(Noeud nd) {
+    final B = dispos.get(nomDispo);
+    final m = _places[B] ??= _calculerPlaces(B);
+    return m[nd.id] ?? 1;
+  }
+
+  Map<String, double> _calculerPlaces(Disposition B) {
+    final F = d.feuilles, m = <String, double>{};
+    final xs = [for (final f in F) B.pos[f.id]!.x], ys = [for (final f in F) B.pos[f.id]!.y];
+    for (var i = 0; i < F.length; i++) {
+      var dmin = double.infinity;
+      for (var j = 0; j < F.length; j++) {
+        if (i == j) continue;
+        final dx = xs[i] - xs[j], dy = ys[i] - ys[j], dd = dx * dx + dy * dy;
+        if (dd < dmin) dmin = dd;
+      }
+      final s = B.pos[F[i].id]!.s;
+      m[F[i].id] = (0.42 * math.sqrt(dmin) / (48 * s)).clamp(1.0, 3.0);
+    }
+    return m;
+  }
+
   /// Photos des espèces en arc : grossies comme les noms, mais au plus ×2.
   double echelleArcPhoto(double px) => math.min(2.0, echelleArc(px));
 

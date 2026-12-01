@@ -250,8 +250,8 @@ class _MyceliumLogo extends CustomPainter {
 
 class EtapeTuto {
   final String titre, texte;
-  final String? petit, ok, autre, attend, cible, action;
-  const EtapeTuto(this.titre, this.texte, {this.petit, this.ok, this.autre, this.attend, this.cible, this.action});
+  final String? petit, ok, autre, attend, cible;
+  const EtapeTuto(this.titre, this.texte, {this.petit, this.ok, this.autre, this.attend, this.cible});
 }
 
 const etapesTuto = [
@@ -284,14 +284,7 @@ const etapesTuto = [
   EtapeTuto(
     'C\'est tout !',
     'Retrouvez vos trouvailles et vos statistiques dans CARNET. Ce guide se relance depuis les réglages (roue dentée en haut à gauche).',
-    ok: 'SUIVANT',
-  ),
-  EtapeTuto(
-    'L\'app vous plaît ?',
-    'mycélium est gratuite et sans publicité. Si elle vous est utile, n\'hésitez pas à faire un petit don : il aide à la faire vivre.',
-    ok: 'FAIRE UN DON',
-    autre: 'PLUS TARD',
-    action: 'don',
+    ok: 'TERMINER',
   ),
 ];
 
@@ -303,7 +296,6 @@ class Tuto extends ChangeNotifier {
   Rect? Function(String cible)? cibleRect;
   void Function()? avantFin; // ferme la fiche avant la dernière étape
   void Function()? exemple; // « Prendre un exemple »
-  void Function()? soutenir; // « Faire un don » : ouvre les réglages
   bool Function()? demarre, especeChoisie;
 
   bool get actif => i != null;
@@ -388,18 +380,8 @@ class _CalqueTutoState extends State<CalqueTuto> with SingleTickerProviderStateM
       bx = (r.center.dx - bw / 2).clamp(16, math.max(16, W - bw - 16)).toDouble();
     }
     final bouton = <Widget>[
-      if (e.ok != null)
-        _bouton(
-          e.ok!,
-          e.action == 'don'
-              ? () {
-                  t.finir();
-                  t.soutenir?.call();
-                }
-              : t.suivant,
-          plein: true,
-        ),
-      if (e.autre != null) _bouton(e.autre!, e.action == 'don' ? t.finir : () => t.exemple?.call()),
+      if (e.ok != null) _bouton(e.ok!, t.suivant, plein: true),
+      if (e.autre != null) _bouton(e.autre!, () => t.exemple?.call()),
       const Spacer(),
       if (n < etapesTuto.length - 1)
         GestureDetector(

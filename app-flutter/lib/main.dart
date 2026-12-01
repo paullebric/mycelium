@@ -140,7 +140,6 @@ class AccueilState extends State<Accueil> with TickerProviderStateMixin {
       ..demarre = (() => c.demarre)
       ..especeChoisie = (() => c.selection?.sp != null)
       ..avantFin = _fermerFiche
-      ..soutenir = (() => montrerVue('reglages'))
       ..addListener(() => setState(() {}));
     dons.initialiser();
     final premier = !_dejaOuverte;

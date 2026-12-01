@@ -484,6 +484,23 @@ class PanneauFiltres extends StatelessWidget {
   );
 }
 
+/// Petit cœur des boutons de don.
+class _Coeur extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width, h = size.height;
+    final p = Path()
+      ..moveTo(w / 2, h)
+      ..cubicTo(-w * .15, h * .45, w * .15, -h * .25, w / 2, h * .28)
+      ..cubicTo(w * .85, -h * .25, w * 1.15, h * .45, w / 2, h)
+      ..close();
+    canvas.drawPath(p, Paint()..color = nuit);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter old) => false;
+}
+
 /// Trois arcs concentriques, celui du cercle [rang] en menthe.
 class _IconeCercle extends CustomPainter {
   final int rang;
@@ -762,47 +779,72 @@ class PanneauReglages extends StatelessWidget {
     listenable: dons,
     builder: (_, _) {
       final st = dons.statut;
-      Widget bouton(String prix, VoidCallback? f, {bool fort = false}) => Expanded(
+      final libres = st == 'pret' || st == 'merci' || st == 'erreur';
+      Widget atout(String t) => Container(
+        height: 30,
+        padding: const EdgeInsets.symmetric(horizontal: 11),
+        decoration: BoxDecoration(color: const Color(0x268DF5C0), borderRadius: BorderRadius.circular(15)),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text('✓', style: mono_(13, couleur: menthe, poids: FontWeight.w700)),
+            const SizedBox(width: 6),
+            Text(t, style: mono_(13, couleur: menthe, poids: FontWeight.w700)),
+          ],
+        ),
+      );
+      Widget bouton(String prix, VoidCallback? f) => Expanded(
         child: toucher(
           f,
-          Container(
-            height: 44,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: f == null ? null : (fort ? menthe : panneau2),
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: f == null ? ligne : (fort ? menthe : ligne2)),
+          AnimatedOpacity(
+            duration: const Duration(milliseconds: 200),
+            opacity: f == null ? .35 : 1,
+            child: Container(
+              height: 64,
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFFA6F9CF), Color(0xFF46D17D)]),
+                borderRadius: BorderRadius.circular(16),
+                boxShadow: f == null ? null : const [BoxShadow(color: Color(0x5546D17D), blurRadius: 16, offset: Offset(0, 6))],
+              ),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  CustomPaint(size: const Size(16, 14), painter: _Coeur()),
+                  const SizedBox(height: 4),
+                  Text(prix, style: mono_(16, couleur: nuit, poids: FontWeight.w800)),
+                ],
+              ),
             ),
-            child: Text(prix, style: mono_(13, couleur: f == null ? gris2 : (fort ? nuit : texte), poids: FontWeight.w700)),
           ),
         ),
       );
-      final libres = st == 'pret' || st == 'merci' || st == 'erreur';
       return Container(
-        padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(color: panneau2, borderRadius: BorderRadius.circular(14), border: Border.all(color: ligne)),
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: panneau2,
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: ligne2),
+          gradient: const RadialGradient(center: Alignment(-.8, -1), radius: 1.4, colors: [Color(0x1F8DF5C0), Color(0x0017211B)]),
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text('Soutenir mycélium', style: serif_(18, italique: false)),
-            const SizedBox(height: 4),
-            Text(
-              'L\'app est gratuite et sans publicité. Si elle vous plaît, un petit don aide à la faire vivre et à ajouter des espèces.',
-              style: mono_(11.5, couleur: gris, hauteur: 1.45),
-            ),
-            const SizedBox(height: 12),
+            Text('Soutenir mycélium', style: serif_(21, italique: false)),
+            const SizedBox(height: 10),
+            Wrap(spacing: 8, runSpacing: 8, children: [atout('Gratuite'), atout('Sans publicité')]),
+            const SizedBox(height: 10),
+            Text('Si l\'app vous plaît, un petit don aide à la faire vivre.', style: mono_(12, couleur: texte, hauteur: 1.45)),
+            const SizedBox(height: 14),
             Row(
               children: [
                 for (final (i, p) in (dons.produits.isNotEmpty ? dons.produits : <dynamic>[null, null, null]).indexed) ...[
-                  if (i > 0) const SizedBox(width: 8),
-                  p == null
-                      ? bouton(const ['2 €', '5 €', '10 €'][i], null)
-                      : bouton((p as ProductDetails).price, libres ? () => dons.donner(p) : null, fort: i == 1),
+                  if (i > 0) const SizedBox(width: 10),
+                  p == null ? bouton(const ['2 €', '5 €', '10 €'][i], null) : bouton((p as ProductDetails).price, libres ? () => dons.donner(p) : null),
                 ],
               ],
             ),
             if (st != 'pret') ...[
-              const SizedBox(height: 10),
+              const SizedBox(height: 12),
               Text(
                 switch (st) {
                   'merci' => 'Merci beaucoup pour votre soutien !',
@@ -812,7 +854,8 @@ class PanneauReglages extends StatelessWidget {
                   'chargement' => 'Chargement…',
                   _ => 'Disponible avec l\'app installée depuis Google Play.',
                 },
-                style: mono_(11.5, couleur: st == 'merci' ? menthe : gris, poids: st == 'merci' ? FontWeight.w600 : FontWeight.w400),
+                textAlign: TextAlign.center,
+                style: mono_(11.5, couleur: st == 'merci' ? menthe : gris, poids: st == 'merci' ? FontWeight.w700 : FontWeight.w400),
               ),
             ],
           ],

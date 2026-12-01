@@ -6,6 +6,8 @@ import 'dart:math' as math;
 import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'ecran.dart' show IconeStatut;
+import 'panneaux.dart' show toucher, ouvrirLien;
 import 'style.dart';
 
 // ======================= Avertissement =======================
@@ -24,6 +26,7 @@ class _AvertissementState extends State<Avertissement> {
   @override
   Widget build(BuildContext context) {
     final mq = MediaQuery.of(context);
+    final reduit = mq.disableAnimations;
     const methode = [
       'Cueillir le pied entier, base comprise',
       'Ne pas mélanger les espèces dans le panier',
@@ -32,156 +35,164 @@ class _AvertissementState extends State<Avertissement> {
     ];
     return Positioned.fill(
       child: Material(
-        color: const Color(0xDB070B09),
+        color: nuit,
         child: SingleChildScrollView(
-          padding: EdgeInsets.fromLTRB(20, 40 + mq.padding.top, 20, 30 + mq.padding.bottom),
+          padding: EdgeInsets.fromLTRB(18, 26 + mq.padding.top, 18, 24 + mq.padding.bottom),
           child: Center(
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 420),
               child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text.rich(
-                    TextSpan(
-                      text: 'mycélium',
-                      style: serif_(38.6, hauteur: 1),
-                      children: [
-                        TextSpan(
-                          text: '.',
-                          style: serif_(38.6, couleur: menthe, hauteur: 1),
-                        ),
-                      ],
+                  // le mycélium se dessine au-dessus du logo
+                  SizedBox(
+                    height: 70,
+                    child: TweenAnimationBuilder<double>(
+                      tween: Tween(begin: reduit ? 1 : 0, end: 1),
+                      duration: const Duration(milliseconds: 1600),
+                      curve: Curves.easeOutCubic,
+                      builder: (_, t, _) => CustomPaint(painter: _MyceliumLogo(t)),
                     ),
                   ),
-                  const SizedBox(height: 8),
+                  Center(
+                    child: Text.rich(
+                      TextSpan(
+                        text: 'mycélium',
+                        style: serif_(38, hauteur: 1.1),
+                        children: [TextSpan(text: '.', style: serif_(38, couleur: menthe, hauteur: 1.1))],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 6),
                   Text(
                     'CARTE D\'IDENTIFICATION · ${widget.nbEspeces} ESPÈCES',
-                    style: mono_(10, couleur: gris, poids: FontWeight.w500, espacement: .14),
+                    textAlign: TextAlign.center,
+                    style: mono_(11, couleur: gris, poids: FontWeight.w500, espacement: .12),
                   ),
-                  const SizedBox(height: 26),
-                  Container(
-                    decoration: BoxDecoration(
-                      color: panneau,
-                      border: Border.all(color: vermillon),
-                      boxShadow: const [
-                        BoxShadow(color: Color(0x12FF5A3C), spreadRadius: 6),
-                        BoxShadow(color: Color(0x99000000), blurRadius: 60, offset: Offset(0, 30)),
-                      ],
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                          decoration: const BoxDecoration(
-                            border: Border(bottom: BorderSide(color: Color(0x59FF5A3C))),
-                          ),
-                          child: Row(
+                  const SizedBox(height: 22),
+                  // encart d'alerte
+                  Apparition(
+                    child: Container(
+                      padding: const EdgeInsets.all(14),
+                      decoration: BoxDecoration(
+                        color: vermillon.withValues(alpha: .09),
+                        borderRadius: BorderRadius.circular(16),
+                        border: Border.all(color: vermillon.withValues(alpha: .45)),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
                             children: [
-                              Container(
-                                width: 26,
-                                height: 26,
-                                color: vermillon,
-                                alignment: Alignment.center,
-                                child: Text(
-                                  '!',
-                                  style: mono_(15, couleur: nuit, poids: FontWeight.w700),
-                                ),
-                              ),
+                              IconeStatut('mortel', 30),
                               const SizedBox(width: 10),
-                              Text(
-                                'AVANT DE COMMENCER',
-                                style: mono_(11, couleur: vermillon, poids: FontWeight.w600, espacement: .14),
-                              ),
+                              Text('OUTIL PÉDAGOGIQUE', style: mono_(11, couleur: vermillon, poids: FontWeight.w700, espacement: .12)),
                             ],
                           ),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.all(16),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                          const SizedBox(height: 10),
+                          Text('Ne mangez jamais un champignon sur la base de cette carte.', style: serif_(19, italique: false, hauteur: 1.25)),
+                          const SizedBox(height: 6),
+                          Text(
+                            'Faites vérifier toute récolte par un pharmacien ou un mycologue.',
+                            style: mono_(12.5, couleur: const Color(0xFFFFC2B6), hauteur: 1.5),
+                          ),
+                          const SizedBox(height: 10),
+                          Row(
                             children: [
-                              Text('Outil pédagogique. Ne mangez jamais un champignon sur la base de cette carte.', style: serif_(20.2, hauteur: 1.15)),
-                              const SizedBox(height: 12),
-                              Text(
-                                'Faites vérifier toute récolte par un pharmacien ou un mycologue.',
-                                style: mono_(11.5, couleur: const Color(0xFFB9C7C0), hauteur: 1.55),
-                              ),
-                              Padding(
-                                padding: const EdgeInsets.only(top: 18, bottom: 8),
-                                child: Text(
-                                  'LA MÉTHODE EN 4 GESTES',
-                                  style: mono_(9.5, couleur: gris, poids: FontWeight.w500, espacement: .14),
-                                ),
-                              ),
-                              for (final (i, m) in methode.indexed)
-                                Padding(
-                                  padding: const EdgeInsets.only(bottom: 7),
-                                  child: Row(
+                              Expanded(
+                                child: Text.rich(
+                                  TextSpan(
+                                    style: mono_(12, couleur: const Color(0xFFFFC2B6)),
                                     children: [
-                                      Text('0${i + 1}', style: mono_(11.5, couleur: menthe)),
-                                      const SizedBox(width: 10),
-                                      Expanded(child: Text(m, style: mono_(11.5))),
+                                      const TextSpan(text: 'Intoxication : '),
+                                      TextSpan(text: '15', style: mono_(12, couleur: texte, poids: FontWeight.w700)),
+                                      const TextSpan(text: ' ou centre antipoison'),
                                     ],
                                   ),
                                 ),
+                              ),
+                              toucher(
+                                () => ouvrirLien('tel:15'),
+                                Container(
+                                  height: 34,
+                                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                                  decoration: BoxDecoration(color: vermillon, borderRadius: BorderRadius.circular(9)),
+                                  child: Center(widthFactor: 1, child: Text('Appeler', style: mono_(12, couleur: nuit, poids: FontWeight.w700))),
+                                ),
+                                label: 'Appeler le 15',
+                              ),
                             ],
                           ),
-                        ),
-                        GestureDetector(
-                          onTap: () => setState(() => nePlus = !nePlus),
-                          behavior: HitTestBehavior.opaque,
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                            decoration: const BoxDecoration(
-                              border: Border(top: BorderSide(color: ligne)),
-                            ),
-                            child: Row(
-                              children: [
-                                Container(
-                                  width: 18,
-                                  height: 18,
-                                  decoration: BoxDecoration(
-                                    color: nePlus ? menthe : null,
-                                    border: Border.all(color: nePlus ? menthe : gris),
-                                    borderRadius: BorderRadius.circular(2),
-                                  ),
-                                  child: nePlus ? const Icon(Icons.check, size: 14, color: nuit) : null,
-                                ),
-                                const SizedBox(width: 10),
-                                Text('Ne plus m\'avertir à l\'ouverture', style: mono_(11.5, couleur: const Color(0xFFB9C7C0))),
-                              ],
-                            ),
-                          ),
-                        ),
-                        GestureDetector(
-                          onTap: () => widget.fermer(nePlus),
-                          child: Container(
-                            height: 50,
-                            color: menthe,
-                            alignment: Alignment.center,
-                            child: Text(
-                              'J\'AI COMPRIS · EXPLORER',
-                              style: mono_(13, couleur: nuit, poids: FontWeight.w600, espacement: .1),
-                            ),
-                          ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
-                  const SizedBox(height: 22),
-                  Text.rich(
-                    textAlign: TextAlign.center,
-                    TextSpan(
-                      style: mono_(10, couleur: gris2),
-                      children: [
-                        const TextSpan(text: 'Ce rappel reste accessible à tout moment dans les '),
-                        TextSpan(
-                          text: 'réglages',
-                          style: mono_(10, couleur: vermillon, poids: FontWeight.w600),
+                  Padding(
+                    padding: const EdgeInsets.only(top: 20, bottom: 10),
+                    child: Text('LA MÉTHODE EN 4 GESTES', style: mono_(11, couleur: gris, poids: FontWeight.w500, espacement: .12)),
+                  ),
+                  for (final (i, m) in methode.indexed)
+                    Apparition(
+                      delai: 120 + 70 * i,
+                      child: Container(
+                        margin: const EdgeInsets.only(bottom: 8),
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                        decoration: BoxDecoration(color: panneau2, borderRadius: BorderRadius.circular(12), border: Border.all(color: ligne)),
+                        child: Row(
+                          children: [
+                            Container(
+                              width: 28,
+                              height: 28,
+                              alignment: Alignment.center,
+                              decoration: const BoxDecoration(color: Color(0x298DF5C0), shape: BoxShape.circle),
+                              child: Text('${i + 1}', style: mono_(12.5, couleur: menthe, poids: FontWeight.w700)),
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(child: Text(m, style: mono_(12.5, hauteur: 1.35))),
+                          ],
                         ),
-                        const TextSpan(text: ' (roue dentée en haut à gauche).'),
-                      ],
+                      ),
                     ),
+                  const SizedBox(height: 8),
+                  GestureDetector(
+                    onTap: () => setState(() => nePlus = !nePlus),
+                    behavior: HitTestBehavior.opaque,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 10),
+                      child: Row(
+                        children: [
+                          AnimatedContainer(
+                            duration: const Duration(milliseconds: 150),
+                            width: 22,
+                            height: 22,
+                            decoration: BoxDecoration(
+                              color: nePlus ? menthe : null,
+                              borderRadius: BorderRadius.circular(7),
+                              border: Border.all(color: nePlus ? menthe : gris2, width: 1.5),
+                            ),
+                            child: nePlus ? const Icon(Icons.check, size: 16, color: nuit) : null,
+                          ),
+                          const SizedBox(width: 12),
+                          Text('Ne plus m\'avertir à l\'ouverture', style: mono_(12.5, couleur: gris)),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  GestureDetector(
+                    onTap: () => widget.fermer(nePlus),
+                    child: Container(
+                      height: 52,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(color: menthe, borderRadius: BorderRadius.circular(14)),
+                      child: Text('J\'ai compris, explorer', style: mono_(14, couleur: nuit, poids: FontWeight.w700)),
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  Text(
+                    'Ce rappel reste dans les réglages (roue dentée en haut à gauche).',
+                    textAlign: TextAlign.center,
+                    style: mono_(11, couleur: gris2, hauteur: 1.4),
                   ),
                 ],
               ),
@@ -191,6 +202,48 @@ class _AvertissementState extends State<Avertissement> {
       ),
     );
   }
+}
+
+/// Petit mycélium au-dessus du logo : les filaments se dessinent (t de 0 à 1).
+class _MyceliumLogo extends CustomPainter {
+  final double t;
+  _MyceliumLogo(this.t);
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.translate(size.width / 2 - 130, 0);
+    final chemins = [
+      Path()
+        ..moveTo(130, 68)
+        ..cubicTo(130, 40, 100, 30, 70, 22)
+        ..cubicTo(50, 18, 30, 10, 14, 6),
+      Path()
+        ..moveTo(130, 68)
+        ..cubicTo(130, 40, 160, 30, 190, 22)
+        ..cubicTo(210, 18, 230, 10, 246, 6),
+      Path()
+        ..moveTo(130, 68)
+        ..cubicTo(128, 45, 130, 25, 130, 6),
+    ];
+    final p = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.6
+      ..strokeCap = StrokeCap.round
+      ..color = menthe;
+    for (final c in chemins) {
+      for (final m in c.computeMetrics()) {
+        canvas.drawPath(m.extractPath(0, m.length * t), p);
+      }
+    }
+    if (t > .9) {
+      final a = ((t - .9) / .1).clamp(0.0, 1.0);
+      canvas.drawCircle(const Offset(130, 6), 3.2, Paint()..color = menthe.withValues(alpha: a));
+      canvas.drawCircle(const Offset(14, 6), 3.2, Paint()..color = comestible.withValues(alpha: a));
+      canvas.drawCircle(const Offset(246, 6), 3.2, Paint()..color = vermillon.withValues(alpha: a));
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _MyceliumLogo old) => old.t != t;
 }
 
 // ======================= Tutoriel =======================

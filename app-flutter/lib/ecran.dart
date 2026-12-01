@@ -2,6 +2,7 @@
 // « Quitter le focus », « Démarrer l'identification », volet du bas, navigation basse.
 // Mise en page reprise du site (src/template.html, src/page.css).
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
 
@@ -46,7 +47,7 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
       cleFiche = GlobalKey(),
       cleTrouve = GlobalKey(),
       cleMange = GlobalKey();
-  late final AnimationController _pousse = AnimationController(vsync: this, duration: const Duration(milliseconds: 1100), value: 1);
+  late final AnimationController _pousse = AnimationController(vsync: this, duration: const Duration(milliseconds: 2000), value: 1);
   late final AnimationController _respire = AnimationController(vsync: this, duration: const Duration(milliseconds: 3200))..repeat();
   late final AnimationController _gigue = AnimationController(vsync: this, duration: const Duration(milliseconds: 2600));
   late final AnimationController _spore = AnimationController(vsync: this, duration: const Duration(milliseconds: 900));
@@ -70,9 +71,9 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
     return b.localToGlobal(Offset.zero) & b.size;
   }
 
-  /// Démarrage : la carte apparaît en grandissant depuis la première question.
+  /// Démarrage : une onde part de la première question et allume la carte.
   void lancerPousse() {
-    if (c.reduit) return;
+    if (c.calme) return;
     _pousse.forward(from: 0);
   }
 
@@ -105,9 +106,12 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
   }
 
   void _majGigue() {
-    final doit = c.bloque && !c.reduit && c.selection != null && c.selection!.sp == null;
+    final doit = c.bloque && !c.calme && c.selection != null && c.selection!.sp == null;
     if (doit && !_gigue.isAnimating) _gigue.repeat();
     if (!doit && _gigue.isAnimating) _gigue.reset();
+    // ondes du bouton Démarrer : arrêtées en mode économie
+    if (c.calme && _respire.isAnimating) _respire.stop();
+    if (!c.calme && !_respire.isAnimating) _respire.repeat();
   }
 
   /// Zones couvertes par l'interface, en coordonnées de la carte (les réponses ne s'y posent pas).
@@ -139,21 +143,24 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
             child: Stack(
               fit: StackFit.expand,
               children: [
+                // ouverture : une onde part de la racine et allume la carte, déjà là en fantôme
                 AnimatedBuilder(
                   animation: _pousse,
                   builder: (_, enfant) {
                     if (_pousse.value >= 1) return enfant!;
-                    final e = const Cubic(.2, .7, .2, 1).transform(_pousse.value);
-                    final o = c.positionRacine();
-                    return Opacity(
-                      opacity: e,
-                      child: Transform(
-                        transform: Matrix4.identity()
-                          ..translateByDouble(o.dx, o.dy, 0, 1)
-                          ..scaleByDouble(.82 + .18 * e, .82 + .18 * e, 1, 1)
-                          ..translateByDouble(-o.dx, -o.dy, 0, 1),
-                        child: enfant,
-                      ),
+                    final o = c.positionRacine(), T = c.taille;
+                    final rMax = [Offset.zero, Offset(T.width, 0), Offset(0, T.height), Offset(T.width, T.height)].map((p) => (p - o).distance).reduce(math.max) + 80;
+                    final r = math.max(1.0, Curves.easeInOutSine.transform(_pousse.value) * rMax);
+                    return Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        ShaderMask(
+                          blendMode: BlendMode.dstIn,
+                          shaderCallback: (_) => ui.Gradient.radial(o, r, const [Color(0xFFFFFFFF), Color(0xFFFFFFFF), Color(0x14FFFFFF)], [0, math.max(0, (r - 70) / r), 1]),
+                          child: enfant,
+                        ),
+                        IgnorePointer(child: CustomPaint(painter: _Onde(o, r, 1 - _pousse.value))),
+                      ],
                     );
                   },
                   child: Carte(c, key: cleCarte),
@@ -627,7 +634,7 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
               ? 1 - s / .42 * .95
               : 0.05;
           Widget onde(double phase) {
-            final u = c.reduit ? 0.0 : (_respire.value * 2 + phase) % 1; // deux ondes par cycle de 3,2 s
+            final u = c.calme ? 0.0 : (_respire.value * 2 + phase) % 1; // deux ondes par cycle de 3,2 s
             return IgnorePointer(
               child: Opacity(
                 opacity: (0.8 * (1 - u)).clamp(0, 1),
@@ -656,7 +663,7 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
                   alignment: Alignment.center,
                   clipBehavior: Clip.none,
                   children: [
-                    if (s == 0 && !c.reduit) ...[onde(0), onde(.5)],
+                    if (s == 0 && !c.calme) ...[onde(0), onde(.5)],
                     for (var i = 0; i < 3; i++)
                       if (s > .37 + i * .12)
                         IgnorePointer(
@@ -746,7 +753,7 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
           label: 'Recentrer',
           child: _bouton(
             onTap: () {
-              if (!c.reduit) _ondes.forward(from: 0);
+              if (!c.calme) _ondes.forward(from: 0);
               c.recentrerTout();
             },
             child: SizedBox(
@@ -1699,4 +1706,35 @@ class _Lecture extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant CustomPainter old) => false;
+}
+
+/// Anneau de l'onde d'ouverture.
+class _Onde extends CustomPainter {
+  final Offset centre;
+  final double r, a;
+  _Onde(this.centre, this.r, this.a);
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (a <= 0) return;
+    canvas.drawCircle(
+      centre,
+      r,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2
+        ..color = menthe.withValues(alpha: .7 * a),
+    );
+    canvas.drawCircle(
+      centre,
+      r,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 14
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8)
+        ..color = menthe.withValues(alpha: .18 * a),
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant _Onde old) => old.r != r || old.a != a;
 }

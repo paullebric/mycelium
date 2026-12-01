@@ -63,6 +63,16 @@ class CarteControleur extends ChangeNotifier {
   late final Photos photos;
   final Dessin dessin;
   final bool reduit; // animations réduites (réglage d'accessibilité du téléphone)
+  bool _eco = false; // mode économie : pas d'animations continues (fourmis, ondes, pulsations)
+  bool get eco => _eco;
+  set eco(bool v) {
+    if (v == _eco) return;
+    _eco = v;
+    notifyListeners();
+  }
+
+  /// Animations décoratives coupées (accessibilité ou mode économie).
+  bool get calme => reduit || _eco;
 
   // ---- état de l'interface ----
   Noeud? selection, focusNd, arcNd;
@@ -109,7 +119,7 @@ class CarteControleur extends ChangeNotifier {
   /// Trait des sosies animé (« fourmis ») : une espèce avec des sosies est sélectionnée.
   bool get fourmis {
     final sp = selection?.sp;
-    if (reduit || sp == null) return false;
+    if (calme || sp == null) return false;
     return d.paires.any((p) => p.a == sp.id || p.b == sp.id);
   }
 
@@ -553,7 +563,7 @@ class CarteControleur extends ChangeNotifier {
     final lc = arcNd == nd.parent ? (_geoB ?? _arcEnAttente ?? courant) : majArc(null);
     selection = nd;
     _sosies = reduit ? null : (id, _t);
-    if (nd.sp!.statutId == 'mortel' && !reduit) _pulsation = (nd, _t);
+    if (nd.sp!.statutId == 'mortel' && !calme) _pulsation = (nd, _t);
     nd.sp!.statutId == 'mortel' ? HapticFeedback.mediumImpact() : HapticFeedback.selectionClick();
     if (voler) {
       final p = lc.pos[nd.id]!, Z = zoneUtile();
@@ -761,7 +771,7 @@ class CarteControleur extends ChangeNotifier {
       final px = p.s * k;
       double rayon;
       if (nd.sp != null) {
-        rayon = (dessin.niveauF(px) == 0 && arcNd != nd.parent ? 72 : 60) * p.s;
+        rayon = (dessin.niveauF(px) == 0 && arcNd != nd.parent ? 72 : 60) * p.s * (arcNd == nd.parent ? echelleArcPhoto(px) : 1);
       } else {
         final b = dessin.boites[nd.id]!;
         final lx = (w.dx - p.x) / p.s, ly = (w.dy - p.y) / p.s;
@@ -910,6 +920,9 @@ class CarteControleur extends ChangeNotifier {
   }
 
   /// Étiquettes des espèces en arc : toujours lisibles (noms ≈ 14 px).
+  /// Photos des espèces en arc : grossies comme les noms, mais au plus ×2.
+  double echelleArcPhoto(double px) => math.min(2.0, echelleArc(px));
+
   double echelleArc(double px) => math.min(2.6, math.max(1, 16.5 / (19 * px)));
 
   String modeArc(Noeud f) {

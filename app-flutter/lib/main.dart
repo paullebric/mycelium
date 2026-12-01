@@ -1,9 +1,11 @@
 // mycélium — application Flutter.
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path_provider/path_provider.dart';
@@ -127,7 +129,9 @@ class AccueilState extends State<Accueil> with TickerProviderStateMixin {
     final reduit = ui.PlatformDispatcher.instance.accessibilityFeatures.disableAnimations;
     c = CarteControleur(d, reglages.disposition(telephone), this, carnet: carnet, filtres: filtres, reduit: reduit)
       ..surAide = _ouvrirAide
-      ..surSignal = tuto.signal;
+      ..surSignal = tuto.signal
+      ..eco = reglages.ecoActif;
+    if (reglages.eco == 'auto' && !reglages.ecoDetecte) SchedulerBinding.instance.addTimingsCallback(_surveillerFluidite);
     tuto
       ..cibleRect = _cibleTuto
       ..exemple = (() => c.selectionnerEspece('boletus-edulis'))
@@ -179,9 +183,31 @@ class AccueilState extends State<Accueil> with TickerProviderStateMixin {
 
   @override
   void dispose() {
+    SchedulerBinding.instance.removeTimingsCallback(_surveillerFluidite);
     if (mesureVisible) SchedulerBindingMesure.arreter(mesure);
     c.dispose();
     super.dispose();
+  }
+
+  // ======================= Mode économie automatique =======================
+  // Les images dessinées (animations, gestes) sont mesurées une fois : si beaucoup dépassent 20 ms,
+  // le téléphone est jugé lent et le mode économie s'active (et le reste aux lancements suivants).
+  int _nImages = 0, _nLentes = 0;
+  void _surveillerFluidite(List<ui.FrameTiming> images) {
+    for (final f in images) {
+      _nImages++;
+      if (_nImages <= 60) continue; // premières images : chargement, compilation des effets
+      final ms = math.max(f.buildDuration.inMicroseconds, f.rasterDuration.inMicroseconds) / 1000;
+      if (ms > 20) _nLentes++;
+    }
+    final n = _nImages - 60;
+    if (n >= 180 && _nLentes / n > .3) {
+      reglages.ecoDetecte = true;
+      if (reglages.eco == 'auto') c.eco = true;
+      SchedulerBinding.instance.removeTimingsCallback(_surveillerFluidite);
+    } else if (n >= 900) {
+      SchedulerBinding.instance.removeTimingsCallback(_surveillerFluidite); // téléphone assez rapide
+    }
   }
 
   // ======================= Navigation entre les vues =======================

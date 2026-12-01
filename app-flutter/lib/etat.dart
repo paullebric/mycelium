@@ -27,7 +27,9 @@ const cleCarnet = 'mycelium-carnet-v1',
     cleOptCarnet = 'mycelium-opt-carnet',
     cleDispo = 'cc-dispo2',
     cleAvert = 'mycelium-avert-off',
-    cleTuto = 'mycelium-tuto-vu';
+    cleTuto = 'mycelium-tuto-vu',
+    cleEco = 'mycelium-eco', // 'auto' (défaut), 'oui', 'non'
+    cleEcoDetecte = 'mycelium-eco-detecte'; // téléphone lent repéré (mode auto)
 
 // ======================= Dates =======================
 
@@ -316,6 +318,13 @@ class Reglages {
   set avertissementMasque(bool v) => st.ecrire(cleAvert, v ? '1' : null);
   bool get tutoVu => st.lire(cleTuto) == '1';
   set tutoVu(bool v) => st.ecrire(cleTuto, v ? '1' : null);
+
+  /// Mode économie : 'auto' (activé si le téléphone est lent), 'oui' ou 'non'.
+  String get eco => const ['oui', 'non'].contains(st.lire(cleEco)) ? st.lire(cleEco)! : 'auto';
+  set eco(String v) => st.ecrire(cleEco, v == 'auto' ? null : v);
+  bool get ecoDetecte => st.lire(cleEcoDetecte) == '1';
+  set ecoDetecte(bool v) => st.ecrire(cleEcoDetecte, v ? '1' : null);
+  bool get ecoActif => eco == 'oui' || (eco == 'auto' && ecoDetecte);
 }
 
 // ======================= Clé : chemin =======================

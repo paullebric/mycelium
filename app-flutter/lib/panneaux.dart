@@ -903,6 +903,52 @@ class PanneauReglages extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         ligneOpt(Text('Afficher la mesure de fluidité', style: mono_(12)), etatOuiNon(mesure), onTap: basculerMesure),
+        rubrique('ÉCONOMIE', haut: 14),
+        Container(
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(color: panneau2, borderRadius: BorderRadius.circular(14), border: Border.all(color: ligne)),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  Expanded(child: Text('Mode économie', style: mono_(12))),
+                  Container(
+                    padding: const EdgeInsets.all(3),
+                    decoration: BoxDecoration(color: nuit, borderRadius: BorderRadius.circular(16)),
+                    child: Row(
+                      children: [
+                        for (final (v, lib) in const [('auto', 'Auto'), ('oui', 'Oui'), ('non', 'Non')])
+                          toucher(
+                            () {
+                              reglages.eco = v;
+                              c.eco = reglages.ecoActif;
+                              (context as Element).markNeedsBuild();
+                            },
+                            Container(
+                              height: 28,
+                              padding: const EdgeInsets.symmetric(horizontal: 11),
+                              decoration: BoxDecoration(color: reglages.eco == v ? menthe : null, borderRadius: BorderRadius.circular(14)),
+                              child: Center(
+                                widthFactor: 1,
+                                child: Text(lib, style: mono_(11.5, couleur: reglages.eco == v ? nuit : gris, poids: FontWeight.w600)),
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              Text(
+                (reglages.eco == 'auto' ? (reglages.ecoDetecte ? 'Activé : ce téléphone a été jugé lent. ' : 'S\'active seul si le téléphone est lent. ') : '') +
+                    'Moins d\'animations : sosies immobiles, pas d\'onde à l\'ouverture, bouton Démarrer et « ? » fixes.',
+                style: mono_(11, couleur: gris, hauteur: 1.45),
+              ),
+            ],
+          ),
+        ),
       ],
     );
   }

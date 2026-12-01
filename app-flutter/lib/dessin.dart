@@ -264,13 +264,14 @@ class Dessin {
       final nd = visibles[i], p = L.pos[nd.id]!, n = niveaux[i], st = nd.sp!.statut;
       final dansArc = arc != null && nd.parent == arc;
       final o = Offset(p.x, p.y);
+      final ps = p.s * (dansArc ? c.echelleArcPhoto(p.s * k) : 1); // en arc : photo grossie comme le nom
       if (sel == nd) {
         canvas.drawCircle(
           o,
-          48 * p.s,
+          48 * ps,
           Paint()
             ..style = PaintingStyle.stroke
-            ..strokeWidth = 18 * p.s
+            ..strokeWidth = 18 * ps
             ..color = ambre.withValues(alpha: .45),
         );
       }
@@ -279,16 +280,16 @@ class Dessin {
           : n <= 1
           ? st.couleur
           : st.clair;
-      canvas.drawCircle(o, (n == 0 && !dansArc ? 72 : 48) * p.s, Paint()..color = couleur);
+      canvas.drawCircle(o, (n == 0 && !dansArc ? 72 : 48) * ps, Paint()..color = couleur);
       if (n == 0 && !dansArc) return;
       // photo : grande de près, sinon l'atlas (un seul appel par groupe)
-      if (48 * p.s * k > 46) {
+      if (48 * ps * k > 46) {
         final g = c.photos.grande(nd.sp!.id);
         if (g != null) {
           canvas.drawImageRect(
             g,
             const Rect.fromLTWH(0, 0, 240, 240),
-            Rect.fromCircle(center: o, radius: 48 * p.s),
+            Rect.fromCircle(center: o, radius: 48 * ps),
             Paint()..filterQuality = FilterQuality.medium,
           );
           return;
@@ -296,7 +297,7 @@ class Dessin {
       }
       final r = c.photos.cases[nd.sp!.id];
       if (atlas != null && r != null) {
-        canvas.drawImageRect(atlas, r, Rect.fromCircle(center: o, radius: 48 * p.s), Paint()..filterQuality = FilterQuality.medium);
+        canvas.drawImageRect(atlas, r, Rect.fromCircle(center: o, radius: 48 * ps), Paint()..filterQuality = FilterQuality.medium);
       }
     });
     parGroupe((i) {
@@ -304,7 +305,7 @@ class Dessin {
       final dansArc = arc != null && nd.parent == arc;
       canvas.save();
       canvas.translate(p.x, p.y);
-      canvas.scale(p.s);
+      canvas.scale(p.s * (dansArc ? c.echelleArcPhoto(p.s * k) : 1));
       if (n > 0 || dansArc) {
         canvas.drawPath(
           _anneaux[sp.statutId]!,
@@ -527,11 +528,20 @@ class Dessin {
     for (final p in liste) {
       final s = L.sos[p.cle]!;
       final grave = d.esp[p.a]!.statutId == 'mortel' || d.esp[p.b]!.statutId == 'mortel';
+      // trajet presque direct vers le sosie : légère courbe tournée vers l'extérieur de la carte
+      final ax = s[0], ay = s[1], bx = s[4], by = s[5];
+      final mx = (ax + bx) / 2, my = (ay + by) / 2, dx = bx - ax, dy = by - ay;
+      final lg = math.sqrt(dx * dx + dy * dy);
+      var nx = lg == 0 ? 0.0 : -dy / lg, ny = lg == 0 ? 0.0 : dx / lg;
+      if (nx * mx + ny * my < 0) {
+        nx = -nx;
+        ny = -ny;
+      }
       final chemin = Path()
-        ..moveTo(s[0], s[1])
-        ..quadraticBezierTo(s[2], s[3], s[4], s[5]);
+        ..moveTo(ax, ay)
+        ..quadraticBezierTo(mx + nx * lg * .16, my + ny * lg * .16, bx, by);
       canvas.drawPath(
-        pointilles(chemin, const [14, 12], decalage: c.reduit ? 0 : -c.maintenant * .026),
+        pointilles(chemin, const [14, 12], decalage: c.calme ? 0 : -c.maintenant * .026),
         Paint()
           ..style = PaintingStyle.stroke
           ..strokeWidth = 4.5

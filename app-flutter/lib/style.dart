@@ -1,4 +1,5 @@
 // Couleurs et polices de mycélium (les mêmes que le site : src/page.css, src/carte.css).
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
@@ -99,4 +100,77 @@ class Apparition extends StatelessWidget {
       child: child,
     );
   }
+}
+
+/// Feuille qui se ferme en la glissant vers le bas : par sa poignée (ou toute partie non défilante),
+/// ou en tirant son contenu vers le bas quand il est déjà tout en haut.
+class FeuilleGlissante extends StatefulWidget {
+  final Widget child;
+  final VoidCallback fermer;
+  const FeuilleGlissante({super.key, required this.child, required this.fermer});
+  @override
+  State<FeuilleGlissante> createState() => _FeuilleGlissanteState();
+}
+
+class _FeuilleGlissanteState extends State<FeuilleGlissante> with SingleTickerProviderStateMixin {
+  double _dy = 0;
+  late final AnimationController _a = AnimationController(vsync: this);
+  Animation<double>? _anim;
+  bool _ferme = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _a.addListener(() {
+      if (_anim != null) setState(() => _dy = _anim!.value);
+    });
+  }
+
+  @override
+  void dispose() {
+    _a.dispose();
+    super.dispose();
+  }
+
+  void _deplacer(double d) {
+    if (_ferme) return;
+    if (_a.isAnimating) _a.stop();
+    final n = math.max(0.0, _dy + d);
+    if (n != _dy) setState(() => _dy = n);
+  }
+
+  void _fin(double vitesse) {
+    if (_ferme || _dy == 0 && vitesse <= 0) return;
+    final h = context.size?.height ?? 400;
+    final fermer = _dy > math.min(110.0, h * .25) || (vitesse > 700 && _dy > 8);
+    final reduit = MediaQuery.of(context).disableAnimations;
+    _anim = Tween(begin: _dy, end: fermer ? h + 40 : 0.0).animate(CurvedAnimation(parent: _a, curve: fermer ? Curves.easeIn : Curves.easeOutBack));
+    _a.duration = Duration(milliseconds: reduit ? 1 : (fermer ? 180 : 260));
+    if (fermer) _ferme = true;
+    _a.forward(from: 0).whenComplete(() {
+      if (fermer && mounted) widget.fermer();
+    });
+  }
+
+  bool _notif(ScrollNotification n) {
+    if (n.depth != 0 || n.metrics.axis != Axis.vertical) return false;
+    if (n is OverscrollNotification && n.dragDetails != null && n.overscroll < 0) {
+      _deplacer(-n.overscroll);
+    } else if (n is ScrollUpdateNotification && n.dragDetails != null && _dy > 0 && (n.scrollDelta ?? 0) > 0) {
+      _deplacer(-n.scrollDelta!);
+    } else if (n is ScrollEndNotification && _dy > 0) {
+      _fin(n.dragDetails?.velocity.pixelsPerSecond.dy ?? 0);
+    }
+    return false;
+  }
+
+  @override
+  Widget build(BuildContext context) => Transform.translate(
+    offset: Offset(0, _dy),
+    child: GestureDetector(
+      onVerticalDragUpdate: (d) => _deplacer(d.delta.dy),
+      onVerticalDragEnd: (d) => _fin(d.velocity.pixelsPerSecond.dy),
+      child: NotificationListener<ScrollNotification>(onNotification: _notif, child: widget.child),
+    ),
+  );
 }

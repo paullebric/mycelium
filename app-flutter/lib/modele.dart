@@ -198,7 +198,11 @@ class Donnees {
   /// Positions « u » des feuilles avec des espaces entre groupes ; wSec : place d'une espèce secondaire.
   (List<double>, double) calculerU(double wSec, [double? wPack]) {
     final wp = wPack ?? wSec;
-    double poids(Noeud f) => f.pk ? wp : f.sec ? wSec : 1;
+    double poids(Noeud f) => f.pk
+        ? wp
+        : f.sec
+        ? wSec
+        : 1;
     final res = <double>[];
     double u = 0;
     for (var i = 0; i < feuilles.length; i++) {

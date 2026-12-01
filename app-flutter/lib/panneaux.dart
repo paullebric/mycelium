@@ -218,40 +218,43 @@ class CadreDemi extends StatelessWidget {
               duration: Duration(milliseconds: MediaQuery.of(context).disableAnimations ? 0 : 420),
               curve: const Cubic(.2, .9, .25, 1.12), // léger rebond
               builder: (_, t, enfant) => FractionalTranslation(translation: Offset(0, t), child: enfant),
-              child: ConstrainedBox(
-                constraints: BoxConstraints(maxHeight: math.min(h * .62, 600)),
-                child: Material(
-                  color: panneau,
-                  elevation: 24,
-                  shadowColor: Colors.black,
-                  shape: const RoundedRectangleBorder(
-                    borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
-                    side: BorderSide(color: ligne2),
-                  ),
-                  clipBehavior: Clip.antiAlias,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.only(top: 10, bottom: 4),
-                        child: Container(
-                          width: 40,
-                          height: 4,
-                          decoration: BoxDecoration(color: gris2, borderRadius: BorderRadius.circular(2)),
-                        ),
-                      ),
-                      Flexible(
-                        child: SingleChildScrollView(padding: const EdgeInsets.fromLTRB(18, 10, 18, 18), child: enfant),
-                      ),
-                      if (pied != null)
-                        Container(
-                          padding: const EdgeInsets.fromLTRB(18, 10, 18, 14),
-                          decoration: const BoxDecoration(
-                            border: Border(top: BorderSide(color: ligne)),
+              child: FeuilleGlissante(
+                fermer: fermer,
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(maxHeight: math.min(h * .62, 600)),
+                  child: Material(
+                    color: panneau,
+                    elevation: 24,
+                    shadowColor: Colors.black,
+                    shape: const RoundedRectangleBorder(
+                      borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
+                      side: BorderSide(color: ligne2),
+                    ),
+                    clipBehavior: Clip.antiAlias,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.only(top: 10, bottom: 4),
+                          child: Container(
+                            width: 40,
+                            height: 4,
+                            decoration: BoxDecoration(color: gris2, borderRadius: BorderRadius.circular(2)),
                           ),
-                          child: pied,
                         ),
-                    ],
+                        Flexible(
+                          child: SingleChildScrollView(padding: const EdgeInsets.fromLTRB(18, 10, 18, 18), child: enfant),
+                        ),
+                        if (pied != null)
+                          Container(
+                            padding: const EdgeInsets.fromLTRB(18, 10, 18, 14),
+                            decoration: const BoxDecoration(
+                              border: Border(top: BorderSide(color: ligne)),
+                            ),
+                            child: pied,
+                          ),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -2488,87 +2491,97 @@ class AideQuestion extends StatelessWidget {
             right: 0,
             bottom: 0,
             top: 84,
-            child: Material(
-              color: panneau,
-              clipBehavior: Clip.antiAlias,
-              shape: const RoundedRectangleBorder(
-                borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
-                side: BorderSide(color: ligne2),
-              ),
-              child: ListView(
-                padding: EdgeInsets.only(bottom: 20 + mq.padding.bottom),
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(18, 16, 18, 10),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Container(
-                          width: 30,
-                          height: 30,
-                          alignment: Alignment.center,
-                          decoration: const BoxDecoration(shape: BoxShape.circle, color: menthe),
-                          child: Text(
-                            '?',
-                            style: mono_(15, couleur: nuit, poids: FontWeight.w700),
-                          ),
-                        ),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                'COMMENT REGARDER${nd.groupe != null ? ' · ${nd.groupe!.toUpperCase()}' : ''}',
-                                style: mono_(11, couleur: menthe, poids: FontWeight.w500, espacement: .12),
-                              ),
-                              const SizedBox(height: 2),
-                              Text(nd.question, style: serif_(21.8, hauteur: 1.05)),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(width: 10),
-                        carreFermer(fermer),
-                      ],
+            child: FeuilleGlissante(
+              fermer: fermer,
+              child: Material(
+                color: panneau,
+                clipBehavior: Clip.antiAlias,
+                shape: const RoundedRectangleBorder(
+                  borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
+                  side: BorderSide(color: ligne2),
+                ),
+                child: ListView(
+                  padding: EdgeInsets.only(bottom: 20 + mq.padding.bottom),
+                  children: [
+                    Center(
+                      child: Container(
+                        margin: const EdgeInsets.only(top: 10),
+                        width: 40,
+                        height: 4,
+                        decoration: BoxDecoration(color: gris2, borderRadius: BorderRadius.circular(2)),
+                      ),
                     ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(18, 0, 18, 14),
-                    child: Text(
-                      (nd.q?['aide'] as String?) ??
-                          'Comparez votre champignon à chaque réponse. Le schéma montre ce qu\'il faut repérer ; la photo, un exemple réel tiré de la branche.',
-                      style: mono_(11.5, couleur: gris3, hauteur: 1.55),
-                    ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
-                    child: Column(children: lignes),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(18, 14, 18, 0),
-                    child: Row(
-                      children: [
-                        Container(
-                          width: 22,
-                          height: 22,
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            border: Border.all(color: menthe),
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(18, 16, 18, 10),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Container(
+                            width: 30,
+                            height: 30,
+                            alignment: Alignment.center,
+                            decoration: const BoxDecoration(shape: BoxShape.circle, color: menthe),
+                            child: Text(
+                              '?',
+                              style: mono_(15, couleur: nuit, poids: FontWeight.w700),
+                            ),
                           ),
-                          child: Text('⤢', style: mono_(11, couleur: menthe)),
-                        ),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: Text(
-                            'Toucher une photo pour l\'agrandir. Schéma = ce qu\'il faut repérer ; photo = à quoi ça ressemble en vrai.',
-                            style: mono_(10.5, couleur: gris3, hauteur: 1.5),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'COMMENT REGARDER${nd.groupe != null ? ' · ${nd.groupe!.toUpperCase()}' : ''}',
+                                  style: mono_(11, couleur: menthe, poids: FontWeight.w500, espacement: .12),
+                                ),
+                                const SizedBox(height: 2),
+                                Text(nd.question, style: serif_(21.8, hauteur: 1.05)),
+                              ],
+                            ),
                           ),
-                        ),
-                      ],
+                          const SizedBox(width: 10),
+                          carreFermer(fermer),
+                        ],
+                      ),
                     ),
-                  ),
-                ],
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(18, 0, 18, 14),
+                      child: Text(
+                        (nd.q?['aide'] as String?) ?? 'Comparez votre champignon à chaque réponse. Le schéma montre ce qu\'il faut repérer ; la photo, un exemple réel tiré de la branche.',
+                        style: mono_(11.5, couleur: gris3, hauteur: 1.55),
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      child: Column(children: lignes),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(18, 14, 18, 0),
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 22,
+                            height: 22,
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              border: Border.all(color: menthe),
+                            ),
+                            child: Text('⤢', style: mono_(11, couleur: menthe)),
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Text(
+                              'Toucher une photo pour l\'agrandir. Schéma = ce qu\'il faut repérer ; photo = à quoi ça ressemble en vrai.',
+                              style: mono_(10.5, couleur: gris3, hauteur: 1.5),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),

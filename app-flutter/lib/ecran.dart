@@ -259,7 +259,12 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
                       const SizedBox(height: 6),
                       Text(sp.nom, maxLines: 2, overflow: TextOverflow.ellipsis, style: serif_(16, italique: false, hauteur: 1.1)),
                       const SizedBox(height: 2),
-                      Text(sp.latin, maxLines: 1, overflow: TextOverflow.ellipsis, style: serif_(12, couleur: gris)),
+                      Text(
+                        sp.latin,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: serif_(12, couleur: gris),
+                      ),
                       if (mois.isNotEmpty) ...[const SizedBox(height: 3), Text(mois, style: mono_(11, couleur: gris))],
                     ],
                   ),
@@ -486,28 +491,28 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
                 delai: 25 * i,
                 decalage: 8,
                 child: InkWell(
-                onTap: () => _choisir(r),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
-                  child: Row(
-                    children: [
-                      if (r.statut != null) IconeStatut(r.statut!, 16) else Text('◆', style: mono_(12, couleur: menthe)),
-                      const SizedBox(width: 8),
-                      Flexible(
-                        child: Text(r.label, overflow: TextOverflow.ellipsis, style: mono_(13)),
-                      ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Text(
-                          r.sous,
-                          overflow: TextOverflow.ellipsis,
-                          style: serif_(11.5, couleur: gris),
+                  onTap: () => _choisir(r),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+                    child: Row(
+                      children: [
+                        if (r.statut != null) IconeStatut(r.statut!, 16) else Text('◆', style: mono_(12, couleur: menthe)),
+                        const SizedBox(width: 8),
+                        Flexible(
+                          child: Text(r.label, overflow: TextOverflow.ellipsis, style: mono_(13)),
                         ),
-                      ),
-                    ],
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            r.sous,
+                            overflow: TextOverflow.ellipsis,
+                            style: serif_(11.5, couleur: gris),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-              ),
               ),
           ],
         ),
@@ -767,7 +772,10 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
                                   child: Container(
                                     width: 40,
                                     height: 40,
-                                    decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: menthe, width: 1.5)),
+                                    decoration: BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      border: Border.all(color: menthe, width: 1.5),
+                                    ),
                                   ),
                                 ),
                               ),
@@ -779,7 +787,11 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
                     width: 40,
                     height: 40,
                     alignment: Alignment.center,
-                    decoration: BoxDecoration(color: fondBouton, shape: BoxShape.circle, border: Border.all(color: ligne2)),
+                    decoration: BoxDecoration(
+                      color: fondBouton,
+                      shape: BoxShape.circle,
+                      border: Border.all(color: ligne2),
+                    ),
                     child: CustomPaint(size: const Size(18, 18), painter: _Cible()),
                   ),
                 ],
@@ -969,170 +981,174 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
         child: enfant,
       ),
     );
-    return Container(
-      height: hauteurVoletEspece(conf.isNotEmpty),
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
-      decoration: const BoxDecoration(
-        color: panneau,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
-        border: Border(top: BorderSide(color: ligne2)),
-        boxShadow: [BoxShadow(color: Color(0xB3000000), blurRadius: 30, offset: Offset(0, -8))],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Center(
-            child: Container(
-              width: 40,
-              height: 4,
-              decoration: BoxDecoration(color: gris2, borderRadius: BorderRadius.circular(2)),
+    return FeuilleGlissante(
+      // glissé vers le bas : retour à la question (ou rien de sélectionné)
+      fermer: () => nd.parent != null && nd.parent!.prof > 0 ? c.selectionnerQuestion(nd.parent!) : c.deselectionner(),
+      child: Container(
+        height: hauteurVoletEspece(conf.isNotEmpty),
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+        decoration: const BoxDecoration(
+          color: panneau,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
+          border: Border(top: BorderSide(color: ligne2)),
+          boxShadow: [BoxShadow(color: Color(0xB3000000), blurRadius: 30, offset: Offset(0, -8))],
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Center(
+              child: Container(
+                width: 40,
+                height: 4,
+                decoration: BoxDecoration(color: gris2, borderRadius: BorderRadius.circular(2)),
+              ),
             ),
-          ),
-          const SizedBox(height: 12),
-          Row(
-            children: [
-              _bouton(
-                onTap: () => widget.actions.agrandir(sp),
-                child: Container(
-                  width: 84,
-                  height: 84,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: nuit,
-                    border: Border.all(color: st.couleur, width: 3),
-                    boxShadow: [BoxShadow(color: st.couleur.withValues(alpha: .22), spreadRadius: 5)],
-                  ),
-                  child: ClipOval(child: Vignette(c.d, sp)),
-                ),
-              ),
-              const SizedBox(width: 16),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        EtiquetteStatut(sp),
-                        const SizedBox(width: 8),
-                        Flexible(
-                          child: Text(
-                            numero + (sp.secondaire ? ' · hors cercle' : ''),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: mono_(11, couleur: gris),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 6),
-                    _bouton(
-                      onTap: () => widget.actions.fiche(sp),
-                      child: Text(sp.nom, maxLines: 2, overflow: TextOverflow.ellipsis, style: serif_(23, italique: false, hauteur: 1.1)),
-                    ),
-                    const SizedBox(height: 3),
-                    Text(
-                      sp.latin,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: serif_(13.5, couleur: gris),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          SizedBox(
-            height: 28,
-            child: ListView(
-              scrollDirection: Axis.horizontal,
+            const SizedBox(height: 12),
+            Row(
               children: [
-                if (mois.isNotEmpty) Puce(mois),
-                if ((nd.court ?? '').isNotEmpty) ...[const SizedBox(width: 6), Puce(nd.court!)],
-              ],
-            ),
-          ),
-          const SizedBox(height: 12),
-          Row(
-            children: [
-              Expanded(
-                child: action(
-                  key: cleFiche,
-                  onTap: () => widget.actions.fiche(sp),
-                  coul: menthe,
-                  presse: true,
-                  enfant: Text(
-                    'Voir la fiche',
-                    style: mono_(13, couleur: nuit, poids: FontWeight.w700, espacement: .04),
+                _bouton(
+                  onTap: () => widget.actions.agrandir(sp),
+                  child: Container(
+                    width: 84,
+                    height: 84,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: nuit,
+                      border: Border.all(color: st.couleur, width: 3),
+                      boxShadow: [BoxShadow(color: st.couleur.withValues(alpha: .22), spreadRadius: 5)],
+                    ),
+                    child: ClipOval(child: Vignette(c.d, sp)),
                   ),
                 ),
-              ),
-              const SizedBox(width: 8),
-              action(
-                key: cleTrouve,
-                onTap: () => widget.actions.carnet('trouve', sp, rectDe(cleTrouve)),
-                coul: ambre,
-                presse: trouve,
-                enfant: Text(
-                  trouve ? '★ Trouvé' : '☆ Trouvé',
-                  style: mono_(13, couleur: trouve ? nuit : ambre, poids: FontWeight.w600),
-                ),
-              ),
-              if (comest) ...[
-                const SizedBox(width: 8),
-                action(
-                  key: cleMange,
-                  onTap: () => widget.actions.carnet('mange', sp, rectDe(cleMange)),
-                  coul: comestible,
-                  presse: mange,
-                  largeur: 46,
-                  enfant: IconeCouverts(22, mange ? nuit : comestible),
-                ),
-              ],
-            ],
-          ),
-          if (conf.isNotEmpty) ...[
-            const SizedBox(height: 10),
-            _bouton(
-              onTap: () => widget.actions.sosies(sp),
-              child: CustomPaint(
-                painter: CadrePointille(nbM > 0 ? vermillon : ambre),
-                child: Container(
-                  height: 40,
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                  decoration: BoxDecoration(color: (nbM > 0 ? vermillon : ambre).withValues(alpha: .08), borderRadius: BorderRadius.circular(12)),
-                  child: Row(
+                const SizedBox(width: 16),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      IconeStatut(nbM > 0 ? 'mortel' : 'toxique', 18),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Text.rich(
-                          TextSpan(
-                            style: mono_(12, couleur: texte),
-                            children: [
-                              const TextSpan(text: 'Se confond avec '),
-                              TextSpan(
-                                text: '${conf.length} espèce${conf.length > 1 ? 's' : ''}',
-                                style: const TextStyle(fontWeight: FontWeight.w700),
-                              ),
-                              if (nbM > 0) TextSpan(text: ' dont $nbM mortel${nbM > 1 ? 's' : ''}'),
-                            ],
+                      Row(
+                        children: [
+                          EtiquetteStatut(sp),
+                          const SizedBox(width: 8),
+                          Flexible(
+                            child: Text(
+                              numero + (sp.secondaire ? ' · hors cercle' : ''),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: mono_(11, couleur: gris),
+                            ),
                           ),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
+                        ],
                       ),
+                      const SizedBox(height: 6),
+                      _bouton(
+                        onTap: () => widget.actions.fiche(sp),
+                        child: Text(sp.nom, maxLines: 2, overflow: TextOverflow.ellipsis, style: serif_(23, italique: false, hauteur: 1.1)),
+                      ),
+                      const SizedBox(height: 3),
                       Text(
-                        'Comparer →',
-                        style: mono_(12, couleur: nbM > 0 ? vermillon : ambre, poids: FontWeight.w600),
+                        sp.latin,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: serif_(13.5, couleur: gris),
                       ),
                     ],
                   ),
                 ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            SizedBox(
+              height: 28,
+              child: ListView(
+                scrollDirection: Axis.horizontal,
+                children: [
+                  if (mois.isNotEmpty) Puce(mois),
+                  if ((nd.court ?? '').isNotEmpty) ...[const SizedBox(width: 6), Puce(nd.court!)],
+                ],
               ),
             ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Expanded(
+                  child: action(
+                    key: cleFiche,
+                    onTap: () => widget.actions.fiche(sp),
+                    coul: menthe,
+                    presse: true,
+                    enfant: Text(
+                      'Voir la fiche',
+                      style: mono_(13, couleur: nuit, poids: FontWeight.w700, espacement: .04),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                action(
+                  key: cleTrouve,
+                  onTap: () => widget.actions.carnet('trouve', sp, rectDe(cleTrouve)),
+                  coul: ambre,
+                  presse: trouve,
+                  enfant: Text(
+                    trouve ? '★ Trouvé' : '☆ Trouvé',
+                    style: mono_(13, couleur: trouve ? nuit : ambre, poids: FontWeight.w600),
+                  ),
+                ),
+                if (comest) ...[
+                  const SizedBox(width: 8),
+                  action(
+                    key: cleMange,
+                    onTap: () => widget.actions.carnet('mange', sp, rectDe(cleMange)),
+                    coul: comestible,
+                    presse: mange,
+                    largeur: 46,
+                    enfant: IconeCouverts(22, mange ? nuit : comestible),
+                  ),
+                ],
+              ],
+            ),
+            if (conf.isNotEmpty) ...[
+              const SizedBox(height: 10),
+              _bouton(
+                onTap: () => widget.actions.sosies(sp),
+                child: CustomPaint(
+                  painter: CadrePointille(nbM > 0 ? vermillon : ambre),
+                  child: Container(
+                    height: 40,
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    decoration: BoxDecoration(color: (nbM > 0 ? vermillon : ambre).withValues(alpha: .08), borderRadius: BorderRadius.circular(12)),
+                    child: Row(
+                      children: [
+                        IconeStatut(nbM > 0 ? 'mortel' : 'toxique', 18),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text.rich(
+                            TextSpan(
+                              style: mono_(12, couleur: texte),
+                              children: [
+                                const TextSpan(text: 'Se confond avec '),
+                                TextSpan(
+                                  text: '${conf.length} espèce${conf.length > 1 ? 's' : ''}',
+                                  style: const TextStyle(fontWeight: FontWeight.w700),
+                                ),
+                                if (nbM > 0) TextSpan(text: ' dont $nbM mortel${nbM > 1 ? 's' : ''}'),
+                              ],
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        Text(
+                          'Comparer →',
+                          style: mono_(12, couleur: nbM > 0 ? vermillon : ambre, poids: FontWeight.w600),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }

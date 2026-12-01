@@ -32,11 +32,24 @@ class Disposition {
   final Map<String, Rep> rep = {}, reg = {};
   final Map<String, List<double>> sos = {}; // quadratique : xA yA xC yC xB yB
   String? arc; // question dont les espèces sont disposées en arc (géométrie dérivée)
-  Disposition(this.nom, this.pos, this.aret, {this.r = 0, this.rc = 0, this.r2 = 0, this.rp = 0, this.r3 = 0, this.plein = false, required this.hub, this.region});
+  Disposition(
+    this.nom,
+    this.pos,
+    this.aret, {
+    this.r = 0,
+    this.rc = 0,
+    this.r2 = 0,
+    this.rp = 0,
+    this.r3 = 0,
+    this.plein = false,
+    required this.hub,
+    this.region,
+  });
 
   /// Copie (les tables sont copiées, pas leurs éléments, qui ne sont jamais modifiés après le calcul).
   Disposition copie({double? rc}) {
-    final c = Disposition(nom, Map.of(pos), Map.of(aret), r: r, rc: rc ?? this.rc, r2: r2, rp: rp, r3: r3, plein: plein, hub: hub, region: region)..bornes = bornes;
+    final c = Disposition(nom, Map.of(pos), Map.of(aret), r: r, rc: rc ?? this.rc, r2: r2, rp: rp, r3: r3, plein: plein, hub: hub, region: region)
+      ..bornes = bornes;
     c.rep.addAll(rep);
     c.reg.addAll(reg);
     c.sos.addAll(sos);
@@ -126,7 +139,11 @@ class Dispositions {
       if (nd.prof == 0) {
         r = 0;
       } else if (nd.sp != null) {
-        r = nd.pk ? r3 : nd.sec ? r2 : R;
+        r = nd.pk
+            ? r3
+            : nd.sec
+            ? r2
+            : R;
       } else if (nd.aPrinc) {
         r = R * (0.24 + 0.76 * (1 - nd.hP! / d.hpRacine));
       } else {
@@ -174,7 +191,18 @@ class Dispositions {
         hub: (a, b) => [0, 0],
         region: (nd) {
           final P = pos[nd.id]!;
-          return polaire(P.a, lerp(P.r, nd.aPrinc ? rr : nd.aNP ? rr2 : rr3, 0.5));
+          return polaire(
+            P.a,
+            lerp(
+              P.r,
+              nd.aPrinc
+                  ? rr
+                  : nd.aNP
+                  ? rr2
+                  : rr3,
+              0.5,
+            ),
+          );
         },
       ),
     );

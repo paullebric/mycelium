@@ -484,23 +484,6 @@ class PanneauFiltres extends StatelessWidget {
   );
 }
 
-/// Petit cœur des boutons de don.
-class _Coeur extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final w = size.width, h = size.height;
-    final p = Path()
-      ..moveTo(w / 2, h)
-      ..cubicTo(-w * .15, h * .45, w * .15, -h * .25, w / 2, h * .28)
-      ..cubicTo(w * .85, -h * .25, w * 1.15, h * .45, w / 2, h)
-      ..close();
-    canvas.drawPath(p, Paint()..color = nuit);
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter old) => false;
-}
-
 /// Trois arcs concentriques, celui du cercle [rang] en menthe.
 class _IconeCercle extends CustomPainter {
   final int rang;
@@ -800,20 +783,14 @@ class PanneauReglages extends StatelessWidget {
             duration: const Duration(milliseconds: 200),
             opacity: f == null ? .35 : 1,
             child: Container(
-              height: 64,
+              height: 54,
               decoration: BoxDecoration(
                 gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFFA6F9CF), Color(0xFF46D17D)]),
                 borderRadius: BorderRadius.circular(16),
                 boxShadow: f == null ? null : const [BoxShadow(color: Color(0x5546D17D), blurRadius: 16, offset: Offset(0, 6))],
               ),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  CustomPaint(size: const Size(16, 14), painter: _Coeur()),
-                  const SizedBox(height: 4),
-                  Text(prix, style: mono_(16, couleur: nuit, poids: FontWeight.w800)),
-                ],
-              ),
+              alignment: Alignment.center,
+              child: Text(prix, style: mono_(17, couleur: nuit, poids: FontWeight.w800)),
             ),
           ),
         ),

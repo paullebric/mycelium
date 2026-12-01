@@ -5,11 +5,13 @@ import 'dart:math' as math;
 
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:in_app_purchase/in_app_purchase.dart' show ProductDetails;
 import 'package:url_launcher/url_launcher.dart';
 
 import 'carte.dart';
 import 'chemin_svg.dart';
 import 'disposition.dart';
+import 'don.dart';
 import 'ecran.dart';
 import 'etat.dart';
 import 'modele.dart';
@@ -737,7 +739,9 @@ class PanneauReglages extends StatelessWidget {
   final Pack pack;
   final int nbPack, octetsPack;
   final VoidCallback? exporter, importer;
+  final Dons? dons;
   const PanneauReglages({
+    this.dons,
     this.exporter,
     this.importer,
     super.key,
@@ -752,6 +756,70 @@ class PanneauReglages extends StatelessWidget {
     required this.nbPack,
     required this.octetsPack,
   });
+
+  /// « Soutenir mycélium » : dons par la facturation Google Play.
+  Widget _soutenir(Dons dons) => ListenableBuilder(
+    listenable: dons,
+    builder: (_, _) {
+      final st = dons.statut;
+      Widget bouton(String prix, VoidCallback? f, {bool fort = false}) => Expanded(
+        child: toucher(
+          f,
+          Container(
+            height: 44,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: f == null ? null : (fort ? menthe : panneau2),
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: f == null ? ligne : (fort ? menthe : ligne2)),
+            ),
+            child: Text(prix, style: mono_(13, couleur: f == null ? gris2 : (fort ? nuit : texte), poids: FontWeight.w700)),
+          ),
+        ),
+      );
+      final libres = st == 'pret' || st == 'merci' || st == 'erreur';
+      return Container(
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(color: panneau2, borderRadius: BorderRadius.circular(14), border: Border.all(color: ligne)),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text('Soutenir mycélium', style: serif_(18, italique: false)),
+            const SizedBox(height: 4),
+            Text(
+              'L\'app est gratuite et sans publicité. Si elle vous plaît, un petit don aide à la faire vivre et à ajouter des espèces.',
+              style: mono_(11.5, couleur: gris, hauteur: 1.45),
+            ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                for (final (i, p) in (dons.produits.isNotEmpty ? dons.produits : <dynamic>[null, null, null]).indexed) ...[
+                  if (i > 0) const SizedBox(width: 8),
+                  p == null
+                      ? bouton(const ['2 €', '5 €', '10 €'][i], null)
+                      : bouton((p as ProductDetails).price, libres ? () => dons.donner(p) : null, fort: i == 1),
+                ],
+              ],
+            ),
+            if (st != 'pret') ...[
+              const SizedBox(height: 10),
+              Text(
+                switch (st) {
+                  'merci' => 'Merci beaucoup pour votre soutien !',
+                  'attente' => 'Paiement en attente de confirmation…',
+                  'paiement' => 'Paiement en cours…',
+                  'erreur' => 'Le paiement n\'a pas abouti. Vous pouvez réessayer.',
+                  'chargement' => 'Chargement…',
+                  _ => 'Disponible avec l\'app installée depuis Google Play.',
+                },
+                style: mono_(11.5, couleur: st == 'merci' ? menthe : gris, poids: st == 'merci' ? FontWeight.w600 : FontWeight.w400),
+              ),
+            ],
+          ],
+        ),
+      );
+    },
+  );
 
   /// Pack d'espèces « plus » : télécharger, suivre, afficher ou non, supprimer.
   Widget _pack() => ListenableBuilder(
@@ -904,6 +972,7 @@ class PanneauReglages extends StatelessWidget {
             ),
           ),
         ),
+        if (dons != null) ...[rubrique('SOUTENIR', haut: 14), _soutenir(dons!)],
         rubrique('GUIDE', haut: 14),
         ligneOpt(
           Text('Revoir le tutoriel', style: mono_(12)),

@@ -13,6 +13,7 @@ import 'package:share_plus/share_plus.dart';
 
 import 'accueil.dart';
 import 'carte.dart';
+import 'don.dart';
 import 'ecran.dart';
 import 'etat.dart';
 import 'migration.dart';
@@ -104,6 +105,7 @@ class AccueilState extends State<Accueil> with TickerProviderStateMixin {
   late final Carnet carnet = Carnet(widget.d, widget.st);
   late final Filtres filtres = Filtres(widget.d, widget.st);
   late final Reglages reglages = Reglages(widget.st);
+  final dons = Dons();
   late final Recherche recherche = Recherche(widget.d);
   late final CarteControleur c;
   final mesure = MesureImages();
@@ -138,7 +140,9 @@ class AccueilState extends State<Accueil> with TickerProviderStateMixin {
       ..demarre = (() => c.demarre)
       ..especeChoisie = (() => c.selection?.sp != null)
       ..avantFin = _fermerFiche
+      ..soutenir = (() => montrerVue('reglages'))
       ..addListener(() => setState(() {}));
+    dons.initialiser();
     final premier = !_dejaOuverte;
     _dejaOuverte = true;
     avert = premier && !reglages.avertissementMasque;
@@ -183,6 +187,7 @@ class AccueilState extends State<Accueil> with TickerProviderStateMixin {
 
   @override
   void dispose() {
+    dons.dispose();
     SchedulerBinding.instance.removeTimingsCallback(_surveillerFluidite);
     if (mesureVisible) SchedulerBindingMesure.arreter(mesure);
     c.dispose();
@@ -404,6 +409,7 @@ class AccueilState extends State<Accueil> with TickerProviderStateMixin {
                 setState(() => avert = true);
               },
               pack: widget.pack,
+              dons: dons,
               exporter: _exporter,
               importer: _importer,
               nbPack: d.especesPack.length,

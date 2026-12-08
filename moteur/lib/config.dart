@@ -2,6 +2,8 @@
 // du domaine et textes de prudence. Le reste du code (carte, clé, carnet, filtres) est commun.
 // Les couleurs sont dans style.dart (Palette).
 
+import 'saisons.dart';
+
 class ConfigApp {
   /// Identifiant technique : préfixe des clés de stockage, nom des fichiers exportés.
   final String id;
@@ -32,7 +34,15 @@ class ConfigApp {
   // Tutoriel.
   final String tutoBienvenue, tutoReponses, tutoExemple, tutoMange;
 
+  /// Deux clés selon la saison (avec feuilles / hiver), ou null pour une seule clé.
+  final Saisons? saisons;
+
+  /// Espèce proposée par le guide (« Prendre un exemple »).
+  final String? exempleTuto;
+
   const ConfigApp({
+    this.saisons,
+    this.exempleTuto,
     required this.id,
     required this.nom,
     required this.statuts,

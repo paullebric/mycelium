@@ -22,6 +22,7 @@ class Photos {
 
   Future<void> charger(Iterable<String> ids) async {
     final liste = ids.toList();
+    if (liste.isEmpty) return quandPret(); // aucune photo (app encore sans photos)
     final lignes = (liste.length / colonnes).ceil();
     final rec = ui.PictureRecorder();
     final c = Canvas(rec);

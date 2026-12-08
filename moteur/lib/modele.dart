@@ -88,7 +88,10 @@ class Donnees {
 
   /// [avecPack] : false → les espèces des packs en option sont retirées de la clé
   /// (une question qui n'a plus aucune réponse disparaît aussi).
-  Donnees(Map<String, dynamic> j, {this.avecPack = true})
+  /// Clé affichée quand les données en contiennent plusieurs ('feuilles', 'hiver'…).
+  final String? cle;
+
+  Donnees(Map<String, dynamic> j, {this.avecPack = true, this.cle})
     : photos = (j['photos'] as Map?)?.cast<String, dynamic>() ?? {},
       version = (j['version'] as Map?)?.cast<String, dynamic>() ?? {},
       aide = (j['aide'] as Map?)?.cast<String, dynamic>() ?? {},
@@ -101,7 +104,7 @@ class Donnees {
       }
       esp[s.id] = s;
     }
-    racine = _construire(_elaguer((j['cle'] as Map).cast<String, dynamic>())!, null, null, 0);
+    racine = _construire(_elaguer((((j['cles'] as Map?)?[cle] ?? j['cle']) as Map).cast<String, dynamic>())!, null, null, 0);
     _etendue(racine);
     final u = calculerU(1);
     u0 = u.$1;
@@ -124,7 +127,7 @@ class Donnees {
     }
   }
 
-  static Donnees depuisTexte(String s, {bool avecPack = true}) => Donnees(jsonDecode(s) as Map<String, dynamic>, avecPack: avecPack);
+  static Donnees depuisTexte(String s, {bool avecPack = true, String? cle}) => Donnees(jsonDecode(s) as Map<String, dynamic>, avecPack: avecPack, cle: cle);
 
   /// Branche de la clé sans les espèces absentes (null si elle n'en contient plus aucune).
   Map<String, dynamic>? _elaguer(Map<String, dynamic> n) {

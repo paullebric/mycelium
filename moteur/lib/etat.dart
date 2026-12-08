@@ -30,7 +30,8 @@ final cleCarnet = '${app.id}-carnet-v1',
     cleAvert = '${app.id}-avert-off',
     cleTuto = '${app.id}-tuto-vu',
     cleEco = '${app.id}-eco', // 'auto' (défaut), 'oui', 'non'
-    cleEcoDetecte = '${app.id}-eco-detecte'; // téléphone lent repéré (mode auto)
+    cleEcoDetecte = '${app.id}-eco-detecte',
+    cleSaison = '${app.id}-saison'; // clé choisie : 'auto' (défaut), 'feuilles', 'hiver' // téléphone lent repéré (mode auto)
 
 // ======================= Dates =======================
 
@@ -331,6 +332,10 @@ class Reglages {
   bool get ecoDetecte => st.lire(cleEcoDetecte) == '1';
   set ecoDetecte(bool v) => st.ecrire(cleEcoDetecte, v ? '1' : null);
   bool get ecoActif => eco == 'oui' || (eco == 'auto' && ecoDetecte);
+
+  /// Saisons : 'auto' (selon la date), 'feuilles' ou 'hiver'.
+  String get saison => const ['feuilles', 'hiver'].contains(st.lire(cleSaison)) ? st.lire(cleSaison)! : 'auto';
+  set saison(String v) => st.ecrire(cleSaison, v == 'auto' ? null : v);
 }
 
 // ======================= Clé : chemin =======================

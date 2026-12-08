@@ -504,7 +504,7 @@ class Dessin {
       return p;
     });
     final b = cle.startsWith('q|') ? boites[nd.id]! : _bornes[cle];
-    if (!_bouge || b == null || echelle * _dpr < 3) {
+    if (!_bouge || b == null || echelle * _dpr < 3 || b.width < 1 || b.height < 1) {
       canvas.drawPicture(pic);
       return;
     }

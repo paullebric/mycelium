@@ -31,7 +31,18 @@ class EcranCarte extends StatefulWidget {
   final ActionsEcran actions;
   final String vueCourante;
   final Widget? superposition; // panneau ouvert, etc.
-  const EcranCarte({super.key, required this.c, required this.recherche, required this.actions, this.vueCourante = 'carte', this.superposition});
+  final Widget? pastille; // pastille de saison dans l'en-tête (apps à deux clés)
+  final Future<bool> Function()? avantDemarrer; // false : le démarrage est repris ailleurs (changement de clé)
+  const EcranCarte({
+    super.key,
+    required this.c,
+    required this.recherche,
+    required this.actions,
+    this.vueCourante = 'carte',
+    this.superposition,
+    this.pastille,
+    this.avantDemarrer,
+  });
   @override
   State<EcranCarte> createState() => EcranCarteState();
 }
@@ -367,6 +378,18 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
                         ),
                       ),
                     ),
+                    if (widget.pastille != null)
+                      Align(
+                        alignment: Alignment.centerRight,
+                        child: Padding(
+                          padding: const EdgeInsets.only(right: 48),
+                          child: AnimatedOpacity(
+                            opacity: ouverte ? 0 : 1,
+                            duration: duree,
+                            child: IgnorePointer(ignoring: ouverte, child: widget.pastille),
+                          ),
+                        ),
+                      ),
                     Align(
                       alignment: Alignment.centerRight,
                       child: AnimatedContainer(
@@ -734,6 +757,14 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
 
   Future<void> _demarrer() async {
     if (_spore.isAnimating) return;
+    final avant = widget.avantDemarrer;
+    if (avant != null && !await avant()) return;
+    await demarrerSansQuestion();
+  }
+
+  /// Démarre la clé (sans la question de saison).
+  Future<void> demarrerSansQuestion() async {
+    if (_spore.isAnimating || !mounted) return;
     if (!c.reduit) {
       await _spore.animateTo(.42, duration: const Duration(milliseconds: 380), curve: Curves.easeIn);
       _spore.animateTo(1, duration: const Duration(milliseconds: 520));

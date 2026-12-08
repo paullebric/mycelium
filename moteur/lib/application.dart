@@ -22,6 +22,7 @@ import 'modele.dart';
 import 'pack.dart';
 import 'panneaux.dart';
 import 'perf.dart';
+import 'saisons.dart';
 import 'stockage_prefs.dart';
 import 'config.dart';
 import 'style.dart';
@@ -56,15 +57,51 @@ class AppOmbelle extends StatefulWidget {
   State<AppOmbelle> createState() => _AppOmbelleState();
 }
 
-class _AppOmbelleState extends State<AppOmbelle> {
-  final Map<bool, Donnees> _d = {};
+class _AppOmbelleState extends State<AppOmbelle> with SingleTickerProviderStateMixin {
+  final Map<String, Donnees> _d = {};
   late bool avecPack = widget.pack.affiche;
+  late final Reglages _reglages = Reglages(widget.st);
+  final Palette _paletteBase = palette;
+  Saisons? get _saisons => app.saisons;
 
-  Donnees donnees(bool avec) => _d[avec] ??= Donnees.depuisTexte(widget.texte, avecPack: avec);
+  /// Clé affichée ('feuilles' / 'hiver'), null si l'app n'a qu'une clé.
+  String? cle;
+
+  /// Réponse à la question du démarrage (mois incertains, mode automatique), pour toute la session.
+  static String? _cleSession;
+  bool _demarrerApres = false;
+
+  // transition entre deux clés
+  late final AnimationController _trans = AnimationController(vsync: this, duration: const Duration(milliseconds: 1500));
+  ChuteFeuilles? _chute;
+
+  Donnees donnees(bool avec) => _d['$avec|$cle'] ??= Donnees.depuisTexte(widget.texte, avecPack: avec, cle: cle);
+
+  String? _cleVoulue() {
+    final s = _saisons;
+    if (s == null) return null;
+    final mode = _reglages.saison;
+    if (mode != 'auto') return mode;
+    return _cleSession ?? s.clePour(DateTime.now().month);
+  }
+
+  void _appliquerPalette() {
+    palette = cle == 'hiver' && _saisons != null ? _saisons!.paletteHiver : _paletteBase;
+    SystemChrome.setSystemUIOverlayStyle(
+      SystemUiOverlayStyle(
+        statusBarColor: const Color(0x00000000),
+        systemNavigationBarColor: panneau,
+        statusBarIconBrightness: palette.clair ? Brightness.dark : Brightness.light,
+        systemNavigationBarIconBrightness: palette.clair ? Brightness.dark : Brightness.light,
+      ),
+    );
+  }
 
   @override
   void initState() {
     super.initState();
+    cle = _cleVoulue();
+    _appliquerPalette();
     final d = donnees(avecPack);
     SourcesPhotos.pack.addAll(d.photos.entries.where((e) => e.value['pack'] == true).map((e) => e.key));
     widget.pack.addListener(() {
@@ -73,34 +110,135 @@ class _AppOmbelleState extends State<AppOmbelle> {
   }
 
   @override
+  void dispose() {
+    _trans.dispose();
+    super.dispose();
+  }
+
+  /// Nouveau mode choisi dans la pastille ('auto', 'feuilles', 'hiver').
+  void choisirSaison(String mode) {
+    _reglages.saison = mode;
+    if (mode != 'auto') _cleSession = null;
+    _allerVers(_cleVoulue());
+  }
+
+  /// Réponse à la question du démarrage : renvoie true si la carte affichée convient déjà.
+  bool repondreSaison(String c) {
+    _cleSession = c;
+    if (c == cle) return true;
+    _allerVers(c, demarrer: true);
+    return false;
+  }
+
+  bool get questionSaison {
+    final s = _saisons;
+    return s != null && _reglages.saison == 'auto' && _cleSession == null && s.incertain(DateTime.now().month);
+  }
+
+  void _allerVers(String? nouvelle, {bool demarrer = false}) {
+    if (nouvelle == null || nouvelle == cle || _trans.isAnimating) return;
+    final reduit = WidgetsBinding.instance.platformDispatcher.accessibilityFeatures.disableAnimations;
+    void basculer() => setState(() {
+      cle = nouvelle;
+      _demarrerApres = demarrer;
+      _appliquerPalette();
+    });
+    if (reduit) return basculer();
+    final vers = nouvelle == 'hiver' ? _saisons!.paletteHiver : _paletteBase;
+    final depuis = palette;
+    _chute = ChuteFeuilles(
+      _trans,
+      versHiver: nouvelle == 'hiver',
+      couleurs: nouvelle == 'hiver' ? [depuis.accent, depuis.accent2, depuis.accentClair, depuis.gris] : [vers.accent, vers.accent2, vers.accentClair],
+      voile: vers.fond,
+    );
+    var fait = false;
+    void suivre() {
+      if (!fait && _trans.value >= .5) {
+        fait = true;
+        basculer();
+      }
+    }
+
+    _trans.addListener(suivre);
+    setState(() {});
+    _trans.forward(from: 0).whenComplete(() {
+      _trans.removeListener(suivre);
+      if (mounted) setState(() => _chute = null);
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     final d = donnees(avecPack), st = widget.st;
-    return MaterialApp(
+    final demarrer = _demarrerApres;
+    _demarrerApres = false;
+    final appli = MaterialApp(
       title: app.nom,
       debugShowCheckedModeBanner: false,
       scrollBehavior: const DefilementMycelium(),
       theme: ThemeData(
         scrollbarTheme: themeDefilement,
-        brightness: Brightness.dark,
+        brightness: palette.clair ? Brightness.light : Brightness.dark,
         scaffoldBackgroundColor: nuit,
-        colorScheme: ColorScheme.dark(primary: menthe, surface: panneau),
+        colorScheme: palette.clair ? ColorScheme.light(primary: menthe, surface: panneau) : ColorScheme.dark(primary: menthe, surface: panneau),
         fontFamily: mono,
         textSelectionTheme: TextSelectionThemeData(cursorColor: menthe, selectionColor: menthe.withAlpha(0x55), selectionHandleColor: menthe),
       ),
       home: Reprise(
         d: d,
         st: st,
-        ensuite: Accueil(key: ValueKey(avecPack), d: d, st: st, pack: widget.pack),
+        ensuite: Accueil(
+          key: ValueKey('$avecPack|$cle'),
+          d: d,
+          st: st,
+          pack: widget.pack,
+          saisons: _saisons == null
+              ? null
+              : ControleSaison(
+                  cle: cle!,
+                  mode: _reglages.saison,
+                  choisir: choisirSaison,
+                  question: () => questionSaison,
+                  repondre: repondreSaison,
+                  demarrerDirect: demarrer,
+                ),
+        ),
+      ),
+    );
+    final chute = _chute;
+    // structure fixe (l'application reste le premier enfant) : ajouter le calque ne la reconstruit pas
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: Stack(
+        children: [
+          appli,
+          if (chute != null)
+            Positioned.fill(
+              child: IgnorePointer(child: CustomPaint(painter: chute)),
+            ),
+        ],
       ),
     );
   }
+}
+
+/// Ce que l'accueil sait des saisons : clé affichée, mode choisi, et de quoi en changer.
+class ControleSaison {
+  final String cle, mode;
+  final void Function(String mode) choisir;
+  final bool Function() question;
+  final bool Function(String cle) repondre;
+  final bool demarrerDirect;
+  const ControleSaison({required this.cle, required this.mode, required this.choisir, required this.question, required this.repondre, required this.demarrerDirect});
 }
 
 class Accueil extends StatefulWidget {
   final Donnees d;
   final Stockage st;
   final Pack pack;
-  const Accueil({super.key, required this.d, required this.st, required this.pack});
+  final ControleSaison? saisons;
+  const Accueil({super.key, required this.d, required this.st, required this.pack, this.saisons});
   @override
   State<Accueil> createState() => AccueilState();
 }
@@ -140,7 +278,7 @@ class AccueilState extends State<Accueil> with TickerProviderStateMixin {
     if (reglages.eco == 'auto' && !reglages.ecoDetecte) SchedulerBinding.instance.addTimingsCallback(_surveillerFluidite);
     tuto
       ..cibleRect = _cibleTuto
-      ..exemple = (() => c.selectionnerEspece('boletus-edulis'))
+      ..exemple = (() => c.selectionnerEspece(app.exempleTuto ?? d.feuilles.first.sp!.id))
       ..demarre = (() => c.demarre)
       ..especeChoisie = (() => c.selection?.sp != null)
       ..avantFin = _fermerFiche
@@ -150,6 +288,18 @@ class AccueilState extends State<Accueil> with TickerProviderStateMixin {
     _dejaOuverte = true;
     avert = premier && !reglages.avertissementMasque;
     if (premier && !avert) WidgetsBinding.instance.addPostFrameCallback((_) => _apresAccueil());
+    if (widget.saisons?.demarrerDirect ?? false) {
+      Future.delayed(const Duration(milliseconds: 450), () => ecran.currentState?.demarrerSansQuestion());
+    }
+  }
+
+  /// Mois incertain en mode automatique : demande si l'arbre a ses feuilles avant de démarrer.
+  Future<bool> _avantDemarrer() async {
+    final s = widget.saisons;
+    if (s == null || !s.question()) return true;
+    final r = await demanderSaison(context, app.saisons!);
+    if (r == null || !mounted) return false;
+    return s.repondre(r);
   }
 
   /// Après l'avertissement (ou directement) : le mycélium pousse, puis le guide s'ouvre la première fois.
@@ -454,6 +604,10 @@ class AccueilState extends State<Accueil> with TickerProviderStateMixin {
             c: c,
             recherche: recherche,
             vueCourante: vue,
+            pastille: widget.saisons == null
+                ? null
+                : PastilleSaison(s: app.saisons!, cle: widget.saisons!.cle, mode: widget.saisons!.mode, choisir: widget.saisons!.choisir),
+            avantDemarrer: widget.saisons == null ? null : _avantDemarrer,
             superposition: Stack(
               children: [
                 ?panneau,

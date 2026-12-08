@@ -37,7 +37,7 @@ class SourcesPhotos {
 }
 
 class Pack extends ChangeNotifier {
-  static const _canal = MethodChannel('mycelium/pack');
+  static final _canal = MethodChannel('${app.id}/pack');
   final Stockage st;
   String statut = 'inconnu'; // absent, telechargement, confirmation, installe, echec, indisponible
   int octets = 0, total = 0;

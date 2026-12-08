@@ -1,0 +1,7 @@
+/// Moteur Ombelle : carte d'identification en arbre, clé dichotomique, fiches, carnet, filtres et dons,
+/// commun à toutes les apps de la gamme (mycélium, Sylve, Floréal, Posidonie).
+library;
+
+export 'application.dart' show lancer;
+export 'config.dart' show ConfigApp;
+export 'style.dart' show Palette;

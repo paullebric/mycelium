@@ -33,10 +33,13 @@ clé dichotomique, fiches, carnet, filtres, dons). Éditeur sur le Play Store : 
   (ex. « Identifiez les champignons de France pas à pas : 495 espèces, sans connexion. »).
 - Vérifier la disponibilité des noms (Play Store, Google, INPI) avant chaque lancement.
 
-## Organisation prévue (pas encore faite)
+## Organisation
 
-1. Extraire le moteur commun dans ce dépôt, sans rien changer pour mycélium (tests de parité).
-2. Rendre configurables les éléments propres à chaque domaine (statuts, vocabulaire, couleurs, textes).
+1. ✓ Moteur commun extrait dans `moteur/` (paquet Dart `ombelle_moteur`) ; `app-flutter/` est la coquille
+   de mycélium (configuration, palette, données, Android). Captures identiques avant / après.
+2. ✓ Configurable par app : couleurs (`Palette`), nom, clés de stockage, statuts, vocabulaire et textes
+   de prudence (`ConfigApp`). Reste à rendre configurables les dessins propres aux champignons
+   (champignon du carnet vide, animation des chapeaux, logo animé de l'accueil).
 3. Renommer le dépôt en `ombelle` au lancement de la 2ᵉ app, dans cet ordre :
    site publié dans `/mycelium/` → renommage du dépôt → nouvelle adresse de politique de
    confidentialité dans la Play Console → petit dépôt `mycelium` de redirection pour les anciens liens.

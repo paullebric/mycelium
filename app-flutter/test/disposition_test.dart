@@ -4,9 +4,9 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mycelium/modele.dart';
-import 'package:mycelium/disposition.dart';
-import 'package:mycelium/arc.dart';
+import 'package:ombelle_moteur/modele.dart';
+import 'package:ombelle_moteur/disposition.dart';
+import 'package:ombelle_moteur/arc.dart';
 
 void main() {
   final d = Donnees.depuisTexte(File('assets/donnees/donnees.json').readAsStringSync());

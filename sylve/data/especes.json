@@ -759,10 +759,41 @@
   "rang": "principal",
   "precaution": null,
   "toxicite": null,
-  "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "autres_noms": [
+   "Chêne commun"
+  ],
+  "criteres": [
+   "Feuille à lobes arrondis, pétiole très court (moins de 1 cm)",
+   "Deux petites oreillettes à la base de la feuille",
+   "Glands portés par une longue queue (2 à 8 cm)",
+   "Écorce gris-brun, profondément crevassée"
+  ],
+  "confusions": [
+   "quercus-petraea",
+   "quercus-pubescens"
+  ],
+  "mois": [
+   9,
+   10
+  ],
+  "feuillage": "Caduc",
+  "hauteur": "25 à 40 m",
+  "fruits": "Glands sur une longue queue",
+  "habitat": "Plaines, sols frais et profonds",
+  "hiver": [
+   "Bourgeons ovoïdes arrondis, bruns, glabres, groupés au bout des rameaux",
+   "Les jeunes arbres gardent souvent leurs feuilles mortes",
+   "Glands et cupules au pied"
+  ],
+  "floraison": [
+   4,
+   5
+  ],
+  "usages": "Bois d'œuvre (charpente, tonnellerie). Les glands, très riches en tanins, ne se mangent pas crus et sont dangereux pour les chevaux et les bovins.",
+  "distinguer": {
+   "quercus-petraea": "Le chêne sessile a un pétiole long (1 à 2,5 cm), une feuille sans oreillettes et des glands sans queue.",
+   "quercus-pubescens": "Le chêne pubescent a des feuilles plus petites, duveteuses dessous, et pousse dans le Midi sur sol calcaire."
+  }
  },
  {
   "id": "quercus-petraea",
@@ -773,10 +804,40 @@
   "rang": "principal",
   "precaution": null,
   "toxicite": null,
-  "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "autres_noms": [
+   "Chêne rouvre"
+  ],
+  "criteres": [
+   "Feuille à lobes réguliers, pétiole de 1 à 2,5 cm",
+   "Base de la feuille en coin, sans oreillettes",
+   "Glands sans queue, serrés contre le rameau",
+   "Tronc droit, écorce gris-brun finement crevassée"
+  ],
+  "confusions": [
+   "quercus-robur",
+   "quercus-pubescens"
+  ],
+  "mois": [
+   9,
+   10
+  ],
+  "feuillage": "Caduc",
+  "hauteur": "25 à 40 m",
+  "fruits": "Glands sans queue, collés au rameau",
+  "habitat": "Collines, sols plus secs et acides",
+  "hiver": [
+   "Bourgeons plus gros et pointus, à nombreuses écailles, groupés au bout des rameaux",
+   "Glands au pied"
+  ],
+  "floraison": [
+   4,
+   5
+  ],
+  "usages": "Bois de qualité (tonnellerie, menuiserie). Glands riches en tanins : à ne pas manger crus.",
+  "distinguer": {
+   "quercus-robur": "Le chêne pédonculé a un pétiole très court, deux oreillettes à la base et des glands sur une longue queue.",
+   "quercus-pubescens": "Le chêne pubescent a le dessous des feuilles et les jeunes rameaux duveteux."
+  }
  },
  {
   "id": "quercus-pubescens",
@@ -787,10 +848,40 @@
   "rang": "principal",
   "precaution": null,
   "toxicite": null,
-  "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "autres_noms": [
+   "Chêne blanc"
+  ],
+  "criteres": [
+   "Petites feuilles (5 à 10 cm) à lobes peu profonds, souvent ondulées",
+   "Dessous des feuilles et pétiole couverts d'un duvet gris",
+   "Jeunes rameaux duveteux",
+   "Arbre souvent tortueux, de taille moyenne"
+  ],
+  "confusions": [
+   "quercus-petraea",
+   "quercus-robur"
+  ],
+  "mois": [
+   9,
+   10
+  ],
+  "feuillage": "Caduc (garde ses feuilles sèches l'hiver)",
+  "hauteur": "10 à 20 m",
+  "fruits": "Petits glands à queue courte",
+  "habitat": "Midi et coteaux calcaires secs",
+  "hiver": [
+   "Garde longtemps ses feuilles sèches et brunes",
+   "Bourgeons et jeunes rameaux gris duveteux"
+  ],
+  "floraison": [
+   4,
+   5
+  ],
+  "usages": "Arbre des truffières (truffe noire) ; bois de chauffage.",
+  "distinguer": {
+   "quercus-petraea": "Le chêne sessile a des feuilles plus grandes, lisses dessous, et des rameaux glabres.",
+   "quercus-robur": "Le chêne pédonculé a des feuilles glabres à oreillettes et des glands sur une longue queue."
+  }
  },
  {
   "id": "quercus-ilex",
@@ -801,10 +892,39 @@
   "rang": "principal",
   "precaution": null,
   "toxicite": null,
-  "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "autres_noms": [
+   "Yeuse"
+  ],
+  "criteres": [
+   "Feuilles coriaces de 3 à 7 cm, vert foncé dessus, gris feutré dessous",
+   "Bord entier, ou denté et piquant sur les rejets (on dirait du houx)",
+   "Écorce gris foncé, finement craquelée en petits carrés",
+   "Petits glands à cupule aux écailles serrées"
+  ],
+  "confusions": [
+   "quercus-suber",
+   "ilex-aquifolium"
+  ],
+  "mois": [
+   10,
+   11
+  ],
+  "feuillage": "Persistant",
+  "hauteur": "10 à 20 m",
+  "fruits": "Petits glands",
+  "habitat": "Midi, garrigues, littoral",
+  "hiver": [
+   "Garde ses feuilles toute l'année"
+  ],
+  "floraison": [
+   4,
+   5
+  ],
+  "usages": "Bois très dur (chauffage, charbon) ; arbre d'ombrage du Midi.",
+  "distinguer": {
+   "quercus-suber": "Le chêne-liège a une écorce de liège épaisse et élastique.",
+   "ilex-aquifolium": "Le houx a des feuilles luisantes des deux côtés, sans feutrage gris dessous, et des baies rouges."
+  }
  },
  {
   "id": "quercus-suber",
@@ -816,9 +936,35 @@
   "precaution": null,
   "toxicite": null,
   "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "criteres": [
+   "Écorce de liège très épaisse, crevassée, élastique sous le doigt",
+   "Tronc rouge sombre là où le liège vient d'être récolté",
+   "Feuilles de 3 à 7 cm, dentées, dessous gris feutré"
+  ],
+  "confusions": [
+   "quercus-ilex"
+  ],
+  "mois": [
+   10,
+   11,
+   12
+  ],
+  "feuillage": "Persistant",
+  "hauteur": "10 à 20 m",
+  "fruits": "Glands",
+  "habitat": "Var, Pyrénées-Orientales, Landes, Corse ; sols acides",
+  "hiver": [
+   "Garde ses feuilles toute l'année",
+   "Écorce en liège"
+  ],
+  "floraison": [
+   4,
+   5
+  ],
+  "usages": "Le liège, récolté tous les 9 à 12 ans, sert aux bouchons et à l'isolation.",
+  "distinguer": {
+   "quercus-ilex": "Le chêne vert a une écorce gris foncé, dure et finement craquelée, jamais en liège."
+  }
  },
  {
   "id": "quercus-rubra",
@@ -830,9 +976,35 @@
   "precaution": null,
   "toxicite": null,
   "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "criteres": [
+   "Grandes feuilles (12 à 22 cm) à lobes pointus terminés par une soie",
+   "Rouge vif en automne",
+   "Glands courts dans une cupule plate en soucoupe, mûrs en deux ans",
+   "Écorce grise, longtemps lisse"
+  ],
+  "confusions": [
+   "quercus-robur"
+  ],
+  "mois": [
+   9,
+   10
+  ],
+  "feuillage": "Caduc",
+  "hauteur": "20 à 30 m",
+  "fruits": "Glands courts à cupule plate",
+  "habitat": "Plantations, parcs",
+  "hiver": [
+   "Bourgeons rougeâtres, pointus, groupés au bout des rameaux",
+   "Écorce grise lisse",
+   "Glands à cupule plate au pied"
+  ],
+  "floraison": [
+   5
+  ],
+  "usages": "Originaire d'Amérique du Nord ; planté pour son bois et ses couleurs d'automne.",
+  "distinguer": {
+   "quercus-robur": "Le chêne pédonculé a des lobes arrondis, sans soie, et une écorce crevassée."
+  }
  },
  {
   "id": "fagus-sylvatica",
@@ -843,10 +1015,39 @@
   "rang": "principal",
   "precaution": null,
   "toxicite": null,
-  "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "autres_noms": [
+   "Fayard"
+  ],
+  "criteres": [
+   "Feuilles ovales (5 à 10 cm), bord entier et ondulé, cilié chez les jeunes",
+   "5 à 9 paires de nervures bien parallèles",
+   "Écorce grise et lisse, même chez les vieux arbres",
+   "Faînes triangulaires, par deux, dans une cupule hérissée à quatre valves"
+  ],
+  "confusions": [
+   "carpinus-betulus"
+  ],
+  "mois": [
+   9,
+   10
+  ],
+  "feuillage": "Caduc",
+  "hauteur": "30 à 40 m",
+  "fruits": "Faînes dans une cupule hérissée",
+  "habitat": "Forêts fraîches, plaines et montagnes",
+  "hiver": [
+   "Bourgeons très longs (2 à 3 cm), pointus en fuseau, brun clair, écartés du rameau",
+   "Écorce grise et lisse",
+   "Les jeunes arbres gardent leurs feuilles mortes"
+  ],
+  "floraison": [
+   4,
+   5
+  ],
+  "usages": "Bois de menuiserie et de chauffage. Les faînes, riches en huile, étaient grillées autrefois ; crues et en quantité, elles sont légèrement toxiques.",
+  "distinguer": {
+   "carpinus-betulus": "Le charme a des feuilles doublement dentées et plissées, un tronc cannelé, et des fruits à bractée à trois lobes."
+  }
  },
  {
   "id": "carpinus-betulus",
@@ -857,10 +1058,40 @@
   "rang": "principal",
   "precaution": null,
   "toxicite": null,
-  "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "autres_noms": [
+   "Charmille (en haie)"
+  ],
+  "criteres": [
+   "Feuille ovale pointue, doublement dentée, plissée entre 10 à 15 paires de nervures",
+   "Tronc gris, lisse, cannelé comme un muscle",
+   "Fruits en grappes pendantes, chacun sur une bractée à trois lobes"
+  ],
+  "confusions": [
+   "fagus-sylvatica",
+   "ulmus-minor"
+  ],
+  "mois": [
+   9,
+   10
+  ],
+  "feuillage": "Caduc",
+  "hauteur": "15 à 25 m",
+  "fruits": "Petites noix sur une bractée à trois lobes, en grappes",
+  "habitat": "Forêts de plaine, haies",
+  "hiver": [
+   "Bourgeons fins et pointus, plaqués contre un rameau en zigzag",
+   "Tronc cannelé gris",
+   "Les haies taillées gardent leurs feuilles mortes"
+  ],
+  "floraison": [
+   4,
+   5
+  ],
+  "usages": "Haies taillées (charmilles) ; bois très dur, excellent bois de chauffage.",
+  "distinguer": {
+   "fagus-sylvatica": "Le hêtre a des feuilles à bord entier et ondulé, un tronc lisse non cannelé et des bourgeons très longs.",
+   "ulmus-minor": "L'orme a une feuille à base nettement asymétrique et des fruits ronds et ailés."
+  }
  },
  {
   "id": "castanea-sativa",
@@ -869,12 +1100,42 @@
   "statut": "comestible",
   "groupe": "feuillu",
   "rang": "principal",
-  "precaution": null,
+  "precaution": "Ne pas confondre avec le marron d'Inde, toxique : la châtaigne est aplatie d'un côté, pointue avec une petite touffe au sommet, et sa bogue est couverte de longs piquants serrés.",
   "toxicite": null,
-  "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "autres_noms": [
+   "Châtaignier commun"
+  ],
+  "criteres": [
+   "Grande feuille (15 à 25 cm), étroite et allongée",
+   "Dents en pointes régulières, nervures parallèles",
+   "Bogues couvertes de longs piquants serrés, avec 2 à 3 châtaignes",
+   "Écorce en longues crêtes, souvent torsadées en spirale chez les vieux arbres"
+  ],
+  "confusions": [
+   "aesculus-hippocastanum"
+  ],
+  "mois": [
+   9,
+   10
+  ],
+  "feuillage": "Caduc",
+  "hauteur": "20 à 35 m",
+  "fruits": "Châtaignes dans des bogues épineuses",
+  "habitat": "Sols acides, collines (Cévennes, Ardèche, Limousin, Corse)",
+  "hiver": [
+   "Bourgeons rouge-brun, globuleux, à 2 ou 3 écailles",
+   "Rameaux anguleux, à côtes",
+   "Écorce en crêtes torsadées",
+   "Bogues vides au pied de l'arbre"
+  ],
+  "floraison": [
+   6,
+   7
+  ],
+  "usages": "Châtaignes comestibles cuites (grillées, bouillies, en farine) ; bois imputrescible (piquets, charpente).",
+  "distinguer": {
+   "aesculus-hippocastanum": "Le marronnier a des feuilles en main (5 à 7 folioles) et une bogue à quelques piquants espacés contenant une seule graine ronde et luisante, toxique."
+  }
  },
  {
   "id": "corylus-avellana",
@@ -885,10 +1146,42 @@
   "rang": "principal",
   "precaution": null,
   "toxicite": null,
-  "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "autres_noms": [
+   "Coudrier"
+  ],
+  "criteres": [
+   "Feuilles rondes (6 à 12 cm), doublement dentées, base en cœur, courte pointe",
+   "Feuilles velues et rêches au toucher",
+   "Souvent plusieurs tiges partant du sol (cépée)",
+   "Noisettes dans une collerette verte frangée"
+  ],
+  "confusions": [
+   "alnus-glutinosa",
+   "tilia-platyphyllos"
+  ],
+  "mois": [
+   8,
+   9
+  ],
+  "feuillage": "Caduc",
+  "hauteur": "3 à 8 m",
+  "fruits": "Noisettes dans une collerette frangée",
+  "habitat": "Haies, lisières, sous-bois",
+  "hiver": [
+   "Chatons jaunes pendants déjà formés, en fleurs dès janvier",
+   "Bourgeons ronds, vert-brun, duveteux",
+   "Rameaux velus"
+  ],
+  "floraison": [
+   1,
+   2,
+   3
+  ],
+  "usages": "Noisettes comestibles ; tiges souples pour la vannerie. Pollen allergisant en fin d'hiver.",
+  "distinguer": {
+   "alnus-glutinosa": "L'aulne a une feuille au bout tronqué ou échancré, lisse et collante, et de petits cônes noirs.",
+   "tilia-platyphyllos": "Le tilleul a une feuille en cœur nettement asymétrique et des fruits ronds sur une bractée."
+  }
  },
  {
   "id": "betula-pendula",
@@ -899,10 +1192,41 @@
   "rang": "principal",
   "precaution": null,
   "toxicite": null,
-  "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "autres_noms": [
+   "Bouleau blanc"
+  ],
+  "criteres": [
+   "Écorce blanche qui se détache en fines bandes ; base noire crevassée en losanges",
+   "Rameaux fins et pendants, couverts de petites verrues",
+   "Feuille en losange ou triangle, doublement dentée, glabre, à longue pointe"
+  ],
+  "confusions": [
+   "betula-pubescens",
+   "populus-alba"
+  ],
+  "mois": [
+   7,
+   8,
+   9
+  ],
+  "feuillage": "Caduc",
+  "hauteur": "15 à 25 m",
+  "fruits": "Chatons cylindriques qui se défont en petites graines ailées",
+  "habitat": "Landes, lisières, sols pauvres",
+  "hiver": [
+   "Écorce blanche visible de loin",
+   "Rameaux pendants à verrues résineuses",
+   "Chatons mâles déjà formés au bout des rameaux"
+  ],
+  "floraison": [
+   4,
+   5
+  ],
+  "usages": "Sève récoltée au printemps ; bois de chauffage. Pollen très allergisant.",
+  "distinguer": {
+   "betula-pubescens": "Le bouleau pubescent a des rameaux dressés et duveteux, sans verrues, et des feuilles duveteuses.",
+   "populus-alba": "Le peuplier blanc a une écorce marquée de losanges mais qui ne se détache pas en bandes, et le dessous des feuilles blanc cotonneux."
+  }
  },
  {
   "id": "betula-pubescens",
@@ -914,9 +1238,35 @@
   "precaution": null,
   "toxicite": null,
   "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "criteres": [
+   "Rameaux dressés, duveteux, sans verrues",
+   "Feuille plus arrondie, à pointe courte, duveteuse dessous",
+   "Écorce blanche, peu crevassée à la base"
+  ],
+  "confusions": [
+   "betula-pendula"
+  ],
+  "mois": [
+   7,
+   8,
+   9
+  ],
+  "feuillage": "Caduc",
+  "hauteur": "15 à 20 m",
+  "fruits": "Chatons cylindriques",
+  "habitat": "Lieux humides, tourbières, montagnes",
+  "hiver": [
+   "Écorce blanche",
+   "Rameaux dressés et duveteux"
+  ],
+  "floraison": [
+   4,
+   5
+  ],
+  "usages": "Pionnier des sols humides et pauvres. Pollen allergisant.",
+  "distinguer": {
+   "betula-pendula": "Le bouleau verruqueux a des rameaux pendants couverts de verrues et une base de tronc noire très crevassée."
+  }
  },
  {
   "id": "alnus-glutinosa",
@@ -927,10 +1277,38 @@
   "rang": "principal",
   "precaution": null,
   "toxicite": null,
-  "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "autres_noms": [
+   "Aulne noir",
+   "Verne"
+  ],
+  "criteres": [
+   "Feuille ronde au bout tronqué ou échancré, collante quand elle est jeune",
+   "Touffes de poils roux à l'aisselle des nervures, dessous",
+   "Petits cônes ligneux noirs qui restent sur l'arbre"
+  ],
+  "confusions": [
+   "corylus-avellana"
+  ],
+  "mois": [
+   9,
+   10
+  ],
+  "feuillage": "Caduc",
+  "hauteur": "15 à 25 m",
+  "fruits": "Petits cônes noirs ligneux",
+  "habitat": "Bords des rivières, sols détrempés",
+  "hiver": [
+   "Petits cônes noirs et chatons violacés sur les branches",
+   "Bourgeons violets portés par un petit pied"
+  ],
+  "floraison": [
+   2,
+   3
+  ],
+  "usages": "Fixe les berges ; bois qui résiste sous l'eau (pilotis).",
+  "distinguer": {
+   "corylus-avellana": "Le noisetier a une feuille velue et rêche, à courte pointe, et des noisettes."
+  }
  },
  {
   "id": "fraxinus-excelsior",
@@ -941,10 +1319,41 @@
   "rang": "principal",
   "precaution": null,
   "toxicite": null,
-  "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "autres_noms": [
+   "Frêne élevé"
+  ],
+  "criteres": [
+   "Feuilles opposées, composées de 9 à 13 folioles dentées",
+   "Bourgeons noirs, mats, comme du velours",
+   "Fruits ailés (samares) en grappes pendantes",
+   "Écorce grise, lisse puis crevassée en réseau"
+  ],
+  "confusions": [
+   "sorbus-aucuparia",
+   "acer-negundo"
+  ],
+  "mois": [
+   9,
+   10
+  ],
+  "feuillage": "Caduc",
+  "hauteur": "25 à 35 m",
+  "fruits": "Fruits ailés en grappes pendantes",
+  "habitat": "Bords de rivières, sols frais",
+  "hiver": [
+   "Bourgeons noirs veloutés, opposés",
+   "Grappes de fruits ailés restées sur l'arbre"
+  ],
+  "floraison": [
+   3,
+   4,
+   5
+  ],
+  "usages": "Bois souple et solide (manches d'outils). Menacé par une maladie, la chalarose.",
+  "distinguer": {
+   "sorbus-aucuparia": "Le sorbier a des feuilles composées alternes, des bourgeons violet-noir velus et des baies rouges.",
+   "acer-negundo": "L'érable negundo a seulement 3 à 7 folioles et des rameaux verts couverts de pruine bleutée."
+  }
  },
  {
   "id": "acer-pseudoplatanus",
@@ -955,10 +1364,41 @@
   "rang": "principal",
   "precaution": null,
   "toxicite": null,
-  "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "autres_noms": [
+   "Érable de montagne",
+   "Grand érable"
+  ],
+  "criteres": [
+   "Feuilles opposées, 10 à 20 cm, à 5 lobes grossièrement dentés",
+   "Pétiole souvent rouge, sans latex blanc quand on le casse",
+   "Fruits à deux ailes en V, en grappes pendantes",
+   "Écorce grise qui s'écaille en plaques"
+  ],
+  "confusions": [
+   "acer-platanoides",
+   "platanus-hispanica"
+  ],
+  "mois": [
+   9,
+   10
+  ],
+  "feuillage": "Caduc",
+  "hauteur": "20 à 35 m",
+  "fruits": "Fruits à deux ailes en V",
+  "habitat": "Montagnes, forêts fraîches, parcs",
+  "hiver": [
+   "Gros bourgeons verts aux écailles bordées de brun, opposés",
+   "Écorce en plaques"
+  ],
+  "floraison": [
+   4,
+   5
+  ],
+  "usages": "Bois clair recherché en lutherie et en ébénisterie.",
+  "distinguer": {
+   "acer-platanoides": "L'érable plane a des lobes terminés en longues pointes fines et un latex blanc dans le pétiole.",
+   "platanus-hispanica": "Le platane a des feuilles alternes et des fruits en boules pendantes."
+  }
  },
  {
   "id": "acer-platanoides",
@@ -969,10 +1409,40 @@
   "rang": "principal",
   "precaution": null,
   "toxicite": null,
-  "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "autres_noms": [
+   "Érable de Norvège"
+  ],
+  "criteres": [
+   "Feuilles opposées à 5 lobes terminés en longues pointes fines",
+   "Latex blanc qui perle quand on casse le pétiole",
+   "Fruits à deux ailes presque en ligne droite",
+   "Fleurs jaune-vert en bouquets dressés, avant les feuilles"
+  ],
+  "confusions": [
+   "acer-pseudoplatanus",
+   "acer-campestre"
+  ],
+  "mois": [
+   9,
+   10
+  ],
+  "feuillage": "Caduc",
+  "hauteur": "20 à 30 m",
+  "fruits": "Fruits à deux ailes très écartées",
+  "habitat": "Forêts, parcs et rues",
+  "hiver": [
+   "Bourgeons rouge-brun, le terminal gros et arrondi",
+   "Écorce finement crevassée en réseau régulier"
+  ],
+  "floraison": [
+   3,
+   4
+  ],
+  "usages": "Arbre d'alignement ; belles couleurs jaunes en automne.",
+  "distinguer": {
+   "acer-pseudoplatanus": "Le sycomore a des lobes dentés sans pointes fines et pas de latex.",
+   "acer-campestre": "L'érable champêtre a une petite feuille à lobes arrondis et des fruits à l'horizontale."
+  }
  },
  {
   "id": "acer-campestre",
@@ -983,10 +1453,40 @@
   "rang": "principal",
   "precaution": null,
   "toxicite": null,
-  "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "autres_noms": [
+   "Acéraille"
+  ],
+  "criteres": [
+   "Petite feuille (5 à 10 cm) à 3 ou 5 lobes arrondis",
+   "Latex blanc dans le pétiole",
+   "Fruits à deux ailes alignées à l'horizontale",
+   "Rameaux souvent bordés d'ailes de liège"
+  ],
+  "confusions": [
+   "acer-monspessulanum",
+   "acer-platanoides"
+  ],
+  "mois": [
+   9,
+   10
+  ],
+  "feuillage": "Caduc",
+  "hauteur": "10 à 20 m",
+  "fruits": "Fruits à deux ailes à l'horizontale",
+  "habitat": "Haies, lisières, bois clairs",
+  "hiver": [
+   "Petits bourgeons bruns duveteux, opposés",
+   "Rameaux à ailes de liège"
+  ],
+  "floraison": [
+   4,
+   5
+  ],
+  "usages": "Arbre des haies champêtres ; bois dur pour le tournage.",
+  "distinguer": {
+   "acer-monspessulanum": "L'érable de Montpellier a une feuille plus petite, coriace, à trois lobes égaux, sans latex.",
+   "acer-platanoides": "L'érable plane a une grande feuille à lobes en longues pointes fines."
+  }
  },
  {
   "id": "acer-monspessulanum",
@@ -998,9 +1498,36 @@
   "precaution": null,
   "toxicite": null,
   "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "criteres": [
+   "Petite feuille (3 à 6 cm), coriace et luisante, à trois lobes arrondis égaux",
+   "Bord des lobes entier",
+   "Fruits à deux ailes presque parallèles, souvent rougeâtres",
+   "Arbre souvent tortueux"
+  ],
+  "confusions": [
+   "acer-campestre"
+  ],
+  "mois": [
+   8,
+   9,
+   10
+  ],
+  "feuillage": "Caduc",
+  "hauteur": "5 à 12 m",
+  "fruits": "Fruits à deux ailes presque parallèles",
+  "habitat": "Midi, coteaux calcaires secs",
+  "hiver": [
+   "Petits bourgeons bruns, opposés",
+   "Fruits ailés restés sur l'arbre"
+  ],
+  "floraison": [
+   4,
+   5
+  ],
+  "usages": "Petit arbre des garrigues et des haies du Midi.",
+  "distinguer": {
+   "acer-campestre": "L'érable champêtre a des feuilles plus grandes, à 5 lobes souvent, avec un latex blanc, et des fruits à l'horizontale."
+  }
  },
  {
   "id": "acer-negundo",
@@ -1011,10 +1538,40 @@
   "rang": "principal",
   "precaution": null,
   "toxicite": null,
-  "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "autres_noms": [
+   "Érable à feuilles de frêne"
+  ],
+  "criteres": [
+   "Feuilles opposées, composées de 3 à 7 folioles irrégulièrement dentées",
+   "Jeunes rameaux verts ou violacés, couverts d'une pruine bleutée",
+   "Fruits ailés en V aigu, en grappes pendantes"
+  ],
+  "confusions": [
+   "fraxinus-excelsior",
+   "sambucus-nigra"
+  ],
+  "mois": [
+   9,
+   10
+  ],
+  "feuillage": "Caduc",
+  "hauteur": "10 à 20 m",
+  "fruits": "Fruits à deux ailes en V aigu, en grappes",
+  "habitat": "Bords de rivières, friches, parcs",
+  "hiver": [
+   "Rameaux verts ou violacés à pruine bleutée",
+   "Bourgeons blancs duveteux",
+   "Grappes de fruits restées l'hiver"
+  ],
+  "floraison": [
+   3,
+   4
+  ],
+  "usages": "Originaire d'Amérique du Nord ; envahissant le long des cours d'eau.",
+  "distinguer": {
+   "fraxinus-excelsior": "Le frêne a 9 à 13 folioles régulières et des bourgeons noirs.",
+   "sambucus-nigra": "Le sureau a une forte odeur au froissement, une moelle blanche et des baies noires."
+  }
  },
  {
   "id": "tilia-cordata",
@@ -1025,10 +1582,39 @@
   "rang": "principal",
   "precaution": null,
   "toxicite": null,
-  "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "autres_noms": [
+   "Tilleul des bois"
+  ],
+  "criteres": [
+   "Feuille en cœur asymétrique, petite (3 à 8 cm), à pointe courte",
+   "Dessous bleuté, avec des touffes de poils roux à l'aisselle des nervures",
+   "Fleurs parfumées en bouquets étalés, sur une bractée allongée",
+   "Fruits ronds sans côtes, fragiles"
+  ],
+  "confusions": [
+   "tilia-platyphyllos"
+  ],
+  "mois": [
+   8,
+   9,
+   10
+  ],
+  "feuillage": "Caduc",
+  "hauteur": "20 à 30 m",
+  "fruits": "Petites boules sur une bractée allongée",
+  "habitat": "Forêts, parcs, places",
+  "hiver": [
+   "Petits bourgeons rouges, glabres, à deux écailles visibles",
+   "Rameaux glabres, en zigzag"
+  ],
+  "floraison": [
+   6,
+   7
+  ],
+  "usages": "Les fleurs séchées font la tisane de tilleul ; bois tendre pour la sculpture.",
+  "distinguer": {
+   "tilia-platyphyllos": "Le tilleul à grandes feuilles a des feuilles plus grandes et velues, des poils blancs dessous et des fruits durs à côtes."
+  }
  },
  {
   "id": "tilia-platyphyllos",
@@ -1039,10 +1625,40 @@
   "rang": "principal",
   "precaution": null,
   "toxicite": null,
-  "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "autres_noms": [
+   "Tilleul de Hollande"
+  ],
+  "criteres": [
+   "Feuille en cœur asymétrique, 6 à 12 cm, velue",
+   "Poils blancs sous la feuille",
+   "Fleurs pendantes, le premier tilleul à fleurir (juin)",
+   "Fruits durs, à cinq côtes saillantes"
+  ],
+  "confusions": [
+   "tilia-cordata",
+   "corylus-avellana"
+  ],
+  "mois": [
+   8,
+   9,
+   10
+  ],
+  "feuillage": "Caduc",
+  "hauteur": "25 à 35 m",
+  "fruits": "Fruits durs à cinq côtes, sur une bractée",
+  "habitat": "Forêts, parcs, places",
+  "hiver": [
+   "Bourgeons rouges, plus gros",
+   "Rameaux duveteux"
+  ],
+  "floraison": [
+   6
+  ],
+  "usages": "Fleurs en tisane ; arbre de places et d'avenues.",
+  "distinguer": {
+   "tilia-cordata": "Le tilleul à petites feuilles a des feuilles plus petites, glabres, avec des poils roux dessous.",
+   "corylus-avellana": "Le noisetier a une feuille ronde, doublement dentée, presque symétrique, et des noisettes."
+  }
  },
  {
   "id": "ulmus-minor",
@@ -1053,10 +1669,40 @@
   "rang": "principal",
   "precaution": null,
   "toxicite": null,
-  "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "autres_noms": [
+   "Orme commun"
+  ],
+  "criteres": [
+   "Feuille ovale de 4 à 8 cm, base nettement asymétrique",
+   "Doublement dentée, lisse et luisante dessus",
+   "Fruits ronds et ailés, graine décentrée vers le haut, en bouquets avant les feuilles",
+   "Rameaux parfois bordés d'ailes de liège"
+  ],
+  "confusions": [
+   "ulmus-glabra",
+   "carpinus-betulus"
+  ],
+  "mois": [
+   4,
+   5
+  ],
+  "feuillage": "Caduc",
+  "hauteur": "Souvent moins de 15 m aujourd'hui",
+  "fruits": "Fruits ronds et ailés, graine décentrée",
+  "habitat": "Haies, bords des routes",
+  "hiver": [
+   "Petits bourgeons noirâtres sur un rameau en zigzag",
+   "Rameaux parfois à ailes de liège"
+  ],
+  "floraison": [
+   2,
+   3
+  ],
+  "usages": "Décimé par la graphiose depuis les années 1970 : on le voit surtout en haies et en rejets.",
+  "distinguer": {
+   "ulmus-glabra": "L'orme de montagne a de grandes feuilles très rugueuses, souvent à trois pointes au sommet.",
+   "carpinus-betulus": "Le charme a une feuille à base symétrique et des fruits sur une bractée à trois lobes."
+  }
  },
  {
   "id": "ulmus-glabra",
@@ -1067,10 +1713,40 @@
   "rang": "principal",
   "precaution": null,
   "toxicite": null,
-  "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "autres_noms": [
+   "Orme blanc"
+  ],
+  "criteres": [
+   "Grande feuille (8 à 16 cm), très rugueuse dessus comme du papier de verre",
+   "Souvent trois pointes au sommet ; base très asymétrique",
+   "Pétiole très court",
+   "Grands fruits ailés, graine au centre"
+  ],
+  "confusions": [
+   "ulmus-minor",
+   "celtis-australis"
+  ],
+  "mois": [
+   5,
+   6
+  ],
+  "feuillage": "Caduc",
+  "hauteur": "20 à 30 m",
+  "fruits": "Grands fruits ailés, graine au centre",
+  "habitat": "Montagnes, ravins frais",
+  "hiver": [
+   "Gros bourgeons noirs à poils roux",
+   "Rameaux épais"
+  ],
+  "floraison": [
+   3,
+   4
+  ],
+  "usages": "Bois souple et résistant ; lui aussi touché par la graphiose.",
+  "distinguer": {
+   "ulmus-minor": "L'orme champêtre a des feuilles plus petites, lisses et luisantes dessus.",
+   "celtis-australis": "Le micocoulier a une feuille à longue pointe effilée et trois nervures partant de la base."
+  }
  },
  {
   "id": "platanus-hispanica",
@@ -1081,10 +1757,44 @@
   "rang": "principal",
   "precaution": null,
   "toxicite": null,
-  "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "autres_noms": [
+   "Platane"
+  ],
+  "criteres": [
+   "Grande feuille alterne, palmée, à 3 ou 5 lobes",
+   "Écorce qui se détache en plaques : puzzle vert, beige et gris",
+   "Fruits en boules pendantes sur une longue queue, qui restent l'hiver",
+   "La base du pétiole recouvre entièrement le bourgeon"
+  ],
+  "confusions": [
+   "acer-pseudoplatanus",
+   "liquidambar-styraciflua"
+  ],
+  "mois": [
+   10,
+   11,
+   12,
+   1,
+   2,
+   3
+  ],
+  "feuillage": "Caduc",
+  "hauteur": "30 à 40 m",
+  "fruits": "Boules pendantes de 2 à 3 cm",
+  "habitat": "Avenues, quais, places, bords des routes",
+  "hiver": [
+   "Écorce en puzzle",
+   "Boules pendantes restées sur l'arbre"
+  ],
+  "floraison": [
+   4,
+   5
+  ],
+  "usages": "Arbre d'ombrage des villes et des routes ; menacé par le chancre coloré. Les poils des fruits et des jeunes feuilles irritent la gorge et les yeux.",
+  "distinguer": {
+   "acer-pseudoplatanus": "Le sycomore a des feuilles opposées et des fruits à deux ailes.",
+   "liquidambar-styraciflua": "Le copalme a une feuille en étoile brillante et des boules hérissées d'épines."
+  }
  },
  {
   "id": "aesculus-hippocastanum",
@@ -1094,11 +1804,38 @@
   "groupe": "feuillu",
   "rang": "principal",
   "precaution": null,
-  "toxicite": null,
-  "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "toxicite": "Les marrons, l'écorce et les feuilles contiennent des saponines (esculine, escine) : ingérés, ils provoquent vomissements et diarrhée, parfois des troubles nerveux, surtout chez l'enfant. Ce ne sont pas des châtaignes : ne jamais les manger. En cas d'ingestion : centre antipoison ou 15.",
+  "autres_noms": [
+   "Marronnier"
+  ],
+  "criteres": [
+   "Feuilles en main : 5 à 7 grandes folioles dentées partant d'un même point",
+   "Fleurs blanches en grandes grappes dressées (chandelles) en mai",
+   "Bogue verte à quelques piquants espacés, avec une graine ronde, brune et luisante"
+  ],
+  "confusions": [
+   "castanea-sativa"
+  ],
+  "mois": [
+   9,
+   10
+  ],
+  "feuillage": "Caduc",
+  "hauteur": "20 à 30 m",
+  "fruits": "Marrons luisants dans une bogue à piquants espacés",
+  "habitat": "Parcs, avenues, cours d'école",
+  "hiver": [
+   "Très gros bourgeons collants, brun-rouge",
+   "Grandes cicatrices de feuilles en fer à cheval"
+  ],
+  "floraison": [
+   4,
+   5
+  ],
+  "usages": "Arbre d'ornement venu des Balkans ; les marrons servent aux jeux d'enfants (sans les porter à la bouche).",
+  "distinguer": {
+   "castanea-sativa": "Le châtaignier a des feuilles simples, longues et dentées, et une bogue couverte de longs piquants serrés contenant 2 à 3 châtaignes aplaties et pointues."
+  }
  },
  {
   "id": "robinia-pseudoacacia",
@@ -1108,11 +1845,44 @@
   "groupe": "feuillu",
   "rang": "principal",
   "precaution": null,
-  "toxicite": null,
-  "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "toxicite": "Écorce, graines, gousses et feuilles contiennent des lectines toxiques : douleurs digestives et vomissements, surtout chez l'enfant qui mâche l'écorce ou les graines. Seules les fleurs se consomment traditionnellement (en beignets), et seulement si l'on est certain de l'arbre : le cytise, mortel, a lui aussi des grappes de fleurs.",
+  "autres_noms": [
+   "Acacia",
+   "Faux-acacia"
+  ],
+  "criteres": [
+   "Feuilles alternes composées de 9 à 19 folioles ovales, à bord lisse",
+   "Paire d'épines à la base de chaque feuille",
+   "Fleurs blanches parfumées en grappes pendantes (mai-juin)",
+   "Écorce profondément crevassée en réseau"
+  ],
+  "confusions": [
+   "gleditsia-triacanthos",
+   "styphnolobium-japonicum",
+   "laburnum-anagyroides"
+  ],
+  "mois": [
+   9,
+   10
+  ],
+  "feuillage": "Caduc",
+  "hauteur": "15 à 25 m",
+  "fruits": "Gousses plates et brunes",
+  "habitat": "Talus, bords des voies, friches",
+  "hiver": [
+   "Paires d'épines de part et d'autre de chaque bourgeon",
+   "Gousses brunes restées sur l'arbre"
+  ],
+  "floraison": [
+   5,
+   6
+  ],
+  "usages": "Bois imputrescible (piquets de vigne) ; fleurs mellifères (miel d'acacia). Originaire d'Amérique du Nord, envahissant.",
+  "distinguer": {
+   "gleditsia-triacanthos": "Le févier a des épines ramifiées sur le tronc et de longues gousses tordues.",
+   "styphnolobium-japonicum": "Le sophora n'a pas d'épines, fleurit en été et a des gousses en chapelet.",
+   "laburnum-anagyroides": "Le cytise a des feuilles à trois folioles seulement et des grappes de fleurs jaunes."
+  }
  },
  {
   "id": "laburnum-anagyroides",
@@ -1122,11 +1892,41 @@
   "groupe": "feuillu",
   "rang": "principal",
   "precaution": null,
-  "toxicite": null,
-  "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "toxicite": "Toutes les parties, surtout les graines, contiennent de la cytisine, qui agit comme la nicotine : vomissements, convulsions, troubles du cœur et de la respiration. Une poignée de graines peut tuer un enfant ; les intoxications d'enfants qui jouent avec les gousses sont fréquentes. Urgence : appeler le 15 ou un centre antipoison.",
+  "autres_noms": [
+   "Faux-ébénier",
+   "Pluie d'or"
+  ],
+  "criteres": [
+   "Feuilles à trois folioles, comme un trèfle, soyeuses dessous",
+   "Grappes pendantes de fleurs jaune vif en mai",
+   "Gousses velues puis brunes, à graines noires"
+  ],
+  "confusions": [
+   "robinia-pseudoacacia"
+  ],
+  "mois": [
+   8,
+   9,
+   10
+  ],
+  "feuillage": "Caduc",
+  "hauteur": "5 à 7 m",
+  "fruits": "Gousses velues puis brunes, graines noires",
+  "habitat": "Jardins, haies, montagnes calcaires du Sud-Est",
+  "hiver": [
+   "Bourgeons argentés et soyeux",
+   "Rameaux vert-gris",
+   "Gousses velues restées sur l'arbre"
+  ],
+  "floraison": [
+   5,
+   6
+  ],
+  "usages": "Arbre d'ornement pour sa floraison ; bois sombre autrefois appelé faux ébène.",
+  "distinguer": {
+   "robinia-pseudoacacia": "Le robinier a des feuilles à 9 à 19 folioles, des épines par paires et des fleurs blanches."
+  }
  },
  {
   "id": "gleditsia-triacanthos",
@@ -1137,10 +1937,38 @@
   "rang": "principal",
   "precaution": null,
   "toxicite": null,
-  "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "autres_noms": [
+   "Févier à trois épines"
+  ],
+  "criteres": [
+   "Feuilles alternes, une ou deux fois divisées, à petites folioles",
+   "Grandes épines ramifiées sur le tronc et les branches (absentes chez certaines variétés de rue)",
+   "Gousses plates brun-rouge de 20 à 40 cm, tordues"
+  ],
+  "confusions": [
+   "robinia-pseudoacacia"
+  ],
+  "mois": [
+   9,
+   10,
+   11
+  ],
+  "feuillage": "Caduc",
+  "hauteur": "15 à 25 m",
+  "fruits": "Très longues gousses plates et tordues",
+  "habitat": "Parcs, rues",
+  "hiver": [
+   "Épines ramifiées sur le tronc",
+   "Longues gousses tordues sur l'arbre et au sol"
+  ],
+  "floraison": [
+   5,
+   6
+  ],
+  "usages": "Originaire d'Amérique du Nord ; arbre d'ombrage léger. La pulpe des gousses est sucrée, mais ne goûtez pas : les graines ne se mangent pas.",
+  "distinguer": {
+   "robinia-pseudoacacia": "Le robinier a des épines courtes par paires, des folioles plus grandes et des gousses courtes et droites."
+  }
  },
  {
   "id": "styphnolobium-japonicum",
@@ -1150,11 +1978,41 @@
   "groupe": "feuillu",
   "rang": "principal",
   "precaution": null,
-  "toxicite": null,
-  "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "toxicite": "Graines et gousses contiennent des alcaloïdes toxiques : troubles digestifs et nerveux en cas d'ingestion. Ne rien goûter.",
+  "autres_noms": [
+   "Sophora",
+   "Arbre des pagodes"
+  ],
+  "criteres": [
+   "Feuilles alternes composées de 9 à 17 folioles pointues, à bord lisse",
+   "Pas d'épines ; jeunes rameaux verts",
+   "Fleurs blanc crème en panicules dressées, en plein été",
+   "Gousses étranglées en chapelet, qui restent l'hiver"
+  ],
+  "confusions": [
+   "robinia-pseudoacacia"
+  ],
+  "mois": [
+   10,
+   11
+  ],
+  "feuillage": "Caduc",
+  "hauteur": "15 à 25 m",
+  "fruits": "Gousses étranglées en chapelet",
+  "habitat": "Parcs, rues",
+  "hiver": [
+   "Rameaux verts et lisses",
+   "Gousses en chapelet sur l'arbre"
+  ],
+  "floraison": [
+   7,
+   8,
+   9
+  ],
+  "usages": "Originaire de Chine ; apprécié en ville pour sa floraison d'été.",
+  "distinguer": {
+   "robinia-pseudoacacia": "Le robinier a des épines par paires, fleurit en mai et a des gousses plates."
+  }
  },
  {
   "id": "cercis-siliquastrum",
@@ -1165,10 +2023,39 @@
   "rang": "principal",
   "precaution": null,
   "toxicite": null,
-  "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "autres_noms": [
+   "Gainier"
+  ],
+  "criteres": [
+   "Feuilles rondes en cœur, à bord entier, vert bleuté",
+   "Fleurs rose-violet directement sur les branches et le tronc, en avril, avant les feuilles",
+   "Nombreuses gousses plates rouge violacé puis brunes"
+  ],
+  "confusions": [
+   "tilia-cordata"
+  ],
+  "mois": [
+   7,
+   8,
+   9
+  ],
+  "feuillage": "Caduc",
+  "hauteur": "5 à 10 m",
+  "fruits": "Gousses plates rouge violacé",
+  "habitat": "Midi, parcs et jardins",
+  "hiver": [
+   "Gousses plates violacées en grand nombre",
+   "Rameaux noirâtres en zigzag"
+  ],
+  "floraison": [
+   3,
+   4,
+   5
+  ],
+  "usages": "Arbre d'ornement pour sa floraison spectaculaire.",
+  "distinguer": {
+   "tilia-cordata": "Le tilleul a une feuille en cœur asymétrique et dentée, et des fruits ronds sur une bractée."
+  }
  },
  {
   "id": "populus-nigra",
@@ -1179,10 +2066,40 @@
   "rang": "principal",
   "precaution": null,
   "toxicite": null,
-  "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "autres_noms": [
+   "Peuplier d'Italie (forme en colonne)"
+  ],
+  "criteres": [
+   "Feuille triangulaire (5 à 10 cm), à longue pointe, bord finement crénelé, glabre",
+   "Pétiole aplati sur les côtés",
+   "Écorce gris-noir profondément crevassée ; tronc souvent à grosses bosses",
+   "La forme d'Italie, en colonne étroite, borde les routes"
+  ],
+  "confusions": [
+   "populus-tremula",
+   "populus-alba"
+  ],
+  "mois": [
+   5,
+   6
+  ],
+  "feuillage": "Caduc",
+  "hauteur": "25 à 35 m",
+  "fruits": "Graines cotonneuses en mai-juin",
+  "habitat": "Bords des rivières, plaines alluviales",
+  "hiver": [
+   "Bourgeons longs, pointus, collants et odorants (baume)",
+   "Écorce noirâtre crevassée, tronc à bosses"
+  ],
+  "floraison": [
+   3,
+   4
+  ],
+  "usages": "Bois léger (cagettes, contreplaqué) ; les peupleraies cultivées sont souvent des hybrides.",
+  "distinguer": {
+   "populus-tremula": "Le tremble a une feuille ronde à grosses dents et une écorce lisse gris-vert.",
+   "populus-alba": "Le peuplier blanc a le dessous des feuilles blanc cotonneux et une écorce blanche à losanges."
+  }
  },
  {
   "id": "populus-tremula",
@@ -1194,9 +2111,36 @@
   "precaution": null,
   "toxicite": null,
   "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "criteres": [
+   "Feuille ronde (3 à 7 cm), à grosses dents arrondies irrégulières",
+   "Pétiole très aplati : les feuilles tremblent au moindre souffle",
+   "Écorce gris-vert, lisse, marquée de losanges sombres",
+   "Pousse souvent en groupes à partir des racines"
+  ],
+  "confusions": [
+   "populus-nigra",
+   "betula-pendula"
+  ],
+  "mois": [
+   5
+  ],
+  "feuillage": "Caduc",
+  "hauteur": "15 à 25 m",
+  "fruits": "Graines cotonneuses au printemps",
+  "habitat": "Lisières, coupes forestières, landes",
+  "hiver": [
+   "Bourgeons brun luisant, pointus, un peu collants",
+   "Écorce lisse gris-vert à losanges"
+  ],
+  "floraison": [
+   3,
+   4
+  ],
+  "usages": "Bois léger (allumettes) ; arbre pionnier des coupes.",
+  "distinguer": {
+   "populus-nigra": "Le peuplier noir a une feuille triangulaire pointue et une écorce noirâtre crevassée.",
+   "betula-pendula": "Le bouleau a une feuille en losange doublement dentée et une écorce blanche qui se détache en bandes."
+  }
  },
  {
   "id": "populus-alba",
@@ -1207,10 +2151,38 @@
   "rang": "principal",
   "precaution": null,
   "toxicite": null,
-  "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "autres_noms": [
+   "Blanc de Hollande"
+  ],
+  "criteres": [
+   "Feuilles des pousses longues lobées (3 à 5 lobes), celles des rameaux courts ovales et dentées",
+   "Dessous des feuilles blanc cotonneux : l'arbre blanchit au vent",
+   "Écorce blanc-gris marquée de losanges noirs"
+  ],
+  "confusions": [
+   "betula-pendula",
+   "sorbus-aria"
+  ],
+  "mois": [
+   5
+  ],
+  "feuillage": "Caduc",
+  "hauteur": "20 à 30 m",
+  "fruits": "Graines cotonneuses au printemps",
+  "habitat": "Bords des rivières, dunes, parcs",
+  "hiver": [
+   "Rameaux et bourgeons couverts d'un duvet blanc",
+   "Écorce blanche à losanges noirs"
+  ],
+  "floraison": [
+   3,
+   4
+  ],
+  "usages": "Fixe les berges et les dunes ; arbre d'ornement.",
+  "distinguer": {
+   "betula-pendula": "Le bouleau a une écorce qui se détache en bandes et des feuilles glabres, sans duvet blanc.",
+   "sorbus-aria": "L'alisier blanc a des feuilles ovales jamais lobées et des fruits rouges en bouquets."
+  }
  },
  {
   "id": "salix-alba",
@@ -1222,9 +2194,37 @@
   "precaution": null,
   "toxicite": null,
   "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "criteres": [
+   "Feuilles étroites (5 à 10 cm), finement dentées, dessous argenté et soyeux",
+   "L'arbre paraît gris-argent de loin",
+   "Rameaux souples, jaunes à orangés, dressés",
+   "Souvent taillé en têtard au bord de l'eau"
+  ],
+  "confusions": [
+   "salix-babylonica",
+   "salix-caprea"
+  ],
+  "mois": [
+   5,
+   6
+  ],
+  "feuillage": "Caduc",
+  "hauteur": "15 à 25 m",
+  "fruits": "Chatons puis graines cotonneuses",
+  "habitat": "Bords des rivières et des étangs",
+  "hiver": [
+   "Rameaux dressés jaunes à orangés",
+   "Bourgeons plaqués, couverts d'une seule écaille"
+  ],
+  "floraison": [
+   4,
+   5
+  ],
+  "usages": "Osier pour la vannerie ; son écorce est à l'origine de l'acide salicylique (aspirine).",
+  "distinguer": {
+   "salix-babylonica": "Le saule pleureur a des rameaux très longs qui pendent jusqu'au sol.",
+   "salix-caprea": "Le saule marsault a des feuilles ovales larges et des chatons argentés très précoces."
+  }
  },
  {
   "id": "salix-babylonica",
@@ -1235,10 +2235,34 @@
   "rang": "principal",
   "precaution": null,
   "toxicite": null,
-  "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "autres_noms": [
+   "Saule de Babylone"
+  ],
+  "criteres": [
+   "Rameaux très longs qui pendent jusqu'au sol",
+   "Feuilles étroites (8 à 15 cm), finement dentées",
+   "Les saules pleureurs plantés sont souvent des hybrides à rameaux dorés"
+  ],
+  "confusions": [
+   "salix-alba"
+  ],
+  "mois": [
+   5
+  ],
+  "feuillage": "Caduc",
+  "hauteur": "10 à 20 m",
+  "fruits": "Chatons",
+  "habitat": "Bords d'étangs, parcs",
+  "hiver": [
+   "Silhouette en rideau de rameaux pendants, souvent jaunes"
+  ],
+  "floraison": [
+   4
+  ],
+  "usages": "Arbre d'ornement des bords d'eau.",
+  "distinguer": {
+   "salix-alba": "Le saule blanc a des rameaux dressés et le dessous des feuilles argenté."
+  }
  },
  {
   "id": "salix-caprea",
@@ -1249,10 +2273,39 @@
   "rang": "principal",
   "precaution": null,
   "toxicite": null,
-  "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "autres_noms": [
+   "Saule des chèvres"
+  ],
+  "criteres": [
+   "Feuilles ovales et larges (5 à 10 cm), pas étroites comme les autres saules",
+   "Bord ondulé, à peine denté ; dessous gris velouté, nervures saillantes",
+   "Chatons argentés et soyeux (« minous ») avant les feuilles"
+  ],
+  "confusions": [
+   "salix-alba",
+   "sorbus-aria"
+  ],
+  "mois": [
+   5
+  ],
+  "feuillage": "Caduc",
+  "hauteur": "5 à 12 m",
+  "fruits": "Chatons puis graines cotonneuses",
+  "habitat": "Lisières, coupes forestières, friches",
+  "hiver": [
+   "Gros bourgeons rouges et brillants",
+   "Chatons argentés dès la fin de l'hiver"
+  ],
+  "floraison": [
+   2,
+   3,
+   4
+  ],
+  "usages": "Première nourriture des abeilles à la sortie de l'hiver.",
+  "distinguer": {
+   "salix-alba": "Le saule blanc a des feuilles étroites et allongées, argentées dessous.",
+   "sorbus-aria": "L'alisier blanc a des feuilles nettement doublement dentées, blanc feutré dessous, et des fruits rouges."
+  }
  },
  {
   "id": "prunus-avium",
@@ -1261,12 +2314,39 @@
   "statut": "comestible",
   "groupe": "feuillu",
   "rang": "principal",
-  "precaution": null,
+  "precaution": "Noyaux, feuilles et écorce contiennent des composés cyanogènes : ne pas croquer les noyaux.",
   "toxicite": null,
-  "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "autres_noms": [
+   "Cerisier des oiseaux"
+  ],
+  "criteres": [
+   "Feuille ovale (8 à 15 cm), dentée, qui pend",
+   "Deux petites glandes rouges sur le pétiole, près de la feuille",
+   "Fleurs blanches en bouquets en avril ; petites cerises rouge sombre",
+   "Écorce brun-rouge brillante, cerclée de bandes horizontales qui se déchirent"
+  ],
+  "confusions": [
+   "prunus-cerasifera"
+  ],
+  "mois": [
+   6,
+   7
+  ],
+  "feuillage": "Caduc",
+  "hauteur": "15 à 25 m",
+  "fruits": "Merises (petites cerises)",
+  "habitat": "Forêts, lisières, haies",
+  "hiver": [
+   "Écorce brun-rouge cerclée, très reconnaissable",
+   "Bourgeons pointus brun-rouge groupés sur de courts rameaux"
+  ],
+  "floraison": [
+   4
+  ],
+  "usages": "Merises comestibles crues ou en confiture ; bois précieux en ébénisterie.",
+  "distinguer": {
+   "prunus-cerasifera": "Le myrobolan a de petites feuilles, fleurit dès février et donne des prunes rondes jaunes ou rouges."
+  }
  },
  {
   "id": "prunus-cerasifera",
@@ -1275,12 +2355,43 @@
   "statut": "comestible",
   "groupe": "feuillu",
   "rang": "principal",
-  "precaution": null,
+  "precaution": "Ne pas croquer les noyaux (composés cyanogènes).",
   "toxicite": null,
-  "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "autres_noms": [
+   "Prunier cerise",
+   "Prunier à feuilles pourpres (forme ornementale)"
+  ],
+  "criteres": [
+   "Petite feuille ovale (4 à 7 cm), finement crénelée, luisante",
+   "Fleurs blanches très tôt (février-mars), avant les feuilles ; roses chez la forme à feuilles pourpres",
+   "Prunes rondes de 2 à 3 cm, jaunes ou rouges, en juillet-août"
+  ],
+  "confusions": [
+   "prunus-avium",
+   "pyrus-pyraster"
+  ],
+  "mois": [
+   7,
+   8
+  ],
+  "feuillage": "Caduc",
+  "hauteur": "5 à 10 m",
+  "fruits": "Prunes rondes jaunes ou rouges",
+  "habitat": "Haies, rues, jardins",
+  "hiver": [
+   "Petits bourgeons brun-rouge",
+   "Rameaux lisses vert-rouge, parfois épineux",
+   "Fleurit dès février"
+  ],
+  "floraison": [
+   2,
+   3
+  ],
+  "usages": "Prunes comestibles crues, en confiture ou en tarte ; porte-greffe des pruniers.",
+  "distinguer": {
+   "prunus-avium": "Le merisier a de grandes feuilles pendantes à deux glandes rouges et une écorce brun-rouge cerclée.",
+   "pyrus-pyraster": "Le poirier sauvage a des feuilles à long pétiole et des petites poires dures."
+  }
  },
  {
   "id": "prunus-laurocerasus",
@@ -1290,11 +2401,41 @@
   "groupe": "feuillu",
   "rang": "principal",
   "precaution": null,
-  "toxicite": null,
-  "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "toxicite": "Feuilles, graines et écorce libèrent de l'acide cyanhydrique quand on les écrase : ne jamais utiliser ses feuilles en cuisine à la place du laurier-sauce, ni croquer les noyaux. La graine des fruits est toxique : ne pas les manger. En cas d'ingestion : centre antipoison ou 15.",
+  "autres_noms": [
+   "Laurier-palme",
+   "Laurier du Caucase"
+  ],
+  "criteres": [
+   "Grandes feuilles coriaces (10 à 20 cm), très luisantes",
+   "Deux à quatre petites glandes sous la feuille, près de la base",
+   "Odeur d'amande amère quand on froisse la feuille",
+   "Fleurs blanches en grappes dressées, fruits noirs en grappes"
+  ],
+  "confusions": [
+   "laurus-nobilis",
+   "magnolia-grandiflora"
+  ],
+  "mois": [
+   8,
+   9
+  ],
+  "feuillage": "Persistant",
+  "hauteur": "3 à 8 m",
+  "fruits": "Petites cerises noires luisantes en grappes",
+  "habitat": "Haies, jardins, sous-bois (échappé)",
+  "hiver": [
+   "Garde ses feuilles toute l'année"
+  ],
+  "floraison": [
+   4,
+   5
+  ],
+  "usages": "Haie très répandue ; s'échappe des jardins en sous-bois.",
+  "distinguer": {
+   "laurus-nobilis": "Le laurier-sauce a des feuilles plus petites (8 à 10 cm), mates, au bord ondulé, qui sentent le laurier et non l'amande.",
+   "magnolia-grandiflora": "Le magnolia a des feuilles encore plus grandes, au dessous roux feutré, et de grandes fleurs blanches."
+  }
  },
  {
   "id": "malus-sylvestris",
@@ -1305,10 +2446,39 @@
   "rang": "principal",
   "precaution": null,
   "toxicite": null,
-  "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "autres_noms": [
+   "Pommier des bois"
+  ],
+  "criteres": [
+   "Feuille ovale arrondie (4 à 8 cm), crénelée, à pétiole court",
+   "Fleurs blanches teintées de rose en avril-mai",
+   "Petites pommes vert-jaune de 2 à 4 cm, très acides"
+  ],
+  "confusions": [
+   "pyrus-pyraster",
+   "sorbus-aria"
+  ],
+  "mois": [
+   9,
+   10
+  ],
+  "feuillage": "Caduc",
+  "hauteur": "5 à 10 m",
+  "fruits": "Petites pommes très acides",
+  "habitat": "Lisières, haies, bois clairs",
+  "hiver": [
+   "Rameaux courts et trapus, parfois épineux",
+   "Écorce brune qui s'écaille"
+  ],
+  "floraison": [
+   4,
+   5
+  ],
+  "usages": "Pommes comestibles cuites (gelées, compotes) ; ancêtre en partie des pommiers cultivés.",
+  "distinguer": {
+   "pyrus-pyraster": "Le poirier sauvage a un pétiole aussi long que la feuille, des rameaux épineux et des poires.",
+   "sorbus-aria": "L'alisier blanc a le dessous des feuilles blanc feutré et des fruits rouges en bouquets."
+  }
  },
  {
   "id": "pyrus-pyraster",
@@ -1319,10 +2489,41 @@
   "rang": "principal",
   "precaution": null,
   "toxicite": null,
-  "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "autres_noms": [
+   "Poirier des bois"
+  ],
+  "criteres": [
+   "Feuille ovale arrondie (3 à 7 cm), luisante, finement crénelée",
+   "Pétiole long, presque aussi long que la feuille",
+   "Rameaux terminés en épine",
+   "Fleurs blanches aux étamines pourpres ; petites poires de 2 à 4 cm"
+  ],
+  "confusions": [
+   "malus-sylvestris",
+   "prunus-cerasifera"
+  ],
+  "mois": [
+   8,
+   9,
+   10
+  ],
+  "feuillage": "Caduc",
+  "hauteur": "8 à 15 m",
+  "fruits": "Petites poires dures et âpres",
+  "habitat": "Lisières, haies, bois clairs",
+  "hiver": [
+   "Bout des rameaux transformé en épine",
+   "Écorce découpée en petites plaques carrées",
+   "Petites poires au sol"
+  ],
+  "floraison": [
+   4
+  ],
+  "usages": "Poires comestibles blettes ou cuites ; bois dur et fin pour la gravure.",
+  "distinguer": {
+   "malus-sylvestris": "Le pommier sauvage a un pétiole court et des petites pommes.",
+   "prunus-cerasifera": "Le myrobolan a de petites feuilles à pétiole court et des prunes rondes à noyau."
+  }
  },
  {
   "id": "sorbus-aucuparia",
@@ -1331,12 +2532,43 @@
   "statut": "comestible",
   "groupe": "feuillu",
   "rang": "principal",
-  "precaution": null,
+  "precaution": "Les baies crues contiennent de l'acide parasorbique, irritant : elles se mangent uniquement cuites (gelées, confitures), la cuisson le détruit.",
   "toxicite": null,
-  "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "autres_noms": [
+   "Sorbier des oiseaux"
+  ],
+  "criteres": [
+   "Feuilles alternes composées de 9 à 19 folioles dentées",
+   "Bouquets de petites baies rouge orangé en fin d'été",
+   "Fleurs blanches en larges bouquets en mai, à forte odeur",
+   "Écorce grise et lisse"
+  ],
+  "confusions": [
+   "sorbus-domestica",
+   "fraxinus-excelsior"
+  ],
+  "mois": [
+   8,
+   9,
+   10
+  ],
+  "feuillage": "Caduc",
+  "hauteur": "5 à 15 m",
+  "fruits": "Bouquets de petites baies rouge orangé",
+  "habitat": "Montagnes, landes, lisières",
+  "hiver": [
+   "Gros bourgeons violet-noir, velus de gris",
+   "Baies parfois encore sur l'arbre"
+  ],
+  "floraison": [
+   5,
+   6
+  ],
+  "usages": "Baies très appréciées des oiseaux ; gelées traditionnelles en montagne.",
+  "distinguer": {
+   "sorbus-domestica": "Le cormier a des fruits en petites poires et une écorce en écailles.",
+   "fraxinus-excelsior": "Le frêne a des feuilles opposées, des bourgeons noirs et des fruits ailés."
+  }
  },
  {
   "id": "sorbus-torminalis",
@@ -1347,10 +2579,40 @@
   "rang": "principal",
   "precaution": null,
   "toxicite": null,
-  "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "autres_noms": [
+   "Alisier des bois"
+  ],
+  "criteres": [
+   "Feuille à lobes triangulaires pointus, la paire du bas très écartée",
+   "Ressemble à une feuille d'érable, mais alterne",
+   "Rouge vif en automne",
+   "Petits fruits bruns ponctués de clair (alises)"
+  ],
+  "confusions": [
+   "crataegus-monogyna",
+   "acer-campestre"
+  ],
+  "mois": [
+   9,
+   10
+  ],
+  "feuillage": "Caduc",
+  "hauteur": "10 à 20 m",
+  "fruits": "Alises brunes ponctuées",
+  "habitat": "Chênaies, sols calcaires ou argileux",
+  "hiver": [
+   "Bourgeons verts, globuleux et luisants",
+   "Écorce en petites plaques, comme une peau de crocodile"
+  ],
+  "floraison": [
+   5,
+   6
+  ],
+  "usages": "Alises comestibles blettes ; son bois, très recherché, est l'un des plus chers de France.",
+  "distinguer": {
+   "crataegus-monogyna": "L'aubépine a de petites feuilles à lobes profonds, des épines et des fruits rouges.",
+   "acer-campestre": "L'érable champêtre a des feuilles opposées, à lobes arrondis, et des fruits ailés."
+  }
  },
  {
   "id": "sorbus-aria",
@@ -1361,10 +2623,38 @@
   "rang": "principal",
   "precaution": null,
   "toxicite": null,
-  "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "autres_noms": [
+   "Alouchier"
+  ],
+  "criteres": [
+   "Feuille ovale (6 à 12 cm), doublement dentée",
+   "Dessous blanc feutré : l'arbre blanchit au vent",
+   "Fruits rouge orangé ponctués, farineux, en bouquets"
+  ],
+  "confusions": [
+   "populus-alba",
+   "salix-caprea"
+  ],
+  "mois": [
+   9,
+   10
+  ],
+  "feuillage": "Caduc",
+  "hauteur": "8 à 15 m",
+  "fruits": "Fruits rouge orangé ponctués, en bouquets",
+  "habitat": "Montagnes, coteaux calcaires",
+  "hiver": [
+   "Bourgeons verts à pointe velue blanche"
+  ],
+  "floraison": [
+   5,
+   6
+  ],
+  "usages": "Fruits comestibles blets ou cuits ; arbre résistant au calcaire et au froid.",
+  "distinguer": {
+   "populus-alba": "Le peuplier blanc a des feuilles souvent lobées et une écorce blanche à losanges noirs.",
+   "salix-caprea": "Le saule marsault a des feuilles à peine dentées, gris velouté dessous, et des chatons."
+  }
  },
  {
   "id": "sorbus-domestica",
@@ -1375,10 +2665,36 @@
   "rang": "principal",
   "precaution": null,
   "toxicite": null,
-  "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "autres_noms": [
+   "Sorbier domestique"
+  ],
+  "criteres": [
+   "Feuilles alternes composées de 13 à 21 folioles dentées",
+   "Fruits en petites poires ou pommes de 2 à 3 cm, jaunes à rougeâtres",
+   "Écorce brune en petites écailles rectangulaires"
+  ],
+  "confusions": [
+   "sorbus-aucuparia"
+  ],
+  "mois": [
+   9,
+   10
+  ],
+  "feuillage": "Caduc",
+  "hauteur": "10 à 20 m",
+  "fruits": "Cormes en petites poires ou pommes",
+  "habitat": "Forêts claires du Midi, vergers anciens",
+  "hiver": [
+   "Bourgeons verts, luisants et collants",
+   "Écorce en écailles"
+  ],
+  "floraison": [
+   5
+  ],
+  "usages": "Cormes comestibles blettes ; arbre devenu rare, planté dans les vergers anciens.",
+  "distinguer": {
+   "sorbus-aucuparia": "Le sorbier des oiseleurs a de petites baies rondes en bouquets, une écorce lisse et des bourgeons violet-noir velus."
+  }
  },
  {
   "id": "crataegus-monogyna",
@@ -1389,10 +2705,39 @@
   "rang": "principal",
   "precaution": null,
   "toxicite": null,
-  "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "autres_noms": [
+   "Épine blanche"
+  ],
+  "criteres": [
+   "Petite feuille (2 à 5 cm) à 3 à 7 lobes profonds",
+   "Rameaux épineux",
+   "Fleurs blanches parfumées en mai",
+   "Petits fruits rouges (cenelles) à un seul noyau"
+  ],
+  "confusions": [
+   "sorbus-torminalis"
+  ],
+  "mois": [
+   9,
+   10,
+   11
+  ],
+  "feuillage": "Caduc",
+  "hauteur": "5 à 10 m (souvent arbuste)",
+  "fruits": "Cenelles rouges à un seul noyau",
+  "habitat": "Haies, lisières, prés",
+  "hiver": [
+   "Épines courtes et fines sur les rameaux",
+   "Petits fruits rouges secs encore accrochés"
+  ],
+  "floraison": [
+   4,
+   5
+  ],
+  "usages": "Cenelles comestibles mais fades, crues ou en gelée (sans croquer le noyau) ; haie défensive.",
+  "distinguer": {
+   "sorbus-torminalis": "L'alisier torminal est un grand arbre sans épines, aux feuilles plus grandes à lobes triangulaires, et aux fruits bruns."
+  }
  },
  {
   "id": "mespilus-germanica",
@@ -1404,9 +2749,35 @@
   "precaution": null,
   "toxicite": null,
   "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "criteres": [
+   "Grande feuille allongée (8 à 15 cm), velue dessous, bord presque entier",
+   "Grandes fleurs blanches isolées",
+   "Nèfles brunes de 2 à 3 cm, couronnées de cinq sépales"
+  ],
+  "confusions": [
+   "malus-sylvestris"
+  ],
+  "mois": [
+   10,
+   11,
+   12
+  ],
+  "feuillage": "Caduc",
+  "hauteur": "3 à 6 m",
+  "fruits": "Nèfles brunes, couronnées de sépales",
+  "habitat": "Lisières, haies, vergers anciens",
+  "hiver": [
+   "Rameaux velus, parfois épineux",
+   "Nèfles brunes encore sur l'arbre"
+  ],
+  "floraison": [
+   5,
+   6
+  ],
+  "usages": "Nèfles comestibles une fois blettes (après les premières gelées ou conservées sur la paille).",
+  "distinguer": {
+   "malus-sylvestris": "Le pommier sauvage a des feuilles plus courtes, crénelées, à peine velues, et des petites pommes."
+  }
  },
  {
   "id": "juglans-regia",
@@ -1417,10 +2788,41 @@
   "rang": "principal",
   "precaution": null,
   "toxicite": null,
-  "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "autres_noms": [
+   "Noyer"
+  ],
+  "criteres": [
+   "Feuilles alternes composées de 5 à 9 grandes folioles à bord lisse, la dernière la plus grande",
+   "Odeur aromatique de noix au froissement",
+   "Noix dans une enveloppe verte (brou) qui noircit et tache les doigts",
+   "Écorce gris clair, lisse puis crevassée"
+  ],
+  "confusions": [
+   "juglans-nigra",
+   "ailanthus-altissima"
+  ],
+  "mois": [
+   9,
+   10
+  ],
+  "feuillage": "Caduc",
+  "hauteur": "15 à 25 m",
+  "fruits": "Noix dans une enveloppe verte (brou)",
+  "habitat": "Vergers, bords des champs, villages",
+  "hiver": [
+   "Rameaux épais, moelle découpée en cloisons quand on les fend",
+   "Gros bourgeons gris-noir",
+   "Écorce gris clair"
+  ],
+  "floraison": [
+   4,
+   5
+  ],
+  "usages": "Noix comestibles ; bois d'ébénisterie très recherché. Ses feuilles freinent la pousse des plantes en dessous.",
+  "distinguer": {
+   "juglans-nigra": "Le noyer noir a 15 à 23 folioles étroites et dentées, et une écorce noire très crevassée.",
+   "ailanthus-altissima": "L'ailante a 13 à 25 folioles avec une ou deux dents à la base, une odeur désagréable et des fruits ailés."
+  }
  },
  {
   "id": "juglans-nigra",
@@ -1431,10 +2833,40 @@
   "rang": "principal",
   "precaution": null,
   "toxicite": null,
-  "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "autres_noms": [
+   "Noyer d'Amérique"
+  ],
+  "criteres": [
+   "Feuilles composées de 15 à 23 longues folioles étroites et dentées",
+   "Odeur de noix au froissement",
+   "Noix ronde, à coque très dure et sillonnée, dans un brou vert rugueux",
+   "Écorce noire, profondément crevassée en losanges"
+  ],
+  "confusions": [
+   "juglans-regia",
+   "ailanthus-altissima"
+  ],
+  "mois": [
+   9,
+   10
+  ],
+  "feuillage": "Caduc",
+  "hauteur": "20 à 30 m",
+  "fruits": "Noix ronde à coque très dure",
+  "habitat": "Plantations, parcs, bords des rivières",
+  "hiver": [
+   "Écorce noire très crevassée",
+   "Bourgeons gris velus",
+   "Noix rondes au sol"
+  ],
+  "floraison": [
+   5
+  ],
+  "usages": "Noix comestibles mais difficiles à casser ; bois sombre recherché. Originaire d'Amérique du Nord.",
+  "distinguer": {
+   "juglans-regia": "Le noyer commun a 5 à 9 grandes folioles à bord lisse et une écorce gris clair.",
+   "ailanthus-altissima": "L'ailante sent mauvais au froissement et porte des fruits ailés torsadés."
+  }
  },
  {
   "id": "ilex-aquifolium",
@@ -1444,11 +2876,39 @@
   "groupe": "feuillu",
   "rang": "principal",
   "precaution": null,
-  "toxicite": null,
+  "toxicite": "Les baies contiennent des saponines : quelques baies provoquent vomissements et diarrhée, surtout chez l'enfant, et une vingtaine peuvent être graves. Ne pas les manger.",
   "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "criteres": [
+   "Feuilles coriaces, très luisantes, au bord ondulé garni de grosses épines",
+   "Les feuilles du haut de l'arbre sont parfois sans épines",
+   "Baies rouges en hiver, seulement sur les pieds femelles",
+   "Écorce grise et lisse"
+  ],
+  "confusions": [
+   "quercus-ilex"
+  ],
+  "mois": [
+   10,
+   11,
+   12,
+   1
+  ],
+  "feuillage": "Persistant",
+  "hauteur": "3 à 10 m",
+  "fruits": "Baies rouges (pieds femelles)",
+  "habitat": "Sous-bois de hêtres et de chênes, haies",
+  "hiver": [
+   "Garde ses feuilles",
+   "Baies rouges en plein hiver"
+  ],
+  "floraison": [
+   5,
+   6
+  ],
+  "usages": "Décoration de Noël ; la cueillette est réglementée dans certains départements.",
+  "distinguer": {
+   "quercus-ilex": "Le chêne vert a le dessous des feuilles gris feutré et porte des glands, pas de baies rouges."
+  }
  },
  {
   "id": "laurus-nobilis",
@@ -1457,12 +2917,40 @@
   "statut": "comestible",
   "groupe": "feuillu",
   "rang": "principal",
-  "precaution": null,
+  "precaution": "Vérifiez l'odeur : le laurier-cerise sent l'amande amère et le laurier-rose (arbuste aux fleurs roses) n'a pas d'odeur ; tous deux sont toxiques. Au moindre doute, n'utilisez pas la feuille.",
   "toxicite": null,
-  "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "autres_noms": [
+   "Laurier noble",
+   "Laurier d'Apollon"
+  ],
+  "criteres": [
+   "Feuilles coriaces de 8 à 10 cm, allongées, au bord ondulé",
+   "Odeur de laurier (aromatique) quand on froisse la feuille",
+   "Petits points translucides dans la feuille, visibles à contre-jour",
+   "Petites fleurs jaunâtres en mars-avril, baies noires"
+  ],
+  "confusions": [
+   "prunus-laurocerasus"
+  ],
+  "mois": [
+   9,
+   10
+  ],
+  "feuillage": "Persistant",
+  "hauteur": "5 à 10 m",
+  "fruits": "Petites baies noires",
+  "habitat": "Midi, jardins, haies",
+  "hiver": [
+   "Garde ses feuilles"
+  ],
+  "floraison": [
+   3,
+   4
+  ],
+  "usages": "Feuilles utilisées en cuisine (bouquet garni).",
+  "distinguer": {
+   "prunus-laurocerasus": "Le laurier-cerise a des feuilles plus grandes (10 à 20 cm), très luisantes, avec de petites glandes à la base, et sent l'amande amère. Il est toxique."
+  }
  },
  {
   "id": "olea-europaea",
@@ -1471,12 +2959,40 @@
   "statut": "comestible",
   "groupe": "feuillu",
   "rang": "principal",
-  "precaution": null,
+  "precaution": "Les olives crues sont immangeables d'amertume : elles doivent être préparées (saumure) avant d'être consommées.",
   "toxicite": null,
   "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "criteres": [
+   "Feuilles opposées, étroites (4 à 8 cm), coriaces",
+   "Vert-gris dessus, argentées dessous",
+   "Tronc tortueux, souvent creusé chez les vieux arbres",
+   "Olives vertes puis noires en automne"
+  ],
+  "confusions": [
+   "salix-alba"
+  ],
+  "mois": [
+   10,
+   11,
+   12,
+   1
+  ],
+  "feuillage": "Persistant",
+  "hauteur": "5 à 15 m",
+  "fruits": "Olives vertes puis noires",
+  "habitat": "Midi, oliveraies, jardins",
+  "hiver": [
+   "Garde ses feuilles gris-vert",
+   "Olives mûres en hiver"
+  ],
+  "floraison": [
+   5,
+   6
+  ],
+  "usages": "Olives et huile d'olive ; bois dur et veiné.",
+  "distinguer": {
+   "salix-alba": "Le saule blanc a des feuilles alternes, finement dentées, qui tombent en hiver, et vit au bord de l'eau."
+  }
  },
  {
   "id": "ficus-carica",
@@ -1485,12 +3001,39 @@
   "statut": "comestible",
   "groupe": "feuillu",
   "rang": "principal",
-  "precaution": null,
+  "precaution": "Le latex et les feuilles rendent la peau sensible au soleil (brûlures) : se laver les mains après la cueillette.",
   "toxicite": null,
   "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "criteres": [
+   "Grandes feuilles épaisses et rugueuses, à 3 ou 5 lobes",
+   "Latex blanc quand on casse une feuille ou un rameau",
+   "Figues vertes à violettes, sans fleurs visibles (elles sont cachées dans la figue)"
+  ],
+  "confusions": [
+   "morus-alba"
+  ],
+  "mois": [
+   7,
+   8,
+   9,
+   10
+  ],
+  "feuillage": "Caduc",
+  "hauteur": "3 à 10 m",
+  "fruits": "Figues",
+  "habitat": "Murs, rocailles, jardins, surtout dans le Midi",
+  "hiver": [
+   "Rameaux très épais, gris et lisses",
+   "Bourgeon du bout vert, en cône pointu"
+  ],
+  "floraison": [
+   6,
+   7
+  ],
+  "usages": "Figues comestibles fraîches ou séchées.",
+  "distinguer": {
+   "morus-alba": "Le mûrier a des feuilles plus fines, luisantes, parfois sans lobes, et des mûres."
+  }
  },
  {
   "id": "morus-alba",
@@ -1502,9 +3045,35 @@
   "precaution": null,
   "toxicite": null,
   "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "criteres": [
+   "Feuilles très variables : en cœur sans lobes, ou lobées de façon irrégulière",
+   "Feuilles luisantes, dentées",
+   "Mûres blanches, roses ou noires, comme celles de la ronce",
+   "Sève laiteuse"
+  ],
+  "confusions": [
+   "ficus-carica"
+  ],
+  "mois": [
+   6,
+   7
+  ],
+  "feuillage": "Caduc",
+  "hauteur": "8 à 15 m",
+  "fruits": "Mûres blanches, roses ou noires",
+  "habitat": "Midi, rues, anciennes magnaneries",
+  "hiver": [
+   "Écorce orangée à brune",
+   "Sève laiteuse quand on casse un rameau"
+  ],
+  "floraison": [
+   4,
+   5
+  ],
+  "usages": "Mûres comestibles et sucrées ; ses feuilles nourrissaient les vers à soie. Les mûriers de rue sont souvent des variétés sans fruits.",
+  "distinguer": {
+   "ficus-carica": "Le figuier a de grandes feuilles épaisses et rugueuses, toujours lobées, et des figues."
+  }
  },
  {
   "id": "celtis-australis",
@@ -1515,10 +3084,39 @@
   "rang": "principal",
   "precaution": null,
   "toxicite": null,
-  "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "autres_noms": [
+   "Micocoulier"
+  ],
+  "criteres": [
+   "Feuille allongée (5 à 15 cm) à longue pointe effilée, dentée",
+   "Base asymétrique, trois nervures partant de la base",
+   "Dessus rêche au toucher",
+   "Petits fruits ronds sur une longue queue, vert puis noirs"
+  ],
+  "confusions": [
+   "ulmus-minor"
+  ],
+  "mois": [
+   9,
+   10,
+   11
+  ],
+  "feuillage": "Caduc",
+  "hauteur": "15 à 25 m",
+  "fruits": "Micocoules rondes, vertes puis noires",
+  "habitat": "Places, rues et coteaux du Midi",
+  "hiver": [
+   "Écorce grise et lisse, comme celle du hêtre",
+   "Petits bourgeons plaqués"
+  ],
+  "floraison": [
+   4,
+   5
+  ],
+  "usages": "Micocoules comestibles et sucrées (peu de chair autour du noyau) ; arbre d'ombrage du Midi.",
+  "distinguer": {
+   "ulmus-minor": "L'orme a une feuille plus courte, sans longue pointe effilée, et des fruits ronds et ailés au printemps."
+  }
  },
  {
   "id": "arbutus-unedo",
@@ -1529,10 +3127,40 @@
   "rang": "principal",
   "precaution": null,
   "toxicite": null,
-  "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "autres_noms": [
+   "Arbre aux fraises"
+  ],
+  "criteres": [
+   "Feuilles coriaces et luisantes (5 à 10 cm), finement dentées, pétiole rougeâtre",
+   "Fleurs blanches en clochettes en automne",
+   "Arbouses rondes, rouges et granuleuses, en même temps que les fleurs",
+   "Écorce brun-rouge qui s'exfolie"
+  ],
+  "confusions": [
+   "prunus-laurocerasus"
+  ],
+  "mois": [
+   10,
+   11,
+   12
+  ],
+  "feuillage": "Persistant",
+  "hauteur": "3 à 10 m",
+  "fruits": "Arbouses rouges et granuleuses",
+  "habitat": "Maquis, garrigues, littoral (jusqu'en Bretagne)",
+  "hiver": [
+   "Garde ses feuilles",
+   "Fleurs et fruits en même temps en automne et en début d'hiver"
+  ],
+  "floraison": [
+   10,
+   11,
+   12
+  ],
+  "usages": "Arbouses comestibles bien mûres, assez fades ; confitures et liqueurs.",
+  "distinguer": {
+   "prunus-laurocerasus": "Le laurier-cerise a des feuilles bien plus grandes, sent l'amande amère et porte des grappes de fruits noirs. Il est toxique."
+  }
  },
  {
   "id": "sambucus-nigra",
@@ -1541,12 +3169,43 @@
   "statut": "comestible",
   "groupe": "feuillu",
   "rang": "principal",
-  "precaution": null,
+  "precaution": "Fleurs (beignets, sirop) et baies bien mûres se consomment cuites uniquement. Crues ou vertes, ainsi que les feuilles, les tiges et les graines, elles contiennent des composés qui provoquent nausées et vomissements. Ne pas confondre avec le sureau yèble, plante herbacée toxique aux baies dressées.",
   "toxicite": null,
-  "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "autres_noms": [
+   "Sureau"
+  ],
+  "criteres": [
+   "Feuilles opposées composées de 5 à 7 folioles dentées, forte odeur au froissement",
+   "Moelle blanche et épaisse dans les rameaux",
+   "Fleurs blanc crème parfumées en larges ombelles plates (mai-juin)",
+   "Baies noires luisantes en ombelles pendantes (août-septembre)"
+  ],
+  "confusions": [
+   "acer-negundo",
+   "fraxinus-excelsior"
+  ],
+  "mois": [
+   8,
+   9
+  ],
+  "feuillage": "Caduc",
+  "hauteur": "3 à 8 m",
+  "fruits": "Baies noires en ombelles pendantes",
+  "habitat": "Haies, friches, abords des villages",
+  "hiver": [
+   "Écorce couverte de petites bosses liégeuses",
+   "Moelle blanche",
+   "Bourgeons violacés, opposés"
+  ],
+  "floraison": [
+   5,
+   6
+  ],
+  "usages": "Sirop et beignets de fleurs, confitures de baies cuites.",
+  "distinguer": {
+   "acer-negundo": "L'érable negundo n'a pas d'odeur forte, ni de moelle blanche, et porte des fruits ailés.",
+   "fraxinus-excelsior": "Le frêne a 9 à 13 folioles, des bourgeons noirs et des fruits ailés."
+  }
  },
  {
   "id": "ailanthus-altissima",
@@ -1557,10 +3216,42 @@
   "rang": "principal",
   "precaution": null,
   "toxicite": null,
-  "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "autres_noms": [
+   "Faux vernis du Japon",
+   "Arbre du ciel"
+  ],
+  "criteres": [
+   "Très longues feuilles (40 à 90 cm) composées de 13 à 25 folioles",
+   "Une ou deux dents à la base de chaque foliole, sinon bord lisse",
+   "Odeur désagréable au froissement",
+   "Grosses grappes de fruits ailés torsadés, beige rosé"
+  ],
+  "confusions": [
+   "juglans-regia"
+  ],
+  "mois": [
+   9,
+   10,
+   11,
+   12
+  ],
+  "feuillage": "Caduc",
+  "hauteur": "15 à 25 m",
+  "fruits": "Grappes de fruits ailés torsadés",
+  "habitat": "Friches, voies ferrées, villes",
+  "hiver": [
+   "Rameaux très épais",
+   "Grandes cicatrices de feuilles en cœur",
+   "Grappes de fruits ailés restées l'hiver"
+  ],
+  "floraison": [
+   6,
+   7
+  ],
+  "usages": "Espèce envahissante réglementée dans l'Union européenne : ne pas la planter. Sa sève peut irriter la peau.",
+  "distinguer": {
+   "juglans-regia": "Le noyer a 5 à 9 folioles sans dents à la base, sent bon la noix et porte des noix."
+  }
  },
  {
   "id": "magnolia-grandiflora",
@@ -1571,10 +3262,38 @@
   "rang": "principal",
   "precaution": null,
   "toxicite": null,
-  "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "autres_noms": [
+   "Laurier-tulipier"
+  ],
+  "criteres": [
+   "Très grandes feuilles (15 à 25 cm), coriaces, luisantes dessus",
+   "Dessous des feuilles roux et feutré",
+   "Très grandes fleurs blanches parfumées en été",
+   "Fruits en cônes d'où sortent des graines rouges"
+  ],
+  "confusions": [
+   "prunus-laurocerasus"
+  ],
+  "mois": [
+   9,
+   10
+  ],
+  "feuillage": "Persistant",
+  "hauteur": "10 à 25 m",
+  "fruits": "Cônes rouges à graines rouges",
+  "habitat": "Parcs et jardins",
+  "hiver": [
+   "Garde ses feuilles"
+  ],
+  "floraison": [
+   6,
+   7,
+   8
+  ],
+  "usages": "Arbre d'ornement venu du sud-est des États-Unis.",
+  "distinguer": {
+   "prunus-laurocerasus": "Le laurier-cerise a des feuilles vertes dessous, sent l'amande amère et porte des grappes de fleurs et de fruits noirs."
+  }
  },
  {
   "id": "liriodendron-tulipifera",
@@ -1585,10 +3304,38 @@
   "rang": "principal",
   "precaution": null,
   "toxicite": null,
-  "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "autres_noms": [
+   "Tulipier"
+  ],
+  "criteres": [
+   "Feuille à quatre lobes, au sommet coupé net comme aux ciseaux",
+   "Longue queue de feuille",
+   "Fleurs en forme de tulipe, vert-jaune et orange, en juin",
+   "Jaune d'or en automne"
+  ],
+  "confusions": [
+   "platanus-hispanica"
+  ],
+  "mois": [
+   9,
+   10
+  ],
+  "feuillage": "Caduc",
+  "hauteur": "25 à 35 m",
+  "fruits": "Cônes dressés de fruits ailés",
+  "habitat": "Parcs, grands jardins",
+  "hiver": [
+   "Cônes dressés de fruits ailés, comme des tulipes sèches",
+   "Bourgeons aplatis en bec de canard"
+  ],
+  "floraison": [
+   5,
+   6
+  ],
+  "usages": "Arbre d'ornement d'Amérique du Nord.",
+  "distinguer": {
+   "platanus-hispanica": "Le platane a des feuilles à 3 ou 5 lobes pointus, une écorce en puzzle et des fruits en boules."
+  }
  },
  {
   "id": "liquidambar-styraciflua",
@@ -1599,10 +3346,41 @@
   "rang": "principal",
   "precaution": null,
   "toxicite": null,
-  "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "autres_noms": [
+   "Liquidambar"
+  ],
+  "criteres": [
+   "Feuille en étoile à 5 à 7 lobes pointus, brillante, finement dentée",
+   "Feuilles alternes (celles des érables sont opposées)",
+   "Couleurs d'automne flamboyantes, du jaune au pourpre",
+   "Odeur résineuse au froissement"
+  ],
+  "confusions": [
+   "acer-platanoides",
+   "platanus-hispanica"
+  ],
+  "mois": [
+   9,
+   10,
+   11
+  ],
+  "feuillage": "Caduc",
+  "hauteur": "20 à 30 m",
+  "fruits": "Boules épineuses pendantes",
+  "habitat": "Parcs, rues",
+  "hiver": [
+   "Boules épineuses pendantes restées sur l'arbre",
+   "Rameaux souvent bordés d'ailes de liège"
+  ],
+  "floraison": [
+   4,
+   5
+  ],
+  "usages": "Arbre d'ornement d'Amérique du Nord, planté pour ses couleurs d'automne.",
+  "distinguer": {
+   "acer-platanoides": "L'érable plane a des feuilles opposées, un latex blanc et des fruits à deux ailes.",
+   "platanus-hispanica": "Le platane a des feuilles mates, une écorce en puzzle et des boules non épineuses."
+  }
  },
  {
   "id": "paulownia-tomentosa",
@@ -1613,10 +3391,38 @@
   "rang": "principal",
   "precaution": null,
   "toxicite": null,
-  "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "autres_noms": [
+   "Arbre impérial"
+  ],
+  "criteres": [
+   "Très grandes feuilles opposées en cœur (15 à 40 cm), veloutées",
+   "Fleurs mauves parfumées en grandes grappes dressées, avant les feuilles (avril-mai)",
+   "Capsules ovoïdes pointues en grappes"
+  ],
+  "confusions": [
+   "catalpa-bignonioides"
+  ],
+  "mois": [
+   9,
+   10
+  ],
+  "feuillage": "Caduc",
+  "hauteur": "10 à 20 m",
+  "fruits": "Capsules ovoïdes pointues en grappes",
+  "habitat": "Parcs, villes, friches",
+  "hiver": [
+   "Boutons floraux bruns et veloutés déjà formés",
+   "Rameaux creux",
+   "Capsules restées sur l'arbre"
+  ],
+  "floraison": [
+   4,
+   5
+  ],
+  "usages": "Arbre d'ornement venu de Chine, à croissance très rapide.",
+  "distinguer": {
+   "catalpa-bignonioides": "Le catalpa a des feuilles souvent par trois, une odeur désagréable, des fleurs blanches en été et de très longs fruits en haricot."
+  }
  },
  {
   "id": "catalpa-bignonioides",
@@ -1627,9 +3433,37 @@
   "rang": "principal",
   "precaution": null,
   "toxicite": null,
-  "autres_noms": [],
-  "criteres": [],
-  "confusions": [],
-  "mois": []
+  "autres_noms": [
+   "Arbre aux haricots"
+  ],
+  "criteres": [
+   "Très grandes feuilles en cœur (10 à 25 cm), opposées ou par trois",
+   "Odeur désagréable au froissement",
+   "Fleurs blanches tachées de jaune et de pourpre en été",
+   "Fruits très longs (20 à 40 cm), fins, pendants comme des haricots"
+  ],
+  "confusions": [
+   "paulownia-tomentosa"
+  ],
+  "mois": [
+   9,
+   10
+  ],
+  "feuillage": "Caduc",
+  "hauteur": "10 à 15 m",
+  "fruits": "Très longs fruits en haricot pendants",
+  "habitat": "Parcs, places, cours",
+  "hiver": [
+   "Longs fruits en haricot restés sur l'arbre",
+   "Cicatrices de feuilles rondes, souvent par trois"
+  ],
+  "floraison": [
+   6,
+   7
+  ],
+  "usages": "Arbre d'ornement d'Amérique du Nord. Fruits et graines ne se mangent pas.",
+  "distinguer": {
+   "paulownia-tomentosa": "Le paulownia a des feuilles veloutées par deux, des fleurs mauves au printemps et des capsules ovoïdes."
+  }
  }
 ]

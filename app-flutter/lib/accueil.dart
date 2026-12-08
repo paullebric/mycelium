@@ -146,7 +146,7 @@ class _AvertissementState extends State<Avertissement> {
                               width: 28,
                               height: 28,
                               alignment: Alignment.center,
-                              decoration: const BoxDecoration(color: Color(0x298DF5C0), shape: BoxShape.circle),
+                              decoration: BoxDecoration(color: menthe.withAlpha(0x29), shape: BoxShape.circle),
                               child: Text('${i + 1}', style: mono_(12.5, couleur: menthe, poids: FontWeight.w700)),
                             ),
                             const SizedBox(width: 12),
@@ -177,7 +177,7 @@ class _AvertissementState extends State<Avertissement> {
                               borderRadius: BorderRadius.circular(7),
                               border: Border.all(color: nePlus ? menthe : gris2, width: 1.5),
                             ),
-                            child: nePlus ? const Icon(Icons.check, size: 16, color: nuit) : null,
+                            child: nePlus ? Icon(Icons.check, size: 16, color: nuit) : null,
                           ),
                           const SizedBox(width: 12),
                           Text('Ne plus m\'avertir à l\'ouverture', style: mono_(12.5, couleur: gris)),
@@ -422,7 +422,7 @@ class _CalqueTutoState extends State<CalqueTuto> with SingleTickerProviderStateM
               child: Material(
                 key: _bulle,
                 color: panneau,
-                shape: const Border.fromBorderSide(BorderSide(color: ambre)),
+                shape: Border.fromBorderSide(BorderSide(color: ambre)),
                 elevation: 12,
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
@@ -599,7 +599,7 @@ class _Chapeaux extends CustomPainter {
   final double t;
   final List<List<double>> ch;
   _Chapeaux(this.c, this.t, this.ch);
-  static const couleurs = [Color(0xFF46D17D), menthe, ambre, Color(0xFF46D17D), texte, Color(0xFF46D17D), menthe];
+  static List<Color> get couleurs => [Color(0xFF46D17D), menthe, ambre, Color(0xFF46D17D), texte, Color(0xFF46D17D), menthe];
   @override
   void paint(Canvas canvas, Size size) {
     for (var i = 0; i < 7; i++) {

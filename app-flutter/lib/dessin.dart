@@ -278,7 +278,7 @@ class Dessin {
       }
       // de près, en attendant la photo : fond sombre teinté plutôt qu'un aplat de couleur vive
       final couleur = n == 0 && dansArc
-          ? const Color(0xFF141C17)
+          ? creux
           : n <= 1 && 48 * ps * k <= 46
           ? st.couleur
           : st.clair;
@@ -733,13 +733,13 @@ class Dessin {
     final lw = lg.map((l) => _para(l, st).maxIntrinsicWidth).fold(0.0, math.max);
     final pastille = RRect.fromRectAndRadius(Rect.fromLTRB(-lw / 2 - 9, 15, lw / 2 + 9, 36 + (lg.length - 1) * 14.5), const Radius.circular(10));
     c.drawRRect(pastille.shift(const Offset(0, 2)), Paint()..color = const Color(0x59000000));
-    c.drawRRect(pastille, Paint()..color = const Color(0xF2121A15));
+    c.drawRRect(pastille, Paint()..color = panneau.withAlpha(0xF2));
     c.drawRRect(
       pastille,
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1
-        ..color = chemin ? const Color(0xB3FFB547) : ligne2,
+        ..color = chemin ? ambre.withAlpha(0xB3) : ligne2,
     );
     c.drawCircle(Offset.zero, 12, Paint()..color = coul);
     c.drawCircle(
@@ -864,7 +864,7 @@ class Dessin {
     }
     for (final cr in sp.criteres.take(3)) {
       for (final l in couper('• $cr', lat ? 30 : 22).take(2)) {
-        lignes.add(_Ligne(4, l, 12.5, styleCarte(mono, 10, const Color(0xFFB9C7C0)), styleCarte(mono, 10, nuit, contour: 4), crit: true));
+        lignes.add(_Ligne(4, l, 12.5, styleCarte(mono, 10, gris3), styleCarte(mono, 10, nuit, contour: 4), crit: true));
       }
     }
     var x = 0.0, y = 72.0, ancre = 0;

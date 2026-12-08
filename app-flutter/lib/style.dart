@@ -4,28 +4,180 @@ import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
 
-const nuit = Color(0xFF0C120F), fond = nuit, panneau = Color(0xFF121A15), panneau2 = Color(0xFF17211B);
-const texte = Color(0xFFE6EEE8), menthe = Color(0xFF8DF5C0), ambre = Color(0xFFFFB547), vermillon = Color(0xFFFF5A3C);
-const gris = Color(0xFF8FA39A), gris2 = Color(0xFF5F7269), comestible = Color(0xFF46D17D);
-const ligne = Color(0x298DF5C0), ligne2 = Color(0x528DF5C0); // rgba(141,245,192,.16) et .32
+/// Palette d'une app de la gamme (mycélium, Sylve, Floréal, Posidonie).
+/// Les noms historiques (nuit, menthe…) restent ceux de mycélium : « nuit » = fond, « menthe » = accent.
+class Palette {
+  final Color fond, panneau, panneau2, texte, accent, accent2, danger, gris, gris2, gris3, comestible;
+  final Color surAccent; // texte posé sur l'accent (boutons pleins)
+  /// Nuances secondaires : creux (fond des schémas), panneau3 (cartes dans un panneau),
+  /// eteint/eteint2/eteint3 (éléments inactifs), teinte/teinte2 (fonds teintés d'accent),
+  /// accentClair (dégradé des boutons).
+  final Color creux, panneau3, eteint, eteint2, eteint3, teinte, teinte2, accentClair;
+  final bool clair; // thème clair : ombres et contours adaptés
+  const Palette({
+    required this.fond,
+    required this.panneau,
+    required this.panneau2,
+    required this.texte,
+    required this.accent,
+    required this.accent2,
+    required this.danger,
+    required this.gris,
+    required this.gris2,
+    required this.gris3,
+    required this.comestible,
+    required this.surAccent,
+    required this.creux,
+    required this.panneau3,
+    required this.eteint,
+    required this.eteint2,
+    required this.eteint3,
+    required this.teinte,
+    required this.teinte2,
+    required this.accentClair,
+    this.clair = false,
+  });
+
+  static const mycelium = Palette(
+    fond: Color(0xFF0C120F),
+    panneau: Color(0xFF121A15),
+    panneau2: Color(0xFF17211B),
+    texte: Color(0xFFE6EEE8),
+    accent: Color(0xFF8DF5C0),
+    accent2: Color(0xFFFFB547),
+    danger: Color(0xFFFF5A3C),
+    gris: Color(0xFF8FA39A),
+    gris2: Color(0xFF5F7269),
+    gris3: Color(0xFFB9C7C0),
+    comestible: Color(0xFF46D17D),
+    surAccent: Color(0xFF0C120F),
+    creux: Color(0xFF141C17),
+    panneau3: Color(0xFF1A221D),
+    eteint: Color(0xFF2C3A33),
+    eteint2: Color(0xFF2A3630),
+    eteint3: Color(0xFF1F2A24),
+    teinte: Color(0xFF182A21),
+    teinte2: Color(0xFF241C0E),
+    accentClair: Color(0xFFA6F9CF),
+  );
+  static const sylve = Palette(
+    fond: Color(0xFFFAF7F0),
+    panneau: Color(0xFFFDFBF6),
+    panneau2: Color(0xFFFFFFFF),
+    texte: Color(0xFF2C2419),
+    accent: Color(0xFFB8582A),
+    accent2: Color(0xFF6A8F3A),
+    gris: Color(0xFF7A6E5C),
+    gris2: Color(0xFFA3977F),
+    gris3: Color(0xFF4E4434),
+    surAccent: Color(0xFFFFFFFF),
+    creux: Color(0xFFF2EDE2),
+    panneau3: Color(0xFFF5F0E6),
+    eteint: Color(0xFFD9D0BF),
+    eteint2: Color(0xFFE0D8C8),
+    eteint3: Color(0xFFEAE3D5),
+    teinte: Color(0xFFF3E2D6),
+    teinte2: Color(0xFFE5ECD9),
+    accentClair: Color(0xFFD27A4C),
+    danger: Color(0xFFFF5A3C),
+    comestible: Color(0xFF46D17D),
+    clair: true,
+  );
+
+  static const floreal = Palette(
+    fond: Color(0xFFD8EFE4),
+    panneau: Color(0xFFE6F5EC),
+    panneau2: Color(0xFFFFFFFF),
+    texte: Color(0xFF1C362A),
+    accent: Color(0xFFE7799F),
+    accent2: Color(0xFF4E9B6E),
+    gris: Color(0xFF5C7A6B),
+    gris2: Color(0xFF8AA698),
+    gris3: Color(0xFF3A5547),
+    surAccent: Color(0xFFFFFFFF),
+    creux: Color(0xFFCDE7DA),
+    panneau3: Color(0xFFEEF8F2),
+    eteint: Color(0xFFB9D6C7),
+    eteint2: Color(0xFFC4DDD0),
+    eteint3: Color(0xFFD0E6DA),
+    teinte: Color(0xFFF7DCE6),
+    teinte2: Color(0xFFD3EBDD),
+    accentClair: Color(0xFFF2A0BC),
+    danger: Color(0xFFFF5A3C),
+    comestible: Color(0xFF46D17D),
+    clair: true,
+  );
+
+  static const posidonie = Palette(
+    fond: Color(0xFF142D4C),
+    panneau: Color(0xFF1A3658),
+    panneau2: Color(0xFF203F64),
+    texte: Color(0xFFEDF4FB),
+    accent: Color(0xFF79C8F2),
+    accent2: Color(0xFFFF9A7E),
+    gris: Color(0xFF8FA8C2),
+    gris2: Color(0xFF637E9C),
+    gris3: Color(0xFFB8CADC),
+    surAccent: Color(0xFF0E2240),
+    creux: Color(0xFF17324F),
+    panneau3: Color(0xFF25476E),
+    eteint: Color(0xFF35577E),
+    eteint2: Color(0xFF315276),
+    eteint3: Color(0xFF294A70),
+    teinte: Color(0xFF1F4A6B),
+    teinte2: Color(0xFF4A3A4A),
+    accentClair: Color(0xFFA9DEF8),
+    danger: Color(0xFFFF5A3C),
+    comestible: Color(0xFF46D17D),
+  );
+
+  static const toutes = {'mycelium': mycelium, 'sylve': sylve, 'floreal': floreal, 'posidonie': posidonie};
+}
+
+/// Palette de l'app en cours (fixée au démarrage, avant le premier dessin).
+Palette palette = Palette.toutes[const String.fromEnvironment('PALETTE', defaultValue: 'mycelium')] ?? Palette.mycelium;
+
+Color get nuit => palette.fond;
+Color get fond => palette.fond;
+Color get panneau => palette.panneau;
+Color get panneau2 => palette.panneau2;
+Color get texte => palette.texte;
+Color get menthe => palette.accent;
+Color get ambre => palette.accent2;
+Color get vermillon => palette.danger;
+Color get gris => palette.gris;
+Color get gris2 => palette.gris2;
+Color get gris3 => palette.gris3;
+Color get comestible => palette.comestible;
+Color get surAccent => palette.surAccent;
+Color get creux => palette.creux;
+Color get panneau3 => palette.panneau3;
+Color get eteint => palette.eteint;
+Color get eteint2 => palette.eteint2;
+Color get eteint3 => palette.eteint3;
+Color get teinte => palette.teinte;
+Color get teinte2 => palette.teinte2;
+Color get accentClair => palette.accentClair;
+Color get ligne => palette.accent.withAlpha(0x29);
+Color get ligne2 => palette.accent.withAlpha(0x52);
 const serif = 'Literata', mono = 'Plex';
 
 /// Plus petite taille de texte de l'interface (lisibilité).
 const tailleMin = 11.0;
 
-TextStyle mono_(double taille, {Color couleur = texte, FontWeight poids = FontWeight.w400, double espacement = 0, double? hauteur}) => TextStyle(
+TextStyle mono_(double taille, {Color? couleur, FontWeight poids = FontWeight.w400, double espacement = 0, double? hauteur}) => TextStyle(
   fontFamily: mono,
   fontSize: taille < tailleMin ? tailleMin : taille,
-  color: couleur,
+  color: couleur ?? texte,
   fontWeight: poids,
   letterSpacing: espacement * taille,
   height: hauteur,
 );
 
-TextStyle serif_(double taille, {Color couleur = texte, bool italique = true, double? hauteur}) => TextStyle(
+TextStyle serif_(double taille, {Color? couleur, bool italique = true, double? hauteur}) => TextStyle(
   fontFamily: serif,
   fontSize: taille < tailleMin ? tailleMin : taille,
-  color: couleur,
+  color: couleur ?? texte,
   fontStyle: italique ? FontStyle.italic : FontStyle.normal,
   height: hauteur,
 );
@@ -57,7 +209,7 @@ ui.TextStyle styleCarte(
 }
 
 /// Fond des pastilles, boutons ronds et champs posés sur la carte.
-const fondBouton = Color(0xEB17211B);
+Color get fondBouton => palette.panneau2.withAlpha(0xEB);
 
 /// Barre de défilement fine aux couleurs de l'app.
 const themeDefilement = ScrollbarThemeData(

@@ -28,7 +28,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
   SystemChrome.setSystemUIOverlayStyle(
-    const SystemUiOverlayStyle(
+    SystemUiOverlayStyle(
       statusBarColor: Color(0x00000000),
       systemNavigationBarColor: panneau,
       statusBarIconBrightness: Brightness.light,
@@ -79,9 +79,9 @@ class _AppMyceliumState extends State<AppMycelium> {
         scrollbarTheme: themeDefilement,
         brightness: Brightness.dark,
         scaffoldBackgroundColor: nuit,
-        colorScheme: const ColorScheme.dark(primary: menthe, surface: panneau),
+        colorScheme: ColorScheme.dark(primary: menthe, surface: panneau),
         fontFamily: mono,
-        textSelectionTheme: const TextSelectionThemeData(cursorColor: menthe, selectionColor: Color(0x558DF5C0), selectionHandleColor: menthe),
+        textSelectionTheme: TextSelectionThemeData(cursorColor: menthe, selectionColor: menthe.withAlpha(0x55), selectionHandleColor: menthe),
       ),
       home: Reprise(
         d: d,
@@ -285,7 +285,7 @@ class AccueilState extends State<Accueil> with TickerProviderStateMixin {
           context: context,
           builder: (ctx) => AlertDialog(
             backgroundColor: panneau,
-            shape: const RoundedRectangleBorder(side: BorderSide(color: ligne2)),
+            shape: RoundedRectangleBorder(side: BorderSide(color: ligne2)),
             content: Text('Retirer cette espèce du carnet (trouvée et mangée) ?', style: mono_(13, hauteur: 1.45)),
             actions: [
               TextButton(

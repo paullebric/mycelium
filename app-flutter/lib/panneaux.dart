@@ -19,7 +19,6 @@ import 'pack.dart';
 import 'style.dart';
 
 const ordreStatuts = ['mortel', 'toxique', 'sans-interet', 'comestible'];
-const gris3 = Color(0xFFB9C7C0);
 
 // ======================= Éléments communs =======================
 
@@ -29,11 +28,11 @@ Widget toucher(VoidCallback? f, Widget enfant, {String? label}) => Semantics(
   child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: f, child: enfant),
 );
 
-Widget rubrique(String t, {Color couleur = gris, double haut = 18}) => Padding(
+Widget rubrique(String t, {Color? couleur, double haut = 18}) => Padding(
   padding: EdgeInsets.only(top: haut, bottom: 8),
   child: Text(
     t,
-    style: mono_(9.5, couleur: couleur, poids: FontWeight.w500, espacement: .14),
+    style: mono_(9.5, couleur: couleur ?? gris, poids: FontWeight.w500, espacement: .14),
   ),
 );
 
@@ -53,7 +52,7 @@ Widget carreFermer(VoidCallback f) => toucher(
   label: 'Fermer',
 );
 
-Widget tete(String surTitre, String titre, VoidCallback fermer, {Color couleur = menthe, Widget? sous, Widget? droite, double taille = 28.6}) => Row(
+Widget tete(String surTitre, String titre, VoidCallback fermer, {Color? couleur, Widget? sous, Widget? droite, double taille = 28.6}) => Row(
   crossAxisAlignment: CrossAxisAlignment.start,
   children: [
     Expanded(
@@ -62,7 +61,7 @@ Widget tete(String surTitre, String titre, VoidCallback fermer, {Color couleur =
         children: [
           Text(
             surTitre,
-            style: mono_(9.5, couleur: couleur, poids: FontWeight.w500, espacement: .14),
+            style: mono_(9.5, couleur: couleur ?? menthe, poids: FontWeight.w500, espacement: .14),
           ),
           const SizedBox(height: 2),
           Text(titre, style: serif_(taille, hauteur: 1)),
@@ -79,8 +78,8 @@ Widget tete(String surTitre, String titre, VoidCallback fermer, {Color couleur =
 Widget ligneOpt(Widget gauche, Widget droite, {VoidCallback? onTap}) => toucher(
   onTap,
   Container(
-    constraints: const BoxConstraints(minHeight: 50),
-    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+    constraints: BoxConstraints(minHeight: 50),
+    padding: EdgeInsets.symmetric(horizontal: 14, vertical: 8),
     decoration: BoxDecoration(
       color: panneau2,
       borderRadius: BorderRadius.circular(14),
@@ -89,20 +88,21 @@ Widget ligneOpt(Widget gauche, Widget droite, {VoidCallback? onTap}) => toucher(
     child: Row(
       children: [
         Expanded(child: gauche),
-        const SizedBox(width: 10),
+        SizedBox(width: 10),
         droite,
       ],
     ),
   ),
 );
 
-Widget etatOuiNon(bool oui, {Color couleur = menthe}) => Interrupteur(oui, couleur: couleur);
+Widget etatOuiNon(bool oui, {Color? couleur}) => Interrupteur(oui, couleur: couleur);
 
 /// Interrupteur (visuel seul : la ligne entière est touchable).
 class Interrupteur extends StatelessWidget {
   final bool oui;
-  final Color couleur;
-  const Interrupteur(this.oui, {super.key, this.couleur = menthe});
+  final Color? _couleur;
+  Color get couleur => _couleur ?? menthe;
+  const Interrupteur(this.oui, {super.key, Color? couleur}) : _couleur = couleur;
   @override
   Widget build(BuildContext context) => AnimatedContainer(
     duration: const Duration(milliseconds: 180),
@@ -111,7 +111,7 @@ class Interrupteur extends StatelessWidget {
     height: 24,
     padding: const EdgeInsets.all(3),
     alignment: oui ? Alignment.centerRight : Alignment.centerLeft,
-    decoration: BoxDecoration(color: oui ? couleur : const Color(0xFF2C3A33), borderRadius: BorderRadius.circular(12)),
+    decoration: BoxDecoration(color: oui ? couleur : eteint, borderRadius: BorderRadius.circular(12)),
     child: Container(
       width: 18,
       height: 18,
@@ -124,7 +124,7 @@ class Interrupteur extends StatelessWidget {
 class SchemaEspece extends StatelessWidget {
   final String id;
   final Color fond;
-  const SchemaEspece(this.id, {super.key, this.fond = const Color(0xFF141C17)});
+  SchemaEspece(this.id, {super.key, Color? fond}) : fond = fond ?? creux;
   @override
   Widget build(BuildContext context) => Container(
     color: fond,
@@ -177,7 +177,7 @@ class CadrePlein extends StatelessWidget {
       right: 0,
       width: 440,
       child: DecoratedBox(
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           border: Border(left: BorderSide(color: ligne2)),
         ),
         child: corps,
@@ -228,7 +228,7 @@ class CadreDemi extends StatelessWidget {
                     color: panneau,
                     elevation: 24,
                     shadowColor: Colors.black,
-                    shape: const RoundedRectangleBorder(
+                    shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
                       side: BorderSide(color: ligne2),
                     ),
@@ -250,7 +250,7 @@ class CadreDemi extends StatelessWidget {
                         if (pied != null)
                           Container(
                             padding: const EdgeInsets.fromLTRB(18, 10, 18, 14),
-                            decoration: const BoxDecoration(
+                            decoration: BoxDecoration(
                               border: Border(top: BorderSide(color: ligne)),
                             ),
                             child: pied,
@@ -766,7 +766,7 @@ class PanneauReglages extends StatelessWidget {
       Widget atout(String t) => Container(
         height: 30,
         padding: const EdgeInsets.symmetric(horizontal: 11),
-        decoration: BoxDecoration(color: const Color(0x268DF5C0), borderRadius: BorderRadius.circular(15)),
+        decoration: BoxDecoration(color: menthe.withAlpha(0x26), borderRadius: BorderRadius.circular(15)),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -785,7 +785,7 @@ class PanneauReglages extends StatelessWidget {
             child: Container(
               height: 54,
               decoration: BoxDecoration(
-                gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFFA6F9CF), Color(0xFF46D17D)]),
+                gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [accentClair, Color(0xFF46D17D)]),
                 borderRadius: BorderRadius.circular(16),
                 boxShadow: f == null ? null : const [BoxShadow(color: Color(0x5546D17D), blurRadius: 16, offset: Offset(0, 6))],
               ),
@@ -801,7 +801,7 @@ class PanneauReglages extends StatelessWidget {
           color: panneau2,
           borderRadius: BorderRadius.circular(18),
           border: Border.all(color: ligne2),
-          gradient: const RadialGradient(center: Alignment(-.8, -1), radius: 1.4, colors: [Color(0x1F8DF5C0), Color(0x0017211B)]),
+          gradient: RadialGradient(center: Alignment(-.8, -1), radius: 1.4, colors: [menthe.withAlpha(0x1F), panneau2.withAlpha(0x00)]),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1304,7 +1304,7 @@ class _PanneauCarnetState extends State<PanneauCarnet> {
         ),
       ];
     }
-    final out = <Widget>[const SizedBox(height: 12), Container(height: 1, color: const Color(0x1F8DF5C0))];
+    final out = <Widget>[const SizedBox(height: 12), Container(height: 1, color: menthe.withAlpha(0x1F))];
     for (final s in liste.take(limite)) {
       final e = cr.e[s.id], st = s.statut;
       final dl = e != null
@@ -1318,8 +1318,8 @@ class _PanneauCarnetState extends State<PanneauCarnet> {
             opacity: e == null ? .55 : 1,
             child: Container(
               padding: const EdgeInsets.symmetric(vertical: 10),
-              decoration: const BoxDecoration(
-                border: Border(bottom: BorderSide(color: Color(0x1F8DF5C0))),
+              decoration: BoxDecoration(
+                border: Border(bottom: BorderSide(color: menthe.withAlpha(0x1F))),
               ),
               child: Row(
                 children: [
@@ -1329,7 +1329,7 @@ class _PanneauCarnetState extends State<PanneauCarnet> {
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       border: Border.all(color: st.couleur, width: 2.5),
-                      color: const Color(0xFF1A221D),
+                      color: panneau3,
                     ),
                     child: ClipOval(child: PhotoOuSchema(d, s, cache: 160)),
                   ),
@@ -1476,14 +1476,14 @@ class Compteur extends StatelessWidget {
 class StatsVue extends StatelessWidget {
   final CarteControleur c;
   final int cle;
-  const StatsVue(this.c, {super.key, required this.cle});
+  StatsVue(this.c, {super.key, required this.cle});
 
   @override
   Widget build(BuildContext context) {
     final s = c.carnet.stats(), d = c.d;
     if (s.nbTrouvees == 0) {
       return Padding(
-        padding: const EdgeInsets.symmetric(vertical: 20),
+        padding: EdgeInsets.symmetric(vertical: 20),
         child: Text(
           'Les statistiques apparaîtront dès votre première trouvaille.\nSur la carte, touchez une espèce puis « ★ Trouvé ! ».',
           textAlign: TextAlign.center,
@@ -1492,7 +1492,7 @@ class StatsVue extends StatelessWidget {
       );
     }
     final reduit = MediaQuery.of(context).disableAnimations;
-    Widget chiffre(int n, String suffixe, String lib, {Color couleur = ambre}) => Container(
+    Widget chiffre(int n, String suffixe, String lib, {Color? couleur}) => Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
         color: panneau2,
@@ -1510,7 +1510,7 @@ class StatsVue extends StatelessWidget {
                 children: [
                   TextSpan(
                     text: '$v',
-                    style: serif_(28, couleur: couleur, hauteur: 1).copyWith(fontWeight: FontWeight.w600),
+                    style: serif_(28, couleur: couleur ?? ambre, hauteur: 1).copyWith(fontWeight: FontWeight.w600),
                   ),
                   if (suffixe.isNotEmpty)
                     TextSpan(
@@ -1661,7 +1661,7 @@ class StatsVue extends StatelessWidget {
                   child: Container(
                     height: 8,
                     clipBehavior: Clip.antiAlias,
-                    decoration: BoxDecoration(color: const Color(0x148DF5C0), borderRadius: BorderRadius.circular(4)),
+                    decoration: BoxDecoration(color: menthe.withAlpha(0x14), borderRadius: BorderRadius.circular(4)),
                     alignment: Alignment.centerLeft,
                     child: anime(
                       10 + i,
@@ -1714,7 +1714,7 @@ class StatsVue extends StatelessWidget {
                   child: Container(
                     height: 8,
                     clipBehavior: Clip.antiAlias,
-                    decoration: BoxDecoration(color: const Color(0x148DF5C0), borderRadius: BorderRadius.circular(4)),
+                    decoration: BoxDecoration(color: menthe.withAlpha(0x14), borderRadius: BorderRadius.circular(4)),
                     alignment: Alignment.centerLeft,
                     child: anime(
                       20 + i * 2,
@@ -1799,7 +1799,7 @@ class _Courbe extends CustomPainter {
         Offset(g, y),
         Offset(W - 8, y),
         Paint()
-          ..color = const Color(0x1F8DF5C0)
+          ..color = menthe.withAlpha(0x1F)
           ..strokeWidth = .6,
       );
       texte('$n', Offset(g - 4, y + 3), al: TextAlign.right);
@@ -1810,7 +1810,7 @@ class _Courbe extends CustomPainter {
     final lt = escalier(s.datesTrouvees);
     final ligne = Path()..addPolygon(lt, false);
     final aire = Path()..addPolygon([...lt, Offset(X(d1), Y(0))], true);
-    canvas.drawPath(aire, Paint()..color = const Color(0x24FFB547));
+    canvas.drawPath(aire, Paint()..color = ambre.withAlpha(0x24));
     canvas.drawPath(
       ligne,
       Paint()
@@ -2042,8 +2042,8 @@ class _FicheState extends State<Fiche> {
         alerte(
           'PRÉCAUTION',
           '${sp.j['precaution']}',
-          const Color(0x99FFB547),
-          const Color(0x12FFB547),
+          ambre.withAlpha(0x99),
+          ambre.withAlpha(0x12),
           const Color(0xFFFFE2B3),
           titreCoul: ambre,
           icone: 'toxique',
@@ -2084,7 +2084,7 @@ class _FicheState extends State<Fiche> {
                   height: 16,
                   margin: const EdgeInsets.symmetric(horizontal: 1.5),
                   decoration: BoxDecoration(
-                    color: mois.contains(i) ? st.couleur.withValues(alpha: .85) : const Color(0xFF1F2A24),
+                    color: mois.contains(i) ? st.couleur.withValues(alpha: .85) : eteint3,
                     borderRadius: BorderRadius.circular(4),
                     border: c.filtres.mois == i ? Border.all(color: texte) : null,
                   ),
@@ -2145,7 +2145,7 @@ class _FicheState extends State<Fiche> {
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(10),
                           border: Border.all(color: o.statut.couleur, width: 1.5),
-                          color: const Color(0xFF1A221D),
+                          color: panneau3,
                         ),
                         child: PhotoOuSchema(d, o, cache: 240),
                       ),
@@ -2300,13 +2300,13 @@ class _FicheState extends State<Fiche> {
                                 : Padding(padding: const EdgeInsets.all(8), child: SchemaEspece(sp.id)),
                           ),
                         ),
-                        const DecoratedBox(
+                        DecoratedBox(
                           decoration: BoxDecoration(
                             gradient: LinearGradient(
                               begin: Alignment.topCenter,
                               end: Alignment.bottomCenter,
                               stops: [0, .3, .55, 1],
-                              colors: [Color(0x8C0C120F), Color(0x000C120F), Color(0x000C120F), panneau],
+                              colors: [nuit.withAlpha(0x8C), nuit.withAlpha(0x00), nuit.withAlpha(0x00), panneau],
                             ),
                           ),
                         ),
@@ -2319,7 +2319,7 @@ class _FicheState extends State<Fiche> {
                               child: Text(
                                 '© ${ph!['auteur']} · ${ph['licence']}',
                                 textAlign: TextAlign.right,
-                                style: mono_(10, couleur: const Color(0xB3E6EEE8)),
+                                style: mono_(10, couleur: texte.withAlpha(0xB3)),
                               ),
                             ),
                           ),
@@ -2334,7 +2334,7 @@ class _FicheState extends State<Fiche> {
                               if (ph != null) ...[
                                 Container(
                                   padding: const EdgeInsets.all(3),
-                                  decoration: BoxDecoration(color: const Color(0xB30C120F), borderRadius: BorderRadius.circular(20)),
+                                  decoration: BoxDecoration(color: nuit.withAlpha(0xB3), borderRadius: BorderRadius.circular(20)),
                                   child: Row(
                                     children: [
                                       _boutonHaut('Photo', () => setState(() => mode = 'photo'), presse: m == 'photo', segment: true),
@@ -2372,8 +2372,8 @@ class _FicheState extends State<Fiche> {
                 curve: Curves.easeOutCubic,
                 child: Container(
                   padding: EdgeInsets.fromLTRB(12, 8 + mq.padding.top, 14, 8),
-                  decoration: const BoxDecoration(
-                    color: Color(0xF50C120F),
+                  decoration: BoxDecoration(
+                    color: nuit.withAlpha(0xF5),
                     border: Border(bottom: BorderSide(color: ligne)),
                   ),
                   child: Row(
@@ -2397,7 +2397,7 @@ class _FicheState extends State<Fiche> {
             bottom: 0,
             child: Container(
               padding: EdgeInsets.fromLTRB(18, 12, 18, 12 + mq.padding.bottom),
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 color: nuit,
                 border: Border(top: BorderSide(color: ligne)),
               ),
@@ -2448,9 +2448,9 @@ class _FicheState extends State<Fiche> {
       padding: EdgeInsets.symmetric(horizontal: rond ? 0 : 14),
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: presse ? texte : (segment ? null : const Color(0xB30C120F)),
+        color: presse ? texte : (segment ? null : nuit.withAlpha(0xB3)),
         borderRadius: BorderRadius.circular(20),
-        border: segment ? null : Border.all(color: const Color(0x4DE6EEE8)),
+        border: segment ? null : Border.all(color: texte.withAlpha(0x4D)),
       ),
       child: Text(
         t,
@@ -2553,7 +2553,7 @@ class AideQuestion extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Expanded(
-                        child: Container(color: const Color(0xFF141C17), padding: const EdgeInsets.all(6), child: schemaAide(e)),
+                        child: Container(color: creux, padding: const EdgeInsets.all(6), child: schemaAide(e)),
                       ),
                       if (avecPhoto)
                         Expanded(
@@ -2578,7 +2578,7 @@ class AideQuestion extends StatelessWidget {
                       width: 24,
                       height: 24,
                       alignment: Alignment.center,
-                      decoration: const BoxDecoration(color: menthe, shape: BoxShape.circle),
+                      decoration: BoxDecoration(color: menthe, shape: BoxShape.circle),
                       child: Text(
                         '$num',
                         style: mono_(12, couleur: nuit, poids: FontWeight.w700),
@@ -2594,7 +2594,7 @@ class AideQuestion extends StatelessWidget {
                           width: 22,
                           height: 22,
                           alignment: Alignment.center,
-                          decoration: const BoxDecoration(color: Color(0xCC0C120F), shape: BoxShape.circle),
+                          decoration: BoxDecoration(color: nuit.withAlpha(0xCC), shape: BoxShape.circle),
                           child: Text('⤢', style: mono_(11, couleur: texte)),
                         ),
                       ),
@@ -2691,7 +2691,7 @@ class AideQuestion extends StatelessWidget {
               child: Material(
                 color: panneau,
                 clipBehavior: Clip.antiAlias,
-                shape: const RoundedRectangleBorder(
+                shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
                   side: BorderSide(color: ligne2),
                 ),
@@ -2715,7 +2715,7 @@ class AideQuestion extends StatelessWidget {
                             width: 30,
                             height: 30,
                             alignment: Alignment.center,
-                            decoration: const BoxDecoration(shape: BoxShape.circle, color: menthe),
+                            decoration: BoxDecoration(shape: BoxShape.circle, color: menthe),
                             child: Text(
                               '?',
                               style: mono_(15, couleur: nuit, poids: FontWeight.w700),
@@ -2827,7 +2827,7 @@ class _VisionneuseState extends State<Visionneuse> {
 
   Widget _image(Espece sp, String m, {BoxFit fit = BoxFit.contain}) {
     if (m == 'photo' && d.photos.containsKey(sp.id)) return PhotoOuSchema(d, sp, hd: true, fit: fit, cache: 1400);
-    return Container(color: const Color(0xFF141C17), child: SchemaEspece(sp.id));
+    return Container(color: creux, child: SchemaEspece(sp.id));
   }
 
   @override
@@ -2848,7 +2848,7 @@ class _VisionneuseState extends State<Visionneuse> {
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 220),
               height: 3,
-              decoration: BoxDecoration(color: j == i ? coul : const Color(0xFF2A3630), borderRadius: BorderRadius.circular(2)),
+              decoration: BoxDecoration(color: j == i ? coul : eteint2, borderRadius: BorderRadius.circular(2)),
             ),
           ),
         ],
@@ -2896,7 +2896,7 @@ class _VisionneuseState extends State<Visionneuse> {
               height: 76,
               clipBehavior: Clip.antiAlias,
               decoration: BoxDecoration(
-                color: const Color(0xF0121A15),
+                color: panneau.withAlpha(0xF0),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(color: ligne2),
               ),
@@ -3011,7 +3011,7 @@ class _VisionneuseState extends State<Visionneuse> {
               for (final (lib, va, vb) in lignesT)
                 Container(
                   padding: const EdgeInsets.symmetric(vertical: 6),
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     border: Border(bottom: BorderSide(color: ligne)),
                   ),
                   child: Row(
@@ -3026,7 +3026,7 @@ class _VisionneuseState extends State<Visionneuse> {
                           child: Container(
                             margin: const EdgeInsets.only(left: 6),
                             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
-                            decoration: BoxDecoration(color: v != autre ? const Color(0x148DF5C0) : null, borderRadius: BorderRadius.circular(6)),
+                            decoration: BoxDecoration(color: v != autre ? menthe.withAlpha(0x14) : null, borderRadius: BorderRadius.circular(6)),
                             child: Text(v.isEmpty ? '—' : v, maxLines: 2, overflow: TextOverflow.ellipsis, style: mono_(11.5, hauteur: 1.35)),
                           ),
                         ),
@@ -3137,7 +3137,7 @@ class _VisionneuseState extends State<Visionneuse> {
                       decoration: BoxDecoration(
                         color: menthe.withValues(alpha: .07),
                         borderRadius: BorderRadius.circular(12),
-                        border: const Border(left: BorderSide(color: menthe, width: 3)),
+                        border: Border(left: BorderSide(color: menthe, width: 3)),
                       ),
                       child: Text.rich(
                         TextSpan(
@@ -3210,7 +3210,7 @@ class _VisionneuseState extends State<Visionneuse> {
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(10),
                         border: Border.all(color: actif ? menthe : sp.statut.couleur, width: actif ? 2 : 1),
-                        color: const Color(0xFF1A221D),
+                        color: panneau3,
                       ),
                       child: PhotoOuSchema(d, sp, cache: 160),
                     ),

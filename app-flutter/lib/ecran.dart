@@ -263,16 +263,16 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       EtiquetteStatut(sp, taille: 10),
-                      const SizedBox(height: 6),
+                      SizedBox(height: 6),
                       Text(sp.nom, maxLines: 2, overflow: TextOverflow.ellipsis, style: serif_(16, italique: false, hauteur: 1.1)),
-                      const SizedBox(height: 2),
+                      SizedBox(height: 2),
                       Text(
                         sp.latin,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: serif_(12, couleur: gris),
                       ),
-                      if (mois.isNotEmpty) ...[const SizedBox(height: 3), Text(mois, style: mono_(11, couleur: gris))],
+                      if (mois.isNotEmpty) ...[SizedBox(height: 3), Text(mois, style: mono_(11, couleur: gris))],
                     ],
                   ),
                 ),
@@ -287,7 +287,7 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
   Widget _bouton({Key? key, required VoidCallback onTap, required Widget child}) =>
       GestureDetector(key: key, behavior: HitTestBehavior.opaque, onTap: onTap, child: child);
 
-  Widget _rond(Widget enfant, VoidCallback f, {String? aide, Color bord = ligne}) => Semantics(
+  Widget _rond(Widget enfant, VoidCallback f, {String? aide, Color? bord}) => Semantics(
     button: true,
     label: aide,
     child: _bouton(
@@ -298,7 +298,7 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
         decoration: BoxDecoration(
           color: fondBouton,
           shape: BoxShape.circle,
-          border: Border.all(color: bord),
+          border: Border.all(color: bord ?? ligne),
         ),
         alignment: Alignment.center,
         child: enfant,
@@ -330,8 +330,8 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
     return Container(
       key: cleBarre,
       padding: EdgeInsets.fromLTRB(12, math.max(10, haut), 12, 8),
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, stops: [.7, 1], colors: [nuit, Color(0x000C120F)]),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, stops: [.7, 1], colors: [nuit, nuit.withAlpha(0x00)]),
       ),
       child: Row(
         children: [
@@ -586,7 +586,7 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
           () => c.activerNoeud(n),
           serifNom: n.sp != null,
           coul: dernier ? menthe : gris,
-          fond: dernier ? const Color(0xF0182A21) : null,
+          fond: dernier ? teinte.withAlpha(0xF0) : null,
           bord: dernier ? ligne2 : null,
         ),
       );
@@ -595,7 +595,7 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
       ajoute(
         Semantics(
           label: 'Quitter le focus',
-          child: _puce('✕', c.quitterFocus, key: cleFocus, largeur: 34, coul: ambre, fond: const Color(0xF0241C0E), bord: const Color(0x99FFB547)),
+          child: _puce('✕', c.quitterFocus, key: cleFocus, largeur: 34, coul: ambre, fond: teinte2.withAlpha(0xF0), bord: ambre.withAlpha(0x99)),
         ),
       );
     }
@@ -693,7 +693,7 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
                             width: 58,
                             height: 58,
                             alignment: Alignment.center,
-                            decoration: const BoxDecoration(
+                            decoration: BoxDecoration(
                               shape: BoxShape.circle,
                               color: menthe,
                               boxShadow: [BoxShadow(color: nuit, spreadRadius: 6)],
@@ -716,7 +716,7 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
                   onTap: _demarrer,
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                    color: const Color(0xD90C120F),
+                    color: nuit.withAlpha(0xD9),
                     child: Text(
                       'DÉMARRER',
                       style: mono_(9.5, couleur: menthe, poids: FontWeight.w600, espacement: .1),
@@ -815,7 +815,7 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
             height: 66,
             clipBehavior: Clip.antiAlias,
             decoration: BoxDecoration(
-              color: const Color(0xEB121A15),
+              color: panneau.withAlpha(0xEB),
               borderRadius: BorderRadius.circular(14),
               border: Border.all(color: ligne2),
             ),
@@ -845,7 +845,7 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
               left: 0,
               right: 0,
               top: 26,
-              child: Center(child: Container(width: 36, height: 3, color: const Color(0xFF2C3A33))),
+              child: Center(child: Container(width: 36, height: 3, color: eteint)),
             ),
             Positioned(
               left: 0,
@@ -854,7 +854,7 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
               child: Text(
                 'Touchez une question ou une espèce',
                 textAlign: TextAlign.center,
-                style: serif_(15.1, couleur: const Color(0xFFB9C7C0), hauteur: 1),
+                style: serif_(15.1, couleur: gris3, hauteur: 1),
               ),
             ),
             Positioned(
@@ -922,7 +922,7 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
                             width: 38,
                             height: 38,
                             alignment: Alignment.center,
-                            decoration: const BoxDecoration(shape: BoxShape.circle, color: menthe),
+                            decoration: BoxDecoration(shape: BoxShape.circle, color: menthe),
                             child: Text(
                               '?',
                               style: mono_(18, couleur: nuit, poids: FontWeight.w700),
@@ -994,7 +994,7 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
       child: Container(
         height: hauteurVoletEspece(conf.isNotEmpty),
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           color: panneau,
           borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
           border: Border(top: BorderSide(color: ligne2)),
@@ -1168,7 +1168,7 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
     return Container(
       height: 62 + bas,
       padding: EdgeInsets.only(bottom: bas),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: panneau,
         border: Border(top: BorderSide(color: ligne)),
       ),
@@ -1191,7 +1191,7 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
                   child: AnimatedContainer(
                     duration: duree,
                     decoration: BoxDecoration(
-                      color: widget.vueCourante == 'carnet' ? const Color(0x2EFFB547) : const Color(0x2E8DF5C0),
+                      color: widget.vueCourante == 'carnet' ? ambre.withAlpha(0x2E) : menthe.withAlpha(0x2E),
                       borderRadius: BorderRadius.circular(14),
                     ),
                   ),
@@ -1408,7 +1408,7 @@ class _PeintreVolet extends CustomPainter {
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1.2
-        ..color = const Color(0x8C8DF5C0),
+        ..color = menthe.withAlpha(0x8C),
     );
     final w = size.width, r = 64.0;
     final haut = Path()
@@ -1420,7 +1420,7 @@ class _PeintreVolet extends CustomPainter {
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1
-        ..color = const Color(0x2E8DF5C0),
+        ..color = menthe.withAlpha(0x2E),
     );
   }
 
@@ -1494,7 +1494,7 @@ class MiniCarte extends CustomPainter {
     // vue courante
     final cam = c.cam, T = c.taille;
     final r = Rect.fromLTWH(-cam.x / cam.k, -cam.y / cam.k, T.width / cam.k, T.height / cam.k);
-    canvas.drawRect(r, Paint()..color = const Color(0x1AFFB547));
+    canvas.drawRect(r, Paint()..color = ambre.withAlpha(0x1A));
     canvas.drawRect(
       r,
       Paint()

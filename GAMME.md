@@ -16,6 +16,7 @@ clé dichotomique, fiches, carnet, filtres, dons). Éditeur sur le Play Store : 
 |---|---|---|
 | **mycélium** | sombre | inchangé : fond `#0C120F`, panneaux `#121A15`/`#17211B`, texte `#E6EEE8`, accent menthe `#8DF5C0`, ambre `#FFB547` |
 | **Sylve** | clair « lin & rouille » | fond `#FAF7F0`, panneaux `#FDFBF6`/`#FFFFFF`, texte `#2C2419`, accent rouille `#B8582A`, vert mousse `#6A8F3A` |
+| **Sylve · hiver** | clair « givre & écorce » (carte d'hiver) | fond `#F1F2EF`, panneaux `#F8F9F7`/`#FFFFFF`, texte `#26292A`, accent brun écorce `#7A5238`, bleu-gris `#5B7C8C` |
 | **Floréal** | entre-deux « menthe pâle » | fond `#D8EFE4`, panneaux `#E6F5EC`/`#FFFFFF`, texte `#1C362A`, accent rose `#E7799F`, vert `#4E9B6E` |
 | **Posidonie** | entre-deux « bleu profond » | fond `#142D4C`, panneaux `#1A3658`/`#203F64`, texte `#EDF4FB`, accent bleu `#79C8F2`, corail `#FF9A7E` |
 
@@ -44,3 +45,14 @@ clé dichotomique, fiches, carnet, filtres, dons). Éditeur sur le Play Store : 
    site publié dans `/mycelium/` → renommage du dépôt → nouvelle adresse de politique de
    confidentialité dans la Play Console → petit dépôt `mycelium` de redirection pour les anciens liens.
 4. Chaque nouvelle app : son identifiant Android, sa signature, sa fiche, son test fermé (12 testeurs, 14 jours).
+
+## Sylve : deux clés selon la saison
+
+- Clé « avec feuilles » (`sylve/data/cle_feuilles.json`) et clé d'hiver (`sylve/data/cle_hiver.json`, bourgeons,
+  écorce, fruits restés sur l'arbre). Chaque clé contient les 80 arbres une seule fois.
+- Choix automatique selon la date : mai à septembre avec feuilles, décembre à février hiver ; en avril, octobre
+  et novembre, la question « L'arbre a-t-il encore ses feuilles ? » est posée au bouton Démarrer.
+- Pastille simple dans l'en-tête (« Feuilles » / « Hiver ») qui ouvre un petit menu : avec feuilles, hiver, automatique.
+- Changement de clé animé (les feuilles tombent, la carte se redessine) avec passage à la palette d'hiver.
+- Carnet : « Goûté » à la place de « Mangé », pour les arbres à fruits comestibles. Identifiant Android : `fr.ombelle.sylve`.
+

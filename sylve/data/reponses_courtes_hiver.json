@@ -1,0 +1,186 @@
+{
+ "h-racine": [
+  "Aiguilles, écailles",
+  "Feuilles persistantes",
+  "Branches nues"
+ ],
+ "h-coniferes": [
+  "En bouquets",
+  "En rosettes",
+  "Une à une",
+  "Écailles"
+ ],
+ "pins": [
+  "Par 2",
+  "Par 5"
+ ],
+ "pins-2": [
+  "Courtes, bleutées",
+  "Fines, vert clair",
+  "Longues, raides"
+ ],
+ "pins-longs": [
+  "Grand cône luisant",
+  "Écorce noirâtre",
+  "Cime en parasol"
+ ],
+ "h-cedres": [
+  "Branches montantes",
+  "Étages horizontaux"
+ ],
+ "isolees": [
+  "Baies rouges",
+  "Bandes blanches, cônes dressés",
+  "Cônes à trois pointes",
+  "Piquantes, carrées"
+ ],
+ "ecailles": [
+  "Cônes ronds",
+  "Rameaux aplatis",
+  "Écorce rousse épaisse"
+ ],
+ "h-persistants": [
+  "Épineuse",
+  "Étroite, argentée",
+  "Petite, dessous gris",
+  "Grande, luisante"
+ ],
+ "h-chenes-persistants": [
+  "Écorce grise",
+  "Écorce en liège"
+ ],
+ "h-persistantes-luisantes": [
+  "Très grande, dessous roux",
+  "Odeur de laurier",
+  "Odeur d'amande",
+  "Fruits granuleux"
+ ],
+ "h-nus": [
+  "Opposés",
+  "Alternes",
+  "Courts moignons"
+ ],
+ "h-opposes": [
+  "Gros, à moelle",
+  "Pruine bleutée",
+  "Bourgeons visibles"
+ ],
+ "h-moelle": [
+  "Moelle blanche",
+  "Boutons veloutés",
+  "Longs haricots"
+ ],
+ "h-opposes-bourgeons": [
+  "Gros et collants",
+  "Noirs",
+  "Verts ou bruns"
+ ],
+ "h-erables": [
+  "Bourgeons verts",
+  "Bourgeons rouges",
+  "Ailes de liège",
+  "Midi, tortueux"
+ ],
+ "h-alternes": [
+  "Épines",
+  "Écorce",
+  "Fruits restés",
+  "Bourgeons"
+ ],
+ "h-epines": [
+  "Par paires",
+  "Ramifiées sur le tronc",
+  "Petits fruits rouges",
+  "Rameaux piquants"
+ ],
+ "h-ecorces": [
+  "En plaques",
+  "Blanche",
+  "Losanges sombres",
+  "Brun-rouge cerclée"
+ ],
+ "h-bouleaux": [
+  "Pendants, verruqueux",
+  "Dressés, duveteux"
+ ],
+ "h-peupliers-clairs": [
+  "Duvet blanc",
+  "Bourgeons luisants"
+ ],
+ "h-fruits": [
+  "Gousses",
+  "Autres fruits secs"
+ ],
+ "h-gousses": [
+  "En chapelet",
+  "Bourgeons argentés",
+  "Gousses violacées"
+ ],
+ "h-fruits-secs": [
+  "Fruits ailés torsadés",
+  "Tulipes sèches",
+  "Boules épineuses",
+  "Petits cônes noirs"
+ ],
+ "h-bourgeons": [
+  "En bouquet",
+  "En fuseau",
+  "En capuchon",
+  "Autre"
+ ],
+ "h-chenes": [
+  "Arrondis, glabres",
+  "Gros, pointus",
+  "Duveteux",
+  "Écorce lisse"
+ ],
+ "h-fuseau": [
+  "Très longs",
+  "Plaqués, zigzag",
+  "Collants, odorants"
+ ],
+ "h-saules": [
+  "Rameaux dressés",
+  "Rameaux pendants",
+  "Chatons argentés"
+ ],
+ "h-bourgeons-autres": [
+  "Rouges",
+  "Noirs",
+  "Verts",
+  "Bruns"
+ ],
+ "h-bourgeons-rouges": [
+  "Petits, glabres",
+  "Rameaux duveteux",
+  "Bogues au pied",
+  "Fleurs en février"
+ ],
+ "h-bourgeons-noirs": [
+  "Moelle cloisonnée",
+  "Écorce noire",
+  "Petits, zigzag",
+  "Poils roux"
+ ],
+ "h-bourgeons-verts": [
+  "Cône pointu",
+  "Collants",
+  "Pointe blanche",
+  "Globuleux"
+ ],
+ "h-bourgeons-bruns": [
+  "Chatons",
+  "Violet-noir velus",
+  "Écorce lisse",
+  "Petits"
+ ],
+ "h-bruns-petits": [
+  "Nèfles",
+  "Rameaux trapus",
+  "Sève laiteuse"
+ ],
+ "h-moignons": [
+  "Petits cônes",
+  "Bourgeons en dôme"
+ ]
+}

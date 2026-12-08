@@ -1,0 +1,811 @@
+{
+ "id": "h-racine",
+ "question": "L'arbre porte-t-il encore des feuilles vertes ?",
+ "aide": "Chênes, hêtre et charme gardent souvent des feuilles mortes, sèches et brunes, tout l'hiver : ce sont des branches nues.",
+ "options": [
+  {
+   "reponse": "Oui, des aiguilles ou des écailles",
+   "suite": {
+    "id": "h-coniferes",
+    "question": "Comment sont les aiguilles ?",
+    "groupe": "Conifères",
+    "options": [
+     {
+      "reponse": "En bouquets de 2 à 5 dans une petite gaine",
+      "suite": {
+       "id": "pins",
+       "question": "Combien d'aiguilles par bouquet ?",
+       "aide": "Détachez un bouquet : les aiguilles sortent ensemble d'une petite gaine à la base.",
+       "groupe": "Pins",
+       "options": [
+        {
+         "reponse": "Deux",
+         "suite": {
+          "id": "pins-2",
+          "question": "Longueur et aspect des aiguilles ?",
+          "options": [
+           {
+            "reponse": "Courtes (3 à 7 cm), bleu-vert, vrillées ; écorce orangée en haut du tronc",
+            "suite": {
+             "espece": "pinus-sylvestris"
+            }
+           },
+           {
+            "reponse": "Fines et souples (6 à 12 cm), vert clair ; région méditerranéenne",
+            "suite": {
+             "espece": "pinus-halepensis"
+            }
+           },
+           {
+            "reponse": "Longues et raides (10 à 25 cm)",
+            "suite": {
+             "id": "pins-longs",
+             "question": "Forme du cône et de l'arbre ?",
+             "aide": "Regardez un cône tombé au pied de l'arbre et la forme générale de la cime.",
+             "options": [
+              {
+               "reponse": "Cône conique allongé (10 à 22 cm), brun luisant ; aiguilles très longues et piquantes",
+               "suite": {
+                "espece": "pinus-pinaster"
+               }
+              },
+              {
+               "reponse": "Cône de 5 à 8 cm ; écorce gris foncé à noirâtre ; cime conique sombre",
+               "suite": {
+                "espece": "pinus-nigra"
+               }
+              },
+              {
+               "reponse": "Cône globuleux et lourd ; cime étalée en parasol",
+               "suite": {
+                "espece": "pinus-pinea"
+               }
+              }
+             ]
+            }
+           }
+          ]
+         }
+        },
+        {
+         "reponse": "Cinq, raides ; arbre de haute montagne",
+         "suite": {
+          "espece": "pinus-cembra"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "reponse": "En rosettes nombreuses sur de courts rameaux",
+      "suite": {
+       "id": "h-cedres",
+       "question": "Silhouette de l'arbre ?",
+       "groupe": "Cèdres",
+       "options": [
+        {
+         "reponse": "Branches montantes, aiguilles courtes souvent bleutées",
+         "suite": {
+          "espece": "cedrus-atlantica"
+         }
+        },
+        {
+         "reponse": "Grandes branches étalées en plateaux horizontaux, cime aplatie",
+         "suite": {
+          "espece": "cedrus-libani"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "reponse": "Isolées, insérées une à une sur le rameau",
+      "suite": {
+       "id": "isolees",
+       "question": "Comment sont les aiguilles et les fruits ?",
+       "aide": "L'if est mortel : toutes ses parties sauf la chair rouge de la baie. Ne goûtez rien.",
+       "options": [
+        {
+         "reponse": "Plates, vert sombre, sans bandes blanches nettes ; petites baies rouges, pas de cônes",
+         "suite": {
+          "espece": "taxus-baccata"
+         }
+        },
+        {
+         "reponse": "Plates, deux bandes blanches dessous, bout échancré ; cônes dressés qui se défont sur l'arbre",
+         "suite": {
+          "espece": "abies-alba"
+         }
+        },
+        {
+         "reponse": "Plates et souples, odeur fruitée au froissement ; cônes pendants à bractées en trois pointes",
+         "suite": {
+          "espece": "pseudotsuga-menziesii"
+         }
+        },
+        {
+         "reponse": "Piquantes, à section carrée, sur de petits coussinets ; cônes pendants qui tombent entiers",
+         "suite": {
+          "espece": "picea-abies"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "reponse": "Minuscules écailles plaquées sur les rameaux",
+      "suite": {
+       "id": "ecailles",
+       "question": "Comment sont les rameaux et les cônes ?",
+       "options": [
+        {
+         "reponse": "Rameaux partant dans tous les sens ; cônes ronds de 2 à 4 cm ; silhouette en colonne",
+         "suite": {
+          "espece": "cupressus-sempervirens"
+         }
+        },
+        {
+         "reponse": "Rameaux aplatis en plans ; odeur fruitée au froissement ; petits cônes en urne",
+         "suite": {
+          "espece": "thuja-plicata"
+         }
+        },
+        {
+         "reponse": "Écailles pointues sur des rameaux ronds ; tronc énorme à écorce rousse et spongieuse",
+         "suite": {
+          "espece": "sequoiadendron-giganteum"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "reponse": "Oui, des feuilles larges qui restent l'hiver",
+   "suite": {
+    "id": "h-persistants",
+    "question": "Forme de la feuille ?",
+    "groupe": "Feuillus persistants",
+    "options": [
+     {
+      "reponse": "Bordée de grosses épines, ondulée",
+      "suite": {
+       "espece": "ilex-aquifolium"
+      }
+     },
+     {
+      "reponse": "Étroite, vert-gris dessus, argentée dessous ; feuilles opposées",
+      "suite": {
+       "espece": "olea-europaea"
+      }
+     },
+     {
+      "reponse": "Petite (3 à 7 cm), dessous gris feutré",
+      "suite": {
+       "id": "h-chenes-persistants",
+       "question": "Écorce du tronc ?",
+       "groupe": "Chênes verts",
+       "options": [
+        {
+         "reponse": "Gris foncé, finement crevassée",
+         "suite": {
+          "espece": "quercus-ilex"
+         }
+        },
+        {
+         "reponse": "Liège épais, crevassé, élastique sous le doigt",
+         "suite": {
+          "espece": "quercus-suber"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "reponse": "Moyenne à grande, épaisse et luisante",
+      "suite": {
+       "id": "h-persistantes-luisantes",
+       "question": "Taille, odeur et fruits ?",
+       "aide": "Laurier-sauce et laurier-cerise se ressemblent : seul le premier se cuisine. Au moindre doute, n'utilisez pas la feuille.",
+       "options": [
+        {
+         "reponse": "Très grande (15 à 25 cm), dessous roux feutré",
+         "suite": {
+          "espece": "magnolia-grandiflora"
+         }
+        },
+        {
+         "reponse": "8 à 10 cm, odeur de laurier au froissement, bord ondulé",
+         "suite": {
+          "espece": "laurus-nobilis"
+         }
+        },
+        {
+         "reponse": "10 à 20 cm, très luisante, odeur d'amande amère",
+         "suite": {
+          "espece": "prunus-laurocerasus"
+         }
+        },
+        {
+         "reponse": "Finement dentée ; fruits rouges granuleux et fleurs en clochettes en même temps",
+         "suite": {
+          "espece": "arbutus-unedo"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "reponse": "Non, les branches sont nues",
+   "suite": {
+    "id": "h-nus",
+    "question": "Comment sont disposés les bourgeons ?",
+    "aide": "Les feuilles mortes au pied de l'arbre aident aussi : comparez-les avec la clé avec feuilles.",
+    "groupe": "Branches nues",
+    "options": [
+     {
+      "reponse": "Opposés : deux par deux, face à face",
+      "suite": {
+       "id": "h-opposes",
+       "question": "Comment sont les rameaux ?",
+       "options": [
+        {
+         "reponse": "Gros et mous, à moelle large ou creuse",
+         "suite": {
+          "id": "h-moelle",
+          "question": "Rameaux et fruits ?",
+          "options": [
+           {
+            "reponse": "Écorce couverte de petites bosses liégeuses ; moelle blanche ; bourgeons violacés",
+            "suite": {
+             "espece": "sambucus-nigra"
+            }
+           },
+           {
+            "reponse": "Rameaux creux ; boutons floraux bruns et veloutés déjà formés ; capsules ovoïdes",
+            "suite": {
+             "espece": "paulownia-tomentosa"
+            }
+           },
+           {
+            "reponse": "Cicatrices rondes souvent par trois ; longs fruits en haricot pendants",
+            "suite": {
+             "espece": "catalpa-bignonioides"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "reponse": "Verts ou violacés, couverts d'une pruine bleutée",
+         "suite": {
+          "espece": "acer-negundo"
+         }
+        },
+        {
+         "reponse": "Ordinaires, bourgeons bien visibles",
+         "suite": {
+          "id": "h-opposes-bourgeons",
+          "question": "Taille et couleur des bourgeons ?",
+          "options": [
+           {
+            "reponse": "Très gros, collants, brun-rouge ; grandes cicatrices en fer à cheval",
+            "suite": {
+             "espece": "aesculus-hippocastanum"
+            }
+           },
+           {
+            "reponse": "Noirs, mats, comme du velours",
+            "suite": {
+             "espece": "fraxinus-excelsior"
+            }
+           },
+           {
+            "reponse": "Verts ou bruns, écailles bien visibles ; fruits à deux ailes",
+            "suite": {
+             "id": "h-erables",
+             "question": "Bourgeons et rameaux ?",
+             "groupe": "Érables",
+             "options": [
+              {
+               "reponse": "Gros bourgeons verts aux écailles bordées de brun",
+               "suite": {
+                "espece": "acer-pseudoplatanus"
+               }
+              },
+              {
+               "reponse": "Bourgeons rouge-brun, le terminal gros et arrondi ; rameaux brun luisant",
+               "suite": {
+                "espece": "acer-platanoides"
+               }
+              },
+              {
+               "reponse": "Petits bourgeons bruns duveteux ; rameaux souvent à ailes de liège",
+               "suite": {
+                "espece": "acer-campestre"
+               }
+              },
+              {
+               "reponse": "Petits bourgeons bruns ; arbre tortueux du Midi ; fruits ailés restés sur l'arbre",
+               "suite": {
+                "espece": "acer-monspessulanum"
+               }
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     },
+     {
+      "reponse": "Alternes : un seul par nœud",
+      "suite": {
+       "id": "h-alternes",
+       "question": "Qu'est-ce qui frappe en premier ?",
+       "options": [
+        {
+         "reponse": "Des épines sur les rameaux ou le tronc",
+         "suite": {
+          "id": "h-epines",
+          "question": "Où sont les épines ?",
+          "options": [
+           {
+            "reponse": "Par paires, de part et d'autre de chaque bourgeon",
+            "suite": {
+             "espece": "robinia-pseudoacacia"
+            }
+           },
+           {
+            "reponse": "Grandes épines ramifiées sur le tronc ; longues gousses tordues",
+            "suite": {
+             "espece": "gleditsia-triacanthos"
+            }
+           },
+           {
+            "reponse": "Courtes et fines sur les rameaux ; petits fruits rouges secs",
+            "suite": {
+             "espece": "crataegus-monogyna"
+            }
+           },
+           {
+            "reponse": "Bout des rameaux transformé en épine ; petites poires au sol",
+            "suite": {
+             "espece": "pyrus-pyraster"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "reponse": "L'écorce, très reconnaissable",
+         "suite": {
+          "id": "h-ecorces",
+          "question": "Comment est l'écorce ?",
+          "options": [
+           {
+            "reponse": "Se détache en plaques : puzzle vert, beige et gris",
+            "suite": {
+             "espece": "platanus-hispanica"
+            }
+           },
+           {
+            "reponse": "Blanche, se détache en fines bandes",
+            "suite": {
+             "id": "h-bouleaux",
+             "question": "Rameaux ?",
+             "groupe": "Bouleaux",
+             "options": [
+              {
+               "reponse": "Pendants, couverts de petites verrues",
+               "suite": {
+                "espece": "betula-pendula"
+               }
+              },
+              {
+               "reponse": "Dressés, duveteux ; lieux humides",
+               "suite": {
+                "espece": "betula-pubescens"
+               }
+              }
+             ]
+            }
+           },
+           {
+            "reponse": "Gris-blanc à vert pâle, lisse, marquée de losanges sombres",
+            "suite": {
+             "id": "h-peupliers-clairs",
+             "question": "Bourgeons et rameaux ?",
+             "options": [
+              {
+               "reponse": "Rameaux et bourgeons couverts d'un duvet blanc cotonneux",
+               "suite": {
+                "espece": "populus-alba"
+               }
+              },
+              {
+               "reponse": "Bourgeons brun luisant, pointus, un peu collants",
+               "suite": {
+                "espece": "populus-tremula"
+               }
+              }
+             ]
+            }
+           },
+           {
+            "reponse": "Brun-rouge brillant, cerclée de bandes horizontales qui se déchirent",
+            "suite": {
+             "espece": "prunus-avium"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "reponse": "Des fruits restés sur l'arbre",
+         "suite": {
+          "id": "h-fruits",
+          "question": "Quels fruits restent sur l'arbre ?",
+          "options": [
+           {
+            "reponse": "Des gousses",
+            "suite": {
+             "id": "h-gousses",
+             "question": "Gousses et rameaux ?",
+             "aide": "Les graines de cytise sont mortelles : ne les touchez pas avec des enfants.",
+             "options": [
+              {
+               "reponse": "Gousses étranglées en chapelet ; rameaux verts",
+               "suite": {
+                "espece": "styphnolobium-japonicum"
+               }
+              },
+              {
+               "reponse": "Gousses velues ; bourgeons argentés et soyeux",
+               "suite": {
+                "espece": "laburnum-anagyroides"
+               }
+              },
+              {
+               "reponse": "Nombreuses gousses plates rouge violacé ; rameaux en zigzag",
+               "suite": {
+                "espece": "cercis-siliquastrum"
+               }
+              }
+             ]
+            }
+           },
+           {
+            "reponse": "D'autres fruits secs : ailés, en boules, en cônes",
+            "suite": {
+             "id": "h-fruits-secs",
+             "question": "Quels fruits ?",
+             "options": [
+              {
+               "reponse": "Grappes de fruits ailés torsadés ; rameaux très épais",
+               "suite": {
+                "espece": "ailanthus-altissima"
+               }
+              },
+              {
+               "reponse": "Cônes dressés de fruits ailés, comme une tulipe sèche ; bourgeons en bec de canard",
+               "suite": {
+                "espece": "liriodendron-tulipifera"
+               }
+              },
+              {
+               "reponse": "Boules épineuses pendantes ; rameaux à ailes de liège",
+               "suite": {
+                "espece": "liquidambar-styraciflua"
+               }
+              },
+              {
+               "reponse": "Petits cônes noirs ligneux ; chatons violacés ; bourgeons violets sur un petit pied",
+               "suite": {
+                "espece": "alnus-glutinosa"
+               }
+              }
+             ]
+            }
+           }
+          ]
+         }
+        },
+        {
+         "reponse": "Rien de tout ça : il faut regarder les bourgeons",
+         "suite": {
+          "id": "h-bourgeons",
+          "question": "Forme des bourgeons ?",
+          "aide": "Regardez le bourgeon au bout d'un rameau de l'année, à la loupe si possible.",
+          "options": [
+           {
+            "reponse": "Groupés en bouquet au bout du rameau",
+            "suite": {
+             "id": "h-chenes",
+             "question": "Bourgeons et rameaux ?",
+             "aide": "Les chênes gardent souvent leurs feuilles mortes et laissent des glands au pied.",
+             "groupe": "Chênes",
+             "options": [
+              {
+               "reponse": "Bourgeons ovoïdes arrondis, bruns, glabres",
+               "suite": {
+                "espece": "quercus-robur"
+               }
+              },
+              {
+               "reponse": "Bourgeons plus gros et pointus, nombreuses écailles",
+               "suite": {
+                "espece": "quercus-petraea"
+               }
+              },
+              {
+               "reponse": "Bourgeons et jeunes rameaux gris duveteux",
+               "suite": {
+                "espece": "quercus-pubescens"
+               }
+              },
+              {
+               "reponse": "Bourgeons rougeâtres pointus ; écorce grise lisse ; glands à cupule plate",
+               "suite": {
+                "espece": "quercus-rubra"
+               }
+              }
+             ]
+            }
+           },
+           {
+            "reponse": "Longs, très pointus, en fuseau",
+            "suite": {
+             "id": "h-fuseau",
+             "question": "Taille et position des bourgeons ?",
+             "options": [
+              {
+               "reponse": "Très longs (2 cm), brun clair, écartés du rameau",
+               "suite": {
+                "espece": "fagus-sylvatica"
+               }
+              },
+              {
+               "reponse": "Plus petits, plaqués contre un rameau en zigzag",
+               "suite": {
+                "espece": "carpinus-betulus"
+               }
+              },
+              {
+               "reponse": "Collants et odorants (baume) ; écorce noirâtre crevassée, tronc à grosses bosses",
+               "suite": {
+                "espece": "populus-nigra"
+               }
+              }
+             ]
+            }
+           },
+           {
+            "reponse": "Couverts d'une seule écaille en capuchon",
+            "suite": {
+             "id": "h-saules",
+             "question": "Rameaux et bourgeons ?",
+             "groupe": "Saules",
+             "options": [
+              {
+               "reponse": "Rameaux dressés, souples, jaunes à orangés",
+               "suite": {
+                "espece": "salix-alba"
+               }
+              },
+              {
+               "reponse": "Rameaux très longs pendant jusqu'au sol",
+               "suite": {
+                "espece": "salix-babylonica"
+               }
+              },
+              {
+               "reponse": "Gros bourgeons rouges brillants ; chatons argentés à la fin de l'hiver",
+               "suite": {
+                "espece": "salix-caprea"
+               }
+              }
+             ]
+            }
+           },
+           {
+            "reponse": "Autre forme",
+            "suite": {
+             "id": "h-bourgeons-autres",
+             "question": "Couleur des bourgeons ?",
+             "options": [
+              {
+               "reponse": "Rouges ou rouge-brun luisants",
+               "suite": {
+                "id": "h-bourgeons-rouges",
+                "question": "Bourgeons et rameaux ?",
+                "options": [
+                 {
+                  "reponse": "Petits bourgeons rouges, deux écailles ; rameaux glabres",
+                  "suite": {
+                   "espece": "tilia-cordata"
+                  }
+                 },
+                 {
+                  "reponse": "Bourgeons rouges plus gros ; rameaux duveteux",
+                  "suite": {
+                   "espece": "tilia-platyphyllos"
+                  }
+                 },
+                 {
+                  "reponse": "Bourgeons rouge-brun globuleux ; rameaux anguleux ; bogues au pied",
+                  "suite": {
+                   "espece": "castanea-sativa"
+                  }
+                 },
+                 {
+                  "reponse": "Petits bourgeons brun-rouge ; rameaux lisses vert-rouge ; fleurs blanches dès février",
+                  "suite": {
+                   "espece": "prunus-cerasifera"
+                  }
+                 }
+                ]
+               }
+              },
+              {
+               "reponse": "Noirs ou gris foncé",
+               "suite": {
+                "id": "h-bourgeons-noirs",
+                "question": "Rameaux et écorce ?",
+                "options": [
+                 {
+                  "reponse": "Rameaux épais, moelle en cloisons ; écorce grise lisse",
+                  "suite": {
+                   "espece": "juglans-regia"
+                  }
+                 },
+                 {
+                  "reponse": "Bourgeons gris velus ; écorce noire profondément crevassée",
+                  "suite": {
+                   "espece": "juglans-nigra"
+                  }
+                 },
+                 {
+                  "reponse": "Petits bourgeons noirâtres en zigzag ; rameaux parfois à ailes de liège",
+                  "suite": {
+                   "espece": "ulmus-minor"
+                  }
+                 },
+                 {
+                  "reponse": "Gros bourgeons noirs à poils roux ; rameaux épais",
+                  "suite": {
+                   "espece": "ulmus-glabra"
+                  }
+                 }
+                ]
+               }
+              },
+              {
+               "reponse": "Verts",
+               "suite": {
+                "id": "h-bourgeons-verts",
+                "question": "Bourgeons et écorce ?",
+                "options": [
+                 {
+                  "reponse": "Bourgeon terminal en cône pointu ; rameaux très épais, gris et lisses",
+                  "suite": {
+                   "espece": "ficus-carica"
+                  }
+                 },
+                 {
+                  "reponse": "Bourgeons verts luisants et collants ; écorce en petites écailles",
+                  "suite": {
+                   "espece": "sorbus-domestica"
+                  }
+                 },
+                 {
+                  "reponse": "Bourgeons verts à pointe velue blanche",
+                  "suite": {
+                   "espece": "sorbus-aria"
+                  }
+                 },
+                 {
+                  "reponse": "Bourgeons verts globuleux et luisants ; fruits bruns ponctués",
+                  "suite": {
+                   "espece": "sorbus-torminalis"
+                  }
+                 }
+                ]
+               }
+              },
+              {
+               "reponse": "Bruns, duveteux ou velus",
+               "suite": {
+                "id": "h-bourgeons-bruns",
+                "question": "Bourgeons et rameaux ?",
+                "options": [
+                 {
+                  "reponse": "Chatons pendants déjà formés",
+                  "suite": {
+                   "espece": "corylus-avellana"
+                  }
+                 },
+                 {
+                  "reponse": "Gros bourgeons violet-noir velus de gris",
+                  "suite": {
+                   "espece": "sorbus-aucuparia"
+                  }
+                 },
+                 {
+                  "reponse": "Petits bourgeons plaqués ; écorce grise lisse comme celle du hêtre",
+                  "suite": {
+                   "espece": "celtis-australis"
+                  }
+                 },
+                 {
+                  "reponse": "Petits bourgeons ; rameaux velus ou écorce orangée",
+                  "suite": {
+                   "id": "h-bruns-petits",
+                   "question": "Rameaux et écorce ?",
+                   "options": [
+                    {
+                     "reponse": "Rameaux velus ; nèfles brunes restées sur l'arbre",
+                     "suite": {
+                      "espece": "mespilus-germanica"
+                     }
+                    },
+                    {
+                     "reponse": "Rameaux courts et trapus ; écorce en écailles",
+                     "suite": {
+                      "espece": "malus-sylvestris"
+                     }
+                    },
+                    {
+                     "reponse": "Écorce orangée ; sève laiteuse si l'on casse un rameau",
+                     "suite": {
+                      "espece": "morus-alba"
+                     }
+                    }
+                   ]
+                  }
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     },
+     {
+      "reponse": "Rameaux hérissés de courts moignons, bourgeons au bout",
+      "suite": {
+       "id": "h-moignons",
+       "question": "Que porte l'arbre ?",
+       "options": [
+        {
+         "reponse": "Petits cônes restés sur les branches ; l'arbre ressemble à un conifère mort",
+         "suite": {
+          "espece": "larix-decidua"
+         }
+        },
+        {
+         "reponse": "Rien : bourgeons en dôme au sommet des moignons ; écorce grise",
+         "suite": {
+          "espece": "ginkgo-biloba"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

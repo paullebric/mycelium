@@ -19,11 +19,12 @@ clé dichotomique, fiches, carnet, filtres, dons). Éditeur sur le Play Store : 
 | **Floréal** | entre-deux « menthe pâle » | fond `#D8EFE4`, panneaux `#E6F5EC`/`#FFFFFF`, texte `#1C362A`, accent rose `#E7799F`, vert `#4E9B6E` |
 | **Posidonie** | entre-deux « bleu profond » | fond `#142D4C`, panneaux `#1A3658`/`#203F64`, texte `#EDF4FB`, accent bleu `#79C8F2`, corail `#FF9A7E` |
 
-- Logos de la même famille (`gamme/logos/`) : carré arrondi sur fond sombre teinté, courbes de niveau
+- Logos de la même famille (`gamme/logos/`) : carré arrondi sur fond teinté (sombre pour mycélium et
+  Posidonie, clair pour Sylve et Floréal), courbes de niveau
   en filigrane, filaments lumineux avec un nœud creux au centre et des points de couleur aux extrémités.
-  Retenus : mycélium = champignon à anneau et volve ; Sylve = arbre et racines ;
-  Floréal = fleur à 5 pétales en petits arbres de clé ; Posidonie = corail avec algue et bulles.
-  Sources SVG générées par `generateur.py` / `generateur2.py` (version de travail, à affiner en HD).
+  Retenus : mycélium = champignon à anneau et volve ; Sylve = arbre et racines brun écorce sur lin,
+  points rouille et mousse ; Floréal = fleur rose à 5 pétales en petits arbres de clé, sur blanc, points verts ; Posidonie = corail avec algue et bulles.
+  Sources SVG générées par `generateur.py` / `generateur2.py` / `generateur3.py` (fonds clairs) (version de travail, à affiner en HD).
 - Communs à toutes : polices, organisation des écrans, couleurs de danger (vert comestible,
   orange toxique, rouge mortel).
 

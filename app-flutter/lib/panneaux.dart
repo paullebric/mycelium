@@ -16,6 +16,7 @@ import 'ecran.dart';
 import 'etat.dart';
 import 'modele.dart';
 import 'pack.dart';
+import 'config.dart';
 import 'style.dart';
 
 const ordreStatuts = ['mortel', 'toxique', 'sans-interet', 'comestible'];
@@ -356,7 +357,7 @@ class PanneauFiltres extends StatelessWidget {
               ),
             ),
           ),
-          rubrique('MOIS DE CUEILLETTE', haut: 14),
+          rubrique(app.rubriqueMois, haut: 14),
           SizedBox(
             height: 36,
             child: ListView(
@@ -523,12 +524,7 @@ class PanneauLegende extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const desc = {
-      'mortel': 'peut tuer · double cercle, tête de mort',
-      'toxique': 'intoxication · cercle tireté, triangle',
-      'sans-interet': 'non toxique mais sans valeur · pointillés, tiret',
-      'comestible': 'bon comestible · trait plein, coche',
-    };
+    final desc = app.legendeStatuts;
     Widget ligne(Widget ico, String t) => Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
@@ -806,7 +802,7 @@ class PanneauReglages extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text('Soutenir mycélium', style: serif_(21, italique: false)),
+            Text('Soutenir ${app.nom}', style: serif_(21, italique: false)),
             const SizedBox(height: 10),
             Wrap(spacing: 8, runSpacing: 8, children: [atout('Gratuite'), atout('Sans publicité')]),
             const SizedBox(height: 10),
@@ -971,9 +967,9 @@ class PanneauReglages extends StatelessWidget {
                         TextSpan(
                           style: mono_(12.5, hauteur: 1.45),
                           children: [
-                            const TextSpan(text: 'Ne mangez jamais un champignon sur la seule base de cette carte : '),
+                            TextSpan(text: app.alerteFiche),
                             TextSpan(
-                              text: 'faites vérifier toute récolte par un pharmacien ou un mycologue.',
+                              text: app.alerteFicheVerifier,
                               style: mono_(12.5, poids: FontWeight.w600, hauteur: 1.45),
                             ),
                             const TextSpan(text: ' En cas d\'intoxication : '),
@@ -1181,7 +1177,7 @@ class _PanneauCarnetState extends State<PanneauCarnet> {
             child: Row(
               children: [
                 _onglet('trouves', '★ Trouvés $nbT', ambre),
-                _onglet('manges', 'Mangés $nbM', comestible),
+                _onglet('manges', '${app.manges} $nbM', comestible),
                 _onglet('atrouver', 'À trouver', ambre),
                 _onglet('stats', 'Stats', ambre),
               ],
@@ -1213,7 +1209,7 @@ class _PanneauCarnetState extends State<PanneauCarnet> {
       children: [
         CustomPaint(size: const Size(120, 92), painter: _ChampignonVide()),
         const SizedBox(height: 14),
-        Text('Votre premier champignon vous attend', textAlign: TextAlign.center, style: serif_(18)),
+        Text(app.carnetVide, textAlign: TextAlign.center, style: serif_(18)),
         const SizedBox(height: 6),
         Text(
           t,
@@ -1299,7 +1295,7 @@ class _PanneauCarnetState extends State<PanneauCarnet> {
       return [
         _vide(
           onglet == 'manges'
-              ? 'Après une trouvaille comestible vérifiée, touchez les couverts pour la noter mangée.'
+              ? app.videManges
               : 'Sur la carte, touchez une espèce puis « ☆ Trouvé ».',
         ),
       ];
@@ -1308,7 +1304,7 @@ class _PanneauCarnetState extends State<PanneauCarnet> {
     for (final s in liste.take(limite)) {
       final e = cr.e[s.id], st = s.statut;
       final dl = e != null
-          ? (e.m != null ? 'mangé le ${dateLisible(e.m)}' : 'trouvé le ${dateLisible(e.t)}')
+          ? (e.m != null ? '${app.mange.toLowerCase()} le ${dateLisible(e.m)}' : 'trouvé le ${dateLisible(e.t)}')
           : 'pas encore trouvé${(s.j['mois'] as List?)?.isNotEmpty == true ? ' · ${moisLisibles(s.j['mois'] as List?)}' : ''}';
       final danger = s.statutId == 'mortel' || s.statutId == 'toxique';
       out.add(
@@ -1554,7 +1550,7 @@ class StatsVue extends StatelessWidget {
           children: [
             Expanded(child: chiffre(s.pct, ' %', 'de la carte trouvée')),
             const SizedBox(width: 8),
-            Expanded(child: chiffre(s.nbJours, '', 'jour${s.nbJours > 1 ? 's' : ''} de cueillette')),
+            Expanded(child: chiffre(s.nbJours, '', s.nbJours > 1 ? app.joursSortie : app.jourSortie)),
           ],
         ),
         const SizedBox(height: 8),
@@ -1562,7 +1558,7 @@ class StatsVue extends StatelessWidget {
           children: [
             Expanded(child: chiffre(s.record, '', 'record en un jour · ${dateLisible(s.recordJour)}')),
             const SizedBox(width: 8),
-            Expanded(child: chiffre(s.nbMangees, '', 'espèce${s.nbMangees > 1 ? 's' : ''} mangée${s.nbMangees > 1 ? 's' : ''}', couleur: comestible)),
+            Expanded(child: chiffre(s.nbMangees, '', s.nbMangees > 1 ? 'espèces ${app.mangeesF}' : 'espèce ${app.mangeeF}', couleur: comestible)),
           ],
         ),
         Padding(
@@ -1588,7 +1584,7 @@ class StatsVue extends StatelessWidget {
             const SizedBox(width: 14),
             if (s.nbMangees > 0)
               Text(
-                'mangées · ${s.nbMangees}',
+                '${app.mangeesF} · ${s.nbMangees}',
                 style: mono_(9, couleur: comestible, poids: FontWeight.w600),
               ),
           ],
@@ -2240,7 +2236,7 @@ class _FicheState extends State<Fiche> {
       Padding(
         padding: const EdgeInsets.only(top: 14),
         child: Text(
-          'Outil pédagogique : ne consommez jamais un champignon sur la base de cette fiche.',
+          app.piedFiche,
           style: mono_(10.5, couleur: vermillon, poids: FontWeight.w600),
         ),
       ),
@@ -2407,7 +2403,7 @@ class _FicheState extends State<Fiche> {
                   if (sp.statutId == 'comestible') ...[
                     const SizedBox(width: 8),
                     bas(
-                      mange ? 'Mangé ✓' : 'Mangé !',
+                      mange ? '${app.mange} ✓' : '${app.mange} !',
                       comestible,
                       mange,
                       () => widget.carnet('mange', sp, _rect(widget.cleMange)),
@@ -2743,7 +2739,7 @@ class AideQuestion extends StatelessWidget {
                     Padding(
                       padding: const EdgeInsets.fromLTRB(18, 0, 18, 14),
                       child: Text(
-                        (nd.q?['aide'] as String?) ?? 'Comparez votre champignon à chaque réponse. Le schéma montre ce qu\'il faut repérer ; la photo, un exemple réel tiré de la branche.',
+                        (nd.q?['aide'] as String?) ?? app.aideQuestion,
                         style: mono_(11.5, couleur: gris3, hauteur: 1.55),
                       ),
                     ),

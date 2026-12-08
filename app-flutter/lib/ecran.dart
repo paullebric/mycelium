@@ -11,6 +11,7 @@ import 'chemin_svg.dart';
 import 'etat.dart';
 import 'modele.dart';
 import 'pack.dart';
+import 'config.dart';
 import 'style.dart';
 
 /// ActionsEcran de l'écran confiées à l'application (panneaux, fiche, aide).
@@ -354,7 +355,7 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
                         duration: duree,
                         child: Text.rich(
                           TextSpan(
-                            text: 'mycélium',
+                            text: app.nom,
                             style: serif_(21.8, hauteur: 1),
                             children: [
                               TextSpan(

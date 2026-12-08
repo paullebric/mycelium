@@ -1,6 +1,7 @@
 // Pack d'espèces « plus » : 117 espèces en option, dont les photos sont téléchargées à la demande
 // par Google Play (Play Asset Delivery, module android/especes_plus). Leurs fiches et leur place dans
 // la clé sont toujours dans l'app ; sans le pack, elles sont simplement retirées de la clé.
+import 'config.dart';
 import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
@@ -11,7 +12,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'etat.dart';
 
-const clePackAffiche = 'mycelium-pack-plus'; // '0' : pack installé mais masqué
+final clePackAffiche = '${app.id}-pack-plus'; // '0' : pack installé mais masqué
 
 /// Où lire les photos : dans l'app, ou dans le dossier du pack téléchargé.
 class SourcesPhotos {

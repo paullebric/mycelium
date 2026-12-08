@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 import 'ecran.dart' show IconeStatut;
 import 'don.dart';
 import 'panneaux.dart' show toucher, ouvrirLien, PanneauReglages;
+import 'config.dart';
 import 'style.dart';
 
 // ======================= Avertissement =======================
@@ -29,12 +30,7 @@ class _AvertissementState extends State<Avertissement> {
   Widget build(BuildContext context) {
     final mq = MediaQuery.of(context);
     final reduit = mq.disableAnimations;
-    const methode = [
-      'Cueillir le pied entier, base comprise',
-      'Ne pas mélanger les espèces dans le panier',
-      'Observer chapeau, dessous, pied, odeur',
-      'Faire vérifier avant toute consommation',
-    ];
+    final methode = app.gestes;
     return Positioned.fill(
       child: Material(
         color: nuit,
@@ -59,7 +55,7 @@ class _AvertissementState extends State<Avertissement> {
                   Center(
                     child: Text.rich(
                       TextSpan(
-                        text: 'mycélium',
+                        text: app.nom,
                         style: serif_(38, hauteur: 1.1),
                         children: [TextSpan(text: '.', style: serif_(38, couleur: menthe, hauteur: 1.1))],
                       ),
@@ -92,10 +88,10 @@ class _AvertissementState extends State<Avertissement> {
                             ],
                           ),
                           const SizedBox(height: 10),
-                          Text('Ne mangez jamais un champignon sur la base de cette carte.', style: serif_(19, italique: false, hauteur: 1.25)),
+                          Text(app.avertTitre, style: serif_(19, italique: false, hauteur: 1.25)),
                           const SizedBox(height: 6),
                           Text(
-                            'Faites vérifier toute récolte par un pharmacien ou un mycologue.',
+                            app.avertVerifier,
                             style: mono_(12.5, couleur: const Color(0xFFFFC2B6), hauteur: 1.5),
                           ),
                           const SizedBox(height: 10),
@@ -131,7 +127,7 @@ class _AvertissementState extends State<Avertissement> {
                   ),
                   Padding(
                     padding: const EdgeInsets.only(top: 20, bottom: 10),
-                    child: Text('LA MÉTHODE EN 4 GESTES', style: mono_(11, couleur: gris, poids: FontWeight.w500, espacement: .12)),
+                    child: Text(app.titreGestes, style: mono_(11, couleur: gris, poids: FontWeight.w500, espacement: .12)),
                   ),
                   for (final (i, m) in methode.indexed)
                     Apparition(
@@ -261,13 +257,13 @@ class EtapeTuto {
   const EtapeTuto(this.titre, this.texte, {this.petit, this.ok, this.autre, this.attend, this.cible});
 }
 
-const etapesTuto = [
-  EtapeTuto('Bienvenue dans mycélium', 'Identifions un champignon ensemble. Cela prend moins d\'une minute.', ok: 'C\'EST PARTI'),
+List<EtapeTuto> get etapesTuto => [
+  EtapeTuto('Bienvenue dans ${app.nom}', app.tutoBienvenue, ok: 'C\'EST PARTI'),
   EtapeTuto('Démarrez', 'Touchez le bouton rond « Démarrer » posé sur la carte.', cible: 'commencer', attend: 'demarre'),
   EtapeTuto(
     'Répondez sur la carte',
-    'Touchez sur la carte le numéro de la réponse qui décrit votre champignon, question après question, jusqu\'à une espèce. Bloqué ? Le « ? » explique comment regarder.',
-    petit: 'Pas de champignon sous la main ? Prenez un exemple.',
+    app.tutoReponses,
+    petit: app.tutoExemple,
     cible: 'reponses',
     attend: 'espece',
     autre: 'PRENDRE UN EXEMPLE',
@@ -281,12 +277,12 @@ const etapesTuto = [
   ),
   EtapeTuto('Trouvé !', 'Vous l\'avez trouvé ? Touchez l\'étoile : il rejoint votre carnet.', cible: 'trouve', attend: 'trouve', ok: 'SUIVANT'),
   EtapeTuto(
-    'Mangé !',
+    '${app.mange} !',
     '',
     cible: 'mange',
     attend: 'mange',
     ok: 'SUIVANT',
-    petit: 'Ne mangez jamais un champignon sans l\'avoir fait vérifier par un pharmacien ou un mycologue.',
+    petit: app.tutoMange,
   ),
   EtapeTuto(
     'C\'est tout !',
@@ -338,10 +334,10 @@ class Tuto extends ChangeNotifier {
     });
   }
 
-  String texte(EtapeTuto e) => e.titre == 'Mangé !'
+  String texte(EtapeTuto e) => e.titre == '${app.mange} !'
       ? (comestibleChoisi
-            ? 'Pour une espèce comestible, touchez « Mangé ! » une fois dégustée.'
-            : 'Pour une espèce comestible, un bouton « Mangé ! » apparaît à côté de l\'étoile.')
+            ? 'Pour une espèce comestible, touchez « ${app.mange} ! » une fois dégustée.'
+            : 'Pour une espèce comestible, un bouton « ${app.mange} ! » apparaît à côté de l\'étoile.')
       : e.texte;
 }
 

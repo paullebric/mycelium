@@ -135,7 +135,7 @@ class Palette {
 }
 
 /// Palette de l'app en cours (fixée au démarrage, avant le premier dessin).
-Palette palette = Palette.toutes[const String.fromEnvironment('PALETTE', defaultValue: 'mycelium')] ?? Palette.mycelium;
+Palette palette = Palette.toutes[const String.fromEnvironment('PALETTE', defaultValue: String.fromEnvironment('APP', defaultValue: 'mycelium'))] ?? Palette.mycelium;
 
 Color get nuit => palette.fond;
 Color get fond => palette.fond;

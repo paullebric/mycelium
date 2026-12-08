@@ -4,6 +4,8 @@ import 'dart:convert';
 import 'dart:math' as math;
 import 'dart:ui' show Color;
 
+import 'config.dart';
+
 class Statut {
   final String id, label, pluriel, court;
   final Color couleur, clair;
@@ -11,11 +13,17 @@ class Statut {
   const Statut(this.id, this.label, this.pluriel, this.court, this.couleur, this.clair, this.tirets);
 }
 
-const statuts = <String, Statut>{
-  'comestible': Statut('comestible', 'Comestible', 'Comestibles', 'COMEST.', Color(0xFF46D17D), Color(0xFF13291B), []),
-  'sans-interet': Statut('sans-interet', 'Sans intérêt', 'Sans intérêt', 'SANS INT.', Color(0xFF9AA6A0), Color(0xFF1B2320), [2, 5]),
-  'toxique': Statut('toxique', 'Toxique', 'Toxiques', 'TOXIQUE', Color(0xFFFF9F1C), Color(0xFF2E210E), [10, 5]),
-  'mortel': Statut('mortel', 'Mortel', 'Mortels', 'MORTEL', Color(0xFFFF5A3C), Color(0xFF331511), []),
+const _couleursStatuts = <String, (Color, Color, List<double>)>{
+  'comestible': (Color(0xFF46D17D), Color(0xFF13291B), []),
+  'sans-interet': (Color(0xFF9AA6A0), Color(0xFF1B2320), [2, 5]),
+  'toxique': (Color(0xFFFF9F1C), Color(0xFF2E210E), [10, 5]),
+  'mortel': (Color(0xFFFF5A3C), Color(0xFF331511), []),
+};
+
+/// Statuts : couleurs communes à toute la gamme, libellés propres à chaque app (config.dart).
+final statuts = <String, Statut>{
+  for (final MapEntry(key: id, value: (c, cl, t)) in _couleursStatuts.entries)
+    id: Statut(id, app.statuts[id]!.$1, app.statuts[id]!.$2, app.statuts[id]!.$3, c, cl, t),
 };
 
 class Espece {

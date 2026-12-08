@@ -22,6 +22,7 @@ import 'pack.dart';
 import 'panneaux.dart';
 import 'perf.dart';
 import 'stockage_prefs.dart';
+import 'config.dart';
 import 'style.dart';
 
 Future<void> main() async {
@@ -72,7 +73,7 @@ class _AppMyceliumState extends State<AppMycelium> {
   Widget build(BuildContext context) {
     final d = donnees(avecPack), st = widget.st;
     return MaterialApp(
-      title: 'mycélium',
+      title: app.nom,
       debugShowCheckedModeBanner: false,
       scrollBehavior: const DefilementMycelium(),
       theme: ThemeData(
@@ -286,7 +287,7 @@ class AccueilState extends State<Accueil> with TickerProviderStateMixin {
           builder: (ctx) => AlertDialog(
             backgroundColor: panneau,
             shape: RoundedRectangleBorder(side: BorderSide(color: ligne2)),
-            content: Text('Retirer cette espèce du carnet (trouvée et mangée) ?', style: mono_(13, hauteur: 1.45)),
+            content: Text('Retirer cette espèce du carnet (trouvée et ${app.mangeeF}) ?', style: mono_(13, hauteur: 1.45)),
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(ctx, false),
@@ -324,12 +325,12 @@ class AccueilState extends State<Accueil> with TickerProviderStateMixin {
 
   Future<void> _exporter() async {
     final dir = await getTemporaryDirectory();
-    final f = File('${dir.path}/carnet-mycelium-${carnet.aujourdhui}.json');
+    final f = File('${dir.path}/carnet-${app.id}-${carnet.aujourdhui}.json');
     await f.writeAsString(carnet.exporter());
     await SharePlus.instance.share(
       ShareParams(
         files: [XFile(f.path, mimeType: 'application/json')],
-        subject: 'Carnet mycélium',
+        subject: 'Carnet ${app.nom}',
       ),
     );
   }
@@ -345,7 +346,7 @@ class AccueilState extends State<Accueil> with TickerProviderStateMixin {
       msg = '$n espèce${n > 1 ? 's' : ''} importée${n > 1 ? 's' : ''} dans le carnet.';
       c.rafraichir();
     } catch (_) {
-      msg = 'Fichier illisible : ce n\'est pas un carnet mycélium.';
+      msg = 'Fichier illisible : ce n\'est pas un carnet ${app.nom}.';
     }
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(

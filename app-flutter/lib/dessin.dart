@@ -11,6 +11,7 @@ import 'carte.dart';
 import 'chemin_svg.dart';
 import 'disposition.dart';
 import 'modele.dart';
+import 'config.dart';
 import 'style.dart';
 
 class Dessin {
@@ -812,7 +813,7 @@ class Dessin {
     }
     final a0 = _titreA!, bas = math.sin(a0) > 0.05;
     final rt = (bas ? rc - fs * 0.45 : rc - fs * 1.05) * k; // en pixels
-    const txt = 'CHAMPIGNONS PRINCIPAUX';
+    final txt = app.titreCarte;
     final st = styleCarte(mono, fsPx, gris, poids: FontWeight.w500);
     final lettres = [for (final ch in txt.split('')) _pics.putIfAbsent('t|$ch', () => _enregistrer((cv) => _texte(cv, ch, 0, 0, st)))];
     final largeurs = [for (final ch in txt.split('')) _para(ch, st).maxIntrinsicWidth + .3 * fsPx];

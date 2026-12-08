@@ -1,6 +1,7 @@
 // Logique de l'app hors dessin : carnet (et ses statistiques), filtres, recherche, réglages.
 // Port des parties correspondantes de src/app.js, avec les mêmes formats de stockage que le site
 // (le carnet de l'app actuelle pourra ainsi être repris tel quel).
+import 'config.dart';
 import 'dart:convert';
 
 import 'modele.dart';
@@ -23,13 +24,13 @@ class StockageMemoire implements Stockage {
 }
 
 // Clés : les mêmes que le site
-const cleCarnet = 'mycelium-carnet-v1',
-    cleOptCarnet = 'mycelium-opt-carnet',
+final cleCarnet = '${app.id}-carnet-v1',
+    cleOptCarnet = '${app.id}-opt-carnet',
     cleDispo = 'cc-dispo2',
-    cleAvert = 'mycelium-avert-off',
-    cleTuto = 'mycelium-tuto-vu',
-    cleEco = 'mycelium-eco', // 'auto' (défaut), 'oui', 'non'
-    cleEcoDetecte = 'mycelium-eco-detecte'; // téléphone lent repéré (mode auto)
+    cleAvert = '${app.id}-avert-off',
+    cleTuto = '${app.id}-tuto-vu',
+    cleEco = '${app.id}-eco', // 'auto' (défaut), 'oui', 'non'
+    cleEcoDetecte = '${app.id}-eco-detecte'; // téléphone lent repéré (mode auto)
 
 // ======================= Dates =======================
 
@@ -111,7 +112,7 @@ class Carnet {
 
   /// Fichier d'export (même format que le site).
   String exporter() => const JsonEncoder.withIndent(' ')
-      .convert({'application': 'mycelium', 'version': 1, 'exporte': maintenant().toUtc().toIso8601String(), 'especes': e.map((k, v) => MapEntry(k, v.json()))});
+      .convert({'application': app.id, 'version': 1, 'exporte': maintenant().toUtc().toIso8601String(), 'especes': e.map((k, v) => MapEntry(k, v.json()))});
 
   /// Import (fusion : date de trouvaille la plus ancienne, « mangée » gardée). Renvoie le nombre d'espèces lues,
   /// ou lève FormatException si ce n'est pas un carnet. Sert aussi à reprendre le carnet de l'ancienne app.

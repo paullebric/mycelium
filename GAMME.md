@@ -10,6 +10,20 @@ clé dichotomique, fiches, carnet, filtres, dons). Éditeur sur le Play Store : 
 | **Floréal** | plantes sauvages (comestibles, toxiques…) | Floréal · clé des plantes | à faire |
 | **Posidonie** | vie sous-marine (Méditerranée) | Posidonie · clé de la mer | à faire |
 
+## Direction artistique
+
+| App | Thème | Couleurs |
+|---|---|---|
+| **mycélium** | sombre | nuit, menthe, ambre, vermillon (inchangé) |
+| **Sylve** | clair | papier crème, or brun d'automne, vert mousse, rouille |
+| **Floréal** | entre-deux | vert clair, rose, blanc (variante à choisir : sauge / vert d'eau / rose pâle) |
+| **Posidonie** | entre-deux | bleu-gris profond, bleu lagon, corail |
+
+- Logos de la même famille : carré arrondi, lettre initiale en serif suivie d'un point de couleur,
+  petite ombelle en bas (signature Ombelle). Seules les couleurs changent.
+- Communs à toutes : polices, organisation des écrans, couleurs de danger (vert comestible,
+  orange toxique, rouge mortel).
+
 - Mention dans chaque app : « *nom*, par Ombelle ».
 - Description courte (80 car.) : toujours avec « Identifiez … » en toutes lettres
   (ex. « Identifiez les champignons de France pas à pas : 495 espèces, sans connexion. »).

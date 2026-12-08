@@ -4,6 +4,7 @@ import 'dart:ui' show Color;
 import 'package:ombelle_moteur/moteur.dart';
 
 const configMycelium = ConfigApp(
+  repriseCapacitor: true,
   id: 'mycelium',
   nom: 'mycélium',
   statuts: {

@@ -11,13 +11,14 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
+import 'config.dart';
 import 'etat.dart';
 import 'modele.dart';
 
 const cleMigration = 'mycelium-reprise-capacitor';
 final _clesReglages = [cleAvert, cleTuto, cleOptCarnet, cleDispo];
 
-bool reprisePossible(Stockage st) => !kIsWeb && Platform.isAndroid && st.lire(cleMigration) == null;
+bool reprisePossible(Stockage st) => app.repriseCapacitor && !kIsWeb && Platform.isAndroid && st.lire(cleMigration) == null;
 
 /// Applique les données relues (clé → valeur) ; renvoie le nombre d'espèces reprises.
 int appliquerReprise(Donnees d, Stockage st, Map<String, String> anciennes) {

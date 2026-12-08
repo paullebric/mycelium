@@ -19,3 +19,6 @@ keystore.properties
 # Divers
 .DS_Store
 __pycache__/
+
+# ⚠ Clé de signature de Sylve : ne JAMAIS la versionner
+sylve/signature/

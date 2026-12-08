@@ -43,10 +43,14 @@ class ConfigApp {
   /// Cases en tête de fiche : (titre, champ de la fiche). Null : saison et sporée (mycélium).
   final List<(String, String)>? casFiche;
 
+  /// Reprise des données de l'ancienne app Capacitor de mycélium (première ouverture sur Android).
+  final bool repriseCapacitor;
+
   const ConfigApp({
     this.saisons,
     this.exempleTuto,
     this.casFiche,
+    this.repriseCapacitor = false,
     required this.id,
     required this.nom,
     required this.statuts,

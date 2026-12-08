@@ -1,0 +1,81 @@
+# id	latin	nom	statut	groupe	note sur le statut (à vérifier sur sources dans la fiche)
+pinus-sylvestris	Pinus sylvestris	Pin sylvestre	sans-interet	conifere
+pinus-pinaster	Pinus pinaster	Pin maritime	sans-interet	conifere
+pinus-nigra	Pinus nigra	Pin noir	sans-interet	conifere
+pinus-pinea	Pinus pinea	Pin parasol	comestible	conifere	pignons
+pinus-halepensis	Pinus halepensis	Pin d'Alep	sans-interet	conifere
+pinus-cembra	Pinus cembra	Pin cembro	comestible	conifere	graines (arolles)
+picea-abies	Picea abies	Épicéa commun	sans-interet	conifere
+abies-alba	Abies alba	Sapin pectiné	sans-interet	conifere
+pseudotsuga-menziesii	Pseudotsuga menziesii	Douglas	sans-interet	conifere
+larix-decidua	Larix decidua	Mélèze d'Europe	sans-interet	conifere
+cedrus-atlantica	Cedrus atlantica	Cèdre de l'Atlas	sans-interet	conifere
+cedrus-libani	Cedrus libani	Cèdre du Liban	sans-interet	conifere
+taxus-baccata	Taxus baccata	If commun	mortel	conifere	toute la plante sauf l'arille rouge ; graines et feuilles mortelles
+cupressus-sempervirens	Cupressus sempervirens	Cyprès de Provence	sans-interet	conifere
+thuja-plicata	Thuja plicata	Thuya géant	toxique	conifere	feuillage (thuyone)
+sequoiadendron-giganteum	Sequoiadendron giganteum	Séquoia géant	sans-interet	conifere
+ginkgo-biloba	Ginkgo biloba	Ginkgo	toxique	conifere	graines crues, pulpe irritante
+quercus-robur	Quercus robur	Chêne pédonculé	sans-interet	feuillu	glands riches en tanins
+quercus-petraea	Quercus petraea	Chêne sessile	sans-interet	feuillu
+quercus-pubescens	Quercus pubescens	Chêne pubescent	sans-interet	feuillu
+quercus-ilex	Quercus ilex	Chêne vert	sans-interet	feuillu
+quercus-suber	Quercus suber	Chêne-liège	sans-interet	feuillu
+quercus-rubra	Quercus rubra	Chêne rouge d'Amérique	sans-interet	feuillu
+fagus-sylvatica	Fagus sylvatica	Hêtre	sans-interet	feuillu	faînes toxiques crues en quantité
+carpinus-betulus	Carpinus betulus	Charme	sans-interet	feuillu
+castanea-sativa	Castanea sativa	Châtaignier	comestible	feuillu	châtaignes
+corylus-avellana	Corylus avellana	Noisetier	comestible	feuillu	noisettes
+betula-pendula	Betula pendula	Bouleau verruqueux	sans-interet	feuillu
+betula-pubescens	Betula pubescens	Bouleau pubescent	sans-interet	feuillu
+alnus-glutinosa	Alnus glutinosa	Aulne glutineux	sans-interet	feuillu
+fraxinus-excelsior	Fraxinus excelsior	Frêne commun	sans-interet	feuillu
+acer-pseudoplatanus	Acer pseudoplatanus	Érable sycomore	sans-interet	feuillu
+acer-platanoides	Acer platanoides	Érable plane	sans-interet	feuillu
+acer-campestre	Acer campestre	Érable champêtre	sans-interet	feuillu
+acer-monspessulanum	Acer monspessulanum	Érable de Montpellier	sans-interet	feuillu
+acer-negundo	Acer negundo	Érable negundo	sans-interet	feuillu
+tilia-cordata	Tilia cordata	Tilleul à petites feuilles	sans-interet	feuillu	fleurs en tisane
+tilia-platyphyllos	Tilia platyphyllos	Tilleul à grandes feuilles	sans-interet	feuillu
+ulmus-minor	Ulmus minor	Orme champêtre	sans-interet	feuillu
+ulmus-glabra	Ulmus glabra	Orme de montagne	sans-interet	feuillu
+platanus-hispanica	Platanus × hispanica	Platane commun	sans-interet	feuillu
+aesculus-hippocastanum	Aesculus hippocastanum	Marronnier d'Inde	toxique	feuillu	marrons (confusion avec la châtaigne)
+robinia-pseudoacacia	Robinia pseudoacacia	Robinier faux-acacia	toxique	feuillu	écorce, graines, feuilles ; fleurs consommées en beignets
+laburnum-anagyroides	Laburnum anagyroides	Cytise	mortel	feuillu	graines (cytisine), toute la plante
+gleditsia-triacanthos	Gleditsia triacanthos	Févier d'Amérique	sans-interet	feuillu
+styphnolobium-japonicum	Styphnolobium japonicum	Sophora du Japon	toxique	feuillu	graines, gousses
+cercis-siliquastrum	Cercis siliquastrum	Arbre de Judée	sans-interet	feuillu
+populus-nigra	Populus nigra	Peuplier noir	sans-interet	feuillu
+populus-tremula	Populus tremula	Tremble	sans-interet	feuillu
+populus-alba	Populus alba	Peuplier blanc	sans-interet	feuillu
+salix-alba	Salix alba	Saule blanc	sans-interet	feuillu
+salix-babylonica	Salix babylonica	Saule pleureur	sans-interet	feuillu
+salix-caprea	Salix caprea	Saule marsault	sans-interet	feuillu
+prunus-avium	Prunus avium	Merisier	comestible	feuillu	cerises ; noyaux et feuilles toxiques
+prunus-cerasifera	Prunus cerasifera	Prunier myrobolan	comestible	feuillu	prunes
+prunus-laurocerasus	Prunus laurocerasus	Laurier-cerise	toxique	feuillu	feuilles et graines (cyanogènes) ; confusion avec le laurier-sauce
+malus-sylvestris	Malus sylvestris	Pommier sauvage	comestible	feuillu	pommes (acides)
+pyrus-pyraster	Pyrus pyraster	Poirier sauvage	comestible	feuillu	poires (âpres)
+sorbus-aucuparia	Sorbus aucuparia	Sorbier des oiseleurs	comestible	feuillu	baies cuites seulement
+sorbus-torminalis	Sorbus torminalis	Alisier torminal	comestible	feuillu	alises blettes
+sorbus-aria	Sorbus aria	Alisier blanc	comestible	feuillu	fruits blets
+sorbus-domestica	Sorbus domestica	Cormier	comestible	feuillu	cormes blettes
+crataegus-monogyna	Crataegus monogyna	Aubépine monogyne	comestible	feuillu	cenelles (fades)
+mespilus-germanica	Mespilus germanica	Néflier	comestible	feuillu	nèfles blettes
+juglans-regia	Juglans regia	Noyer commun	comestible	feuillu	noix
+juglans-nigra	Juglans nigra	Noyer noir	comestible	feuillu	noix (coque très dure)
+ilex-aquifolium	Ilex aquifolium	Houx	toxique	feuillu	baies
+laurus-nobilis	Laurus nobilis	Laurier-sauce	comestible	feuillu	feuilles aromatiques ; confusion avec laurier-cerise et laurier-rose
+olea-europaea	Olea europaea	Olivier	comestible	feuillu	olives après préparation
+ficus-carica	Ficus carica	Figuier	comestible	feuillu	figues ; latex irritant
+morus-alba	Morus alba	Mûrier blanc	comestible	feuillu	mûres
+celtis-australis	Celtis australis	Micocoulier de Provence	comestible	feuillu	fruits (micocoules)
+arbutus-unedo	Arbutus unedo	Arbousier	comestible	feuillu	arbouses
+sambucus-nigra	Sambucus nigra	Sureau noir	comestible	feuillu	fleurs, baies mûres cuites ; tiges et feuilles toxiques
+ailanthus-altissima	Ailanthus altissima	Ailante	sans-interet	feuillu	invasif
+magnolia-grandiflora	Magnolia grandiflora	Magnolia à grandes fleurs	sans-interet	feuillu
+liriodendron-tulipifera	Liriodendron tulipifera	Tulipier de Virginie	sans-interet	feuillu
+liquidambar-styraciflua	Liquidambar styraciflua	Copalme d'Amérique	sans-interet	feuillu
+paulownia-tomentosa	Paulownia tomentosa	Paulownia	sans-interet	feuillu
+catalpa-bignonioides	Catalpa bignonioides	Catalpa	sans-interet	feuillu

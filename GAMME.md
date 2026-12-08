@@ -14,10 +14,10 @@ clé dichotomique, fiches, carnet, filtres, dons). Éditeur sur le Play Store : 
 
 | App | Thème | Couleurs |
 |---|---|---|
-| **mycélium** | sombre | nuit, menthe, ambre, vermillon (inchangé) |
-| **Sylve** | clair | papier crème, or brun d'automne, vert mousse, rouille |
-| **Floréal** | entre-deux | vert clair, rose, blanc (variante à choisir : sauge / vert d'eau / rose pâle) |
-| **Posidonie** | entre-deux | bleu-gris profond, bleu lagon, corail |
+| **mycélium** | sombre | inchangé : fond `#0C120F`, panneaux `#121A15`/`#17211B`, texte `#E6EEE8`, accent menthe `#8DF5C0`, ambre `#FFB547` |
+| **Sylve** | clair « lin & rouille » | fond `#FAF7F0`, panneaux `#FDFBF6`/`#FFFFFF`, texte `#2C2419`, accent rouille `#B8582A`, vert mousse `#6A8F3A` |
+| **Floréal** | entre-deux « menthe pâle » | fond `#D8EFE4`, panneaux `#E6F5EC`/`#FFFFFF`, texte `#1C362A`, accent rose `#E7799F`, vert `#4E9B6E` |
+| **Posidonie** | entre-deux « bleu profond » | fond `#142D4C`, panneaux `#1A3658`/`#203F64`, texte `#EDF4FB`, accent bleu `#79C8F2`, corail `#FF9A7E` |
 
 - Logos de la même famille : carré arrondi, lettre initiale en serif suivie d'un point de couleur,
   petite ombelle en bas (signature Ombelle). Seules les couleurs changent.

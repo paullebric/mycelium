@@ -1,0 +1,1635 @@
+[
+ {
+  "id": "pinus-sylvestris",
+  "latin": "Pinus sylvestris",
+  "nom": "Pin sylvestre",
+  "statut": "sans-interet",
+  "groupe": "conifere",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [
+   "Aiguilles par deux, courtes (3 à 7 cm), bleu-vert, souvent vrillées",
+   "Écorce orange saumon et fine en haut du tronc, brun-gris et crevassée en bas",
+   "Petits cônes ternes, pointés vers le bas",
+   "Cime irrégulière, étalée chez les vieux arbres"
+  ],
+  "confusions": [
+   "pinus-nigra",
+   "pinus-halepensis"
+  ],
+  "mois": [
+   11,
+   12,
+   1,
+   2,
+   3
+  ],
+  "feuillage": "Persistant",
+  "hauteur": "20 à 40 m",
+  "fruits": "Cônes de 3 à 7 cm, mûrs en 2 ans",
+  "habitat": "Plaines et montagnes, sols pauvres",
+  "hiver": [
+   "Garde ses aiguilles bleu-vert",
+   "L'écorce orangée du haut du tronc se voit de loin"
+  ],
+  "floraison": [
+   5,
+   6
+  ],
+  "usages": "Bois de charpente et de menuiserie. Les bourgeons servent traditionnellement en sirop.",
+  "distinguer": {
+   "pinus-nigra": "Le pin noir a des aiguilles deux fois plus longues, vert sombre et raides, et une écorce gris foncé, jamais orangée.",
+   "pinus-halepensis": "Le pin d'Alep a des aiguilles plus longues, fines et vert clair, des cônes luisants sur une queue recourbée, et vit dans le Midi."
+  }
+ },
+ {
+  "id": "pinus-pinaster",
+  "latin": "Pinus pinaster",
+  "nom": "Pin maritime",
+  "statut": "sans-interet",
+  "groupe": "conifere",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Pin des Landes"
+  ],
+  "criteres": [
+   "Aiguilles par deux, très longues (10 à 25 cm), épaisses, raides et piquantes",
+   "Grands cônes coniques, brun luisant, souvent groupés, qui restent longtemps sur l'arbre",
+   "Écorce épaisse, brun-rouge, profondément crevassée en plaques"
+  ],
+  "confusions": [
+   "pinus-nigra",
+   "pinus-pinea"
+  ],
+  "mois": [
+   9,
+   10,
+   11
+  ],
+  "feuillage": "Persistant",
+  "hauteur": "20 à 35 m",
+  "fruits": "Grands cônes luisants de 8 à 22 cm",
+  "habitat": "Landes, littoral atlantique, sols sableux",
+  "hiver": [
+   "Garde ses aiguilles",
+   "Grands cônes luisants sur l'arbre et au sol"
+  ],
+  "floraison": [
+   4,
+   5
+  ],
+  "usages": "Bois, papeterie ; autrefois gemmé pour sa résine (térébenthine).",
+  "distinguer": {
+   "pinus-nigra": "Le pin noir a des aiguilles plus courtes (8 à 16 cm) et des cônes bien plus petits (5 à 8 cm).",
+   "pinus-pinea": "Le pin parasol a une cime plate en parasol et des cônes ronds et lourds, pas allongés."
+  }
+ },
+ {
+  "id": "pinus-nigra",
+  "latin": "Pinus nigra",
+  "nom": "Pin noir",
+  "statut": "sans-interet",
+  "groupe": "conifere",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Pin d'Autriche",
+   "Pin laricio"
+  ],
+  "criteres": [
+   "Aiguilles par deux, 8 à 16 cm, raides, vert sombre",
+   "Écorce gris foncé à noirâtre, en plaques",
+   "Cônes ovoïdes, brun-jaune luisant, sans queue, à l'horizontale",
+   "Cime dense et sombre, conique puis aplatie"
+  ],
+  "confusions": [
+   "pinus-sylvestris",
+   "pinus-pinaster"
+  ],
+  "mois": [
+   10,
+   11
+  ],
+  "feuillage": "Persistant",
+  "hauteur": "20 à 40 m",
+  "fruits": "Cônes ovoïdes de 5 à 8 cm",
+  "habitat": "Reboisements, montagnes calcaires, Corse",
+  "hiver": [
+   "Garde ses aiguilles vert sombre",
+   "Écorce presque noire"
+  ],
+  "floraison": [
+   5,
+   6
+  ],
+  "usages": "Reboisement des sols pauvres et calcaires ; bois de charpente.",
+  "distinguer": {
+   "pinus-sylvestris": "Le pin sylvestre a des aiguilles courtes et bleutées et une écorce orangée en haut du tronc.",
+   "pinus-pinaster": "Le pin maritime a des aiguilles encore plus longues et de très grands cônes luisants."
+  }
+ },
+ {
+  "id": "pinus-pinea",
+  "latin": "Pinus pinea",
+  "nom": "Pin parasol",
+  "statut": "comestible",
+  "groupe": "conifere",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Pin pignon"
+  ],
+  "criteres": [
+   "Cime plate et étalée en parasol, très reconnaissable",
+   "Aiguilles par deux, 10 à 20 cm, vert clair",
+   "Cônes globuleux et lourds (8 à 15 cm), brun-rouge luisant, mûrs en trois ans",
+   "Écorce brun-rouge en larges plaques"
+  ],
+  "confusions": [
+   "pinus-halepensis",
+   "pinus-pinaster"
+  ],
+  "mois": [
+   9,
+   10,
+   11,
+   12
+  ],
+  "feuillage": "Persistant",
+  "hauteur": "15 à 25 m",
+  "fruits": "Cônes ronds et lourds, pignons",
+  "habitat": "Littoral méditerranéen, sols sableux",
+  "hiver": [
+   "Garde ses aiguilles et sa cime en parasol"
+  ],
+  "floraison": [
+   5,
+   6
+  ],
+  "usages": "Les pignons, amandes enfermées dans une coque dure, se mangent crus ou grillés.",
+  "distinguer": {
+   "pinus-halepensis": "Le pin d'Alep a des aiguilles fines, une cime irrégulière et des cônes allongés sur une queue recourbée.",
+   "pinus-pinaster": "Le pin maritime a une cime haute et des cônes allongés et pointus."
+  }
+ },
+ {
+  "id": "pinus-halepensis",
+  "latin": "Pinus halepensis",
+  "nom": "Pin d'Alep",
+  "statut": "sans-interet",
+  "groupe": "conifere",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [
+   "Aiguilles par deux, fines et souples (6 à 12 cm), vert clair",
+   "Cônes brun-rouge luisants, sur une queue recourbée vers l'arrière, qui restent des années",
+   "Écorce gris argenté et lisse, puis brun-rouge crevassée",
+   "Tronc souvent tortueux, cime claire et irrégulière"
+  ],
+  "confusions": [
+   "pinus-pinea",
+   "pinus-pinaster"
+  ],
+  "mois": [
+   9,
+   10,
+   11
+  ],
+  "feuillage": "Persistant",
+  "hauteur": "10 à 20 m",
+  "fruits": "Cônes de 6 à 12 cm sur une queue recourbée",
+  "habitat": "Garrigues et collines calcaires du Midi",
+  "hiver": [
+   "Garde ses aiguilles vert clair"
+  ],
+  "floraison": [
+   3,
+   4,
+   5
+  ],
+  "usages": "Bois de chauffage ; résine autrefois utilisée pour le vin grec (retsina).",
+  "distinguer": {
+   "pinus-pinea": "Le pin parasol a une cime en parasol régulière et de gros cônes ronds.",
+   "pinus-pinaster": "Le pin maritime a des aiguilles épaisses, raides et bien plus longues."
+  }
+ },
+ {
+  "id": "pinus-cembra",
+  "latin": "Pinus cembra",
+  "nom": "Pin cembro",
+  "statut": "comestible",
+  "groupe": "conifere",
+  "rang": "principal",
+  "precaution": "Arbre de haute montagne : la cueillette peut être interdite dans les parcs nationaux et les réserves.",
+  "toxicite": null,
+  "autres_noms": [
+   "Arolle",
+   "Pin arolle"
+  ],
+  "criteres": [
+   "Aiguilles par cinq, raides, 5 à 9 cm, vert foncé avec des lignes blanches",
+   "Jeunes rameaux couverts de poils roux",
+   "Cônes ovoïdes violacés puis bruns, qui tombent entiers sans s'ouvrir",
+   "Graines sans aile, dispersées par le cassenoix"
+  ],
+  "confusions": [
+   "pinus-sylvestris",
+   "larix-decidua"
+  ],
+  "mois": [
+   9,
+   10
+  ],
+  "feuillage": "Persistant",
+  "hauteur": "10 à 25 m",
+  "fruits": "Cônes violacés qui tombent entiers",
+  "habitat": "Haute montagne (Alpes, 1 500 à 2 400 m)",
+  "hiver": [
+   "Garde ses aiguilles",
+   "Rameaux à poils roux"
+  ],
+  "floraison": [
+   6,
+   7
+  ],
+  "usages": "Graines (pignons d'arolle) comestibles ; bois parfumé recherché en menuiserie.",
+  "distinguer": {
+   "pinus-sylvestris": "Le pin sylvestre a des aiguilles par deux, courtes et bleutées.",
+   "larix-decidua": "Le mélèze, qui pousse avec lui, a des aiguilles souples en rosettes qui tombent en hiver."
+  }
+ },
+ {
+  "id": "picea-abies",
+  "latin": "Picea abies",
+  "nom": "Épicéa commun",
+  "statut": "sans-interet",
+  "groupe": "conifere",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Sapin rouge",
+   "Sapin de Noël"
+  ],
+  "criteres": [
+   "Aiguilles isolées, piquantes, à section carrée (elles roulent entre les doigts)",
+   "Aiguilles posées sur de petits coussinets : le rameau dénudé reste rugueux",
+   "Cônes pendants, cylindriques, qui tombent entiers",
+   "Silhouette conique, branches retombantes en rideau ; écorce brun-rouge en petites écailles"
+  ],
+  "confusions": [
+   "abies-alba",
+   "pseudotsuga-menziesii"
+  ],
+  "mois": [
+   9,
+   10
+  ],
+  "feuillage": "Persistant",
+  "hauteur": "30 à 50 m",
+  "fruits": "Cônes pendants de 10 à 15 cm, tombant entiers",
+  "habitat": "Montagnes, plantations",
+  "hiver": [
+   "Garde ses aiguilles",
+   "Cônes entiers au pied de l'arbre"
+  ],
+  "floraison": [
+   5,
+   6
+  ],
+  "usages": "Bois de construction, papier, sapin de Noël ; bourgeons traditionnellement en sirop.",
+  "distinguer": {
+   "abies-alba": "Le sapin a des aiguilles plates, souples, avec deux bandes blanches dessous, et ses cônes dressés se défont sur l'arbre : on n'en trouve jamais d'entiers au sol.",
+   "pseudotsuga-menziesii": "Le douglas a des aiguilles plates et souples à odeur fruitée, et des cônes à bractées en trois pointes."
+  }
+ },
+ {
+  "id": "abies-alba",
+  "latin": "Abies alba",
+  "nom": "Sapin pectiné",
+  "statut": "sans-interet",
+  "groupe": "conifere",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Sapin blanc",
+   "Sapin des Vosges"
+  ],
+  "criteres": [
+   "Aiguilles plates et souples (2 à 3 cm), bout échancré, deux bandes blanches dessous",
+   "Aiguilles disposées en peigne sur deux rangs",
+   "Cônes dressés sur les branches du haut, qui se défont sur l'arbre",
+   "Écorce gris argenté, lisse puis en plaques ; cime aplatie « en nid de cigogne » chez les vieux"
+  ],
+  "confusions": [
+   "picea-abies",
+   "taxus-baccata",
+   "pseudotsuga-menziesii"
+  ],
+  "mois": [
+   9,
+   10
+  ],
+  "feuillage": "Persistant",
+  "hauteur": "30 à 50 m",
+  "fruits": "Cônes dressés qui se défont sur l'arbre",
+  "habitat": "Montagnes (Vosges, Jura, Alpes, Pyrénées, Massif central)",
+  "hiver": [
+   "Garde ses aiguilles",
+   "Au sol : écailles de cônes, jamais de cône entier"
+  ],
+  "floraison": [
+   5,
+   6
+  ],
+  "usages": "Bois blanc de charpente et de menuiserie ; sapin de Noël.",
+  "distinguer": {
+   "picea-abies": "L'épicéa a des aiguilles piquantes à section carrée et des cônes pendants qui tombent entiers.",
+   "taxus-baccata": "L'if n'a pas de bandes blanches sous les aiguilles, pas de cônes mais des « baies » rouges ; il est mortel.",
+   "pseudotsuga-menziesii": "Le douglas sent l'agrume au froissement et ses cônes pendants ont des bractées en trois pointes."
+  }
+ },
+ {
+  "id": "pseudotsuga-menziesii",
+  "latin": "Pseudotsuga menziesii",
+  "nom": "Douglas",
+  "statut": "sans-interet",
+  "groupe": "conifere",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Sapin de Douglas"
+  ],
+  "criteres": [
+   "Aiguilles plates et souples (2 à 3,5 cm), bout arrondi, odeur d'agrume au froissement",
+   "Cônes pendants de 5 à 10 cm, avec des bractées en trois pointes qui dépassent des écailles",
+   "Bourgeons pointus, brun clair, non résineux",
+   "Écorce lisse à poches de résine chez les jeunes, épaisse et liégeuse chez les vieux"
+  ],
+  "confusions": [
+   "abies-alba",
+   "picea-abies"
+  ],
+  "mois": [
+   9,
+   10
+  ],
+  "feuillage": "Persistant",
+  "hauteur": "40 à 60 m",
+  "fruits": "Cônes pendants à bractées en trois pointes",
+  "habitat": "Plantations (Morvan, Limousin, Massif central)",
+  "hiver": [
+   "Garde ses aiguilles",
+   "Cônes « à queues de souris » au sol"
+  ],
+  "floraison": [
+   4,
+   5
+  ],
+  "usages": "Arbre d'Amérique du Nord, très planté pour son bois de construction.",
+  "distinguer": {
+   "abies-alba": "Le sapin a des cônes dressés qui se défont sur l'arbre et des aiguilles sans odeur d'agrume.",
+   "picea-abies": "L'épicéa a des aiguilles piquantes à section carrée et des cônes sans bractées visibles."
+  }
+ },
+ {
+  "id": "larix-decidua",
+  "latin": "Larix decidua",
+  "nom": "Mélèze d'Europe",
+  "statut": "sans-interet",
+  "groupe": "conifere",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Mélèze"
+  ],
+  "criteres": [
+   "Aiguilles souples, vert tendre, en rosettes de 20 à 40 sur de courts rameaux",
+   "Aiguilles jaune d'or en automne, puis elles tombent",
+   "Petits cônes ovoïdes dressés, qui restent des années sur les branches",
+   "Écorce rougeâtre, profondément crevassée"
+  ],
+  "confusions": [
+   "cedrus-atlantica",
+   "pinus-cembra"
+  ],
+  "mois": [
+   9,
+   10
+  ],
+  "feuillage": "Caduc (conifère)",
+  "hauteur": "25 à 40 m",
+  "fruits": "Petits cônes dressés de 2 à 4 cm",
+  "habitat": "Alpes, plantations",
+  "hiver": [
+   "Sans aiguilles : on dirait un conifère mort",
+   "Rameaux hérissés de petits moignons (les rameaux courts)",
+   "Petits cônes ovoïdes restés sur les branches"
+  ],
+  "floraison": [
+   3,
+   4,
+   5
+  ],
+  "usages": "Bois imputrescible, recherché pour les bardeaux, les chalets et les terrasses.",
+  "distinguer": {
+   "cedrus-atlantica": "Le cèdre a aussi des aiguilles en rosettes, mais raides, piquantes et persistantes.",
+   "pinus-cembra": "L'arolle a des aiguilles raides groupées par cinq dans une gaine, persistantes."
+  }
+ },
+ {
+  "id": "cedrus-atlantica",
+  "latin": "Cedrus atlantica",
+  "nom": "Cèdre de l'Atlas",
+  "statut": "sans-interet",
+  "groupe": "conifere",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Cèdre bleu"
+  ],
+  "criteres": [
+   "Aiguilles raides de 1,5 à 3 cm, souvent bleutées, en rosettes sur de courts rameaux",
+   "Branches montantes ; pousse du sommet légèrement penchée",
+   "Cônes dressés en tonnelet (5 à 8 cm), qui se défont sur l'arbre"
+  ],
+  "confusions": [
+   "cedrus-libani",
+   "larix-decidua"
+  ],
+  "mois": [
+   9,
+   10,
+   11
+  ],
+  "feuillage": "Persistant",
+  "hauteur": "30 à 40 m",
+  "fruits": "Cônes en tonnelet dressés, qui se défont sur l'arbre",
+  "habitat": "Parcs, reboisements du Midi (Ventoux, Luberon)",
+  "hiver": [
+   "Garde ses aiguilles",
+   "Fleurit en automne : petits chatons dressés en octobre"
+  ],
+  "floraison": [
+   9,
+   10
+  ],
+  "usages": "Originaire d'Afrique du Nord ; planté en forêt méditerranéenne et dans les parcs.",
+  "distinguer": {
+   "cedrus-libani": "Le cèdre du Liban a de grandes branches étalées en plateaux horizontaux et une cime aplatie.",
+   "larix-decidua": "Le mélèze a des aiguilles souples qui tombent en hiver."
+  }
+ },
+ {
+  "id": "cedrus-libani",
+  "latin": "Cedrus libani",
+  "nom": "Cèdre du Liban",
+  "statut": "sans-interet",
+  "groupe": "conifere",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [
+   "Grandes branches étalées en plateaux horizontaux étagés",
+   "Cime aplatie chez les vieux arbres",
+   "Aiguilles vert foncé de 2 à 3,5 cm en rosettes",
+   "Cônes dressés en tonnelet, qui se défont sur l'arbre"
+  ],
+  "confusions": [
+   "cedrus-atlantica"
+  ],
+  "mois": [
+   9,
+   10,
+   11
+  ],
+  "feuillage": "Persistant",
+  "hauteur": "25 à 40 m",
+  "fruits": "Cônes en tonnelet de 8 à 12 cm",
+  "habitat": "Parcs et jardins de châteaux",
+  "hiver": [
+   "Garde ses aiguilles et sa silhouette en étages"
+  ],
+  "floraison": [
+   9,
+   10,
+   11
+  ],
+  "usages": "Arbre d'ornement des grands parcs depuis le XVIIIᵉ siècle.",
+  "distinguer": {
+   "cedrus-atlantica": "Le cèdre de l'Atlas a des branches montantes et des aiguilles plus courtes, souvent bleutées."
+  }
+ },
+ {
+  "id": "taxus-baccata",
+  "latin": "Taxus baccata",
+  "nom": "If commun",
+  "statut": "mortel",
+  "groupe": "conifere",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": "Feuilles, rameaux, écorce et graines contiennent des taxines, toxiques pour le cœur : quelques dizaines de grammes de feuilles peuvent tuer un adulte, et les intoxications d'animaux (chevaux, bovins) sont fréquentes. Seule la chair rouge de la coupe n'est pas toxique, mais la graine qu'elle contient l'est : ne rien goûter. Urgence : appeler le 15 ou un centre antipoison.",
+  "autres_noms": [
+   "If"
+  ],
+  "criteres": [
+   "Aiguilles plates et souples (1 à 3 cm), vert sombre luisant dessus, plus claires dessous, sans bandes blanches nettes",
+   "Pas de cônes : graine dans une petite coupe rouge et charnue, sur les pieds femelles",
+   "Écorce brun-rouge, fine, qui s'exfolie en plaques",
+   "Souvent taillé en haies ou en formes ; croissance très lente"
+  ],
+  "confusions": [
+   "abies-alba",
+   "pseudotsuga-menziesii"
+  ],
+  "mois": [
+   8,
+   9,
+   10
+  ],
+  "feuillage": "Persistant",
+  "hauteur": "10 à 20 m",
+  "fruits": "Graine dans une coupe rouge charnue (arille)",
+  "habitat": "Haies, parcs, cimetières, sous-bois",
+  "hiver": [
+   "Garde ses aiguilles vert sombre",
+   "« Baies » rouges encore présentes en début d'hiver"
+  ],
+  "floraison": [
+   2,
+   3,
+   4
+  ],
+  "usages": "Haies et topiaires ; bois très dur autrefois utilisé pour les arcs.",
+  "distinguer": {
+   "abies-alba": "Le sapin a deux bandes blanches nettes sous les aiguilles et porte des cônes.",
+   "pseudotsuga-menziesii": "Le douglas sent l'agrume au froissement et porte des cônes pendants."
+  }
+ },
+ {
+  "id": "cupressus-sempervirens",
+  "latin": "Cupressus sempervirens",
+  "nom": "Cyprès de Provence",
+  "statut": "sans-interet",
+  "groupe": "conifere",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Cyprès d'Italie",
+   "Cyprès commun"
+  ],
+  "criteres": [
+   "Minuscules écailles plaquées sur des rameaux fins orientés dans tous les sens",
+   "Silhouette en colonne étroite (forme la plus plantée)",
+   "Cônes ronds, gris-brun, aux écailles en bouclier"
+  ],
+  "confusions": [
+   "thuja-plicata",
+   "sequoiadendron-giganteum"
+  ],
+  "mois": [
+   9,
+   10,
+   11
+  ],
+  "feuillage": "Persistant",
+  "hauteur": "20 à 30 m",
+  "fruits": "Cônes ronds de 2 à 4 cm",
+  "habitat": "Midi, cimetières, haies brise-vent",
+  "hiver": [
+   "Garde son feuillage en écailles"
+  ],
+  "floraison": [
+   2,
+   3,
+   4
+  ],
+  "usages": "Brise-vent et arbre ornemental méditerranéen ; bois imputrescible.",
+  "distinguer": {
+   "thuja-plicata": "Le thuya a des rameaux aplatis en éventails, une odeur fruitée et de petits cônes en urne.",
+   "sequoiadendron-giganteum": "Le séquoia géant a des écailles pointues, un tronc énorme à écorce rousse et spongieuse."
+  }
+ },
+ {
+  "id": "thuja-plicata",
+  "latin": "Thuja plicata",
+  "nom": "Thuya géant",
+  "statut": "toxique",
+  "groupe": "conifere",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": "Le feuillage contient de la thuyone, toxique pour le système nerveux : ne pas le consommer ni en faire des infusions. Le contact répété peut irriter la peau.",
+  "autres_noms": [
+   "Thuya"
+  ],
+  "criteres": [
+   "Rameaux aplatis en éventails horizontaux, couverts d'écailles luisantes",
+   "Marques blanchâtres en forme de X sous les rameaux",
+   "Odeur fruitée (ananas) au froissement",
+   "Petits cônes dressés en forme d'urne ; écorce rouge-brun fibreuse en lanières"
+  ],
+  "confusions": [
+   "cupressus-sempervirens"
+  ],
+  "mois": [
+   8,
+   9,
+   10
+  ],
+  "feuillage": "Persistant",
+  "hauteur": "20 à 40 m",
+  "fruits": "Petits cônes en urne de 1 à 1,5 cm",
+  "habitat": "Haies, parcs, reboisements",
+  "hiver": [
+   "Garde son feuillage en écailles"
+  ],
+  "floraison": [
+   3,
+   4
+  ],
+  "usages": "Haies ; bois léger et imputrescible (bardeaux).",
+  "distinguer": {
+   "cupressus-sempervirens": "Le cyprès a des rameaux fins partant dans tous les sens, sans odeur fruitée, et des cônes ronds."
+  }
+ },
+ {
+  "id": "sequoiadendron-giganteum",
+  "latin": "Sequoiadendron giganteum",
+  "nom": "Séquoia géant",
+  "statut": "sans-interet",
+  "groupe": "conifere",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Wellingtonia"
+  ],
+  "criteres": [
+   "Écailles pointues et piquantes, bleu-vert, sur des rameaux ronds pendants",
+   "Tronc énorme à la base très évasée",
+   "Écorce rousse, fibreuse, épaisse et spongieuse : on peut y enfoncer le poing",
+   "Cônes ovoïdes aux écailles en losange"
+  ],
+  "confusions": [
+   "cupressus-sempervirens",
+   "thuja-plicata"
+  ],
+  "mois": [
+   8,
+   9
+  ],
+  "feuillage": "Persistant",
+  "hauteur": "30 à 50 m en France",
+  "fruits": "Cônes ovoïdes de 5 à 8 cm",
+  "habitat": "Parcs, châteaux, arboretums",
+  "hiver": [
+   "Garde son feuillage",
+   "Écorce rousse très visible"
+  ],
+  "floraison": [
+   2,
+   3,
+   4
+  ],
+  "usages": "Originaire de Californie ; planté comme arbre spectaculaire depuis le XIXᵉ siècle.",
+  "distinguer": {
+   "cupressus-sempervirens": "Le cyprès a des écailles plaquées, non piquantes, et une écorce fine.",
+   "thuja-plicata": "Le thuya a des rameaux aplatis en éventails et une odeur fruitée."
+  }
+ },
+ {
+  "id": "ginkgo-biloba",
+  "latin": "Ginkgo biloba",
+  "nom": "Ginkgo",
+  "statut": "toxique",
+  "groupe": "conifere",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": "La pulpe des graines irrite la peau (ne pas la ramasser à mains nues). L'amande, mangée cuite et en petite quantité en Asie, contient de la ginkgotoxine : crue ou en quantité, elle peut provoquer des convulsions, surtout chez l'enfant.",
+  "autres_noms": [
+   "Arbre aux quarante écus"
+  ],
+  "criteres": [
+   "Feuilles en éventail, souvent en deux lobes, aux nervures en fourche",
+   "Feuilles en bouquets sur de courts rameaux en moignons",
+   "Jaune d'or vif en automne ; tombent toutes en quelques jours",
+   "Graines jaunes charnues à odeur de beurre rance sur les pieds femelles"
+  ],
+  "confusions": [],
+  "mois": [
+   9,
+   10,
+   11
+  ],
+  "feuillage": "Caduc",
+  "hauteur": "15 à 30 m",
+  "fruits": "Graines jaunes charnues (pieds femelles)",
+  "habitat": "Parcs, rues, jardins",
+  "hiver": [
+   "Rameaux hérissés de courts moignons, bourgeons en dôme au bout",
+   "Écorce grise, crevassée chez les vieux"
+  ],
+  "floraison": [
+   4,
+   5
+  ],
+  "usages": "Arbre « fossile vivant » venu de Chine, très résistant en ville.",
+  "distinguer": {}
+ },
+ {
+  "id": "quercus-robur",
+  "latin": "Quercus robur",
+  "nom": "Chêne pédonculé",
+  "statut": "sans-interet",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "quercus-petraea",
+  "latin": "Quercus petraea",
+  "nom": "Chêne sessile",
+  "statut": "sans-interet",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "quercus-pubescens",
+  "latin": "Quercus pubescens",
+  "nom": "Chêne pubescent",
+  "statut": "sans-interet",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "quercus-ilex",
+  "latin": "Quercus ilex",
+  "nom": "Chêne vert",
+  "statut": "sans-interet",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "quercus-suber",
+  "latin": "Quercus suber",
+  "nom": "Chêne-liège",
+  "statut": "sans-interet",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "quercus-rubra",
+  "latin": "Quercus rubra",
+  "nom": "Chêne rouge d'Amérique",
+  "statut": "sans-interet",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "fagus-sylvatica",
+  "latin": "Fagus sylvatica",
+  "nom": "Hêtre",
+  "statut": "sans-interet",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "carpinus-betulus",
+  "latin": "Carpinus betulus",
+  "nom": "Charme",
+  "statut": "sans-interet",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "castanea-sativa",
+  "latin": "Castanea sativa",
+  "nom": "Châtaignier",
+  "statut": "comestible",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "corylus-avellana",
+  "latin": "Corylus avellana",
+  "nom": "Noisetier",
+  "statut": "comestible",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "betula-pendula",
+  "latin": "Betula pendula",
+  "nom": "Bouleau verruqueux",
+  "statut": "sans-interet",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "betula-pubescens",
+  "latin": "Betula pubescens",
+  "nom": "Bouleau pubescent",
+  "statut": "sans-interet",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "alnus-glutinosa",
+  "latin": "Alnus glutinosa",
+  "nom": "Aulne glutineux",
+  "statut": "sans-interet",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "fraxinus-excelsior",
+  "latin": "Fraxinus excelsior",
+  "nom": "Frêne commun",
+  "statut": "sans-interet",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "acer-pseudoplatanus",
+  "latin": "Acer pseudoplatanus",
+  "nom": "Érable sycomore",
+  "statut": "sans-interet",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "acer-platanoides",
+  "latin": "Acer platanoides",
+  "nom": "Érable plane",
+  "statut": "sans-interet",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "acer-campestre",
+  "latin": "Acer campestre",
+  "nom": "Érable champêtre",
+  "statut": "sans-interet",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "acer-monspessulanum",
+  "latin": "Acer monspessulanum",
+  "nom": "Érable de Montpellier",
+  "statut": "sans-interet",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "acer-negundo",
+  "latin": "Acer negundo",
+  "nom": "Érable negundo",
+  "statut": "sans-interet",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "tilia-cordata",
+  "latin": "Tilia cordata",
+  "nom": "Tilleul à petites feuilles",
+  "statut": "sans-interet",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "tilia-platyphyllos",
+  "latin": "Tilia platyphyllos",
+  "nom": "Tilleul à grandes feuilles",
+  "statut": "sans-interet",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "ulmus-minor",
+  "latin": "Ulmus minor",
+  "nom": "Orme champêtre",
+  "statut": "sans-interet",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "ulmus-glabra",
+  "latin": "Ulmus glabra",
+  "nom": "Orme de montagne",
+  "statut": "sans-interet",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "platanus-hispanica",
+  "latin": "Platanus × hispanica",
+  "nom": "Platane commun",
+  "statut": "sans-interet",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "aesculus-hippocastanum",
+  "latin": "Aesculus hippocastanum",
+  "nom": "Marronnier d'Inde",
+  "statut": "toxique",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "robinia-pseudoacacia",
+  "latin": "Robinia pseudoacacia",
+  "nom": "Robinier faux-acacia",
+  "statut": "toxique",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "laburnum-anagyroides",
+  "latin": "Laburnum anagyroides",
+  "nom": "Cytise",
+  "statut": "mortel",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "gleditsia-triacanthos",
+  "latin": "Gleditsia triacanthos",
+  "nom": "Févier d'Amérique",
+  "statut": "sans-interet",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "styphnolobium-japonicum",
+  "latin": "Styphnolobium japonicum",
+  "nom": "Sophora du Japon",
+  "statut": "toxique",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "cercis-siliquastrum",
+  "latin": "Cercis siliquastrum",
+  "nom": "Arbre de Judée",
+  "statut": "sans-interet",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "populus-nigra",
+  "latin": "Populus nigra",
+  "nom": "Peuplier noir",
+  "statut": "sans-interet",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "populus-tremula",
+  "latin": "Populus tremula",
+  "nom": "Tremble",
+  "statut": "sans-interet",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "populus-alba",
+  "latin": "Populus alba",
+  "nom": "Peuplier blanc",
+  "statut": "sans-interet",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "salix-alba",
+  "latin": "Salix alba",
+  "nom": "Saule blanc",
+  "statut": "sans-interet",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "salix-babylonica",
+  "latin": "Salix babylonica",
+  "nom": "Saule pleureur",
+  "statut": "sans-interet",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "salix-caprea",
+  "latin": "Salix caprea",
+  "nom": "Saule marsault",
+  "statut": "sans-interet",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "prunus-avium",
+  "latin": "Prunus avium",
+  "nom": "Merisier",
+  "statut": "comestible",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "prunus-cerasifera",
+  "latin": "Prunus cerasifera",
+  "nom": "Prunier myrobolan",
+  "statut": "comestible",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "prunus-laurocerasus",
+  "latin": "Prunus laurocerasus",
+  "nom": "Laurier-cerise",
+  "statut": "toxique",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "malus-sylvestris",
+  "latin": "Malus sylvestris",
+  "nom": "Pommier sauvage",
+  "statut": "comestible",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "pyrus-pyraster",
+  "latin": "Pyrus pyraster",
+  "nom": "Poirier sauvage",
+  "statut": "comestible",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "sorbus-aucuparia",
+  "latin": "Sorbus aucuparia",
+  "nom": "Sorbier des oiseleurs",
+  "statut": "comestible",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "sorbus-torminalis",
+  "latin": "Sorbus torminalis",
+  "nom": "Alisier torminal",
+  "statut": "comestible",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "sorbus-aria",
+  "latin": "Sorbus aria",
+  "nom": "Alisier blanc",
+  "statut": "comestible",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "sorbus-domestica",
+  "latin": "Sorbus domestica",
+  "nom": "Cormier",
+  "statut": "comestible",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "crataegus-monogyna",
+  "latin": "Crataegus monogyna",
+  "nom": "Aubépine monogyne",
+  "statut": "comestible",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "mespilus-germanica",
+  "latin": "Mespilus germanica",
+  "nom": "Néflier",
+  "statut": "comestible",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "juglans-regia",
+  "latin": "Juglans regia",
+  "nom": "Noyer commun",
+  "statut": "comestible",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "juglans-nigra",
+  "latin": "Juglans nigra",
+  "nom": "Noyer noir",
+  "statut": "comestible",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "ilex-aquifolium",
+  "latin": "Ilex aquifolium",
+  "nom": "Houx",
+  "statut": "toxique",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "laurus-nobilis",
+  "latin": "Laurus nobilis",
+  "nom": "Laurier-sauce",
+  "statut": "comestible",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "olea-europaea",
+  "latin": "Olea europaea",
+  "nom": "Olivier",
+  "statut": "comestible",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "ficus-carica",
+  "latin": "Ficus carica",
+  "nom": "Figuier",
+  "statut": "comestible",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "morus-alba",
+  "latin": "Morus alba",
+  "nom": "Mûrier blanc",
+  "statut": "comestible",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "celtis-australis",
+  "latin": "Celtis australis",
+  "nom": "Micocoulier de Provence",
+  "statut": "comestible",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "arbutus-unedo",
+  "latin": "Arbutus unedo",
+  "nom": "Arbousier",
+  "statut": "comestible",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "sambucus-nigra",
+  "latin": "Sambucus nigra",
+  "nom": "Sureau noir",
+  "statut": "comestible",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "ailanthus-altissima",
+  "latin": "Ailanthus altissima",
+  "nom": "Ailante",
+  "statut": "sans-interet",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "magnolia-grandiflora",
+  "latin": "Magnolia grandiflora",
+  "nom": "Magnolia à grandes fleurs",
+  "statut": "sans-interet",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "liriodendron-tulipifera",
+  "latin": "Liriodendron tulipifera",
+  "nom": "Tulipier de Virginie",
+  "statut": "sans-interet",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "liquidambar-styraciflua",
+  "latin": "Liquidambar styraciflua",
+  "nom": "Copalme d'Amérique",
+  "statut": "sans-interet",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "paulownia-tomentosa",
+  "latin": "Paulownia tomentosa",
+  "nom": "Paulownia",
+  "statut": "sans-interet",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ },
+ {
+  "id": "catalpa-bignonioides",
+  "latin": "Catalpa bignonioides",
+  "nom": "Catalpa",
+  "statut": "sans-interet",
+  "groupe": "feuillu",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [],
+  "confusions": [],
+  "mois": []
+ }
+]

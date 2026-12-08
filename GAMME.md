@@ -22,8 +22,8 @@ clé dichotomique, fiches, carnet, filtres, dons). Éditeur sur le Play Store : 
 - Logos de la même famille (`gamme/logos/`) : carré arrondi sur fond teinté (sombre pour mycélium et
   Posidonie, clair pour Sylve et Floréal), courbes de niveau
   en filigrane, filaments lumineux avec un nœud creux au centre et des points de couleur aux extrémités.
-  Retenus : mycélium = champignon à anneau et volve ; Sylve = arbre et racines brun écorce sur lin,
-  points rouille et mousse ; Floréal = fleur rose à 5 pétales en petits arbres de clé, sur blanc, points verts ; Posidonie = corail avec algue et bulles.
+  Retenus : mycélium = champignon à anneau et volve ; Sylve = arbre et racines rouille sur lin ;
+  Floréal = fleur verte à 5 pétales en petits arbres de clé, sur menthe pâle, points roses ; Posidonie = corail avec algue et bulles.
   Sources SVG générées par `generateur.py` / `generateur2.py` / `generateur3.py` (fonds clairs) (version de travail, à affiner en HD).
 - Communs à toutes : polices, organisation des écrans, couleurs de danger (vert comestible,
   orange toxique, rouge mortel).

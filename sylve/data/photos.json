@@ -1,0 +1,818 @@
+{
+ "pinus-sylvestris": {
+  "fichier": "iNaturalist photo 660489451",
+  "auteur": "(c) Ольга Курякова, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/660489451"
+ },
+ "pinus-pinaster": {
+  "fichier": "iNaturalist photo 607490665",
+  "auteur": "(c) danielper, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/607490665"
+ },
+ "pinus-nigra": {
+  "fichier": "iNaturalist photo 556005346",
+  "auteur": "(c) Camillo De Berardinis, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/556005346"
+ },
+ "pinus-pinea": {
+  "fichier": "iNaturalist photo 605039314",
+  "auteur": "(c) Gianni Del Bufalo bygdb, some rights reserved (CC BY)",
+  "licence": "CC BY",
+  "url": "https://www.inaturalist.org/photos/605039314"
+ },
+ "pinus-halepensis": {
+  "fichier": "iNaturalist photo 172029638",
+  "auteur": "(c) Alba Rovira, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/172029638"
+ },
+ "pinus-cembra": {
+  "fichier": "iNaturalist photo 422562755",
+  "auteur": "(c) Donald Davesne, some rights reserved (CC BY)",
+  "licence": "CC BY",
+  "url": "https://www.inaturalist.org/photos/422562755"
+ },
+ "picea-abies": {
+  "fichier": "iNaturalist photo 449468413",
+  "auteur": "(c) Tobias Gratzer, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/449468413"
+ },
+ "abies-alba": {
+  "fichier": "iNaturalist photo 473379195",
+  "auteur": "(c) Martin A. Prinz, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/473379195"
+ },
+ "pseudotsuga-menziesii": {
+  "fichier": "iNaturalist photo 665514825",
+  "auteur": "(c) Zach Earl, some rights reserved (CC BY)",
+  "licence": "CC BY",
+  "url": "https://www.inaturalist.org/photos/665514825"
+ },
+ "larix-decidua": {
+  "fichier": "iNaturalist photo 474379514",
+  "auteur": "(c) Karen Andrea Boehme, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/474379514"
+ },
+ "cedrus-atlantica": {
+  "fichier": "iNaturalist photo 533514052",
+  "auteur": "(c) François Plourde - Renard frak, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/533514052"
+ },
+ "cedrus-libani": {
+  "fichier": "iNaturalist photo 249800205",
+  "auteur": "(c) Roland Moundalak, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/249800205"
+ },
+ "taxus-baccata": {
+  "fichier": "iNaturalist photo 359759261",
+  "auteur": "(c) Kieran Roy Powell, some rights reserved (CC BY)",
+  "licence": "CC BY",
+  "url": "https://www.inaturalist.org/photos/359759261"
+ },
+ "cupressus-sempervirens": {
+  "fichier": "iNaturalist photo 595227941",
+  "auteur": "(c) Malika baflast, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/595227941"
+ },
+ "thuja-plicata": {
+  "fichier": "iNaturalist photo 408389640",
+  "auteur": "(c) Lii, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/408389640"
+ },
+ "sequoiadendron-giganteum": {
+  "fichier": "iNaturalist photo 579637913",
+  "auteur": "(c) Adam J. Searcy, some rights reserved (CC BY)",
+  "licence": "CC BY",
+  "url": "https://www.inaturalist.org/photos/579637913"
+ },
+ "ginkgo-biloba": {
+  "fichier": "iNaturalist photo 65040485",
+  "auteur": "(c) thatplantguy, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/65040485"
+ },
+ "quercus-robur": {
+  "fichier": "iNaturalist photo 592576646",
+  "auteur": "(c) Patrice Dupont, some rights reserved (CC BY)",
+  "licence": "CC BY",
+  "url": "https://www.inaturalist.org/photos/592576646"
+ },
+ "quercus-petraea": {
+  "fichier": "iNaturalist photo 734242438",
+  "auteur": "(c) David Hocken, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/734242438"
+ },
+ "quercus-pubescens": {
+  "fichier": "iNaturalist photo 580180509",
+  "auteur": "(c) Gianni Del Bufalo bygdb, some rights reserved (CC BY)",
+  "licence": "CC BY",
+  "url": "https://www.inaturalist.org/photos/580180509"
+ },
+ "quercus-ilex": {
+  "fichier": "iNaturalist photo 53753217",
+  "auteur": "(c) kevindick, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/53753217"
+ },
+ "quercus-suber": {
+  "fichier": "iNaturalist photo 536181094",
+  "auteur": "(c) Duarte Frade, some rights reserved (CC BY)",
+  "licence": "CC BY",
+  "url": "https://www.inaturalist.org/photos/536181094"
+ },
+ "quercus-rubra": {
+  "fichier": "iNaturalist photo 334349285",
+  "auteur": "(c) Татьяна Химера, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/334349285"
+ },
+ "fagus-sylvatica": {
+  "fichier": "iNaturalist photo 537713873",
+  "auteur": "(c) lastovka, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/537713873"
+ },
+ "carpinus-betulus": {
+  "fichier": "iNaturalist photo 676166245",
+  "auteur": "(c) adinie, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/676166245"
+ },
+ "castanea-sativa": {
+  "fichier": "iNaturalist photo 451626502",
+  "auteur": "(c) Guillermo SG, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/451626502"
+ },
+ "corylus-avellana": {
+  "fichier": "iNaturalist photo 707495053",
+  "auteur": "(c) Antje, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/707495053"
+ },
+ "betula-pendula": {
+  "fichier": "iNaturalist photo 278500969",
+  "auteur": "(c) Alexey Katz, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/278500969"
+ },
+ "betula-pubescens": {
+  "fichier": "iNaturalist photo 549707721",
+  "auteur": "(c) Marja Laukkanen, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/549707721"
+ },
+ "alnus-glutinosa": {
+  "fichier": "iNaturalist photo 657237819",
+  "auteur": "(c) Tom Norton, some rights reserved (CC BY)",
+  "licence": "CC BY",
+  "url": "https://www.inaturalist.org/photos/657237819"
+ },
+ "fraxinus-excelsior": {
+  "fichier": "iNaturalist photo 329940673",
+  "auteur": "(c) Cole Gaerber, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/329940673"
+ },
+ "acer-pseudoplatanus": {
+  "fichier": "iNaturalist photo 299699457",
+  "auteur": "(c) MRN, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/299699457"
+ },
+ "acer-platanoides": {
+  "fichier": "iNaturalist photo 678451031",
+  "auteur": "(c) Patrice Dupont, some rights reserved (CC BY)",
+  "licence": "CC BY",
+  "url": "https://www.inaturalist.org/photos/678451031"
+ },
+ "acer-campestre": {
+  "fichier": "iNaturalist photo 394618808",
+  "auteur": "(c) kiranix, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/394618808"
+ },
+ "acer-monspessulanum": {
+  "fichier": "iNaturalist photo 657475403",
+  "auteur": "(c) alexcm, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/657475403"
+ },
+ "acer-negundo": {
+  "fichier": "iNaturalist photo 23665641",
+  "auteur": "no rights reserved",
+  "licence": "CC0",
+  "url": "https://www.inaturalist.org/photos/23665641"
+ },
+ "tilia-cordata": {
+  "fichier": "iNaturalist photo 400057447",
+  "auteur": "(c) Igor' R., some rights reserved (CC BY)",
+  "licence": "CC BY",
+  "url": "https://www.inaturalist.org/photos/400057447"
+ },
+ "tilia-platyphyllos": {
+  "fichier": "iNaturalist photo 512935420",
+  "auteur": "(c) Peter Oehler, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/512935420"
+ },
+ "ulmus-minor": {
+  "fichier": "iNaturalist photo 728356212",
+  "auteur": "(c) Gianni Del Bufalo bygdb, some rights reserved (CC BY)",
+  "licence": "CC BY",
+  "url": "https://www.inaturalist.org/photos/728356212"
+ },
+ "ulmus-glabra": {
+  "fichier": "iNaturalist photo 492567219",
+  "auteur": "(c) petrsevcik, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/492567219"
+ },
+ "platanus-hispanica": {
+  "fichier": "iNaturalist photo 305028154",
+  "auteur": "(c) darrehh34, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/305028154"
+ },
+ "aesculus-hippocastanum": {
+  "fichier": "iNaturalist photo 762958321",
+  "auteur": "(c) Loïc Mathieu, some rights reserved (CC BY)",
+  "licence": "CC BY",
+  "url": "https://www.inaturalist.org/photos/762958321"
+ },
+ "robinia-pseudoacacia": {
+  "fichier": "iNaturalist photo 515209338",
+  "auteur": "(c) jdt123, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/515209338"
+ },
+ "laburnum-anagyroides": {
+  "fichier": "iNaturalist photo 265971776",
+  "auteur": "(c) mircogruppi, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/265971776"
+ },
+ "gleditsia-triacanthos": {
+  "fichier": "iNaturalist photo 468256224",
+  "auteur": "(c) ncoash, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/468256224"
+ },
+ "styphnolobium-japonicum": {
+  "fichier": "iNaturalist photo 536394356",
+  "auteur": "(c) Norbert Sauberer, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/536394356"
+ },
+ "cercis-siliquastrum": {
+  "fichier": "iNaturalist photo 763981993",
+  "auteur": "(c) Mészáros Ádám, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/763981993"
+ },
+ "populus-nigra": {
+  "fichier": "iNaturalist photo 608248548",
+  "auteur": "(c) Patrick Hacker, some rights reserved (CC BY)",
+  "licence": "CC BY",
+  "url": "https://www.inaturalist.org/photos/608248548"
+ },
+ "populus-tremula": {
+  "fichier": "iNaturalist photo 630233959",
+  "auteur": "(c) Сергей Квашнин, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/630233959"
+ },
+ "populus-alba": {
+  "fichier": "iNaturalist photo 722159089",
+  "auteur": "(c) suspiciously_shaped_cloud, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/722159089"
+ },
+ "salix-alba": {
+  "fichier": "iNaturalist photo 429952617",
+  "auteur": "(c) Q. Scouflaire, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/429952617"
+ },
+ "salix-babylonica": {
+  "fichier": "iNaturalist photo 560928485",
+  "auteur": "(c) nicandra711ph, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/560928485"
+ },
+ "salix-caprea": {
+  "fichier": "iNaturalist photo 723215392",
+  "auteur": "(c) Vadim Prokhorov, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/723215392"
+ },
+ "prunus-avium": {
+  "fichier": "iNaturalist photo 524103659",
+  "auteur": "(c) Matthew Forster, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/524103659"
+ },
+ "prunus-cerasifera": {
+  "fichier": "iNaturalist photo 438198810",
+  "auteur": "(c) Bente Øpstad, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/438198810"
+ },
+ "prunus-laurocerasus": {
+  "fichier": "iNaturalist photo 561074032",
+  "auteur": "(c) Janine, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/561074032"
+ },
+ "malus-sylvestris": {
+  "fichier": "iNaturalist photo 556524535",
+  "auteur": "(c) astronautovic, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/556524535"
+ },
+ "pyrus-pyraster": {
+  "fichier": "iNaturalist photo 567026068",
+  "auteur": "(c) Sajti Emese, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/567026068"
+ },
+ "sorbus-aucuparia": {
+  "fichier": "iNaturalist photo 589967348",
+  "auteur": "(c) orianne_voisin, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/589967348"
+ },
+ "sorbus-torminalis": {
+  "fichier": "iNaturalist photo 446577872",
+  "auteur": "(c) Francesco Santoro, some rights reserved (CC BY)",
+  "licence": "CC BY",
+  "url": "https://www.inaturalist.org/photos/446577872"
+ },
+ "sorbus-aria": {
+  "fichier": "iNaturalist photo 586458620",
+  "auteur": "(c) Maxime VASSEUR, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/586458620"
+ },
+ "sorbus-domestica": {
+  "fichier": "iNaturalist photo 151050802",
+  "auteur": "(c) zorille, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/151050802"
+ },
+ "crataegus-monogyna": {
+  "fichier": "iNaturalist photo 169763327",
+  "auteur": "no rights reserved",
+  "licence": "CC0",
+  "url": "https://www.inaturalist.org/photos/169763327"
+ },
+ "mespilus-germanica": {
+  "fichier": "iNaturalist photo 53632746",
+  "auteur": "(c) nessaja, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/53632746"
+ },
+ "juglans-regia": {
+  "fichier": "iNaturalist photo 176294912",
+  "auteur": "(c) Алексей Борисов, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/176294912"
+ },
+ "juglans-nigra": {
+  "fichier": "iNaturalist photo 227455038",
+  "auteur": "(c) naturalist charlie, some rights reserved (CC BY)",
+  "licence": "CC BY",
+  "url": "https://www.inaturalist.org/photos/227455038"
+ },
+ "ilex-aquifolium": {
+  "fichier": "iNaturalist photo 451101886",
+  "auteur": "(c) smathichong, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/451101886"
+ },
+ "laurus-nobilis": {
+  "fichier": "iNaturalist photo 682731146",
+  "auteur": "(c) Gianni Del Bufalo bygdb, some rights reserved (CC BY)",
+  "licence": "CC BY",
+  "url": "https://www.inaturalist.org/photos/682731146"
+ },
+ "olea-europaea": {
+  "fichier": "iNaturalist photo 763148524",
+  "auteur": "(c) amphitrite_gr, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/763148524"
+ },
+ "ficus-carica": {
+  "fichier": "iNaturalist photo 235988534",
+  "auteur": "(c) Kyle Eaton, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/235988534"
+ },
+ "morus-alba": {
+  "fichier": "iNaturalist photo 413969546",
+  "auteur": "(c) John Ringler, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/413969546"
+ },
+ "celtis-australis": {
+  "fichier": "iNaturalist photo 636399480",
+  "auteur": "(c) Matteo Negro, some rights reserved (CC BY-SA)",
+  "licence": "CC BY-SA",
+  "url": "https://www.inaturalist.org/photos/636399480"
+ },
+ "arbutus-unedo": {
+  "fichier": "iNaturalist photo 577259947",
+  "auteur": "(c) lerdue, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/577259947"
+ },
+ "sambucus-nigra": {
+  "fichier": "iNaturalist photo 516645599",
+  "auteur": "(c) geotropics, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/516645599"
+ },
+ "ailanthus-altissima": {
+  "fichier": "iNaturalist photo 151105808",
+  "auteur": "no rights reserved",
+  "licence": "CC0",
+  "url": "https://www.inaturalist.org/photos/151105808"
+ },
+ "magnolia-grandiflora": {
+  "fichier": "iNaturalist photo 250285504",
+  "auteur": "(c) Bob, some rights reserved (CC BY)",
+  "licence": "CC BY",
+  "url": "https://www.inaturalist.org/photos/250285504"
+ },
+ "liriodendron-tulipifera": {
+  "fichier": "iNaturalist photo 266523012",
+  "auteur": "(c) Douglas Goldman, some rights reserved (CC BY-SA)",
+  "licence": "CC BY-SA",
+  "url": "https://www.inaturalist.org/photos/266523012"
+ },
+ "liquidambar-styraciflua": {
+  "fichier": "iNaturalist photo 598925513",
+  "auteur": "(c) katie, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/598925513"
+ },
+ "paulownia-tomentosa": {
+  "fichier": "iNaturalist photo 693033663",
+  "auteur": "(c) spaceopossum, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/693033663"
+ },
+ "catalpa-bignonioides": {
+  "fichier": "iNaturalist photo 374733209",
+  "auteur": "(c) Melissa McMasters, some rights reserved (CC BY)",
+  "licence": "CC BY",
+  "url": "https://www.inaturalist.org/photos/374733209"
+ },
+ "larix-decidua--hiver": {
+  "fichier": "iNaturalist photo 470538002",
+  "auteur": "(c) Sepp Schmid, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/470538002"
+ },
+ "ginkgo-biloba--hiver": {
+  "fichier": "iNaturalist photo 600966302",
+  "auteur": "(c) 宇嘉诚, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/600966302"
+ },
+ "quercus-robur--hiver": {
+  "fichier": "iNaturalist photo 457319279",
+  "auteur": "(c) François Plourde - Renard frak, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/457319279"
+ },
+ "quercus-petraea--hiver": {
+  "fichier": "iNaturalist photo 462875232",
+  "auteur": "(c) Radu Teodoreanu, some rights reserved (CC BY)",
+  "licence": "CC BY",
+  "url": "https://www.inaturalist.org/photos/462875232"
+ },
+ "quercus-pubescens--hiver": {
+  "fichier": "iNaturalist photo 463142494",
+  "auteur": "(c) Steffen, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/463142494"
+ },
+ "quercus-rubra--hiver": {
+  "fichier": "iNaturalist photo 32249876",
+  "auteur": "(c) Quinten Wiegersma, some rights reserved (CC BY)",
+  "licence": "CC BY",
+  "url": "https://www.inaturalist.org/photos/32249876"
+ },
+ "fagus-sylvatica--hiver": {
+  "fichier": "iNaturalist photo 604751561",
+  "auteur": "(c) Morten Christensen, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/604751561"
+ },
+ "carpinus-betulus--hiver": {
+  "fichier": "iNaturalist photo 609790836",
+  "auteur": "(c) adinie, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/609790836"
+ },
+ "castanea-sativa--hiver": {
+  "fichier": "iNaturalist photo 632101936",
+  "auteur": "(c) Jo Roberts, some rights reserved (CC BY)",
+  "licence": "CC BY",
+  "url": "https://www.inaturalist.org/photos/632101936"
+ },
+ "corylus-avellana--hiver": {
+  "fichier": "iNaturalist photo 641031398",
+  "auteur": "(c) Ismail Nigmatullin, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/641031398"
+ },
+ "betula-pendula--hiver": {
+  "fichier": "iNaturalist photo 613249011",
+  "auteur": "(c) Георгий Виноградов (Georgy Vinogradov), some rights reserved (CC BY)",
+  "licence": "CC BY",
+  "url": "https://www.inaturalist.org/photos/613249011"
+ },
+ "betula-pubescens--hiver": {
+  "fichier": "iNaturalist photo 183688094",
+  "auteur": "(c) Alexey V. Ivanov, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/183688094"
+ },
+ "alnus-glutinosa--hiver": {
+  "fichier": "iNaturalist photo 631180251",
+  "auteur": "(c) Анна Митрошенкова, some rights reserved (CC BY)",
+  "licence": "CC BY",
+  "url": "https://www.inaturalist.org/photos/631180251"
+ },
+ "fraxinus-excelsior--hiver": {
+  "fichier": "iNaturalist photo 469166912",
+  "auteur": "(c) Daniel Cahen, some rights reserved (CC BY)",
+  "licence": "CC BY",
+  "url": "https://www.inaturalist.org/photos/469166912"
+ },
+ "acer-pseudoplatanus--hiver": {
+  "fichier": "iNaturalist photo 597956608",
+  "auteur": "(c) pinus_sylvestris1, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/597956608"
+ },
+ "acer-platanoides--hiver": {
+  "fichier": "iNaturalist photo 58900842",
+  "auteur": "(c) Sequoia Janirella Wrens, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/58900842"
+ },
+ "acer-campestre--hiver": {
+  "fichier": "iNaturalist photo 461143598",
+  "auteur": "(c) Pto, some rights reserved (CC BY)",
+  "licence": "CC BY",
+  "url": "https://www.inaturalist.org/photos/461143598"
+ },
+ "acer-monspessulanum--hiver": {
+  "fichier": "iNaturalist photo 476501975",
+  "auteur": "(c) Daniel Gaona Carrilero, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/476501975"
+ },
+ "acer-negundo--hiver": {
+  "fichier": "iNaturalist photo 467022051",
+  "auteur": "(c) François Plourde - Renard frak, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/467022051"
+ },
+ "tilia-cordata--hiver": {
+  "fichier": "iNaturalist photo 346643279",
+  "auteur": "(c) Valery Kambalin, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/346643279"
+ },
+ "tilia-platyphyllos--hiver": {
+  "fichier": "iNaturalist photo 612988361",
+  "auteur": "(c) Radu Teodoreanu, some rights reserved (CC BY)",
+  "licence": "CC BY",
+  "url": "https://www.inaturalist.org/photos/612988361"
+ },
+ "ulmus-minor--hiver": {
+  "fichier": "iNaturalist photo 628552018",
+  "auteur": "(c) Maxime VASSEUR, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/628552018"
+ },
+ "ulmus-glabra--hiver": {
+  "fichier": "iNaturalist photo 463104274",
+  "auteur": "(c) Daniel Gaona Carrilero, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/463104274"
+ },
+ "platanus-hispanica--hiver": {
+  "fichier": "iNaturalist photo 462867996",
+  "auteur": "(c) katy_kr, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/462867996"
+ },
+ "aesculus-hippocastanum--hiver": {
+  "fichier": "iNaturalist photo 354667507",
+  "auteur": "(c) Loïc Mathieu, some rights reserved (CC BY)",
+  "licence": "CC BY",
+  "url": "https://www.inaturalist.org/photos/354667507"
+ },
+ "robinia-pseudoacacia--hiver": {
+  "fichier": "iNaturalist photo 480206888",
+  "auteur": "(c) François Plourde - Renard frak, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/480206888"
+ },
+ "laburnum-anagyroides--hiver": {
+  "fichier": "iNaturalist photo 621243858",
+  "auteur": "(c) Li Jianong, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/621243858"
+ },
+ "gleditsia-triacanthos--hiver": {
+  "fichier": "iNaturalist photo 468257872",
+  "auteur": "(c) Leilani, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/468257872"
+ },
+ "styphnolobium-japonicum--hiver": {
+  "fichier": "iNaturalist photo 620029672",
+  "auteur": "(c) jonsense, some rights reserved (CC BY)",
+  "licence": "CC BY",
+  "url": "https://www.inaturalist.org/photos/620029672"
+ },
+ "cercis-siliquastrum--hiver": {
+  "fichier": "iNaturalist photo 595598598",
+  "auteur": "(c) maria_sadykova, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/595598598"
+ },
+ "populus-nigra--hiver": {
+  "fichier": "iNaturalist photo 607444478",
+  "auteur": "(c) Claudia Fernández Bagan, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/607444478"
+ },
+ "populus-tremula--hiver": {
+  "fichier": "iNaturalist photo 474926011",
+  "auteur": "(c) joameu, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/474926011"
+ },
+ "populus-alba--hiver": {
+  "fichier": "iNaturalist photo 481083823",
+  "auteur": "(c) Владимир Бакалов, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/481083823"
+ },
+ "salix-alba--hiver": {
+  "fichier": "iNaturalist photo 352199164",
+  "auteur": "(c) Claudia Fernández Bagan, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/352199164"
+ },
+ "salix-babylonica--hiver": {
+  "fichier": "iNaturalist photo 717754234",
+  "auteur": "(c) 振远 王, some rights reserved (CC BY)",
+  "licence": "CC BY",
+  "url": "https://www.inaturalist.org/photos/717754234"
+ },
+ "salix-caprea--hiver": {
+  "fichier": "iNaturalist photo 627204005",
+  "auteur": "(c) Евгений Маринкин, some rights reserved (CC BY)",
+  "licence": "CC BY",
+  "url": "https://www.inaturalist.org/photos/627204005"
+ },
+ "prunus-avium--hiver": {
+  "fichier": "iNaturalist photo 470265656",
+  "auteur": "(c) Sepp Schmid, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/470265656"
+ },
+ "prunus-cerasifera--hiver": {
+  "fichier": "iNaturalist photo 621423232",
+  "auteur": "(c) Sora, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/621423232"
+ },
+ "malus-sylvestris--hiver": {
+  "fichier": "iNaturalist photo 111905504",
+  "auteur": "(c) Mario Vega Pérez, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/111905504"
+ },
+ "sorbus-aucuparia--hiver": {
+  "fichier": "iNaturalist photo 459620667",
+  "auteur": "(c) 陳議憲, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/459620667"
+ },
+ "sorbus-torminalis--hiver": {
+  "fichier": "iNaturalist photo 475090468",
+  "auteur": "(c) Ondřej Křivan, some rights reserved (CC BY)",
+  "licence": "CC BY",
+  "url": "https://www.inaturalist.org/photos/475090468"
+ },
+ "sorbus-aria--hiver": {
+  "fichier": "iNaturalist photo 458704405",
+  "auteur": "(c) Miguel Ángel Bermejo Roa, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/458704405"
+ },
+ "sorbus-domestica--hiver": {
+  "fichier": "iNaturalist photo 173998492",
+  "auteur": "(c) Escolà i Serra, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/173998492"
+ },
+ "crataegus-monogyna--hiver": {
+  "fichier": "iNaturalist photo 460273060",
+  "auteur": "(c) Eric Running, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/460273060"
+ },
+ "mespilus-germanica--hiver": {
+  "fichier": "iNaturalist photo 29952634",
+  "auteur": "(c) Giacomo Gola, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/29952634"
+ },
+ "juglans-regia--hiver": {
+  "fichier": "iNaturalist photo 175174836",
+  "auteur": "no rights reserved",
+  "licence": "CC0",
+  "url": "https://www.inaturalist.org/photos/175174836"
+ },
+ "juglans-nigra--hiver": {
+  "fichier": "iNaturalist photo 599073336",
+  "auteur": "(c) Iris V. Copen, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/599073336"
+ },
+ "ficus-carica--hiver": {
+  "fichier": "iNaturalist photo 352001093",
+  "auteur": "(c) ARSENIO GONZALEZ NAVARRO, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/352001093"
+ },
+ "morus-alba--hiver": {
+  "fichier": "iNaturalist photo 643749485",
+  "auteur": "(c) Douglas Goldman, some rights reserved (CC BY-SA)",
+  "licence": "CC BY-SA",
+  "url": "https://www.inaturalist.org/photos/643749485"
+ },
+ "celtis-australis--hiver": {
+  "fichier": "iNaturalist photo 599794471",
+  "auteur": "(c) Claudia Fernández Bagan, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/599794471"
+ },
+ "sambucus-nigra--hiver": {
+  "fichier": "iNaturalist photo 114863734",
+  "auteur": "(c) suburbanskua, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/114863734"
+ },
+ "ailanthus-altissima--hiver": {
+  "fichier": "iNaturalist photo 613923696",
+  "auteur": "(c) Gianni Del Bufalo bygdb, some rights reserved (CC BY)",
+  "licence": "CC BY",
+  "url": "https://www.inaturalist.org/photos/613923696"
+ },
+ "liriodendron-tulipifera--hiver": {
+  "fichier": "iNaturalist photo 457738913",
+  "auteur": "(c) wanderwoman2024, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/457738913"
+ },
+ "liquidambar-styraciflua--hiver": {
+  "fichier": "iNaturalist photo 463805183",
+  "auteur": "(c) Jack Antoine Scoffield de Swart, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/463805183"
+ },
+ "paulownia-tomentosa--hiver": {
+  "fichier": "iNaturalist photo 610172978",
+  "auteur": "(c) cc7777, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/610172978"
+ },
+ "catalpa-bignonioides--hiver": {
+  "fichier": "iNaturalist photo 611206881",
+  "auteur": "(c) nicandra711ph, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/611206881"
+ }
+}

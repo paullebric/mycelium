@@ -1551,11 +1551,11 @@ class Vignette extends StatelessWidget {
   const Vignette(this.d, this.sp, {super.key, this.cache});
   @override
   Widget build(BuildContext context) {
-    final ph = d.photos[sp.id];
+    final id = d.photoId(sp.id), ph = d.photos[id];
     if (ph == null) return Container(color: sp.statut.clair);
     final hd = ph['hd'] as String?;
     return Image(
-      image: ResizeImage.resizeIfNeeded(300, null, SourcesPhotos.image(sp.id, hd: hd)),
+      image: ResizeImage.resizeIfNeeded(300, null, SourcesPhotos.image(id, hd: hd)),
       fit: BoxFit.cover,
       gaplessPlayback: true,
     );

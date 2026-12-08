@@ -93,9 +93,9 @@ class CarteControleur extends ChangeNotifier {
     courant = dispos.get(nomDispo);
     dessin.preparer(courant);
     vis = this.filtres.calculer();
-    photos = Photos(notifyListeners);
+    photos = Photos(notifyListeners)..source = d.photoId;
     _ticker = vsync.createTicker(_pas);
-    photos.charger(d.feuilles.map((f) => f.sp!.id).where((id) => d.photos.containsKey(id)));
+    photos.charger(d.feuilles.map((f) => f.sp!.id).where((id) => d.photos.containsKey(d.photoId(id))));
   }
 
   @override

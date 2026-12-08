@@ -144,12 +144,13 @@ class PhotoOuSchema extends StatelessWidget {
   final bool hd;
   final BoxFit fit;
   final int? cache;
-  const PhotoOuSchema(this.d, this.sp, {super.key, this.hd = false, this.fit = BoxFit.cover, this.cache});
+  final String? photo; // fichier photo voulu (par défaut : celui de la clé affichée)
+  const PhotoOuSchema(this.d, this.sp, {super.key, this.hd = false, this.fit = BoxFit.cover, this.cache, this.photo});
   @override
   Widget build(BuildContext context) {
-    final ph = d.photos[sp.id];
+    final id = photo ?? d.photoId(sp.id), ph = d.photos[id];
     if (ph == null) return SchemaEspece(sp.id);
-    final img = SourcesPhotos.image(sp.id, hd: hd ? ph['hd'] as String? : null);
+    final img = SourcesPhotos.image(id, hd: hd ? ph['hd'] as String? : null);
     return Image(image: ResizeImage.resizeIfNeeded(cache, null, img), fit: fit, gaplessPlayback: true, width: double.infinity, height: double.infinity);
   }
 }
@@ -1874,6 +1875,7 @@ Rect? _rect(GlobalKey? k) {
 
 class _FicheState extends State<Fiche> {
   static String mode = 'photo';
+  static bool _modeChoisi = false; // l'onglet choisi à la main est gardé d'une fiche à l'autre
   final _defil = ScrollController();
   bool _compact = false; // en-tête collant affiché
 
@@ -1895,8 +1897,14 @@ class _FicheState extends State<Fiche> {
   @override
   Widget build(BuildContext context) {
     final c = widget.c, d = c.d, sp = widget.sp, st = sp.statut;
-    final ph = d.photos[sp.id] as Map?;
-    final m = ph != null && mode == 'photo' ? 'photo' : 'schema';
+    final idHiver = Donnees.photoHiver(sp.id), aHiver = d.photos.containsKey(idHiver);
+    if (!_modeChoisi && d.cle == 'hiver' && aHiver) mode = 'hiver';
+    final m = mode == 'hiver' && aHiver
+        ? 'hiver'
+        : d.photos.containsKey(sp.id) && mode != 'schema'
+        ? 'photo'
+        : 'schema';
+    final ph = d.photos[m == 'hiver' ? idHiver : sp.id] as Map?;
     final nd = d.parId['sp:${sp.id}']!, chemin = Donnees.ancetres(nd);
     final mq = MediaQuery.of(context);
     final conf = sp.confusions.map((x) => d.esp[x]).whereType<Espece>().toList()
@@ -2356,8 +2364,8 @@ class _FicheState extends State<Fiche> {
                             animation: _defil,
                             builder: (_, enfant) =>
                                 Transform.translate(offset: Offset(0, _defil.hasClients ? math.max(0.0, _defil.offset) * .45 : 0), child: enfant),
-                            child: m == 'photo'
-                                ? PhotoOuSchema(d, sp, hd: true, cache: 900)
+                            child: m != 'schema'
+                                ? PhotoOuSchema(d, sp, hd: true, cache: 900, photo: m == 'hiver' ? idHiver : sp.id)
                                 : Padding(padding: const EdgeInsets.all(8), child: SchemaEspece(sp.id)),
                           ),
                         ),
@@ -2371,14 +2379,14 @@ class _FicheState extends State<Fiche> {
                             ),
                           ),
                         ),
-                        if (m == 'photo')
+                        if (m != 'schema' && ph != null)
                           Positioned(
                             right: 12,
                             bottom: 24,
                             child: SizedBox(
                               width: MediaQuery.sizeOf(context).width * .7,
                               child: Text(
-                                '© ${ph!['auteur']} · ${ph['licence']}',
+                                '© ${ph['auteur']} · ${ph['licence']}',
                                 textAlign: TextAlign.right,
                                 style: mono_(10, couleur: texte.withAlpha(0xB3)),
                               ),
@@ -2392,14 +2400,16 @@ class _FicheState extends State<Fiche> {
                             children: [
                               _boutonHaut('←', widget.fermer, rond: true),
                               const Spacer(),
-                              if (ph != null) ...[
+                              if (d.photos.containsKey(sp.id) || aHiver) ...[
                                 Container(
                                   padding: const EdgeInsets.all(3),
                                   decoration: BoxDecoration(color: nuit.withAlpha(0xB3), borderRadius: BorderRadius.circular(20)),
                                   child: Row(
                                     children: [
-                                      _boutonHaut('Photo', () => setState(() => mode = 'photo'), presse: m == 'photo', segment: true),
-                                      _boutonHaut('Schéma', () => setState(() => mode = 'schema'), presse: m == 'schema', segment: true),
+                                      if (d.photos.containsKey(sp.id))
+                                        _boutonHaut(app.saisons != null ? 'Feuille' : 'Photo', () => setState(() => [mode = 'photo', _modeChoisi = true]), presse: m == 'photo', segment: true),
+                                      if (aHiver) _boutonHaut('Hiver', () => setState(() => [mode = 'hiver', _modeChoisi = true]), presse: m == 'hiver', segment: true),
+                                      _boutonHaut('Schéma', () => setState(() => [mode = 'schema', _modeChoisi = true]), presse: m == 'schema', segment: true),
                                     ],
                                   ),
                                 ),
@@ -2887,7 +2897,10 @@ class _VisionneuseState extends State<Visionneuse> {
         ..sort((a, b) => ordreStatuts.indexOf(a.statutId).compareTo(ordreStatuts.indexOf(b.statutId)));
 
   Widget _image(Espece sp, String m, {BoxFit fit = BoxFit.contain}) {
-    if (m == 'photo' && d.photos.containsKey(sp.id)) return PhotoOuSchema(d, sp, hd: true, fit: fit, cache: 1400);
+    if (m == 'hiver' && d.photos.containsKey(Donnees.photoHiver(sp.id))) {
+      return PhotoOuSchema(d, sp, hd: true, fit: fit, cache: 1400, photo: Donnees.photoHiver(sp.id));
+    }
+    if (m == 'photo' && d.photos.containsKey(sp.id)) return PhotoOuSchema(d, sp, hd: true, fit: fit, cache: 1400, photo: sp.id);
     return Container(color: creux, child: SchemaEspece(sp.id));
   }
 
@@ -3106,7 +3119,7 @@ class _VisionneuseState extends State<Visionneuse> {
         );
       }
     } else {
-      final sp = widget.sp!, ph = d.photos[sp.id];
+      final sp = widget.sp!, ph = d.photos[mode == 'hiver' ? Donnees.photoHiver(sp.id) : sp.id];
       boutonsMode = ph != null;
       titre = Wrap(
         crossAxisAlignment: WrapCrossAlignment.center,
@@ -3122,7 +3135,7 @@ class _VisionneuseState extends State<Visionneuse> {
         maxScale: 6,
         child: Center(child: _image(sp, mode)),
       );
-      credit = mode == 'photo' && ph != null
+      credit = mode != 'schema' && ph != null
           ? 'Photo : ${ph['auteur']} — ${ph['licence']}, ${sourcePhoto(ph)}'
           : 'Schéma dessiné à partir des critères (non à l\'échelle).';
     }
@@ -3159,7 +3172,13 @@ class _VisionneuseState extends State<Visionneuse> {
                       borderRadius: BorderRadius.circular(19),
                       border: Border.all(color: ligne),
                     ),
-                    child: Row(children: [bascule('Photo', 'photo'), bascule('Schéma', 'schema')]),
+                    child: Row(
+                      children: [
+                        bascule(app.saisons != null ? 'Feuille' : 'Photo', 'photo'),
+                        if (d.photos.containsKey(Donnees.photoHiver(widget.sp!.id))) bascule('Hiver', 'hiver'),
+                        bascule('Schéma', 'schema'),
+                      ],
+                    ),
                   ),
                   const SizedBox(width: 8),
                 ],

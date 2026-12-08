@@ -127,6 +127,14 @@ class Donnees {
     }
   }
 
+  /// Photo d'une espèce pour la clé affichée : sur la clé d'hiver, sa photo d'hiver si elle existe.
+  String photoId(String id) {
+    final h = photoHiver(id);
+    return cle == 'hiver' && photos.containsKey(h) ? h : id;
+  }
+
+  static String photoHiver(String id) => '$id--hiver';
+
   static Donnees depuisTexte(String s, {bool avecPack = true, String? cle}) => Donnees(jsonDecode(s) as Map<String, dynamic>, avecPack: avecPack, cle: cle);
 
   /// Branche de la clé sans les espèces absentes (null si elle n'en contient plus aucune).

@@ -28,12 +28,23 @@ else:
         if not l.strip() or l.startswith('#'): continue
         c = l.rstrip('\n').split('\t')
         especes.append({'id': c[0], 'latin': c[1], 'nom': c[2], 'statut': c[3], 'rang': 'principal', 'criteres': [], 'confusions': [], 'mois': []})
-photos = lire('photos.json') if os.path.exists(os.path.join(DATA, 'photos.json')) else {}
+credits = lire('photos.json') if os.path.exists(os.path.join(DATA, 'photos.json')) else {}
 version = lire('version.json') if os.path.exists(os.path.join(DATA, 'version.json')) else {'version': '0.1', 'versionCode': 1}
 for d in ('donnees', 'photos', 'photos-hd', 'schemas'):
     shutil.rmtree(os.path.join(APP, d), ignore_errors=True)
     os.makedirs(os.path.join(APP, d))
     open(os.path.join(APP, d, '.garder'), 'w').close()
+# photos : miniature 240 px et HD (webp) dans l'app, crédits dans les données
+photos = {}
+for cle, p in credits.items():
+    f = os.path.join(DATA, 'photos', cle + '.jpg')
+    if not os.path.exists(f): continue
+    shutil.copyfile(f, os.path.join(APP, 'photos', cle + '.jpg'))
+    photos[cle] = {k: p[k] for k in ('auteur', 'licence', 'url', 'fichier')}
+    h = os.path.join(DATA, 'photos-hd', cle + '.webp')
+    if os.path.exists(h):
+        shutil.copyfile(h, os.path.join(APP, 'photos-hd', cle + '.webp'))
+        photos[cle]['hd'] = cle + '.webp'
 json.dump({'cles': cles, 'especes': especes, 'photos': photos, 'aide': {}, 'version': version, 'packs': {}},
           open(os.path.join(APP, 'donnees', 'donnees.json'), 'w', encoding='utf8'), ensure_ascii=False)
 pub = os.path.join(ICI, '..', 'app', 'pubspec.yaml')

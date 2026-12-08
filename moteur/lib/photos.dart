@@ -18,6 +18,9 @@ class Photos {
   final LinkedHashMap<String, ui.Image> _grandes = LinkedHashMap();
   final Set<String> _enCours = {};
   final void Function() quandPret;
+
+  /// Fichier photo d'une espèce (la photo d'hiver sur la clé d'hiver).
+  String Function(String id) source = (id) => id;
   Photos(this.quandPret);
 
   Future<void> charger(Iterable<String> ids) async {
@@ -120,7 +123,7 @@ class Photos {
 
   Future<ui.Image?> _decoder(String id, int taille) async {
     try {
-      final data = await SourcesPhotos.mini(id);
+      final data = await SourcesPhotos.mini(source(id));
       final codec = await ui.instantiateImageCodec(data, targetWidth: taille, targetHeight: taille);
       return (await codec.getNextFrame()).image;
     } catch (_) {

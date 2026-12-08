@@ -36,4 +36,8 @@ for d in ('donnees', 'photos', 'photos-hd', 'schemas'):
     open(os.path.join(APP, d, '.garder'), 'w').close()
 json.dump({'cles': cles, 'especes': especes, 'photos': photos, 'aide': {}, 'version': version, 'packs': {}},
           open(os.path.join(APP, 'donnees', 'donnees.json'), 'w', encoding='utf8'), ensure_ascii=False)
+pub = os.path.join(ICI, '..', 'app', 'pubspec.yaml')
+import re
+texte = re.sub(r'^version: .*$', f"version: {version['version']}.0+{version['versionCode']}", open(pub, encoding='utf8').read(), flags=re.M)
+open(pub, 'w', encoding='utf8').write(texte)
 print(f'Sylve : {len(especes)} espèces, clés {", ".join(cles)}, {len(photos)} photos')

@@ -17,7 +17,11 @@ import 'etat.dart';
 import 'modele.dart';
 import 'pack.dart';
 import 'config.dart';
+import 'saisons.dart';
 import 'style.dart';
+
+/// Rose de la floraison (frise des mois).
+const _rose = Color(0xFFE7799F);
 
 const ordreStatuts = ['mortel', 'toxique', 'sans-interet', 'comestible'];
 
@@ -1985,6 +1989,49 @@ class _FicheState extends State<Fiche> {
       ),
     );
     final sporee = '${sp.j['sporee'] ?? ''}';
+    final hiver = ((sp.j['hiver'] as List?) ?? const []).cast<String>();
+    final enHiver = c.d.cle == 'hiver';
+    final floraison = ((sp.j['floraison'] as List?) ?? const []).cast<int>();
+    Widget critere(String x, Color coul) => Padding(
+      padding: const EdgeInsets.only(bottom: 6),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('✓', style: mono_(13, couleur: coul, poids: FontWeight.w700, hauteur: 1.4)),
+          const SizedBox(width: 10),
+          Expanded(child: Text(x, style: mono_(12.5, hauteur: 1.45))),
+        ],
+      ),
+    );
+    // encadré « En hiver » aux couleurs de la palette d'hiver
+    Widget encadreHiver() {
+      final h = app.saisons?.paletteHiver;
+      final coul = h?.accent2 ?? menthe;
+      return Container(
+        margin: const EdgeInsets.only(top: 14),
+        padding: const EdgeInsets.fromLTRB(14, 10, 14, 6),
+        decoration: BoxDecoration(
+          color: (h?.fond ?? panneau2).withAlpha(palette.clair ? 0xFF : 0x26),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: coul.withAlpha(0x55)),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                CustomPaint(size: const Size(14, 14), painter: IconeSaison('hiver', coul)),
+                const SizedBox(width: 6),
+                Text('EN HIVER', style: mono_(11, couleur: coul, poids: FontWeight.w600, espacement: .14)),
+              ],
+            ),
+            const SizedBox(height: 8),
+            for (final x in hiver) critere(x, coul),
+          ],
+        ),
+      );
+    }
+
     final corps = <Widget>[
       Align(alignment: Alignment.centerLeft, child: EtiquetteStatut(sp, taille: 12)),
       const SizedBox(height: 8),
@@ -2017,7 +2064,7 @@ class _FicheState extends State<Fiche> {
                 sp.j['toxicite'],
                 const Color(0x99FF5A3C),
                 const Color(0x1AFF5A3C),
-                const Color(0xFFFFC2B6),
+                palette.clair ? const Color(0xFF8A2414) : const Color(0xFFFFC2B6),
                 titreCoul: vermillon,
                 urgence: true,
                 icone: 'mortel',
@@ -2028,8 +2075,8 @@ class _FicheState extends State<Fiche> {
                 sp.j['toxicite'],
                 const Color(0x99FF9F1C),
                 const Color(0x14FF9F1C),
-                const Color(0xFFFFD9A6),
-                titreCoul: const Color(0xFFFF9F1C),
+                palette.clair ? const Color(0xFF6E4300) : const Color(0xFFFFD9A6),
+                titreCoul: palette.clair ? const Color(0xFFB86A00) : const Color(0xFFFF9F1C),
                 urgence: true,
                 icone: 'toxique',
               )
@@ -2040,11 +2087,24 @@ class _FicheState extends State<Fiche> {
           '${sp.j['precaution']}',
           ambre.withAlpha(0x99),
           ambre.withAlpha(0x12),
-          const Color(0xFFFFE2B3),
+          palette.clair ? texte : const Color(0xFFFFE2B3),
           titreCoul: ambre,
           icone: 'toxique',
         ),
-      if ((mois != null && mois.isNotEmpty) || sporee.isNotEmpty) ...[
+      if (app.casFiche != null) ...[
+        const SizedBox(height: 14),
+        for (var i = 0; i < app.casFiche!.length; i += 2) ...[
+          if (i > 0) const SizedBox(height: 8),
+          Row(
+            children: [
+              for (final (k, (titre, champ)) in app.casFiche!.skip(i).take(2).indexed) ...[
+                if (k > 0) const SizedBox(width: 8),
+                cas(titre, '${sp.j[champ] ?? '—'}'),
+              ],
+            ],
+          ),
+        ],
+      ] else if ((mois != null && mois.isNotEmpty) || sporee.isNotEmpty) ...[
         const SizedBox(height: 14),
         Row(
           children: [
@@ -2054,24 +2114,12 @@ class _FicheState extends State<Fiche> {
           ],
         ),
       ],
-      rubrique('CRITÈRES CLÉS'),
-      for (final x in sp.criteres)
-        Padding(
-          padding: const EdgeInsets.only(bottom: 6),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                '✓',
-                style: mono_(13, couleur: menthe, poids: FontWeight.w700, hauteur: 1.4),
-              ),
-              const SizedBox(width: 10),
-              Expanded(child: Text(x, style: mono_(12.5, hauteur: 1.45))),
-            ],
-          ),
-        ),
+      if (enHiver && hiver.isNotEmpty) encadreHiver(),
+      rubrique(hiver.isNotEmpty ? 'CRITÈRES CLÉS · AVEC FEUILLES' : 'CRITÈRES CLÉS'),
+      for (final x in sp.criteres) critere(x, menthe),
+      if (!enHiver && hiver.isNotEmpty) encadreHiver(),
       if (mois != null && mois.isNotEmpty) ...[
-        rubrique('SAISON · ${moisLisibles(mois).toUpperCase()}', haut: 12),
+        rubrique(floraison.isNotEmpty ? 'FLEURS ET FRUITS' : 'SAISON · ${moisLisibles(mois).toUpperCase()}', haut: 12),
         Row(
           children: [
             for (var i = 1; i <= 12; i++)
@@ -2080,7 +2128,9 @@ class _FicheState extends State<Fiche> {
                   height: 16,
                   margin: const EdgeInsets.symmetric(horizontal: 1.5),
                   decoration: BoxDecoration(
-                    color: mois.contains(i) ? st.couleur.withValues(alpha: .85) : eteint3,
+                    color: floraison.isNotEmpty
+                        ? (mois.contains(i) ? menthe.withValues(alpha: .8) : floraison.contains(i) ? _rose.withValues(alpha: .65) : eteint3)
+                        : (mois.contains(i) ? st.couleur.withValues(alpha: .85) : eteint3),
                     borderRadius: BorderRadius.circular(4),
                     border: c.filtres.mois == i ? Border.all(color: texte) : null,
                   ),
@@ -2101,10 +2151,25 @@ class _FicheState extends State<Fiche> {
               ),
           ],
         ),
+        if (floraison.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Row(
+              children: [
+                for (final (lib, coul) in [('floraison', _rose.withValues(alpha: .65)), ('fruits', menthe.withValues(alpha: .8))]) ...[
+                  Container(width: 10, height: 10, decoration: BoxDecoration(color: coul, borderRadius: BorderRadius.circular(2))),
+                  const SizedBox(width: 5),
+                  Text(lib, style: mono_(11, couleur: gris)),
+                  const SizedBox(width: 14),
+                ],
+              ],
+            ),
+          ),
       ],
+      if (sp.j['usages'] != null) ...[rubrique('USAGES'), Text('${sp.j['usages']}', style: mono_(12.5, hauteur: 1.5))],
       const SizedBox(height: 12),
       for (final (dt, dd) in [('habitat', sp.j['habitat']), ('saison', sp.j['saison'])])
-        Padding(
+        if (dd != null && '$dd'.isNotEmpty && !(app.casFiche?.any((x) => x.$2 == dt) ?? false)) Padding(
           padding: const EdgeInsets.only(bottom: 6),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,

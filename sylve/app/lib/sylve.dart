@@ -57,6 +57,7 @@ const configSylve = ConfigApp(
   nom: 'Sylve',
   saisons: Saisons(paletteHiver: paletteSylveHiver),
   exempleTuto: 'castanea-sativa',
+  casFiche: [('Feuillage', 'feuillage'), ('Hauteur', 'hauteur'), ('Fruits', 'fruits'), ('Milieu', 'habitat')],
   statuts: {
     'comestible': ('Fruits comestibles', 'Fruits comestibles', 'COMEST.'),
     'sans-interet': ('Sans usage', 'Sans usage', 'SANS USAGE'),

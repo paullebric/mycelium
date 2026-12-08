@@ -40,9 +40,13 @@ class ConfigApp {
   /// Espèce proposée par le guide (« Prendre un exemple »).
   final String? exempleTuto;
 
+  /// Cases en tête de fiche : (titre, champ de la fiche). Null : saison et sporée (mycélium).
+  final List<(String, String)>? casFiche;
+
   const ConfigApp({
     this.saisons,
     this.exempleTuto,
+    this.casFiche,
     required this.id,
     required this.nom,
     required this.statuts,

@@ -66,6 +66,10 @@ Color get teinte2 => palette.teinte2;
 Color get accentClair => palette.accentClair;
 Color get ligne => palette.accent.withAlpha(0x29);
 Color get ligne2 => palette.accent.withAlpha(0x52);
+
+/// Texte posé sur un encart de danger (rouge) ou d'alerte : clair sur fond sombre, foncé sur fond clair.
+Color get texteDanger => palette.clair ? const Color(0xFF8A2414) : const Color(0xFFFFC2B6);
+Color get texteAlerte => palette.clair ? const Color(0xFFB0381E) : const Color(0xFFFF8A73);
 const serif = 'Literata', mono = 'Plex';
 
 /// Plus petite taille de texte de l'interface (lisibilité).

@@ -92,7 +92,7 @@ class _AvertissementState extends State<Avertissement> {
                           const SizedBox(height: 6),
                           Text(
                             app.avertVerifier,
-                            style: mono_(12.5, couleur: const Color(0xFFFFC2B6), hauteur: 1.5),
+                            style: mono_(12.5, couleur: texteDanger, hauteur: 1.5),
                           ),
                           const SizedBox(height: 10),
                           Row(
@@ -100,7 +100,7 @@ class _AvertissementState extends State<Avertissement> {
                               Expanded(
                                 child: Text.rich(
                                   TextSpan(
-                                    style: mono_(12, couleur: const Color(0xFFFFC2B6)),
+                                    style: mono_(12, couleur: texteDanger),
                                     children: [
                                       const TextSpan(text: 'Intoxication : '),
                                       TextSpan(text: '15', style: mono_(12, couleur: texte, poids: FontWeight.w700)),

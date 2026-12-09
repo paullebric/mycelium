@@ -786,12 +786,16 @@ class PanneauReglages extends StatelessWidget {
             child: Container(
               height: 54,
               decoration: BoxDecoration(
-                gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [accentClair, Color(0xFF46D17D)]),
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: palette.clair ? [accentClair, menthe] : [accentClair, const Color(0xFF46D17D)],
+                ),
                 borderRadius: BorderRadius.circular(16),
                 boxShadow: f == null ? null : const [BoxShadow(color: Color(0x5546D17D), blurRadius: 16, offset: Offset(0, 6))],
               ),
               alignment: Alignment.center,
-              child: Text(prix, style: mono_(17, couleur: nuit, poids: FontWeight.w800)),
+              child: Text(prix, style: mono_(17, couleur: palette.clair ? surAccent : nuit, poids: FontWeight.w800)),
             ),
           ),
         ),
@@ -965,7 +969,7 @@ class PanneauReglages extends StatelessWidget {
                     children: [
                       Text(
                         'OUTIL PÉDAGOGIQUE',
-                        style: mono_(11, couleur: const Color(0xFFFF8A73), poids: FontWeight.w600, espacement: .08),
+                        style: mono_(11, couleur: texteAlerte, poids: FontWeight.w600, espacement: .08),
                       ),
                       const SizedBox(height: 4),
                       Text.rich(
@@ -1349,7 +1353,7 @@ class _PanneauCarnetState extends State<PanneauCarnet> {
                                 dl,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
-                                style: mono_(11, couleur: danger ? const Color(0xFFFF8A73) : gris),
+                                style: mono_(11, couleur: danger ? texteAlerte : gris),
                               ),
                             ),
                           ],
@@ -2072,7 +2076,7 @@ class _FicheState extends State<Fiche> {
                 sp.j['toxicite'],
                 const Color(0x99FF5A3C),
                 const Color(0x1AFF5A3C),
-                palette.clair ? const Color(0xFF8A2414) : const Color(0xFFFFC2B6),
+                texteDanger,
                 titreCoul: vermillon,
                 urgence: true,
                 icone: 'mortel',
@@ -2192,7 +2196,7 @@ class _FicheState extends State<Fiche> {
           ),
         ),
       if (conf.isNotEmpty) ...[
-        rubrique('CONFUSIONS · TOUCHER POUR COMPARER', couleur: const Color(0xFFFF8A73)),
+        rubrique('CONFUSIONS · TOUCHER POUR COMPARER', couleur: texteAlerte),
         SizedBox(
           height: 132,
           child: ListView.separated(
@@ -2988,7 +2992,7 @@ class _VisionneuseState extends State<Visionneuse> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('Ne pas confondre', style: serif_(21, hauteur: 1.1)),
-          if (conf.length > 1) _traits(conf.length, i, const Color(0xFFFF8A73)),
+          if (conf.length > 1) _traits(conf.length, i, texteAlerte),
         ],
       );
       Widget fig(Espece sp) {

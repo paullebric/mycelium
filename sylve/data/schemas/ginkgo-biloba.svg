@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 110 110">
+<path d="M50,92 L50,58" stroke="#3E5A2A" stroke-width="1.4"/>
+<path d="M50.0,60.0 L6.0,36.4 L7.3,33.9 L8.7,31.5 L10.3,29.1 L11.9,26.9 L13.7,24.7 L15.6,22.7 L17.6,20.7 L19.7,18.9 L21.9,17.2 L24.2,15.7 L26.5,14.2 L29.0,12.9 L31.5,11.8 L34.0,10.8 L36.6,10.0 L39.2,9.3 L41.9,8.7 L44.9,11.4 L47.6,14.3 L50.0,17.4 L52.4,14.3 L55.1,11.4 L58.1,8.7 L60.8,9.3 L63.4,10.0 L66.0,10.8 L68.5,11.8 L71.0,12.9 L73.5,14.2 L75.8,15.7 L78.1,17.2 L80.3,18.9 L82.4,20.7 L84.4,22.7 L86.3,24.7 L88.1,26.9 L89.7,29.1 L91.3,31.5 L92.7,33.9 L94.0,36.4 Z" fill="#9CC27A" stroke="#3E5A2A" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M50,60 L11.5,34.3" stroke="#E9F2DC" stroke-width=".6"/>
+<path d="M50,60 L16.6,27.3" stroke="#E9F2DC" stroke-width=".6"/>
+<path d="M50,60 L22.8,21.5" stroke="#E9F2DC" stroke-width=".6"/>
+<path d="M50,60 L29.9,16.9" stroke="#E9F2DC" stroke-width=".6"/>
+<path d="M50,60 L37.7,13.8" stroke="#E9F2DC" stroke-width=".6"/>
+<path d="M50,60 L45.8,12.2" stroke="#E9F2DC" stroke-width=".6"/>
+<path d="M50,60 L54.2,12.2" stroke="#E9F2DC" stroke-width=".6"/>
+<path d="M50,60 L62.3,13.8" stroke="#E9F2DC" stroke-width=".6"/>
+<path d="M50,60 L70.1,16.9" stroke="#E9F2DC" stroke-width=".6"/>
+<path d="M50,60 L77.2,21.5" stroke="#E9F2DC" stroke-width=".6"/>
+<path d="M50,60 L83.4,27.3" stroke="#E9F2DC" stroke-width=".6"/>
+<path d="M50,60 L88.5,34.3" stroke="#E9F2DC" stroke-width=".6"/>
+<circle cx="84" cy="84" r="6" fill="#E0C25A" stroke="#9A7E22" stroke-width=".8"/>
+</svg>

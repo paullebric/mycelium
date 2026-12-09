@@ -34,6 +34,11 @@ for d in ('donnees', 'photos', 'photos-hd', 'schemas'):
     shutil.rmtree(os.path.join(APP, d), ignore_errors=True)
     os.makedirs(os.path.join(APP, d))
     open(os.path.join(APP, d, '.garder'), 'w').close()
+# schémas dessinés (scripts/schemas.py)
+dossier_sch = os.path.join(DATA, 'schemas')
+if os.path.isdir(dossier_sch):
+    for nom in os.listdir(dossier_sch):
+        if nom.endswith('.svg'): shutil.copyfile(os.path.join(dossier_sch, nom), os.path.join(APP, 'schemas', nom))
 # photos : miniature 240 px et HD (webp) dans l'app, crédits dans les données
 photos = {}
 for cle, p in credits.items():

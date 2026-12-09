@@ -3,7 +3,9 @@ sous licence libre (CC0, CC BY, CC BY-SA, CC BY-NC, CC BY-NC-SA ; jamais « tous
 les plus appréciées d'abord.
   - feuille : annotation « Feuilles vertes » ;
   - hiver   : annotation « Sans feuilles vivantes » (arbres caducs seulement), de décembre à mars.
-Usage : python3 sylve/scripts/photos_candidats.py DOSSIER [feuille|hiver] [id ...]
+  - fruit / fleur : annotation « Fruits ou graines » / « Fleurs » ;
+  - ecorce        : sans annotation, plusieurs photos par observation (on trie à l'œil).
+Usage : python3 sylve/scripts/photos_candidats.py DOSSIER [feuille|hiver|fruit|fleur|ecorce] [id ...]
 Écrit DOSSIER/<sorte>/<id>/<n>.jpg (500 px) et DOSSIER/<sorte>/candidats.json (crédits, adresses)."""
 import json, os, sys, time, subprocess, urllib.parse
 
@@ -46,20 +48,25 @@ for sid in ids:
         print('erreur taxon', sid, x, flush=True); continue
     if not tid: print('AUCUN TAXON', sid, flush=True); continue
     q = {'taxon_id': tid, 'quality_grade': 'research', 'photos': 'true', 'per_page': 30, 'order_by': 'votes',
-         'photo_license': ','.join(OK), 'term_id': 36, 'term_value_id': 38 if sorte == 'feuille' else 40}
+         'photo_license': ','.join(OK)}
+    if sorte in ('feuille', 'hiver'): q.update(term_id=36, term_value_id=38 if sorte == 'feuille' else 40)
+    if sorte in ('fruit', 'fleur'): q.update(term_id=12, term_value_id=14 if sorte == 'fruit' else 13)
     if sorte == 'hiver': q['month'] = '12,1,2,3'
+    nmax, parobs = (12, 4) if sorte == 'ecorce' else (N, 1)
     try:
         obs = get('https://api.inaturalist.org/v1/observations?' + urllib.parse.urlencode(q))['results']
     except Exception as x:
         print('erreur observations', sid, x, flush=True); continue
     liste = []
     for o in obs:
-        for ph in o.get('photos', [])[:2]:
+        pris = 0
+        for ph in o.get('photos', [])[:6]:
             if ph.get('license_code') not in OK: continue
             liste.append({'photo': ph['id'], 'url': ph['url'].replace('/square.', '/medium.'), 'licence': OK[ph['license_code']],
                           'auteur': (ph.get('attribution_name') or ph.get('attribution') or 'voir iNaturalist')[:100], 'obs': o['id']})
-            break
-        if len(liste) >= N: break
+            pris += 1
+            if pris >= parobs or len(liste) >= nmax: break
+        if len(liste) >= nmax: break
     os.makedirs(os.path.join(dossier, sorte, sid), exist_ok=True)
     for n, c in enumerate(liste):
         try:

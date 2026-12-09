@@ -23,12 +23,21 @@ def get(url):
     raise RuntimeError(r.stderr.decode()[:150])
 
 
-for sorte, ch in choix.items():
-    cand = json.load(open(os.path.join(dossier, sorte, 'candidats.json'), encoding='utf-8'))
-    for sid, n in ch.items():
+def taches():
+    """Deux formats : {sorte: {id: n}} (photo principale et photo d'hiver), ou une liste
+    [{dossier, id, n, cle}] pour les photos de la galerie (cle : <id>--fruit, <id>--ecorce…)."""
+    if isinstance(choix, list):
+        for t in choix: yield t['dossier'], t['id'], t['n'], t['cle']
+    else:
+        for sorte, ch in choix.items():
+            for sid, n in ch.items(): yield sorte, sid, n, sid if sorte == 'feuille' else sid + '--hiver'
+
+
+caches = {}
+for sorte, sid, n, cle in taches():
         if n < 0: continue
-        c = cand[sid][n]
-        cle = sid if sorte == 'feuille' else sid + '--hiver'
+        if sorte not in caches: caches[sorte] = json.load(open(os.path.join(dossier, sorte, 'candidats.json'), encoding='utf-8'))
+        c = caches[sorte][sid][n]
         im = Image.open(io.BytesIO(get(c['url'].replace('/medium.', '/large.')))).convert('RGB')
         hd = im.copy(); hd.thumbnail((800, 800), Image.LANCZOS); hd.save(os.path.join(PHD, cle + '.webp'), 'WEBP', quality=78, method=6)
         w, h = im.size; m = min(w, h); top = max(0, int((h - m) * 0.4)); left = (w - m) // 2

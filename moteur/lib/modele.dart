@@ -128,12 +128,32 @@ class Donnees {
   }
 
   /// Photo d'une espèce pour la clé affichée : sur la clé d'hiver, sa photo d'hiver si elle existe.
+  /// Si les données donnent une photo de carte par clé (photoCarte), c'est elle.
   String photoId(String id) {
+    final pc = (esp[id]?.j['photoCarte'] as Map?)?[cle ?? 'feuilles'];
+    if (pc is String && photos.containsKey(pc)) return pc;
     final h = photoHiver(id);
     return cle == 'hiver' && photos.containsKey(h) ? h : id;
   }
 
   static String photoHiver(String id) => '$id--hiver';
+
+  /// Galerie d'une espèce : (photo, étiquette), la photo de la carte en premier, le schéma ('') en dernier.
+  List<(String, String)> galerie(Espece sp) {
+    final g = <(String, String)>[];
+    final j = sp.j['galerie'] as List?;
+    if (j != null) {
+      for (final e in j) {
+        if (photos.containsKey(e[0])) g.add((e[0] as String, e[1] as String));
+      }
+    } else {
+      if (photos.containsKey(sp.id)) g.add((sp.id, 'Photo'));
+      if (photos.containsKey(photoHiver(sp.id))) g.add((photoHiver(sp.id), 'Hiver'));
+    }
+    final i = g.indexWhere((e) => e.$1 == photoId(sp.id));
+    if (i > 0) g.insert(0, g.removeAt(i));
+    return g..add(('', 'Schéma'));
+  }
 
   static Donnees depuisTexte(String s, {bool avecPack = true, String? cle}) => Donnees(jsonDecode(s) as Map<String, dynamic>, avecPack: avecPack, cle: cle);
 

@@ -1878,9 +1878,12 @@ Rect? _rect(GlobalKey? k) {
 }
 
 class _FicheState extends State<Fiche> {
-  static String mode = 'photo';
-  static bool _modeChoisi = false; // l'onglet choisi à la main est gardé d'une fiche à l'autre
+  static bool _schemaChoisi = false; // le schéma choisi à la main est gardé d'une fiche à l'autre
   final _defil = ScrollController();
+  late final _pages = PageController(initialPage: _schemaChoisi ? widget.c.d.galerie(widget.sp).length - 1 : 0);
+  late int _page = _pages.initialPage;
+
+  void _aller(int i) => _pages.animateToPage(i, duration: const Duration(milliseconds: 320), curve: Curves.easeOutCubic);
   bool _compact = false; // en-tête collant affiché
 
   @override
@@ -1895,20 +1898,15 @@ class _FicheState extends State<Fiche> {
   @override
   void dispose() {
     _defil.dispose();
+    _pages.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     final c = widget.c, d = c.d, sp = widget.sp, st = sp.statut;
-    final idHiver = Donnees.photoHiver(sp.id), aHiver = d.photos.containsKey(idHiver);
-    if (!_modeChoisi && d.cle == 'hiver' && aHiver) mode = 'hiver';
-    final m = mode == 'hiver' && aHiver
-        ? 'hiver'
-        : d.photos.containsKey(sp.id) && mode != 'schema'
-        ? 'photo'
-        : 'schema';
-    final ph = d.photos[m == 'hiver' ? idHiver : sp.id] as Map?;
+    final g = d.galerie(sp), page = _page.clamp(0, g.length - 1), m = g[page].$1.isEmpty ? 'schema' : g[page].$1;
+    final ph = d.photos[m] as Map?;
     final nd = d.parId['sp:${sp.id}']!, chemin = Donnees.ancetres(nd);
     final mq = MediaQuery.of(context);
     final conf = sp.confusions.map((x) => d.esp[x]).whereType<Espece>().toList()
@@ -2054,6 +2052,49 @@ class _FicheState extends State<Fiche> {
         Padding(
           padding: const EdgeInsets.only(top: 2),
           child: Text('Aussi : ${autres.join(', ')}', style: mono_(11, couleur: gris2)),
+        ),
+      if (g.where((e) => e.$1.isNotEmpty).length > 1)
+        Padding(
+          padding: const EdgeInsets.only(top: 12),
+          child: Row(
+            children: [
+              for (var i = 0; i < g.length; i++)
+                if (g[i].$1.isNotEmpty) ...[
+                  if (i > 0) const SizedBox(width: 8),
+                  Expanded(
+                    child: toucher(
+                      () {
+                        _aller(i);
+                        if (_defil.hasClients && _defil.offset > 0) _defil.animateTo(0, duration: const Duration(milliseconds: 320), curve: Curves.easeOutCubic);
+                      },
+                      AnimatedContainer(
+                        duration: const Duration(milliseconds: 220),
+                        height: 64,
+                        clipBehavior: Clip.antiAlias,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(10),
+                          border: Border.all(color: i == page ? menthe : ligne, width: i == page ? 2.5 : 1),
+                        ),
+                        child: Stack(
+                          fit: StackFit.expand,
+                          children: [
+                            PhotoOuSchema(d, sp, cache: 200, photo: g[i].$1),
+                            Positioned(
+                              left: 5,
+                              bottom: 3,
+                              child: Text(
+                                g[i].$2,
+                                style: mono_(9.5, couleur: Colors.white, poids: FontWeight.w700).copyWith(shadows: const [Shadow(color: Color(0xCC000000), blurRadius: 3)]),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+            ],
+          ),
         ),
       if (sp.secondaire)
         Padding(
@@ -2368,12 +2409,23 @@ class _FicheState extends State<Fiche> {
                             animation: _defil,
                             builder: (_, enfant) =>
                                 Transform.translate(offset: Offset(0, _defil.hasClients ? math.max(0.0, _defil.offset) * .45 : 0), child: enfant),
-                            child: m != 'schema'
-                                ? PhotoOuSchema(d, sp, hd: true, cache: 900, photo: m == 'hiver' ? idHiver : sp.id)
-                                : Padding(padding: const EdgeInsets.all(8), child: SchemaEspece(sp.id)),
+                            child: PageView.builder(
+                              controller: _pages,
+                              itemCount: g.length,
+                              onPageChanged: (i) => setState(() {
+                                _page = i;
+                                _schemaChoisi = g[i].$1.isEmpty;
+                              }),
+                              itemBuilder: (_, i) => GestureDetector(
+                                onTap: () => widget.agrandir(sp, g[i].$1.isEmpty ? 'schema' : g[i].$1),
+                                child: g[i].$1.isNotEmpty
+                                    ? PhotoOuSchema(d, sp, hd: true, cache: 900, photo: g[i].$1)
+                                    : Padding(padding: const EdgeInsets.all(8), child: SchemaEspece(sp.id)),
+                              ),
+                            ),
                           ),
                         ),
-                        DecoratedBox(
+                        IgnorePointer(child: DecoratedBox(
                           decoration: BoxDecoration(
                             gradient: LinearGradient(
                               begin: Alignment.topCenter,
@@ -2382,7 +2434,7 @@ class _FicheState extends State<Fiche> {
                               colors: [nuit.withAlpha(0x8C), nuit.withAlpha(0x00), nuit.withAlpha(0x00), panneau],
                             ),
                           ),
-                        ),
+                        )),
                         if (m != 'schema' && ph != null)
                           Positioned(
                             right: 12,
@@ -2403,22 +2455,29 @@ class _FicheState extends State<Fiche> {
                           child: Row(
                             children: [
                               _boutonHaut('←', widget.fermer, rond: true),
-                              const Spacer(),
-                              if (d.photos.containsKey(sp.id) || aHiver) ...[
-                                Container(
-                                  padding: const EdgeInsets.all(3),
-                                  decoration: BoxDecoration(color: nuit.withAlpha(0xB3), borderRadius: BorderRadius.circular(20)),
-                                  child: Row(
-                                    children: [
-                                      if (d.photos.containsKey(sp.id))
-                                        _boutonHaut(app.saisons != null ? 'Feuille' : 'Photo', () => setState(() => [mode = 'photo', _modeChoisi = true]), presse: m == 'photo', segment: true),
-                                      if (aHiver) _boutonHaut('Hiver', () => setState(() => [mode = 'hiver', _modeChoisi = true]), presse: m == 'hiver', segment: true),
-                                      _boutonHaut('Schéma', () => setState(() => [mode = 'schema', _modeChoisi = true]), presse: m == 'schema', segment: true),
-                                    ],
+                              const SizedBox(width: 8),
+                              if (g.length > 1)
+                                Expanded(
+                                  child: Align(
+                                    alignment: Alignment.centerRight,
+                                    child: SingleChildScrollView(
+                                      scrollDirection: Axis.horizontal,
+                                      child: Container(
+                                        padding: const EdgeInsets.all(3),
+                                        decoration: BoxDecoration(color: nuit.withAlpha(0xB3), borderRadius: BorderRadius.circular(20)),
+                                        child: Row(
+                                          children: [
+                                            for (var i = 0; i < g.length; i++)
+                                              _boutonHaut(g[i].$2, () => _aller(i), presse: i == page, segment: true, serre: g.length > 3),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
                                   ),
-                                ),
-                                const SizedBox(width: 8),
-                              ],
+                                )
+                              else
+                                const Spacer(),
+                              const SizedBox(width: 8),
                               _boutonHaut('⤢', () => widget.agrandir(sp, m), rond: true),
                             ],
                           ),
@@ -2515,12 +2574,12 @@ class _FicheState extends State<Fiche> {
     );
   }
 
-  Widget _boutonHaut(String t, VoidCallback f, {bool presse = false, bool rond = false, bool segment = false}) => toucher(
+  Widget _boutonHaut(String t, VoidCallback f, {bool presse = false, bool rond = false, bool segment = false, bool serre = false}) => toucher(
     f,
     Container(
       height: segment ? 34 : 40,
       width: rond ? 40 : null,
-      padding: EdgeInsets.symmetric(horizontal: rond ? 0 : 14),
+      padding: EdgeInsets.symmetric(horizontal: rond ? 0 : (serre ? 10 : 14)),
       alignment: Alignment.center,
       decoration: BoxDecoration(
         color: presse ? texte : (segment ? null : nuit.withAlpha(0xB3)),
@@ -2529,7 +2588,7 @@ class _FicheState extends State<Fiche> {
       ),
       child: Text(
         t,
-        style: mono_(rond ? 15 : 12, couleur: presse ? nuit : texte, poids: FontWeight.w600),
+        style: mono_(rond ? 15 : (serre ? 11 : 12), couleur: presse ? nuit : texte, poids: FontWeight.w600),
       ),
     ),
   );
@@ -2867,7 +2926,7 @@ class AideQuestion extends StatelessWidget {
 class Visionneuse extends StatefulWidget {
   final Donnees d;
   final Espece? sp;
-  final String mode; // 'photo' ou 'schema'
+  final String mode; // photo de la galerie (id), 'photo' (la première), 'hiver' ou 'schema'
   final Espece? comp; // sosie comparé
   final Noeud? aide; // exemples de l'aide d'une question
   final int indice;
@@ -2889,10 +2948,34 @@ class Visionneuse extends StatefulWidget {
 class _VisionneuseState extends State<Visionneuse> {
   static bool _astuceVue = false; // « Pincer pour zoomer » : montré une fois par lancement
   late final bool _astuce = !_astuceVue;
-  late String mode = widget.mode;
+  late String mode = _depart();
   late Espece? comp = widget.comp;
+  PageController? _pages;
+  bool _zoome = false;
+
+  /// Page de départ de la galerie : le mode demandé ramené à une photo de la galerie (ou au schéma).
+  String _depart() {
+    final sp = widget.sp;
+    if (sp == null || widget.comp != null) return widget.mode;
+    final g = d.galerie(sp);
+    final m = widget.mode == 'hiver' ? Donnees.photoHiver(sp.id) : widget.mode;
+    if (m == 'schema') return 'schema';
+    return g.any((e) => e.$1 == m && m.isNotEmpty) ? m : (g.first.$1.isEmpty ? 'schema' : g.first.$1);
+  }
+
+  void _zoomBouge() {
+    final z = _zoom.value.getMaxScaleOnAxis() > 1.01;
+    if (z != _zoome) setState(() => _zoome = z);
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _zoom.addListener(_zoomBouge);
+  }
   late int indice = widget.indice;
   final _zoom = TransformationController();
+  List<(String, String)> _galerie = const [];
 
   Donnees get d => widget.d;
 
@@ -2904,7 +2987,8 @@ class _VisionneuseState extends State<Visionneuse> {
     if (m == 'hiver' && d.photos.containsKey(Donnees.photoHiver(sp.id))) {
       return PhotoOuSchema(d, sp, hd: true, fit: fit, cache: 1400, photo: Donnees.photoHiver(sp.id));
     }
-    if (m == 'photo' && d.photos.containsKey(sp.id)) return PhotoOuSchema(d, sp, hd: true, fit: fit, cache: 1400, photo: sp.id);
+    if (m == 'photo' && d.photos.containsKey(d.photoId(sp.id))) return PhotoOuSchema(d, sp, hd: true, fit: fit, cache: 1400, photo: d.photoId(sp.id));
+    if (m != 'schema' && d.photos.containsKey(m)) return PhotoOuSchema(d, sp, hd: true, fit: fit, cache: 1400, photo: m);
     return Container(color: creux, child: SchemaEspece(sp.id));
   }
 
@@ -2912,6 +2996,7 @@ class _VisionneuseState extends State<Visionneuse> {
   void dispose() {
     _astuceVue = true;
     _zoom.dispose();
+    _pages?.dispose();
     super.dispose();
   }
 
@@ -2988,6 +3073,11 @@ class _VisionneuseState extends State<Visionneuse> {
     } else if (comp != null) {
       final a = widget.sp!, b = comp!, conf = _sosies(a), i = conf.indexOf(b);
       boutonsMode = true;
+      _galerie = [
+        ('photo', 'Photo'),
+        if (d.photos.containsKey(Donnees.photoHiver(a.id))) ('hiver', 'Hiver'),
+        ('', 'Schéma'),
+      ];
       titre = Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -3123,8 +3213,10 @@ class _VisionneuseState extends State<Visionneuse> {
         );
       }
     } else {
-      final sp = widget.sp!, ph = d.photos[mode == 'hiver' ? Donnees.photoHiver(sp.id) : sp.id];
-      boutonsMode = ph != null;
+      final sp = widget.sp!, g = d.galerie(sp), ph = d.photos[mode];
+      final ig = math.max(0, g.indexWhere((e) => (e.$1.isEmpty ? 'schema' : e.$1) == mode));
+      _galerie = g;
+      boutonsMode = g.length > 1;
       titre = Wrap(
         crossAxisAlignment: WrapCrossAlignment.center,
         spacing: 8,
@@ -3134,20 +3226,33 @@ class _VisionneuseState extends State<Visionneuse> {
           EtiquetteStatut(sp, taille: 10),
         ],
       );
-      contenu = InteractiveViewer(
-        transformationController: _zoom,
-        maxScale: 6,
-        child: Center(child: _image(sp, mode)),
+      _pages ??= PageController(initialPage: ig);
+      contenu = PageView.builder(
+        controller: _pages,
+        itemCount: g.length,
+        physics: _zoome ? const NeverScrollableScrollPhysics() : null,
+        onPageChanged: (i) => setState(() {
+          mode = g[i].$1.isEmpty ? 'schema' : g[i].$1;
+          _zoom.value = Matrix4.identity();
+        }),
+        itemBuilder: (_, i) {
+          final im = Center(child: _image(sp, g[i].$1.isEmpty ? 'schema' : g[i].$1));
+          return i == ig ? InteractiveViewer(transformationController: _zoom, maxScale: 6, child: im) : im;
+        },
       );
       credit = mode != 'schema' && ph != null
-          ? 'Photo : ${ph['auteur']} — ${ph['licence']}, ${sourcePhoto(ph)}'
+          ? '${g.length > 2 ? '${g[ig].$2} · ' : ''}Photo : ${ph['auteur']} — ${ph['licence']}, ${sourcePhoto(ph)}'
           : 'Schéma dessiné à partir des critères (non à l\'échelle).';
     }
     Widget bascule(String t, String m) => toucher(
-      () => setState(() {
-        mode = m;
-        _zoom.value = Matrix4.identity();
-      }),
+      () {
+        final i = _galerie.indexWhere((e) => (e.$1.isEmpty ? 'schema' : e.$1) == m);
+        if (_pages != null && _pages!.hasClients && i >= 0) {
+          _pages!.animateToPage(i, duration: const Duration(milliseconds: 320), curve: Curves.easeOutCubic);
+        } else {
+          setState(() => mode = m);
+        }
+      },
       Container(
         height: 32,
         padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -3168,7 +3273,7 @@ class _VisionneuseState extends State<Visionneuse> {
             child: Row(
               children: [
                 Expanded(child: titre),
-                if (boutonsMode) ...[
+                if (boutonsMode && _galerie.length <= 3) ...[
                   Container(
                     padding: const EdgeInsets.all(3),
                     decoration: BoxDecoration(
@@ -3177,11 +3282,7 @@ class _VisionneuseState extends State<Visionneuse> {
                       border: Border.all(color: ligne),
                     ),
                     child: Row(
-                      children: [
-                        bascule(app.saisons != null ? 'Feuille' : 'Photo', 'photo'),
-                        if (d.photos.containsKey(Donnees.photoHiver(widget.sp!.id))) bascule('Hiver', 'hiver'),
-                        bascule('Schéma', 'schema'),
-                      ],
+                      children: [for (final (id, lib) in _galerie) bascule(lib, id.isEmpty ? 'schema' : id)],
                     ),
                   ),
                   const SizedBox(width: 8),
@@ -3190,6 +3291,19 @@ class _VisionneuseState extends State<Visionneuse> {
               ],
             ),
           ),
+          if (boutonsMode && _galerie.length > 3)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.symmetric(horizontal: 14),
+                child: Container(
+                  padding: const EdgeInsets.all(3),
+                  decoration: BoxDecoration(color: panneau2, borderRadius: BorderRadius.circular(19), border: Border.all(color: ligne)),
+                  child: Row(children: [for (final (id, lib) in _galerie) bascule(lib, id.isEmpty ? 'schema' : id)]),
+                ),
+              ),
+            ),
           Expanded(
             child: Padding(
               padding: EdgeInsets.symmetric(horizontal: comp != null ? 0 : 12),

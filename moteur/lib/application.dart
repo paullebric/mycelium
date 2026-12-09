@@ -513,7 +513,7 @@ class AccueilState extends State<Accueil> with TickerProviderStateMixin {
 
   // ======================= Visionneuse =======================
   void _agrandir(Espece sp, [String mode = 'photo']) =>
-      Visionneuse.ouvrir(context, Visionneuse(d: d, sp: sp, mode: d.photos.containsKey(sp.id) ? mode : 'schema'));
+      Visionneuse.ouvrir(context, Visionneuse(d: d, sp: sp, mode: mode));
   void _comparer(Espece sp, [Espece? comp]) {
     final conf = sp.confusions.map((x) => d.esp[x]).whereType<Espece>().toList()
       ..sort((a, b) => ordreStatuts.indexOf(a.statutId).compareTo(ordreStatuts.indexOf(b.statutId)));

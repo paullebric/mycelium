@@ -29,7 +29,7 @@ class Dessin:
          f'<clipPath id="c"><rect x="6" y="6" width="{S-12}" height="{S-12}" rx="130"/></clipPath></defs>',
          f'<rect x="6" y="6" width="{S-12}" height="{S-12}" rx="130" fill="url(#f)" stroke="{t["frame"]}" stroke-width="5"/>']
     if contours:
-      o.append('<g clip-path="url(#c)" fill="none" stroke="%s" stroke-opacity=".10" stroke-width="1.6">' % t['line'])
+      o.append('<g clip-path="url(#c)" fill="none" stroke="%s" stroke-opacity=".32" stroke-width="2">' % t['line'])
       for k in range(1, 9):
         rr = 40 * k
         pts = []

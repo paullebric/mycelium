@@ -2876,7 +2876,7 @@ class Visionneuse extends StatefulWidget {
   static Future<void> ouvrir(BuildContext ctx, Visionneuse v) => Navigator.of(ctx).push(
     PageRouteBuilder(
       opaque: false,
-      barrierColor: const Color(0xFF070B09),
+      barrierColor: fondVisionneuse,
       pageBuilder: (_, _, _) => v,
       transitionsBuilder: (_, a, _, enfant) => FadeTransition(opacity: a, child: enfant),
     ),
@@ -3009,7 +3009,7 @@ class _VisionneuseState extends State<Visionneuse> {
               children: [
                 ZoomImage(
                   key: ValueKey('${sp.id}-$mode'),
-                  child: Container(color: const Color(0xFF0A0F0C), child: _image(sp, mode)),
+                  child: Container(color: fondPhoto, child: _image(sp, mode)),
                 ),
                 Positioned(
                   left: 0,
@@ -3018,8 +3018,8 @@ class _VisionneuseState extends State<Visionneuse> {
                   child: IgnorePointer(
                     child: Container(
                       padding: const EdgeInsets.fromLTRB(10, 30, 10, 8),
-                      decoration: const BoxDecoration(
-                        gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x00050806), Color(0xF2050806)]),
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [voilePhoto.withAlpha(0x00), voilePhoto.withAlpha(0xF2)]),
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,

@@ -67,6 +67,11 @@ Color get accentClair => palette.accentClair;
 Color get ligne => palette.accent.withAlpha(0x29);
 Color get ligne2 => palette.accent.withAlpha(0x52);
 
+/// Visionneuse de photos et comparaison : fond noir sur thème sombre, fond de l'app sur thème clair.
+Color get fondVisionneuse => palette.clair ? palette.fond : const Color(0xFF070B09);
+Color get fondPhoto => palette.clair ? palette.creux : const Color(0xFF0A0F0C);
+Color get voilePhoto => palette.clair ? palette.fond : const Color(0xFF050806);
+
 /// Texte posé sur un encart de danger (rouge) ou d'alerte : clair sur fond sombre, foncé sur fond clair.
 Color get texteDanger => palette.clair ? const Color(0xFF8A2414) : const Color(0xFFFFC2B6);
 Color get texteAlerte => palette.clair ? const Color(0xFFB0381E) : const Color(0xFFFF8A73);

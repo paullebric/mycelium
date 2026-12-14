@@ -9,6 +9,9 @@ clé dichotomique, fiches, carnet, filtres, dons). Éditeur sur le Play Store : 
 | **Sylve** | arbres | Sylve · clé des arbres | à faire |
 | **Floréal** | plantes sauvages (comestibles, toxiques…) | Floréal · clé des plantes | à faire |
 | **Posidonie** | vie sous-marine (Méditerranée) | Posidonie · clé de la mer | à faire |
+| **Avis** | oiseaux | Avis · clé des oiseaux | idée |
+| **Sente** | mammifères (et leurs traces) | Sente · clé des mammifères | idée (nom provisoire) |
+| **Mue** | reptiles (et amphibiens ?) | Mue · clé des reptiles | idée (nom provisoire) |
 
 ## Direction artistique
 
@@ -19,12 +22,17 @@ clé dichotomique, fiches, carnet, filtres, dons). Éditeur sur le Play Store : 
 | **Sylve · hiver** | clair « givre & écorce » (carte d'hiver) | fond `#F1F2EF`, panneaux `#F8F9F7`/`#FFFFFF`, texte `#26292A`, accent brun écorce `#7A5238`, bleu-gris `#5B7C8C` |
 | **Floréal** | entre-deux « menthe pâle » | fond `#D8EFE4`, panneaux `#E6F5EC`/`#FFFFFF`, texte `#1C362A`, accent rose `#E7799F`, vert `#4E9B6E` |
 | **Posidonie** | entre-deux « bleu profond » | fond `#142D4C`, panneaux `#1A3658`/`#203F64`, texte `#EDF4FB`, accent bleu `#79C8F2`, corail `#FF9A7E` |
+| **Avis** | clair « blanc, noir & jaune » | fond `#FFFFFF`, panneau `#F5F2EA`, texte et accent noir `#1F1D1A`, jaune `#F2C230` |
+| **Sente** | sombre « nuit & ambre » | fond `#1A1C22`, panneau `#272A33`, texte `#F1E9DC`, accent ambre `#E8A04A`, crème `#F4E4C8` |
+| **Mue** | clair « sable & jade » | fond `#F3EEDF`, panneau `#FFFFFF`, texte `#26302C`, accent jade `#178A62`, ocre `#E0A83C` |
 
 - Logos de la même famille (`gamme/logos/`) : carré arrondi sur fond teinté (sombre pour mycélium et
   Posidonie, clair pour Sylve et Floréal), courbes de niveau
   en filigrane, filaments lumineux avec un nœud creux au centre et des points de couleur aux extrémités.
   Retenus : mycélium = champignon à anneau et volve ; Sylve = arbre et racines rouille sur lin ;
-  Floréal = fleur verte à 5 pétales en petits arbres de clé, sur menthe pâle, points roses ; Posidonie = corail avec algue et bulles.
+  Floréal = fleur verte à 5 pétales en petits arbres de clé, sur menthe pâle, points roses ; Posidonie = corail avec algue et bulles ;
+  Avis = plume courbe noire dont les barbes se divisent, points jaunes ; Sente = empreinte de patte ambre ;
+  Mue = carapace de tortue en alvéoles, jade et ocre (propositions dans `gamme/propositions/`, `generateur4.py` / `generateur5.py`).
   Sources SVG générées par `generateur.py` / `generateur2.py` / `generateur3.py` (fonds clairs) (version de travail, à affiner en HD).
 - Communs à toutes : polices, organisation des écrans, couleurs de danger (vert comestible,
   orange toxique, rouge mortel).

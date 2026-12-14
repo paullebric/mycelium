@@ -1,0 +1,15 @@
+{"adulte": {
+ "cervus-elaphus": 0, "capreolus-capreolus": 2, "dama-dama": 0, "cervus-nippon": 2, "sus-scrofa": 1, "rupicapra-rupicapra": 3,
+ "rupicapra-pyrenaica": 4, "capra-ibex": 2, "ovis-gmelini": 3, "vulpes-vulpes": 1, "canis-lupus": 5, "lynx-lynx": 3,
+ "ursus-arctos": 4, "felis-silvestris": 5, "genetta-genetta": 5, "meles-meles": 0, "martes-martes": 3, "martes-foina": 2,
+ "mustela-putorius": 5, "mustela-nivalis": 2, "mustela-erminea": 4, "lutra-lutra": 1, "mustela-lutreola": 0, "neogale-vison": 5,
+ "procyon-lotor": 2, "nyctereutes-procyonoides": 2, "lepus-europaeus": 1, "oryctolagus-cuniculus": 3, "lepus-timidus": 4,
+ "sciurus-vulgaris": 2, "tamias-sibiricus": 2, "marmota-marmota": 1, "castor-fiber": 4, "myocastor-coypus": 1, "ondatra-zibethicus": 0,
+ "rattus-norvegicus": 5, "rattus-rattus": 4, "mus-musculus": 2, "glis-glis": 5, "eliomys-quercinus": 1, "muscardinus-avellanarius": 1,
+ "cricetus-cricetus": 3, "apodemus-sylvaticus": 3, "apodemus-flavicollis": 4, "micromys-minutus": 0, "clethrionomys-glareolus": 3,
+ "microtus-arvalis": 2, "microtus-agrestis": 4, "arvicola-amphibius": 4, "arvicola-sapidus": 3, "chionomys-nivalis": 0,
+ "erinaceus-europaeus": 2, "talpa-europaea": 3, "galemys-pyrenaicus": 0, "crocidura-russula": 0, "sorex-coronatus": 0,
+ "sorex-minutus": 5, "neomys-fodiens": 1, "suncus-etruscus": 5, "pipistrellus-pipistrellus": 3, "eptesicus-serotinus": 4,
+ "nyctalus-noctula": 4, "plecotus-auritus": 1, "rhinolophus-ferrumequinum": 2, "rhinolophus-hipposideros": 0,
+ "myotis-daubentonii": 0, "myotis-myotis": 0
+}}

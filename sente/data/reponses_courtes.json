@@ -1,0 +1,158 @@
+{
+ "cervides": [
+  "Très grand",
+  "Petit, fesses blanches",
+  "Bois en palette",
+  "Taché, bois simples"
+ ],
+ "chamois": [
+  "Alpes, Jura",
+  "Pyrénées"
+ ],
+ "bovides": [
+  "En crochet",
+  "Grandes, en arc",
+  "En spirale"
+ ],
+ "ongules": [
+  "Bois",
+  "Cornes",
+  "Groin"
+ ],
+ "canides": [
+  "Roux",
+  "Grand, gris",
+  "Masque sombre"
+ ],
+ "felides": [
+  "Pinceaux aux oreilles",
+  "Tigré, queue épaisse",
+  "Queue annelée"
+ ],
+ "chiens-chats": [
+  "Chien",
+  "Chat",
+  "Massif",
+  "Masque, mains"
+ ],
+ "mustelides-eau": [
+  "Grande",
+  "Deux lèvres blanches",
+  "Lèvre du bas blanche"
+ ],
+ "martres": [
+  "Bavette jaune",
+  "Bavette blanche",
+  "Masque"
+ ],
+ "petits-mustelides": [
+  "Sans bout noir",
+  "Bout noir"
+ ],
+ "mustelides": [
+  "Tête rayée",
+  "Près de l'eau",
+  "Moyen, queue touffue",
+  "Petit et fin"
+ ],
+ "lagomorphes": [
+  "Oreilles à bout noir",
+  "Petit, terriers",
+  "Montagne"
+ ],
+ "ecureuils": [
+  "Roux",
+  "Rayé"
+ ],
+ "rongeurs-eau": [
+  "Queue en palette",
+  "Queue ronde",
+  "Queue aplatie"
+ ],
+ "rats": [
+  "Gros, queue courte",
+  "Fin, queue longue"
+ ],
+ "rongeurs-moyens": [
+  "Dans les arbres",
+  "Près de l'eau",
+  "Rat",
+  "Siffle, alpages"
+ ],
+ "moyens": [
+  "Chien, chat, ours",
+  "Corps long",
+  "Lapin, lièvre",
+  "Rongeur"
+ ],
+ "musaraignes": [
+  "Dents blanches",
+  "Dents rouges",
+  "Très petite",
+  "Minuscule, Midi"
+ ],
+ "museau-pointu": [
+  "Taupinières",
+  "Trompe, torrents",
+  "Noire et blanche",
+  "Musaraigne"
+ ],
+ "loirs": [
+  "Gris",
+  "Masque noir",
+  "Roux doré"
+ ],
+ "souris": [
+  "Brun, partout",
+  "Collier jaune",
+  "Roux, minuscule",
+  "Gris, maisons"
+ ],
+ "campagnols-eau": [
+  "Partout",
+  "Sud et Ouest"
+ ],
+ "campagnols-pres": [
+  "Gris-brun clair",
+  "Foncé, hirsute"
+ ],
+ "campagnols": [
+  "Gros",
+  "Dos roux",
+  "Prairies",
+  "Montagne"
+ ],
+ "petits-rongeurs": [
+  "Queue touffue",
+  "Queue longue",
+  "Queue courte",
+  "Ventre noir"
+ ],
+ "petits": [
+  "Museau pointu",
+  "Rongeur",
+  "Piquants"
+ ],
+ "rhinolophes": [
+  "Grand",
+  "Petit"
+ ],
+ "grandes-chauves-souris": [
+  "Vol lent",
+  "Très haut",
+  "Au ras de l'eau",
+  "Très grande"
+ ],
+ "chauves-souris": [
+  "Fer à cheval",
+  "Grandes oreilles",
+  "Toute petite",
+  "Plus grande"
+ ],
+ "racine": [
+  "Il vole",
+  "Sabots",
+  "Moyen à grand",
+  "Petit"
+ ]
+}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 110 110">
+<path d="M27.0,48.6 l-5,2" stroke="#9A7A52" stroke-width="4.5" stroke-linecap="round"/>
+<g opacity="0.75"><path d="M34.7,57.7 L34.7,86.5" stroke="#9A7A52" stroke-width="5.5" stroke-linecap="round"/><path d="M34.7,57.7 L34.7,86.5" stroke="#2A2620" stroke-width=".5" opacity=".4"/><path d="M32.0,86.5 h5.5" stroke="#2A2622" stroke-width="2.4"/></g>
+<g opacity="0.75"><path d="M60.2,57.7 L60.2,86.5" stroke="#9A7A52" stroke-width="5.5" stroke-linecap="round"/><path d="M60.2,57.7 L60.2,86.5" stroke="#2A2620" stroke-width=".5" opacity=".4"/><path d="M57.4,86.5 h5.5" stroke="#2A2622" stroke-width="2.4"/></g>
+<g opacity="1"><path d="M38.1,57.7 L38.1,88.5" stroke="#9A7A52" stroke-width="5.5" stroke-linecap="round"/><path d="M38.1,57.7 L38.1,88.5" stroke="#2A2620" stroke-width=".5" opacity=".4"/><path d="M35.3,88.5 h5.5" stroke="#2A2622" stroke-width="2.4"/></g>
+<g opacity="1"><path d="M63.5,57.7 L63.5,88.5" stroke="#9A7A52" stroke-width="5.5" stroke-linecap="round"/><path d="M63.5,57.7 L63.5,88.5" stroke="#2A2620" stroke-width=".5" opacity=".4"/><path d="M60.7,88.5 h5.5" stroke="#2A2622" stroke-width="2.4"/></g>
+<ellipse cx="48.0" cy="52.0" rx="22.1" ry="11.4" transform="rotate(0 48.0 52.0)" fill="#9A7A52" stroke="#2A2620" stroke-width="1"/>
+<path d="M61.3,49.7 L73.0,37.2" stroke="#9A7A52" stroke-width="11.0" stroke-linecap="round"/>
+<ellipse cx="75.0" cy="35.2" rx="9.0" ry="7.2" transform="rotate(-8 75.0 35.2)" fill="#9A7A52" stroke="#2A2620" stroke-width="1"/>
+<ellipse cx="86.4" cy="37.0" rx="6.0" ry="4.2" transform="rotate(6 86.4 37.0)" fill="#9A7A52" stroke="#2A2620" stroke-width="1"/>
+<circle cx="91.8" cy="36.5" r="1.5" fill="#2A2620"/>
+<path d="M71.0,32.2 L90.4,36.0" stroke="#F2EEE6" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M73.0,38.7 L86.4,39.2" stroke="#2E2A26" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="78.1" cy="33.7" r="1.4" fill="#2A2620"/><circle cx="78.6" cy="33.3" r="0.4" fill="#FFF"/>
+<path d="M69.3,31.4 L72.3,20.4 L76.3,31.4 Z" fill="#9A7A52" stroke="#2A2620" stroke-width=".8"/>
+<path d="M74.0,28.2 l0,-10 q0,-4 -4,-3" stroke="#2A2622" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+</svg>

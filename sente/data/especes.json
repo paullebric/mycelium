@@ -1,0 +1,2831 @@
+[
+ {
+  "id": "cervus-elaphus",
+  "latin": "Cervus elaphus",
+  "nom": "Cerf élaphe",
+  "statut": "sans-interet",
+  "groupe": "ongule",
+  "rang": "principal",
+  "precaution": "En période de brame (septembre-octobre), restez loin des mâles : ils peuvent charger.",
+  "toxicite": null,
+  "autres_noms": [
+   "Cerf",
+   "Biche (femelle)"
+  ],
+  "criteres": [
+   "Très grand, pelage brun-roux en été, gris-brun en hiver",
+   "Mâle à grands bois très ramifiés, qui tombent en fin d'hiver",
+   "Tache claire aux fesses, petite queue",
+   "Brame puissant du mâle en septembre-octobre"
+  ],
+  "confusions": [
+   "dama-dama",
+   "capreolus-capreolus"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "1,2 à 1,5 m au garrot ; 100 à 250 kg",
+  "habitat": "Grandes forêts, landes, montagnes",
+  "region": "Presque toute la France, surtout grands massifs",
+  "usages": "Espèce chassable, en période d'ouverture et selon la réglementation locale. Écouter le brame à l'aube est un spectacle à vivre en silence.",
+  "distinguer": {
+   "dama-dama": "Le daim est plus petit, souvent tacheté, avec des bois en palette.",
+   "capreolus-capreolus": "Le chevreuil est bien plus petit, sans queue visible, avec des bois courts."
+  }
+ },
+ {
+  "id": "capreolus-capreolus",
+  "latin": "Capreolus capreolus",
+  "nom": "Chevreuil",
+  "statut": "sans-interet",
+  "groupe": "ongule",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Chevrette (femelle)",
+   "Brocard (mâle)"
+  ],
+  "criteres": [
+   "Petit cervidé gracile, roux en été, gris-brun en hiver",
+   "Grande tache blanche aux fesses (« miroir »), pas de queue visible",
+   "Mâle à bois courts, en général trois pointes",
+   "Aboie comme un chien quand il est dérangé"
+  ],
+  "confusions": [
+   "dama-dama",
+   "cervus-elaphus"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "65 à 75 cm au garrot ; 20 à 30 kg",
+  "habitat": "Bois, lisières, bocage, plaines cultivées",
+  "region": "Partout",
+  "usages": "Espèce chassable, en période d'ouverture et selon la réglementation locale. Un faon couché seul n'est pas abandonné : ne le touchez pas, sa mère revient.",
+  "distinguer": {
+   "dama-dama": "Le daim est plus grand, tacheté, avec une queue noire et blanche.",
+   "cervus-elaphus": "Le cerf est deux fois plus haut, avec une vraie queue."
+  }
+ },
+ {
+  "id": "dama-dama",
+  "latin": "Dama dama",
+  "nom": "Daim",
+  "statut": "sans-interet",
+  "groupe": "ongule",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [
+   "Pelage roux tacheté de blanc en été",
+   "Bois aplatis en palette chez le mâle",
+   "Queue longue, noire dessus, encadrée de noir sur fesses blanches",
+   "Vit souvent en troupeaux"
+  ],
+  "confusions": [
+   "cervus-nippon",
+   "capreolus-capreolus"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "80 à 100 cm au garrot",
+  "habitat": "Forêts claires, parcs, enclos",
+  "region": "Localisé, souvent dans des parcs",
+  "usages": "Espèce chassable, en période d'ouverture et selon la réglementation locale. Introduit en Europe occidentale depuis l'Antiquité.",
+  "distinguer": {
+   "cervus-nippon": "Le cerf sika a des bois ramifiés, pas en palette, et une queue courte blanche.",
+   "capreolus-capreolus": "Le chevreuil n'est jamais tacheté (sauf le faon) et n'a pas de queue visible."
+  }
+ },
+ {
+  "id": "cervus-nippon",
+  "latin": "Cervus nippon",
+  "nom": "Cerf sika",
+  "statut": "toxique",
+  "groupe": "ongule",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Sika"
+  ],
+  "criteres": [
+   "Cerf de taille moyenne, pelage taché en été",
+   "Bois peu ramifiés (quatre pointes)",
+   "Tache blanche des fesses bordée de noir, qu'il hérisse",
+   "Cris aigus et sifflés en automne"
+  ],
+  "confusions": [
+   "dama-dama",
+   "cervus-elaphus"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "70 à 95 cm au garrot",
+  "habitat": "Forêts",
+  "region": "Quelques forêts (introduit)",
+  "usages": "Espèce introduite : ne la relâchez jamais et signalez-la si vous la voyez dans un nouveau secteur. Il peut s'hybrider avec le cerf élaphe.",
+  "distinguer": {
+   "dama-dama": "Le daim a des bois en palette et une longue queue noire.",
+   "cervus-elaphus": "Le cerf élaphe est plus grand, non tacheté adulte, aux bois très ramifiés."
+  }
+ },
+ {
+  "id": "sus-scrofa",
+  "latin": "Sus scrofa",
+  "nom": "Sanglier",
+  "statut": "sans-interet",
+  "groupe": "ongule",
+  "rang": "principal",
+  "precaution": "Ne vous approchez jamais d'une laie avec ses marcassins ni d'un sanglier blessé : ils peuvent charger. Tenez les chiens en laisse.",
+  "toxicite": null,
+  "autres_noms": [
+   "Laie (femelle)",
+   "Marcassin (petit)"
+  ],
+  "criteres": [
+   "Corps massif, pelage sombre et raide",
+   "Groin au bout du museau",
+   "Défenses recourbées chez le mâle",
+   "Marcassins rayés de bandes claires"
+  ],
+  "confusions": [
+   "ursus-arctos"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "70 à 110 cm au garrot ; 50 à 150 kg",
+  "habitat": "Forêts, maquis, cultures",
+  "region": "Partout, de plus en plus près des villes",
+  "usages": "Espèce chassable, en période d'ouverture et selon la réglementation locale. Ses boutis (sol retourné) et ses souilles (bains de boue) trahissent sa présence.",
+  "distinguer": {
+   "ursus-arctos": "L'ours n'a pas de groin et marche à plat sur ses pattes."
+  }
+ },
+ {
+  "id": "rupicapra-rupicapra",
+  "latin": "Rupicapra rupicapra",
+  "nom": "Chamois",
+  "statut": "sans-interet",
+  "groupe": "ongule",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [
+   "Petites cornes noires recourbées en crochet",
+   "Masque noir et blanc sur la tête",
+   "Pelage brun-roux en été, presque noir en hiver",
+   "Très agile dans les rochers"
+  ],
+  "confusions": [
+   "rupicapra-pyrenaica",
+   "capra-ibex"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "70 à 80 cm au garrot",
+  "habitat": "Falaises, alpages, forêts de montagne",
+  "region": "Alpes, Jura, Vosges, Massif central",
+  "usages": "Espèce chassable, en période d'ouverture et selon la réglementation locale.",
+  "distinguer": {
+   "rupicapra-pyrenaica": "L'isard est la forme des Pyrénées, un peu plus petite et plus claire.",
+   "capra-ibex": "Le bouquetin a de grandes cornes annelées en arc et une silhouette plus massive."
+  }
+ },
+ {
+  "id": "rupicapra-pyrenaica",
+  "latin": "Rupicapra pyrenaica",
+  "nom": "Isard",
+  "statut": "sans-interet",
+  "groupe": "ongule",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Chamois des Pyrénées"
+  ],
+  "criteres": [
+   "Petites cornes noires en crochet",
+   "Masque noir et blanc sur la tête",
+   "Plus petit et plus clair que le chamois",
+   "Siffle quand il est inquiet"
+  ],
+  "confusions": [
+   "rupicapra-rupicapra"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "65 à 75 cm au garrot",
+  "habitat": "Falaises, estives, forêts de montagne",
+  "region": "Pyrénées",
+  "usages": "Espèce chassable, en période d'ouverture et selon la réglementation locale.",
+  "distinguer": {
+   "rupicapra-rupicapra": "Le chamois vit dans les Alpes, le Jura et les Vosges : la montagne suffit."
+  }
+ },
+ {
+  "id": "capra-ibex",
+  "latin": "Capra ibex",
+  "nom": "Bouquetin des Alpes",
+  "statut": "comestible",
+  "groupe": "ongule",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Bouquetin"
+  ],
+  "criteres": [
+   "Grandes cornes annelées, en arc vers l'arrière (mâle)",
+   "Petite barbiche",
+   "Pelage gris-brun",
+   "Se laisse souvent approcher"
+  ],
+  "confusions": [
+   "rupicapra-rupicapra",
+   "ovis-gmelini"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "70 à 95 cm au garrot ; jusqu'à 100 kg",
+  "habitat": "Falaises et pelouses de haute montagne",
+  "region": "Alpes ; réintroduit dans les Pyrénées (bouquetin ibérique)",
+  "usages": "Espèce protégée : ne pas capturer, déranger ni détruire son gîte. Ne vous approchez pas à moins de 30 m et ne le nourrissez jamais.",
+  "distinguer": {
+   "rupicapra-rupicapra": "Le chamois a de petites cornes en crochet et un masque facial.",
+   "ovis-gmelini": "Le mouflon a des cornes enroulées en spirale et une tache claire sur le flanc."
+  }
+ },
+ {
+  "id": "ovis-gmelini",
+  "latin": "Ovis gmelini",
+  "nom": "Mouflon",
+  "statut": "toxique",
+  "groupe": "ongule",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Mouflon méditerranéen"
+  ],
+  "criteres": [
+   "Mâle à grosses cornes enroulées en spirale",
+   "Tache claire en forme de selle sur le flanc",
+   "Pelage brun-roux, ventre et fesses blancs",
+   "Vit en hardes"
+  ],
+  "confusions": [
+   "capra-ibex"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "65 à 80 cm au garrot",
+  "habitat": "Montagnes sèches, éboulis, maquis",
+  "region": "Corse, Massif central, Alpes, Pyrénées (introduit)",
+  "usages": "Introduit sur le continent, originel de Corse. Espèce chassable, en période d'ouverture et selon la réglementation locale.",
+  "distinguer": {
+   "capra-ibex": "Le bouquetin a des cornes en arc, annelées, sans spirale."
+  }
+ },
+ {
+  "id": "vulpes-vulpes",
+  "latin": "Vulpes vulpes",
+  "nom": "Renard roux",
+  "statut": "sans-interet",
+  "groupe": "carnivore",
+  "rang": "principal",
+  "precaution": "Peut porter des parasites (échinocoque) : lavez les baies sauvages ramassées au ras du sol et ne touchez pas ses crottes.",
+  "toxicite": null,
+  "autres_noms": [
+   "Goupil"
+  ],
+  "criteres": [
+   "Pelage roux, ventre et gorge blancs",
+   "Longue queue touffue au bout blanc",
+   "Pattes et arrière des oreilles noirs",
+   "Museau pointu, oreilles dressées"
+  ],
+  "confusions": [
+   "canis-lupus",
+   "nyctereutes-procyonoides"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "60 à 90 cm + queue 40 cm ; 5 à 8 kg",
+  "habitat": "Partout : forêts, champs, villes",
+  "region": "Partout",
+  "usages": "Espèce chassable, en période d'ouverture et selon la réglementation locale. Utile contre les campagnols.",
+  "distinguer": {
+   "canis-lupus": "Le loup est bien plus grand, gris-fauve, à queue droite sans bout blanc.",
+   "nyctereutes-procyonoides": "Le chien viverrin a un masque sombre et des pattes courtes."
+  }
+ },
+ {
+  "id": "canis-lupus",
+  "latin": "Canis lupus",
+  "nom": "Loup gris",
+  "statut": "comestible",
+  "groupe": "carnivore",
+  "rang": "principal",
+  "precaution": "Le loup fuit l'homme. Ne cherchez pas à l'approcher ni à le nourrir ; en zone d'élevage, respectez les chiens de protection des troupeaux.",
+  "toxicite": null,
+  "autres_noms": [
+   "Loup"
+  ],
+  "criteres": [
+   "Grand canidé gris-fauve",
+   "Masque clair autour du museau",
+   "Queue droite et pendante, bout sombre",
+   "Oreilles courtes et triangulaires"
+  ],
+  "confusions": [
+   "vulpes-vulpes"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "70 à 80 cm au garrot ; 25 à 40 kg",
+  "habitat": "Montagnes, grandes forêts, plateaux",
+  "region": "Alpes, Provence, Massif central, Jura, Vosges, Pyrénées ; s'étend",
+  "usages": "Espèce protégée : ne pas capturer, déranger ni détruire son gîte. Revenu naturellement d'Italie dans les années 1990.",
+  "distinguer": {
+   "vulpes-vulpes": "Le renard est bien plus petit, roux, avec une queue touffue au bout blanc."
+  }
+ },
+ {
+  "id": "lynx-lynx",
+  "latin": "Lynx lynx",
+  "nom": "Lynx boréal",
+  "statut": "mortel",
+  "groupe": "carnivore",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Lynx"
+  ],
+  "criteres": [
+   "Grand félin aux longues pattes",
+   "Pinceaux de poils noirs au bout des oreilles",
+   "Queue très courte à bout noir",
+   "Pelage tacheté, favoris sur les joues"
+  ],
+  "confusions": [
+   "felis-silvestris"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "60 à 70 cm au garrot ; 15 à 25 kg",
+  "habitat": "Grandes forêts de montagne",
+  "region": "Jura, Vosges, Alpes du Nord ; très rare",
+  "usages": "Espèce protégée : ne pas capturer, déranger ni détruire son gîte. Moins de 200 en France ; très discret, surtout actif la nuit.",
+  "distinguer": {
+   "felis-silvestris": "Le chat forestier est petit, avec une longue queue épaisse annelée."
+  }
+ },
+ {
+  "id": "ursus-arctos",
+  "latin": "Ursus arctos",
+  "nom": "Ours brun",
+  "statut": "mortel",
+  "groupe": "carnivore",
+  "rang": "principal",
+  "precaution": "Si vous le voyez : ne courez pas, parlez calmement, reculez lentement et laissez-lui le passage. Ne vous approchez jamais d'une ourse avec ses oursons.",
+  "toxicite": null,
+  "autres_noms": [
+   "Ours"
+  ],
+  "criteres": [
+   "Très grand et massif, pelage brun",
+   "Bosse sur les épaules",
+   "Marche à plat sur ses pattes",
+   "Grosses griffes"
+  ],
+  "confusions": [
+   "sus-scrofa"
+  ],
+  "mois": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "taille": "90 à 120 cm au garrot ; 70 à 250 kg",
+  "habitat": "Forêts et estives de montagne",
+  "region": "Pyrénées centrales et occidentales",
+  "usages": "Espèce protégée : ne pas capturer, déranger ni détruire son gîte. Environ 80 ours dans les Pyrénées.",
+  "distinguer": {
+   "sus-scrofa": "Le sanglier a un groin et marche sur la pointe des sabots."
+  }
+ },
+ {
+  "id": "felis-silvestris",
+  "latin": "Felis silvestris",
+  "nom": "Chat forestier",
+  "statut": "comestible",
+  "groupe": "carnivore",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Chat sauvage"
+  ],
+  "criteres": [
+   "Ressemble à un chat tigré, plus massif",
+   "Queue épaisse annelée de noir, au bout noir arrondi",
+   "Raie noire continue le long du dos s'arrêtant à la queue",
+   "Truffe rose"
+  ],
+  "confusions": [
+   "lynx-lynx",
+   "genetta-genetta"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "45 à 65 cm + queue 30 cm",
+  "habitat": "Forêts, bocage, lisières",
+  "region": "Nord-Est, Centre, Pyrénées",
+  "usages": "Espèce protégée : ne pas capturer, déranger ni détruire son gîte. Il s'hybride avec les chats domestiques.",
+  "distinguer": {
+   "lynx-lynx": "Le lynx est bien plus grand, à queue très courte et pinceaux aux oreilles.",
+   "genetta-genetta": "La genette a un corps taché, fin, et une queue annelée très longue."
+  }
+ },
+ {
+  "id": "genetta-genetta",
+  "latin": "Genetta genetta",
+  "nom": "Genette commune",
+  "statut": "comestible",
+  "groupe": "carnivore",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [
+   "Corps long et fin, gris taché de noir",
+   "Queue aussi longue que le corps, annelée de noir et blanc",
+   "Museau fin, grandes oreilles",
+   "Nocturne"
+  ],
+  "confusions": [
+   "felis-silvestris",
+   "martes-foina"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "45 à 55 cm + queue 45 cm",
+  "habitat": "Forêts, garrigues, ripisylves",
+  "region": "Sud et Ouest",
+  "usages": "Espèce protégée : ne pas capturer, déranger ni détruire son gîte. Arrivée d'Afrique du Nord il y a très longtemps, elle fait ses latrines sur des rochers.",
+  "distinguer": {
+   "felis-silvestris": "Le chat forestier est tigré, à queue épaisse et courte.",
+   "martes-foina": "La fouine est brune unie, avec une bavette blanche."
+  }
+ },
+ {
+  "id": "meles-meles",
+  "latin": "Meles meles",
+  "nom": "Blaireau européen",
+  "statut": "sans-interet",
+  "groupe": "carnivore",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Blaireau"
+  ],
+  "criteres": [
+   "Tête blanche barrée de deux bandes noires",
+   "Corps trapu gris",
+   "Pattes courtes et puissantes à longues griffes",
+   "Vit en famille dans un grand terrier (blaireautière)"
+  ],
+  "confusions": [
+   "procyon-lotor"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "70 à 90 cm ; 10 à 15 kg",
+  "habitat": "Forêts, haies, bocage",
+  "region": "Partout",
+  "usages": "Espèce chassable, en période d'ouverture et selon la réglementation locale. Nocturne : guettez la sortie du terrier au crépuscule, à bon vent.",
+  "distinguer": {
+   "procyon-lotor": "Le raton laveur a un masque noir sur les yeux et une queue annelée."
+  }
+ },
+ {
+  "id": "martes-martes",
+  "latin": "Martes martes",
+  "nom": "Martre des pins",
+  "statut": "sans-interet",
+  "groupe": "carnivore",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [
+   "Brune, queue touffue",
+   "Bavette jaune-orangé arrondie",
+   "Oreilles bordées de clair",
+   "Grimpe très bien"
+  ],
+  "confusions": [
+   "martes-foina"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "45 à 55 cm + queue 25 cm",
+  "habitat": "Forêts",
+  "region": "Presque partout",
+  "usages": "Espèce chassable, en période d'ouverture et selon la réglementation locale.",
+  "distinguer": {
+   "martes-foina": "La fouine a une bavette blanche fourchue qui descend sur les pattes, et vit près des maisons."
+  }
+ },
+ {
+  "id": "martes-foina",
+  "latin": "Martes foina",
+  "nom": "Fouine",
+  "statut": "sans-interet",
+  "groupe": "carnivore",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [
+   "Brune, queue touffue",
+   "Bavette blanche fourchue qui descend sur les pattes avant",
+   "Truffe rose",
+   "Vit souvent près des maisons"
+  ],
+  "confusions": [
+   "martes-martes",
+   "mustela-putorius"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "45 à 50 cm + queue 25 cm",
+  "habitat": "Villages, greniers, granges, rochers",
+  "region": "Partout",
+  "usages": "Espèce chassable, en période d'ouverture et selon la réglementation locale. Responsable de bruits nocturnes dans les combles et de câbles rongés dans les voitures.",
+  "distinguer": {
+   "martes-martes": "La martre a une bavette jaune-orangé arrondie et vit en forêt.",
+   "mustela-putorius": "Le putois a un masque facial blanc et sombre."
+  }
+ },
+ {
+  "id": "mustela-putorius",
+  "latin": "Mustela putorius",
+  "nom": "Putois d'Europe",
+  "statut": "sans-interet",
+  "groupe": "carnivore",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [
+   "Pelage sombre, sous-poil clair visible",
+   "Masque blanc et sombre sur la tête",
+   "Oreilles bordées de blanc",
+   "Odeur forte"
+  ],
+  "confusions": [
+   "neogale-vison",
+   "martes-foina"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "35 à 45 cm + queue 15 cm",
+  "habitat": "Bords des eaux, haies, fermes",
+  "region": "Presque partout, en déclin",
+  "usages": "Espèce chassable, en période d'ouverture et selon la réglementation locale. En fort déclin.",
+  "distinguer": {
+   "neogale-vison": "Le vison est uniformément sombre, sans masque blanc.",
+   "martes-foina": "La fouine a une bavette blanche et pas de masque."
+  }
+ },
+ {
+  "id": "mustela-nivalis",
+  "latin": "Mustela nivalis",
+  "nom": "Belette",
+  "statut": "sans-interet",
+  "groupe": "carnivore",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [
+   "Très petite et très fine",
+   "Dos brun, ventre blanc",
+   "Queue courte, sans bout noir",
+   "Se dresse sur ses pattes arrière pour observer"
+  ],
+  "confusions": [
+   "mustela-erminea"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "15 à 25 cm + queue 5 cm",
+  "habitat": "Prairies, haies, murets",
+  "region": "Partout",
+  "usages": "Espèce chassable, en période d'ouverture et selon la réglementation locale. Le plus petit carnivore du monde ; grand chasseur de campagnols.",
+  "distinguer": {
+   "mustela-erminea": "L'hermine est un peu plus grande, avec le bout de la queue noir toute l'année."
+  }
+ },
+ {
+  "id": "mustela-erminea",
+  "latin": "Mustela erminea",
+  "nom": "Hermine",
+  "statut": "sans-interet",
+  "groupe": "carnivore",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [
+   "Petite et fine, dos brun, ventre blanc en été",
+   "Bout de la queue toujours noir",
+   "Entièrement blanche en hiver en montagne (sauf le bout de la queue)",
+   "Bonds rapides"
+  ],
+  "confusions": [
+   "mustela-nivalis"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "20 à 30 cm + queue 10 cm",
+  "habitat": "Prairies, haies, montagne",
+  "region": "Moitié nord, montagnes",
+  "usages": "Espèce chassable, en période d'ouverture et selon la réglementation locale.",
+  "distinguer": {
+   "mustela-nivalis": "La belette est plus petite, sans bout noir à la queue."
+  }
+ },
+ {
+  "id": "lutra-lutra",
+  "latin": "Lutra lutra",
+  "nom": "Loutre d'Europe",
+  "statut": "comestible",
+  "groupe": "carnivore",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Loutre"
+  ],
+  "criteres": [
+   "Corps allongé, brun, pattes palmées",
+   "Queue épaisse à la base, effilée",
+   "Tête large et plate, moustaches",
+   "Nage la tête hors de l'eau"
+  ],
+  "confusions": [
+   "myocastor-coypus",
+   "castor-fiber"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "60 à 90 cm + queue 40 cm ; 6 à 10 kg",
+  "habitat": "Rivières, étangs, marais, côtes",
+  "region": "Ouest, Massif central, Pyrénées ; revient",
+  "usages": "Espèce protégée : ne pas capturer, déranger ni détruire son gîte. Ses épreintes (crottes) au parfum de miel sur les rochers des berges signalent sa présence.",
+  "distinguer": {
+   "myocastor-coypus": "Le ragondin est un rongeur aux incisives orange et à queue ronde nue.",
+   "castor-fiber": "Le castor a une queue plate en palette."
+  }
+ },
+ {
+  "id": "mustela-lutreola",
+  "latin": "Mustela lutreola",
+  "nom": "Vison d'Europe",
+  "statut": "mortel",
+  "groupe": "carnivore",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [
+   "Petit mustélidé brun foncé",
+   "Lèvre du haut ET du bas blanches",
+   "Pattes semi-palmées",
+   "Toujours près de l'eau"
+  ],
+  "confusions": [
+   "neogale-vison",
+   "mustela-putorius"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "30 à 40 cm + queue 15 cm",
+  "habitat": "Bords de rivières et marais",
+  "region": "Sud-Ouest (Landes, Gironde, Charente) ; quelques centaines",
+  "usages": "Espèce protégée : ne pas capturer, déranger ni détruire son gîte. Au bord de l'extinction : toute observation doit être signalée.",
+  "distinguer": {
+   "neogale-vison": "Le vison d'Amérique n'a que la lèvre du bas blanche.",
+   "mustela-putorius": "Le putois a un masque facial blanc."
+  }
+ },
+ {
+  "id": "neogale-vison",
+  "latin": "Neogale vison",
+  "nom": "Vison d'Amérique",
+  "statut": "toxique",
+  "groupe": "carnivore",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Vison américain"
+  ],
+  "criteres": [
+   "Brun très foncé, presque noir",
+   "Seule la lèvre du bas est blanche",
+   "Pattes semi-palmées",
+   "Toujours près de l'eau"
+  ],
+  "confusions": [
+   "mustela-lutreola"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "35 à 45 cm + queue 18 cm",
+  "habitat": "Bords des rivières et étangs",
+  "region": "Ouest, Bretagne, Sud-Ouest (échappé d'élevages)",
+  "usages": "Espèce introduite : ne la relâchez jamais et signalez-la si vous la voyez dans un nouveau secteur. Il menace le vison d'Europe.",
+  "distinguer": {
+   "mustela-lutreola": "Le vison d'Europe a les deux lèvres blanches."
+  }
+ },
+ {
+  "id": "procyon-lotor",
+  "latin": "Procyon lotor",
+  "nom": "Raton laveur",
+  "statut": "toxique",
+  "groupe": "carnivore",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [
+   "Masque noir sur les yeux",
+   "Queue annelée de noir",
+   "Pelage gris",
+   "Pattes avant comme des mains, très agiles"
+  ],
+  "confusions": [
+   "nyctereutes-procyonoides",
+   "meles-meles"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "45 à 60 cm + queue 25 cm",
+  "habitat": "Forêts humides, bords des eaux, villages",
+  "region": "Nord-Est, Aisne, Aquitaine ; s'étend",
+  "usages": "Espèce introduite : ne la relâchez jamais et signalez-la si vous la voyez dans un nouveau secteur. Ne le nourrissez pas.",
+  "distinguer": {
+   "nyctereutes-procyonoides": "Le chien viverrin a une queue courte non annelée.",
+   "meles-meles": "Le blaireau a la tête rayée de noir et de blanc."
+  }
+ },
+ {
+  "id": "nyctereutes-procyonoides",
+  "latin": "Nyctereutes procyonoides",
+  "nom": "Chien viverrin",
+  "statut": "toxique",
+  "groupe": "carnivore",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [
+   "Allure de petit chien trapu",
+   "Masque sombre comme un raton laveur",
+   "Pattes courtes et sombres",
+   "Queue courte, non annelée"
+  ],
+  "confusions": [
+   "procyon-lotor",
+   "vulpes-vulpes"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "50 à 70 cm + queue 18 cm",
+  "habitat": "Forêts humides, marais",
+  "region": "Nord-Est ; rare",
+  "usages": "Espèce introduite : ne la relâchez jamais et signalez-la si vous la voyez dans un nouveau secteur.",
+  "distinguer": {
+   "procyon-lotor": "Le raton laveur a une queue annelée.",
+   "vulpes-vulpes": "Le renard est roux, plus élancé, à longue queue touffue."
+  }
+ },
+ {
+  "id": "lepus-europaeus",
+  "latin": "Lepus europaeus",
+  "nom": "Lièvre d'Europe",
+  "statut": "sans-interet",
+  "groupe": "lagomorphe",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Lièvre"
+  ],
+  "criteres": [
+   "Grandes oreilles à bout noir",
+   "Longues pattes arrière",
+   "Pelage roux-brun",
+   "Vit seul, se cache dans un gîte à découvert"
+  ],
+  "confusions": [
+   "oryctolagus-cuniculus",
+   "lepus-timidus"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "50 à 70 cm ; 3 à 5 kg",
+  "habitat": "Champs, prairies, lisières",
+  "region": "Partout",
+  "usages": "Espèce chassable, en période d'ouverture et selon la réglementation locale. Un levraut seul n'est pas abandonné : ne le touchez pas.",
+  "distinguer": {
+   "oryctolagus-cuniculus": "Le lapin est plus petit, sans bout noir aux oreilles, et vit en colonie dans des terriers.",
+   "lepus-timidus": "Le lièvre variable vit en montagne et devient blanc en hiver."
+  }
+ },
+ {
+  "id": "oryctolagus-cuniculus",
+  "latin": "Oryctolagus cuniculus",
+  "nom": "Lapin de garenne",
+  "statut": "sans-interet",
+  "groupe": "lagomorphe",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Lapin"
+  ],
+  "criteres": [
+   "Plus petit que le lièvre",
+   "Oreilles sans bout noir",
+   "Dessous de la queue blanc bien visible quand il fuit",
+   "Vit en colonies dans des terriers (garennes)"
+  ],
+  "confusions": [
+   "lepus-europaeus"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "35 à 45 cm ; 1,5 à 2 kg",
+  "habitat": "Talus, dunes, friches, lisières",
+  "region": "Partout",
+  "usages": "Espèce chassable, en période d'ouverture et selon la réglementation locale. Décimé par la myxomatose et une maladie virale.",
+  "distinguer": {
+   "lepus-europaeus": "Le lièvre est plus grand, aux oreilles à bout noir, et vit seul."
+  }
+ },
+ {
+  "id": "lepus-timidus",
+  "latin": "Lepus timidus",
+  "nom": "Lièvre variable",
+  "statut": "sans-interet",
+  "groupe": "lagomorphe",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Lièvre blanc"
+  ],
+  "criteres": [
+   "Gris-brun en été, entièrement blanc en hiver",
+   "Bout des oreilles noir",
+   "Oreilles plus courtes que le lièvre d'Europe",
+   "Grandes pattes arrière poilues"
+  ],
+  "confusions": [
+   "lepus-europaeus"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "45 à 60 cm",
+  "habitat": "Pelouses et forêts claires d'altitude",
+  "region": "Alpes",
+  "usages": "Espèce chassable, en période d'ouverture et selon la réglementation locale. Relique des glaciations, menacé par le réchauffement.",
+  "distinguer": {
+   "lepus-europaeus": "Le lièvre d'Europe ne devient jamais blanc et vit plus bas."
+  }
+ },
+ {
+  "id": "sciurus-vulgaris",
+  "latin": "Sciurus vulgaris",
+  "nom": "Écureuil roux",
+  "statut": "comestible",
+  "groupe": "rongeur",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Écureuil"
+  ],
+  "criteres": [
+   "Roux à brun-noir, ventre blanc",
+   "Longue queue en panache",
+   "Pinceaux de poils aux oreilles en hiver",
+   "Grimpe et saute d'arbre en arbre"
+  ],
+  "confusions": [
+   "tamias-sibiricus",
+   "glis-glis"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "20 à 25 cm + queue 18 cm",
+  "habitat": "Forêts, parcs, jardins",
+  "region": "Partout",
+  "usages": "Espèce protégée : ne pas capturer, déranger ni détruire son gîte. Ses cônes de pin rongés en « trognon » trahissent sa présence.",
+  "distinguer": {
+   "tamias-sibiricus": "L'écureuil de Corée est petit et rayé de noir et de blanc.",
+   "glis-glis": "Le loir est gris, nocturne, à gros yeux noirs."
+  }
+ },
+ {
+  "id": "tamias-sibiricus",
+  "latin": "Tamias sibiricus",
+  "nom": "Écureuil de Corée",
+  "statut": "toxique",
+  "groupe": "rongeur",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Tamia de Sibérie"
+  ],
+  "criteres": [
+   "Petit écureuil vivant surtout au sol",
+   "Cinq bandes noires sur le dos",
+   "Joues à abajoues",
+   "Queue moins touffue"
+  ],
+  "confusions": [
+   "sciurus-vulgaris"
+  ],
+  "mois": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "12 à 15 cm + queue 10 cm",
+  "habitat": "Forêts, parcs",
+  "region": "Île-de-France, Picardie (relâché)",
+  "usages": "Espèce introduite : ne la relâchez jamais et signalez-la si vous la voyez dans un nouveau secteur. Il peut transmettre la maladie de Lyme.",
+  "distinguer": {
+   "sciurus-vulgaris": "L'écureuil roux est plus grand, non rayé, et vit dans les arbres."
+  }
+ },
+ {
+  "id": "marmota-marmota",
+  "latin": "Marmota marmota",
+  "nom": "Marmotte des Alpes",
+  "statut": "sans-interet",
+  "groupe": "rongeur",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Marmotte"
+  ],
+  "criteres": [
+   "Gros rongeur trapu, brun-gris",
+   "Vit en colonies dans des terriers",
+   "Siffle fort pour alerter",
+   "Hiberne d'octobre à avril"
+  ],
+  "confusions": [
+   "castor-fiber"
+  ],
+  "mois": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "45 à 55 cm + queue 15 cm ; 3 à 7 kg",
+  "habitat": "Alpages et éboulis",
+  "region": "Alpes ; réintroduite dans les Pyrénées",
+  "usages": "Ne la nourrissez pas. Restez sur les sentiers près des colonies.",
+  "distinguer": {
+   "castor-fiber": "Le castor vit dans l'eau et a une queue plate."
+  }
+ },
+ {
+  "id": "castor-fiber",
+  "latin": "Castor fiber",
+  "nom": "Castor d'Europe",
+  "statut": "comestible",
+  "groupe": "rongeur",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Castor"
+  ],
+  "criteres": [
+   "Très grand rongeur brun",
+   "Queue plate en palette, écailleuse",
+   "Arbres rongés en forme de crayon au bord de l'eau",
+   "Nage la tête seule hors de l'eau"
+  ],
+  "confusions": [
+   "myocastor-coypus",
+   "ondatra-zibethicus",
+   "lutra-lutra"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "75 à 100 cm + queue 30 cm ; 20 à 30 kg",
+  "habitat": "Rivières et étangs bordés d'arbres",
+  "region": "Rhône, Loire, Est ; s'étend",
+  "usages": "Espèce protégée : ne pas capturer, déranger ni détruire son gîte. Le plus grand rongeur d'Europe ; il était presque éteint en 1900.",
+  "distinguer": {
+   "myocastor-coypus": "Le ragondin est plus petit, à queue ronde et moustaches blanches.",
+   "ondatra-zibethicus": "Le rat musqué est bien plus petit, à queue aplatie sur les côtés.",
+   "lutra-lutra": "La loutre est un carnivore fin et long, à queue effilée."
+  }
+ },
+ {
+  "id": "myocastor-coypus",
+  "latin": "Myocastor coypus",
+  "nom": "Ragondin",
+  "statut": "toxique",
+  "groupe": "rongeur",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [
+   "Grand rongeur brun",
+   "Queue ronde et nue",
+   "Moustaches blanches, incisives orange vif",
+   "Nage le dos hors de l'eau"
+  ],
+  "confusions": [
+   "castor-fiber",
+   "ondatra-zibethicus"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "40 à 60 cm + queue 35 cm ; 5 à 9 kg",
+  "habitat": "Étangs, canaux, rivières lentes",
+  "region": "Presque partout",
+  "usages": "Espèce introduite : ne la relâchez jamais et signalez-la si vous la voyez dans un nouveau secteur. Il creuse les berges et peut transmettre la leptospirose : ne le touchez pas.",
+  "distinguer": {
+   "castor-fiber": "Le castor a une queue plate en palette.",
+   "ondatra-zibethicus": "Le rat musqué est bien plus petit, à queue aplatie sur les côtés."
+  }
+ },
+ {
+  "id": "ondatra-zibethicus",
+  "latin": "Ondatra zibethicus",
+  "nom": "Rat musqué",
+  "statut": "toxique",
+  "groupe": "rongeur",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Ondatra"
+  ],
+  "criteres": [
+   "Rongeur brun de la taille d'un gros rat",
+   "Queue aplatie sur les côtés",
+   "Nage avec la queue qui ondule",
+   "Construit des huttes de végétaux"
+  ],
+  "confusions": [
+   "myocastor-coypus",
+   "rattus-norvegicus"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "25 à 35 cm + queue 25 cm",
+  "habitat": "Étangs, fossés, marais",
+  "region": "Moitié nord",
+  "usages": "Espèce introduite : ne la relâchez jamais et signalez-la si vous la voyez dans un nouveau secteur.",
+  "distinguer": {
+   "myocastor-coypus": "Le ragondin est bien plus grand, à queue ronde.",
+   "rattus-norvegicus": "Le surmulot a une queue ronde et nue."
+  }
+ },
+ {
+  "id": "rattus-norvegicus",
+  "latin": "Rattus norvegicus",
+  "nom": "Rat surmulot",
+  "statut": "toxique",
+  "groupe": "rongeur",
+  "rang": "principal",
+  "precaution": "Peut transmettre la leptospirose : ne le touchez pas, ne vous baignez pas en eau douce avec une plaie.",
+  "toxicite": null,
+  "autres_noms": [
+   "Rat brun",
+   "Rat d'égout"
+  ],
+  "criteres": [
+   "Gros rat brun-gris",
+   "Petites oreilles",
+   "Queue plus courte que le corps, épaisse",
+   "Museau arrondi"
+  ],
+  "confusions": [
+   "rattus-rattus",
+   "ondatra-zibethicus"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "20 à 28 cm + queue 20 cm",
+  "habitat": "Villes, fermes, berges, égouts",
+  "region": "Partout",
+  "usages": "Introduit d'Asie au XVIIIe siècle.",
+  "distinguer": {
+   "rattus-rattus": "Le rat noir est plus fin, à grandes oreilles et queue plus longue que le corps.",
+   "ondatra-zibethicus": "Le rat musqué a une queue aplatie sur les côtés."
+  }
+ },
+ {
+  "id": "rattus-rattus",
+  "latin": "Rattus rattus",
+  "nom": "Rat noir",
+  "statut": "toxique",
+  "groupe": "rongeur",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Rat des greniers"
+  ],
+  "criteres": [
+   "Rat fin, noir à gris-brun",
+   "Grandes oreilles fines",
+   "Queue plus longue que le corps",
+   "Grimpe très bien"
+  ],
+  "confusions": [
+   "rattus-norvegicus"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "16 à 22 cm + queue 22 cm",
+  "habitat": "Greniers, toits, ports, Midi",
+  "region": "Sud, Corse, ports",
+  "usages": "Introduit d'Asie dans l'Antiquité.",
+  "distinguer": {
+   "rattus-norvegicus": "Le surmulot est plus gros, à petites oreilles et queue plus courte."
+  }
+ },
+ {
+  "id": "mus-musculus",
+  "latin": "Mus musculus",
+  "nom": "Souris grise",
+  "statut": "toxique",
+  "groupe": "rongeur",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Souris domestique"
+  ],
+  "criteres": [
+   "Gris uniforme, ventre à peine plus clair",
+   "Petits yeux",
+   "Odeur forte",
+   "Près de l'homme"
+  ],
+  "confusions": [
+   "apodemus-sylvaticus"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "7 à 10 cm + queue 8 cm",
+  "habitat": "Maisons, fermes, entrepôts",
+  "region": "Partout",
+  "usages": "Introduite d'Asie il y a des millénaires.",
+  "distinguer": {
+   "apodemus-sylvaticus": "Le mulot est brun-roux, aux grands yeux, et vit dehors."
+  }
+ },
+ {
+  "id": "glis-glis",
+  "latin": "Glis glis",
+  "nom": "Loir gris",
+  "statut": "sans-interet",
+  "groupe": "rongeur",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Loir"
+  ],
+  "criteres": [
+   "Gris, queue touffue",
+   "Grands yeux noirs cerclés de sombre",
+   "Nocturne, grimpe très bien",
+   "Hiberne de longs mois"
+  ],
+  "confusions": [
+   "eliomys-quercinus",
+   "sciurus-vulgaris"
+  ],
+  "mois": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "13 à 18 cm + queue 15 cm",
+  "habitat": "Forêts de feuillus, greniers",
+  "region": "Presque partout sauf le Nord-Ouest",
+  "usages": "Bruyant la nuit dans les greniers en été.",
+  "distinguer": {
+   "eliomys-quercinus": "Le lérot a un masque noir et une queue en pinceau noir et blanc.",
+   "sciurus-vulgaris": "L'écureuil est roux et actif le jour."
+  }
+ },
+ {
+  "id": "eliomys-quercinus",
+  "latin": "Eliomys quercinus",
+  "nom": "Lérot",
+  "statut": "sans-interet",
+  "groupe": "rongeur",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [
+   "Masque noir autour des yeux jusqu'aux oreilles",
+   "Queue terminée par un pinceau noir et blanc",
+   "Dos brun-roux, ventre blanc",
+   "Nocturne"
+  ],
+  "confusions": [
+   "glis-glis"
+  ],
+  "mois": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "10 à 17 cm + queue 12 cm",
+  "habitat": "Vergers, murets, forêts, maisons",
+  "region": "Presque partout",
+  "usages": "Hiberne souvent dans les maisons.",
+  "distinguer": {
+   "glis-glis": "Le loir est gris uni, sans masque noir."
+  }
+ },
+ {
+  "id": "muscardinus-avellanarius",
+  "latin": "Muscardinus avellanarius",
+  "nom": "Muscardin",
+  "statut": "comestible",
+  "groupe": "rongeur",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Rat d'or"
+  ],
+  "criteres": [
+   "Tout petit rongeur roux doré",
+   "Queue touffue",
+   "Grands yeux noirs",
+   "Noisettes percées d'un trou rond et lisse"
+  ],
+  "confusions": [
+   "micromys-minutus"
+  ],
+  "mois": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "6 à 9 cm + queue 7 cm",
+  "habitat": "Haies, lisières, taillis de noisetiers",
+  "region": "Presque partout, discret",
+  "usages": "Espèce protégée : ne pas capturer, déranger ni détruire son gîte. On le repère surtout à ses noisettes rongées.",
+  "distinguer": {
+   "micromys-minutus": "Le rat des moissons a une queue fine et nue qui s'enroule."
+  }
+ },
+ {
+  "id": "cricetus-cricetus",
+  "latin": "Cricetus cricetus",
+  "nom": "Grand hamster",
+  "statut": "mortel",
+  "groupe": "rongeur",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Hamster d'Europe",
+   "Marmotte de Strasbourg"
+  ],
+  "criteres": [
+   "Dos brun-roux, ventre noir",
+   "Taches blanches sur les joues et les flancs",
+   "Joues gonflables (abajoues)",
+   "Terrier profond dans les champs"
+  ],
+  "confusions": [
+   "marmota-marmota"
+  ],
+  "mois": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "taille": "20 à 30 cm",
+  "habitat": "Champs de céréales et de luzerne sur sols profonds",
+  "region": "Alsace",
+  "usages": "Espèce protégée : ne pas capturer, déranger ni détruire son gîte. Moins de 1 000 individus en France ; un plan national tente de le sauver.",
+  "distinguer": {
+   "marmota-marmota": "La marmotte est bien plus grande et vit en montagne."
+  }
+ },
+ {
+  "id": "apodemus-sylvaticus",
+  "latin": "Apodemus sylvaticus",
+  "nom": "Mulot sylvestre",
+  "statut": "sans-interet",
+  "groupe": "rongeur",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Mulot"
+  ],
+  "criteres": [
+   "Dos brun-roux, ventre gris clair bien séparé",
+   "Grands yeux et grandes oreilles",
+   "Queue aussi longue que le corps",
+   "Sauts rapides"
+  ],
+  "confusions": [
+   "apodemus-flavicollis",
+   "mus-musculus"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "8 à 11 cm + queue 9 cm",
+  "habitat": "Bois, haies, jardins, champs",
+  "region": "Partout",
+  "usages": "Très commun ; proie de la chouette, du renard et de la belette.",
+  "distinguer": {
+   "apodemus-flavicollis": "Le mulot à collier a une bande jaune sur la gorge.",
+   "mus-musculus": "La souris est grise uniforme, à petits yeux."
+  }
+ },
+ {
+  "id": "apodemus-flavicollis",
+  "latin": "Apodemus flavicollis",
+  "nom": "Mulot à collier",
+  "statut": "sans-interet",
+  "groupe": "rongeur",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [
+   "Dos roux vif, ventre blanc pur",
+   "Collier jaune sur la gorge",
+   "Grands yeux et grandes oreilles",
+   "Queue très longue"
+  ],
+  "confusions": [
+   "apodemus-sylvaticus"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "9 à 12 cm + queue 11 cm",
+  "habitat": "Forêts de feuillus",
+  "region": "Presque partout",
+  "usages": "Grimpe aux arbres plus que le mulot sylvestre.",
+  "distinguer": {
+   "apodemus-sylvaticus": "Le mulot sylvestre n'a pas de collier jaune complet."
+  }
+ },
+ {
+  "id": "micromys-minutus",
+  "latin": "Micromys minutus",
+  "nom": "Rat des moissons",
+  "statut": "sans-interet",
+  "groupe": "rongeur",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [
+   "Le plus petit rongeur d'Europe",
+   "Pelage roux vif",
+   "Queue qui s'enroule autour des tiges",
+   "Nid en boule tressé dans les herbes"
+  ],
+  "confusions": [
+   "muscardinus-avellanarius"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "5 à 7 cm + queue 6 cm",
+  "habitat": "Hautes herbes, roselières, cultures",
+  "region": "Presque partout, discret",
+  "usages": "On le trouve surtout grâce à ses nids en boule.",
+  "distinguer": {
+   "muscardinus-avellanarius": "Le muscardin a une queue touffue."
+  }
+ },
+ {
+  "id": "clethrionomys-glareolus",
+  "latin": "Clethrionomys glareolus",
+  "nom": "Campagnol roussâtre",
+  "statut": "sans-interet",
+  "groupe": "rongeur",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Campagnol des bois"
+  ],
+  "criteres": [
+   "Dos roux, flancs gris",
+   "Queue courte",
+   "Museau arrondi, petites oreilles",
+   "Actif le jour aussi"
+  ],
+  "confusions": [
+   "microtus-arvalis"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "8 à 11 cm + queue 5 cm",
+  "habitat": "Forêts, haies",
+  "region": "Presque partout",
+  "usages": "Proie très importante pour les rapaces nocturnes.",
+  "distinguer": {
+   "microtus-arvalis": "Le campagnol des champs est gris-brun, sans dos roux."
+  }
+ },
+ {
+  "id": "microtus-arvalis",
+  "latin": "Microtus arvalis",
+  "nom": "Campagnol des champs",
+  "statut": "sans-interet",
+  "groupe": "rongeur",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [
+   "Gris-brun clair",
+   "Queue très courte",
+   "Petites oreilles un peu visibles",
+   "Réseaux de petits trous dans les prés"
+  ],
+  "confusions": [
+   "microtus-agrestis",
+   "clethrionomys-glareolus"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "9 à 12 cm + queue 3 cm",
+  "habitat": "Champs, prairies, bords de routes",
+  "region": "Partout sauf le littoral méditerranéen",
+  "usages": "Ses pullulations font des dégâts aux cultures tous les quelques années.",
+  "distinguer": {
+   "microtus-agrestis": "Le campagnol agreste est plus foncé, à pelage hirsute.",
+   "clethrionomys-glareolus": "Le campagnol roussâtre a le dos roux."
+  }
+ },
+ {
+  "id": "microtus-agrestis",
+  "latin": "Microtus agrestis",
+  "nom": "Campagnol agreste",
+  "statut": "sans-interet",
+  "groupe": "rongeur",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [
+   "Gris-brun foncé",
+   "Pelage long et hirsute",
+   "Oreilles cachées dans le pelage",
+   "Lieux humides"
+  ],
+  "confusions": [
+   "microtus-arvalis"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "9 à 13 cm + queue 4 cm",
+  "habitat": "Prairies humides, landes, lisières",
+  "region": "Moitié nord, montagnes",
+  "usages": "Discret, actif jour et nuit.",
+  "distinguer": {
+   "microtus-arvalis": "Le campagnol des champs est plus clair et vit dans les lieux secs."
+  }
+ },
+ {
+  "id": "arvicola-amphibius",
+  "latin": "Arvicola amphibius",
+  "nom": "Campagnol terrestre",
+  "statut": "sans-interet",
+  "groupe": "rongeur",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Rat taupier",
+   "Grand campagnol"
+  ],
+  "criteres": [
+   "Gros campagnol brun",
+   "Queue de la moitié du corps",
+   "Forme fouisseuse : galeries et tas de terre dans les prés",
+   "Forme aquatique : nage au bord des rivières"
+  ],
+  "confusions": [
+   "arvicola-sapidus",
+   "talpa-europaea"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "15 à 20 cm + queue 8 cm",
+  "habitat": "Prairies, vergers ; bords des eaux",
+  "region": "Partout",
+  "usages": "Ses pullulations ravagent les prairies de montagne.",
+  "distinguer": {
+   "arvicola-sapidus": "Le campagnol amphibie vit au Sud et à l'Ouest, toujours au bord de l'eau.",
+   "talpa-europaea": "La taupe a des pattes en pelles et fait des taupinières en cône."
+  }
+ },
+ {
+  "id": "arvicola-sapidus",
+  "latin": "Arvicola sapidus",
+  "nom": "Campagnol amphibie",
+  "statut": "comestible",
+  "groupe": "rongeur",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Rat d'eau"
+  ],
+  "criteres": [
+   "Gros campagnol brun-gris",
+   "Toujours au bord de l'eau",
+   "Nage bien",
+   "Crottes en tas sur les berges"
+  ],
+  "confusions": [
+   "arvicola-amphibius",
+   "rattus-norvegicus"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "16 à 22 cm + queue 12 cm",
+  "habitat": "Bords des rivières, fossés, marais",
+  "region": "Sud et Ouest",
+  "usages": "Espèce protégée : ne pas capturer, déranger ni détruire son gîte. En déclin.",
+  "distinguer": {
+   "arvicola-amphibius": "Le campagnol terrestre vit surtout dans les prés, partout en France.",
+   "rattus-norvegicus": "Le surmulot a une longue queue nue et un museau pointu."
+  }
+ },
+ {
+  "id": "chionomys-nivalis",
+  "latin": "Chionomys nivalis",
+  "nom": "Campagnol des neiges",
+  "statut": "sans-interet",
+  "groupe": "rongeur",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [
+   "Gris clair",
+   "Longues moustaches",
+   "Queue claire assez longue",
+   "Vit dans les éboulis, au-dessus de la forêt"
+  ],
+  "confusions": [
+   "microtus-arvalis"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "11 à 14 cm + queue 6 cm",
+  "habitat": "Éboulis et rochers de montagne",
+  "region": "Alpes, Pyrénées, Massif central",
+  "usages": "Actif tout l'hiver sous la neige.",
+  "distinguer": {
+   "microtus-arvalis": "Le campagnol des champs vit dans les prés, à courtes moustaches."
+  }
+ },
+ {
+  "id": "erinaceus-europaeus",
+  "latin": "Erinaceus europaeus",
+  "nom": "Hérisson d'Europe",
+  "statut": "comestible",
+  "groupe": "insectivore",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Hérisson"
+  ],
+  "criteres": [
+   "Dos couvert de piquants",
+   "Se roule en boule",
+   "Museau pointu, petits yeux noirs",
+   "Nocturne, souffle et grogne"
+  ],
+  "confusions": [],
+  "mois": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "20 à 30 cm ; 0,7 à 1,2 kg",
+  "habitat": "Jardins, haies, bocage, parcs",
+  "region": "Partout",
+  "usages": "Espèce protégée : ne pas capturer, déranger ni détruire son gîte. Ne lui donnez jamais de lait (il le rend malade) : de l'eau et des croquettes pour chat. Laissez un passage dans les clôtures.",
+  "distinguer": {}
+ },
+ {
+  "id": "talpa-europaea",
+  "latin": "Talpa europaea",
+  "nom": "Taupe d'Europe",
+  "statut": "sans-interet",
+  "groupe": "insectivore",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Taupe"
+  ],
+  "criteres": [
+   "Pelage noir velouté",
+   "Pattes avant en larges pelles",
+   "Yeux minuscules cachés",
+   "Taupinières en cônes de terre"
+  ],
+  "confusions": [
+   "arvicola-amphibius",
+   "galemys-pyrenaicus"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "12 à 16 cm",
+  "habitat": "Prairies, jardins, forêts",
+  "region": "Partout sauf la Corse",
+  "usages": "Elle mange vers et larves ; ses galeries aèrent le sol.",
+  "distinguer": {
+   "arvicola-amphibius": "Le campagnol terrestre est un rongeur, à tas de terre plats.",
+   "galemys-pyrenaicus": "Le desman vit dans les torrents, avec un museau en trompe."
+  }
+ },
+ {
+  "id": "galemys-pyrenaicus",
+  "latin": "Galemys pyrenaicus",
+  "nom": "Desman des Pyrénées",
+  "statut": "mortel",
+  "groupe": "insectivore",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Rat-trompette"
+  ],
+  "criteres": [
+   "Museau allongé en trompe mobile",
+   "Pattes arrière palmées",
+   "Longue queue aplatie au bout",
+   "Nage sous l'eau, la nuit"
+  ],
+  "confusions": [
+   "neomys-fodiens"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "11 à 16 cm + queue 15 cm",
+  "habitat": "Torrents et ruisseaux froids et propres",
+  "region": "Pyrénées",
+  "usages": "Espèce protégée : ne pas capturer, déranger ni détruire son gîte. Menacé ; ses crottes sur les rochers des torrents signalent sa présence.",
+  "distinguer": {
+   "neomys-fodiens": "La crossope est plus petite, sans trompe, noire et blanche."
+  }
+ },
+ {
+  "id": "crocidura-russula",
+  "latin": "Crocidura russula",
+  "nom": "Musaraigne musette",
+  "statut": "sans-interet",
+  "groupe": "insectivore",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [
+   "Musaraigne gris-brun",
+   "Dents entièrement blanches",
+   "Longs poils épars sur la queue",
+   "Odeur musquée"
+  ],
+  "confusions": [
+   "sorex-coronatus",
+   "mus-musculus"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "6 à 9 cm + queue 4 cm",
+  "habitat": "Jardins, haies, près des maisons",
+  "region": "Partout sauf le Nord-Est",
+  "usages": "Souvent trouvée morte, rapportée par les chats.",
+  "distinguer": {
+   "sorex-coronatus": "La musaraigne couronnée a des dents à pointe rouge.",
+   "mus-musculus": "La souris a des incisives de rongeur, de grands yeux et des oreilles visibles."
+  }
+ },
+ {
+  "id": "sorex-coronatus",
+  "latin": "Sorex coronatus",
+  "nom": "Musaraigne couronnée",
+  "statut": "sans-interet",
+  "groupe": "insectivore",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [
+   "Dos brun foncé, flancs plus clairs, ventre gris",
+   "Pointe des dents rouge-brun",
+   "Museau très pointu",
+   "Queue courte"
+  ],
+  "confusions": [
+   "crocidura-russula",
+   "sorex-minutus"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "6 à 8 cm + queue 4 cm",
+  "habitat": "Bois, haies, prairies humides",
+  "region": "Presque partout",
+  "usages": "Mange sans arrêt, jour et nuit.",
+  "distinguer": {
+   "crocidura-russula": "La musaraigne musette a des dents blanches.",
+   "sorex-minutus": "La musaraigne pygmée est plus petite, à queue relativement plus longue."
+  }
+ },
+ {
+  "id": "sorex-minutus",
+  "latin": "Sorex minutus",
+  "nom": "Musaraigne pygmée",
+  "statut": "sans-interet",
+  "groupe": "insectivore",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Musaraigne naine"
+  ],
+  "criteres": [
+   "Très petite musaraigne",
+   "Queue épaisse et longue, poilue",
+   "Dents à pointe rouge",
+   "Dos brun"
+  ],
+  "confusions": [
+   "sorex-coronatus"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "4 à 6 cm + queue 4 cm",
+  "habitat": "Landes, prairies, bois",
+  "region": "Presque partout",
+  "usages": "Doit manger toutes les deux à trois heures.",
+  "distinguer": {
+   "sorex-coronatus": "La musaraigne couronnée est plus grande, à queue plus courte."
+  }
+ },
+ {
+  "id": "neomys-fodiens",
+  "latin": "Neomys fodiens",
+  "nom": "Crossope aquatique",
+  "statut": "comestible",
+  "groupe": "insectivore",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Musaraigne aquatique"
+  ],
+  "criteres": [
+   "Noire dessus, blanche dessous",
+   "Nage et plonge",
+   "Franges de poils sous les pattes et la queue",
+   "Dents à pointe rouge"
+  ],
+  "confusions": [
+   "galemys-pyrenaicus"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "7 à 10 cm + queue 6 cm",
+  "habitat": "Ruisseaux, sources, fossés propres",
+  "region": "Presque partout",
+  "usages": "Espèce protégée : ne pas capturer, déranger ni détruire son gîte. Sa salive est légèrement venimeuse pour ses proies.",
+  "distinguer": {
+   "galemys-pyrenaicus": "Le desman est plus grand, avec un museau en trompe."
+  }
+ },
+ {
+  "id": "suncus-etruscus",
+  "latin": "Suncus etruscus",
+  "nom": "Pachyure étrusque",
+  "statut": "sans-interet",
+  "groupe": "insectivore",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Musaraigne étrusque"
+  ],
+  "criteres": [
+   "Le plus petit mammifère d'Europe",
+   "Gris-brun",
+   "Grandes oreilles pour une musaraigne",
+   "Dents blanches"
+  ],
+  "confusions": [
+   "crocidura-russula"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "3,5 à 5 cm + queue 3 cm ; 2 g",
+  "habitat": "Murets, garrigues, oliveraies",
+  "region": "Littoral méditerranéen, Corse",
+  "usages": "Pèse moins qu'un morceau de sucre.",
+  "distinguer": {
+   "crocidura-russula": "La musaraigne musette est deux fois plus grande."
+  }
+ },
+ {
+  "id": "pipistrellus-pipistrellus",
+  "latin": "Pipistrellus pipistrellus",
+  "nom": "Pipistrelle commune",
+  "statut": "comestible",
+  "groupe": "chauve-souris",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Pipistrelle"
+  ],
+  "criteres": [
+   "Toute petite chauve-souris brune",
+   "Vole dès le crépuscule autour des lampadaires",
+   "Vol rapide et zigzagant",
+   "Gîte dans les fentes des maisons"
+  ],
+  "confusions": [
+   "eptesicus-serotinus"
+  ],
+  "mois": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "Corps 4 cm ; envergure 20 cm ; 5 g",
+  "habitat": "Villes, villages, jardins, lisières",
+  "region": "Partout",
+  "usages": "Toutes les chauves-souris sont protégées. Ne touchez jamais une chauve-souris à mains nues (rage) : si elle est au sol ou blessée, appelez un centre de soins ou SOS Chauves-souris. Elle mange des milliers de moustiques par nuit.",
+  "distinguer": {
+   "eptesicus-serotinus": "La sérotine est bien plus grande, au vol lent."
+  }
+ },
+ {
+  "id": "eptesicus-serotinus",
+  "latin": "Eptesicus serotinus",
+  "nom": "Sérotine commune",
+  "statut": "comestible",
+  "groupe": "chauve-souris",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Sérotine"
+  ],
+  "criteres": [
+   "Grande chauve-souris brun foncé",
+   "Vol lent et ample autour des arbres",
+   "Sort à la tombée de la nuit",
+   "Gîte dans les combles"
+  ],
+  "confusions": [
+   "nyctalus-noctula",
+   "pipistrellus-pipistrellus"
+  ],
+  "mois": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "Corps 7 cm ; envergure 35 cm",
+  "habitat": "Villages, bocage, parcs",
+  "region": "Partout",
+  "usages": "Toutes les chauves-souris sont protégées. Ne touchez jamais une chauve-souris à mains nues (rage) : si elle est au sol ou blessée, appelez un centre de soins ou SOS Chauves-souris.",
+  "distinguer": {
+   "nyctalus-noctula": "La noctule vole beaucoup plus haut et plus vite, tôt le soir.",
+   "pipistrellus-pipistrellus": "La pipistrelle est bien plus petite."
+  }
+ },
+ {
+  "id": "nyctalus-noctula",
+  "latin": "Nyctalus noctula",
+  "nom": "Noctule commune",
+  "statut": "comestible",
+  "groupe": "chauve-souris",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Noctule"
+  ],
+  "criteres": [
+   "Grande, pelage roux doré",
+   "Vol très haut et rapide, en piqué",
+   "Sort très tôt, parfois avant le coucher du soleil",
+   "Gîte dans les trous d'arbres"
+  ],
+  "confusions": [
+   "eptesicus-serotinus"
+  ],
+  "mois": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "Corps 7 cm ; envergure 38 cm",
+  "habitat": "Forêts, parcs, grands plans d'eau",
+  "region": "Partout, surtout en plaine",
+  "usages": "Toutes les chauves-souris sont protégées. Ne touchez jamais une chauve-souris à mains nues (rage) : si elle est au sol ou blessée, appelez un centre de soins ou SOS Chauves-souris.",
+  "distinguer": {
+   "eptesicus-serotinus": "La sérotine vole plus bas et plus lentement, plus tard."
+  }
+ },
+ {
+  "id": "plecotus-auritus",
+  "latin": "Plecotus auritus",
+  "nom": "Oreillard roux",
+  "statut": "comestible",
+  "groupe": "chauve-souris",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Oreillard"
+  ],
+  "criteres": [
+   "Oreilles immenses, presque aussi longues que le corps",
+   "Repliées sous les ailes au repos",
+   "Vol lent, papillonnant",
+   "Cueille les insectes sur les feuilles"
+  ],
+  "confusions": [
+   "rhinolophus-hipposideros"
+  ],
+  "mois": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "Corps 4,5 cm ; envergure 26 cm",
+  "habitat": "Forêts, parcs, greniers",
+  "region": "Partout",
+  "usages": "Toutes les chauves-souris sont protégées. Ne touchez jamais une chauve-souris à mains nues (rage) : si elle est au sol ou blessée, appelez un centre de soins ou SOS Chauves-souris.",
+  "distinguer": {
+   "rhinolophus-hipposideros": "Le petit rhinolophe a un nez en fer à cheval et de petites oreilles."
+  }
+ },
+ {
+  "id": "rhinolophus-ferrumequinum",
+  "latin": "Rhinolophus ferrumequinum",
+  "nom": "Grand rhinolophe",
+  "statut": "comestible",
+  "groupe": "chauve-souris",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [
+   "Nez en fer à cheval",
+   "S'enveloppe dans ses ailes au repos, pendue la tête en bas",
+   "Grande, gris-brun",
+   "Vol lent, près du sol"
+  ],
+  "confusions": [
+   "rhinolophus-hipposideros"
+  ],
+  "mois": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "Corps 6 cm ; envergure 35 cm",
+  "habitat": "Bocage, grottes, granges, combles",
+  "region": "Partout sauf le Nord-Est",
+  "usages": "Toutes les chauves-souris sont protégées. Ne touchez jamais une chauve-souris à mains nues (rage) : si elle est au sol ou blessée, appelez un centre de soins ou SOS Chauves-souris. En déclin : les combles et les haies lui sont vitaux.",
+  "distinguer": {
+   "rhinolophus-hipposideros": "Le petit rhinolophe est de la taille d'une prune."
+  }
+ },
+ {
+  "id": "rhinolophus-hipposideros",
+  "latin": "Rhinolophus hipposideros",
+  "nom": "Petit rhinolophe",
+  "statut": "comestible",
+  "groupe": "chauve-souris",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [
+   "Nez en fer à cheval",
+   "Toute petite, enveloppée dans ses ailes comme une prune",
+   "Pendue librement au plafond",
+   "Vol bas et souple"
+  ],
+  "confusions": [
+   "rhinolophus-ferrumequinum",
+   "plecotus-auritus"
+  ],
+  "mois": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "Corps 4 cm ; envergure 22 cm",
+  "habitat": "Bocage, caves, combles",
+  "region": "Partout sauf le Nord",
+  "usages": "Toutes les chauves-souris sont protégées. Ne touchez jamais une chauve-souris à mains nues (rage) : si elle est au sol ou blessée, appelez un centre de soins ou SOS Chauves-souris.",
+  "distinguer": {
+   "rhinolophus-ferrumequinum": "Le grand rhinolophe est deux fois plus gros.",
+   "plecotus-auritus": "L'oreillard a d'immenses oreilles et pas de fer à cheval."
+  }
+ },
+ {
+  "id": "myotis-daubentonii",
+  "latin": "Myotis daubentonii",
+  "nom": "Murin de Daubenton",
+  "statut": "comestible",
+  "groupe": "chauve-souris",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [
+   "Vole en rasant la surface de l'eau",
+   "Attrape les insectes avec ses grands pieds",
+   "Dos brun, ventre clair",
+   "Gîte sous les ponts et dans les arbres"
+  ],
+  "confusions": [
+   "pipistrellus-pipistrellus"
+  ],
+  "mois": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "Corps 5 cm ; envergure 26 cm",
+  "habitat": "Étangs, rivières lentes, canaux",
+  "region": "Partout",
+  "usages": "Toutes les chauves-souris sont protégées. Ne touchez jamais une chauve-souris à mains nues (rage) : si elle est au sol ou blessée, appelez un centre de soins ou SOS Chauves-souris.",
+  "distinguer": {
+   "pipistrellus-pipistrellus": "La pipistrelle vole autour des lampadaires, pas au ras de l'eau."
+  }
+ },
+ {
+  "id": "myotis-myotis",
+  "latin": "Myotis myotis",
+  "nom": "Grand murin",
+  "statut": "comestible",
+  "groupe": "chauve-souris",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [
+   "Très grande chauve-souris",
+   "Ventre blanc, dos brun",
+   "Grandes oreilles",
+   "Colonies dans les combles et les grottes"
+  ],
+  "confusions": [
+   "eptesicus-serotinus"
+  ],
+  "mois": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "Corps 8 cm ; envergure 40 cm",
+  "habitat": "Combles d'églises, grottes ; chasse en forêt",
+  "region": "Presque partout sauf le Nord-Ouest",
+  "usages": "Toutes les chauves-souris sont protégées. Ne touchez jamais une chauve-souris à mains nues (rage) : si elle est au sol ou blessée, appelez un centre de soins ou SOS Chauves-souris. Elle chasse les carabes au sol.",
+  "distinguer": {
+   "eptesicus-serotinus": "La sérotine est brun foncé dessous aussi."
+  }
+ }
+]

@@ -1,0 +1,69 @@
+# id	latin	nom	statut	groupe	note
+# statuts (identifiants du moteur) : comestible = Protégé, sans-interet = Non protégé (chassable ou non), toxique = Introduit, mortel = Menacé
+cervus-elaphus	Cervus elaphus	Cerf élaphe	sans-interet	ongule	chassable
+capreolus-capreolus	Capreolus capreolus	Chevreuil	sans-interet	ongule	chassable
+dama-dama	Dama dama	Daim	sans-interet	ongule	chassable, introduit anciennement
+cervus-nippon	Cervus nippon	Cerf sika	toxique	ongule	introduit
+sus-scrofa	Sus scrofa	Sanglier	sans-interet	ongule	chassable
+rupicapra-rupicapra	Rupicapra rupicapra	Chamois	sans-interet	ongule	chassable
+rupicapra-pyrenaica	Rupicapra pyrenaica	Isard	sans-interet	ongule	chassable
+capra-ibex	Capra ibex	Bouquetin des Alpes	comestible	ongule	protégé
+ovis-gmelini	Ovis gmelini	Mouflon	toxique	ongule	introduit, chassable
+vulpes-vulpes	Vulpes vulpes	Renard roux	sans-interet	carnivore	chassable
+canis-lupus	Canis lupus	Loup gris	comestible	carnivore	protégé
+lynx-lynx	Lynx lynx	Lynx boréal	mortel	carnivore	protégé, menacé
+ursus-arctos	Ursus arctos	Ours brun	mortel	carnivore	protégé, menacé
+felis-silvestris	Felis silvestris	Chat forestier	comestible	carnivore	protégé
+genetta-genetta	Genetta genetta	Genette commune	comestible	carnivore	protégée
+meles-meles	Meles meles	Blaireau européen	sans-interet	carnivore	chassable
+martes-martes	Martes martes	Martre des pins	sans-interet	carnivore	chassable
+martes-foina	Martes foina	Fouine	sans-interet	carnivore	chassable
+mustela-putorius	Mustela putorius	Putois d'Europe	sans-interet	carnivore	chassable, en déclin
+mustela-nivalis	Mustela nivalis	Belette	sans-interet	carnivore	chassable
+mustela-erminea	Mustela erminea	Hermine	sans-interet	carnivore	chassable
+lutra-lutra	Lutra lutra	Loutre d'Europe	comestible	carnivore	protégée
+mustela-lutreola	Mustela lutreola	Vison d'Europe	mortel	carnivore	protégé, au bord de l'extinction
+neogale-vison	Neogale vison	Vison d'Amérique	toxique	carnivore	introduit, envahissant
+procyon-lotor	Procyon lotor	Raton laveur	toxique	carnivore	introduit, envahissant
+nyctereutes-procyonoides	Nyctereutes procyonoides	Chien viverrin	toxique	carnivore	introduit, envahissant
+lepus-europaeus	Lepus europaeus	Lièvre d'Europe	sans-interet	lagomorphe	chassable
+oryctolagus-cuniculus	Oryctolagus cuniculus	Lapin de garenne	sans-interet	lagomorphe	chassable
+lepus-timidus	Lepus timidus	Lièvre variable	sans-interet	lagomorphe	chassable, montagne
+sciurus-vulgaris	Sciurus vulgaris	Écureuil roux	comestible	rongeur	protégé
+tamias-sibiricus	Tamias sibiricus	Écureuil de Corée	toxique	rongeur	introduit
+marmota-marmota	Marmota marmota	Marmotte des Alpes	sans-interet	rongeur	
+castor-fiber	Castor fiber	Castor d'Europe	comestible	rongeur	protégé
+myocastor-coypus	Myocastor coypus	Ragondin	toxique	rongeur	introduit, envahissant
+ondatra-zibethicus	Ondatra zibethicus	Rat musqué	toxique	rongeur	introduit, envahissant
+rattus-norvegicus	Rattus norvegicus	Rat surmulot	toxique	rongeur	introduit anciennement
+rattus-rattus	Rattus rattus	Rat noir	toxique	rongeur	introduit anciennement
+mus-musculus	Mus musculus	Souris grise	toxique	rongeur	introduite anciennement
+glis-glis	Glis glis	Loir gris	sans-interet	rongeur	
+eliomys-quercinus	Eliomys quercinus	Lérot	sans-interet	rongeur	
+muscardinus-avellanarius	Muscardinus avellanarius	Muscardin	comestible	rongeur	protégé
+cricetus-cricetus	Cricetus cricetus	Grand hamster	mortel	rongeur	protégé, au bord de l'extinction (Alsace)
+apodemus-sylvaticus	Apodemus sylvaticus	Mulot sylvestre	sans-interet	rongeur	
+apodemus-flavicollis	Apodemus flavicollis	Mulot à collier	sans-interet	rongeur	
+micromys-minutus	Micromys minutus	Rat des moissons	sans-interet	rongeur	
+clethrionomys-glareolus	Clethrionomys glareolus	Campagnol roussâtre	sans-interet	rongeur	
+microtus-arvalis	Microtus arvalis	Campagnol des champs	sans-interet	rongeur	
+microtus-agrestis	Microtus agrestis	Campagnol agreste	sans-interet	rongeur	
+arvicola-amphibius	Arvicola amphibius	Campagnol terrestre	sans-interet	rongeur	
+arvicola-sapidus	Arvicola sapidus	Campagnol amphibie	comestible	rongeur	protégé
+chionomys-nivalis	Chionomys nivalis	Campagnol des neiges	sans-interet	rongeur	montagne
+erinaceus-europaeus	Erinaceus europaeus	Hérisson d'Europe	comestible	insectivore	protégé
+talpa-europaea	Talpa europaea	Taupe d'Europe	sans-interet	insectivore	
+galemys-pyrenaicus	Galemys pyrenaicus	Desman des Pyrénées	mortel	insectivore	protégé, menacé
+crocidura-russula	Crocidura russula	Musaraigne musette	sans-interet	insectivore	
+sorex-coronatus	Sorex coronatus	Musaraigne couronnée	sans-interet	insectivore	
+sorex-minutus	Sorex minutus	Musaraigne pygmée	sans-interet	insectivore	
+neomys-fodiens	Neomys fodiens	Crossope aquatique	comestible	insectivore	protégée
+suncus-etruscus	Suncus etruscus	Pachyure étrusque	sans-interet	insectivore	
+pipistrellus-pipistrellus	Pipistrellus pipistrellus	Pipistrelle commune	comestible	chauve-souris	protégée
+eptesicus-serotinus	Eptesicus serotinus	Sérotine commune	comestible	chauve-souris	protégée
+nyctalus-noctula	Nyctalus noctula	Noctule commune	comestible	chauve-souris	protégée
+plecotus-auritus	Plecotus auritus	Oreillard roux	comestible	chauve-souris	protégé
+rhinolophus-ferrumequinum	Rhinolophus ferrumequinum	Grand rhinolophe	comestible	chauve-souris	protégé
+rhinolophus-hipposideros	Rhinolophus hipposideros	Petit rhinolophe	comestible	chauve-souris	protégé
+myotis-daubentonii	Myotis daubentonii	Murin de Daubenton	comestible	chauve-souris	protégé
+myotis-myotis	Myotis myotis	Grand murin	comestible	chauve-souris	protégé

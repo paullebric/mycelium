@@ -56,6 +56,10 @@ android {
 
     buildTypes {
         release {
+            // Un AAB pour le Play Store doit toujours être signé avec la clé de mycélium : on refuse de le construire sans elle.
+            if (signature.getProperty("storeFile") == null && gradle.startParameter.taskNames.any { it.contains("bundle", ignoreCase = true) }) {
+                throw GradleException("Clé de signature absente (app-android/signature/keystore.properties) : l'AAB serait signé avec la clé de debug.")
+            }
             signingConfig = if (signature.getProperty("storeFile") != null) signingConfigs.getByName("publication") else signingConfigs.getByName("debug")
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }

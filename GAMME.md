@@ -13,6 +13,10 @@ clé dichotomique, fiches, carnet, filtres, dons). Éditeur sur le Play Store : 
 | **Sente** | mammifères (et leurs traces) | Sente · clé des mammifères | idée (nom provisoire) |
 | **Mue** | reptiles et amphibiens (~80 espèces) | Mue · reptiles et amphibiens | idée (nom provisoire) |
 
+Idées pour plus tard : **insectes** (commencer par les papillons de jour ou les libellules ;
+noms possibles Élytre, Chrysalide, Envol) et **coquillages et bord de mer** (estran, pêche à pied ;
+noms possibles Estran, Laisse, Marée).
+
 ## Direction artistique
 
 | App | Thème | Couleurs |

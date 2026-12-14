@@ -36,6 +36,9 @@ class Espece {
   Statut get statut => statuts[statutId]!;
   bool get secondaire => j['rang'] == 'secondaire';
 
+  /// Zone de marée (Estran) : 1 haut de plage … 4 grandes marées ; null hors carte de marée.
+  int? get zone => j['zone'] as int?;
+
   /// Espèce d'un pack en option (null : toujours présente).
   String? get pack => j['pack'] as String?;
   bool get precaution => j['precaution'] != null && j['precaution'] != false && j['precaution'] != '';

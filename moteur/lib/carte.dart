@@ -10,6 +10,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'arc.dart';
+import 'config.dart';
 import 'dessin.dart';
 import 'disposition.dart';
 import 'etat.dart';
@@ -38,7 +39,9 @@ class RepPlacee {
   final Noeud nd;
   final double x, y, s, alpha;
   final bool chemin;
-  RepPlacee(this.nd, this.x, this.y, this.s, this.alpha, this.chemin);
+  /// Point de la branche auquel la réponse est reliée par un trait fin, quand elle n'a pas pu se poser dessus.
+  final double? lx, ly;
+  RepPlacee(this.nd, this.x, this.y, this.s, this.alpha, this.chemin, {this.lx, this.ly});
 }
 
 /// Ce qui est sous le doigt.
@@ -86,7 +89,7 @@ class CarteControleur extends ChangeNotifier {
   bool _cadre = false;
 
   CarteControleur(this.d, this.nomDispo, TickerProvider vsync, {Carnet? carnet, Filtres? filtres, this.reduit = false})
-    : dispos = Dispositions(d, quinconce: true),
+    : dispos = Dispositions(d, quinconce: true, maree: app.maree != null),
       carnet = carnet ?? Carnet(d, StockageMemoire()),
       filtres = filtres ?? Filtres(d, StockageMemoire()),
       dessin = Dessin(d) {
@@ -874,21 +877,43 @@ class CarteControleur extends ChangeNotifier {
           break;
         }
       }
+      double? lx, ly;
       if (choix == null) {
-        final cxc = (bc.x0 + bc.x1) / 2, cyc = (bc.y0 + bc.y1) / 2, g = 6 / k, sp2 = s * 0.75, hw2 = repW * sp2 / 2;
-        final pp = courant.pos[P.id]!, dEnf = math.sqrt(math.pow(cxc - pp.x, 2) + math.pow(cyc - pp.y, 2));
-        double dist(List<double> c2) => math.sqrt(math.pow(c2[0] - pp.x, 2) + math.pow(c2[1] - pp.y, 2));
-        final cands = [
-          [cxc, bc.y1 + repHaut * sp2 + g],
-          [cxc, bc.y0 - repBas * sp2 - g],
-          [bc.x1 + hw2 + g, cyc],
-          [bc.x0 - hw2 - g, cyc],
-        ].where((c2) => dist(c2) < dEnf).toList()..sort((a, b) => dist(a).compareTo(dist(b)));
+        // Pas de place sur la branche : on pose la réponse tout contre le bout de SA branche (là où elle
+        // entre dans la carte suivante), jamais sur une branche sœur, et on l'y relie par un trait fin.
+        var ancre = bezier(e, 1);
+        for (var i = 1; i <= 48; i++) {
+          final q = bezier(e, i / 48);
+          if (bc.contient(q[0], q[1])) {
+            ancre = bezier(e, math.max(0, (i - 1) / 48));
+            break;
+          }
+        }
+        final g = 6 / k, sp2 = s * 0.75, hw2 = repW * sp2 / 2, hh2 = (repHaut + repBas) * sp2 / 2, dyb2 = (repBas - repHaut) * sp2 / 2;
+        // branches à ne pas recouvrir : les sœurs et celle qui arrive sur la question
+        final autres = <List<double>>[
+          for (final o in P.enfants)
+            if (o != c && estAffiche(o) && courant.aret[o.id] != null)
+              for (var i = 2; i < 40; i++) bezier(courant.aret[o.id]!, i / 40),
+          if (courant.aret[P.id] != null)
+            for (var i = 2; i < 40; i++) bezier(courant.aret[P.id]!, i / 40),
+        ];
+        final cands = <List<double>>[]; // centre de la boîte
+        for (final dx in const [-1, 0, 1]) {
+          for (final dy in const [-1, 0, 1]) {
+            if (dx == 0 && dy == 0) continue;
+            cands.add([ancre[0] + dx * (hw2 + g), ancre[1] + dy * (hh2 + g)]);
+          }
+        }
+        cands.sort((a, b) => (math.pow(a[0] - ancre[0], 2) + math.pow(a[1] - ancre[1], 2)).compareTo(math.pow(b[0] - ancre[0], 2) + math.pow(b[1] - ancre[1], 2)));
         for (final c2 in cands) {
-          final b2 = Boite(c2[0] - hw2, c2[1] - repHaut * sp2, c2[0] + hw2, c2[1] + repBas * sp2);
+          final b2 = Boite(c2[0] - hw2, c2[1] - hh2, c2[0] + hw2, c2[1] + hh2);
           if (!(b2.x0 > vx0 + m && b2.x1 < vx1 - m && b2.y0 > vy0 + m && b2.y1 < vy1 - m)) continue;
-          if (b2.chevauche(bp) || caches.any(b2.chevauche) || poses.any(b2.chevauche)) continue;
-          choix = ([c2[0], c2[1], -1], b2, 0.75, true);
+          if (b2.chevauche(bp) || b2.chevauche(bc) || caches.any(b2.chevauche) || poses.any(b2.chevauche)) continue;
+          if (autres.any((q) => b2.contient(q[0], q[1]))) continue;
+          choix = ([c2[0], c2[1] - dyb2, -1], b2, 0.75, true);
+          lx = ancre[0];
+          ly = ancre[1];
           break;
         }
       }
@@ -901,7 +926,7 @@ class CarteControleur extends ChangeNotifier {
       final alpha = opaciteApparition(P, c);
       if (choix.$4) {
         _tCur.remove(c.id);
-        out.add(RepPlacee(c, choix.$1[0], choix.$1[1], s, alpha, chem.contains(c.id)));
+        out.add(RepPlacee(c, choix.$1[0], choix.$1[1], s, alpha, chem.contains(c.id), lx: lx, ly: ly));
         continue;
       }
       final cible = choix.$1[2], prec = _tCur[c.id];

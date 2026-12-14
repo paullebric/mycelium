@@ -26,6 +26,8 @@ class Disposition {
   final Map<String, List<double>> aret; // courbe de Bézier cubique : x0 y0 x1 y1 x2 y2 x3 y3
   final double r, rc, r2, rp, r3; // rp : cercle pointillé du pack ; r3 : anneau de ses espèces
   final bool plein;
+  /// Carte de marée : rayons des limites des anneaux, du bord intérieur de la zone 1 au bord extérieur de la zone 4.
+  final List<double>? anneaux;
   final List<double> Function(List<double> a, List<double> b) hub;
   final List<double> Function(Noeud nd)? region;
   late Bornes bornes;
@@ -42,13 +44,14 @@ class Disposition {
     this.rp = 0,
     this.r3 = 0,
     this.plein = false,
+    this.anneaux,
     required this.hub,
     this.region,
   });
 
   /// Copie (les tables sont copiées, pas leurs éléments, qui ne sont jamais modifiés après le calcul).
   Disposition copie({double? rc}) {
-    final c = Disposition(nom, Map.of(pos), Map.of(aret), r: r, rc: rc ?? this.rc, r2: r2, rp: rp, r3: r3, plein: plein, hub: hub, region: region)
+    final c = Disposition(nom, Map.of(pos), Map.of(aret), r: r, rc: rc ?? this.rc, r2: r2, rp: rp, r3: r3, plein: plein, anneaux: anneaux, hub: hub, region: region)
       ..bornes = bornes;
     c.rep.addAll(rep);
     c.reg.addAll(reg);
@@ -64,7 +67,7 @@ Disposition interpoler(Disposition A, Disposition B, double t) {
   var rc = lerp(A.rc, B.rc, t);
   if (A.rc == 0 || B.rc == 0) rc = t < .5 ? A.rc : B.rc;
   final rp = A.rp > 0 && B.rp > 0 ? lerp(A.rp, B.rp, t) : (t < .5 ? A.rp : B.rp);
-  final R = Disposition(B.nom, {}, {}, r: B.r, rc: rc, r2: B.r2, rp: rp, r3: B.r3, plein: B.plein, hub: B.hub, region: B.region)..bornes = B.bornes;
+  final R = Disposition(B.nom, {}, {}, r: B.r, rc: rc, r2: B.r2, rp: rp, r3: B.r3, plein: B.plein, anneaux: B.anneaux, hub: B.hub, region: B.region)..bornes = B.bornes;
   R.arc = B.arc;
   B.pos.forEach((k, b) {
     final a = A.pos[k]!;
@@ -105,7 +108,13 @@ class Dispositions {
   /// Espèces voisines d'un même anneau décalées une sur deux vers l'intérieur / l'extérieur :
   /// deux fois plus de place pour chaque photo (l'app). Sans : disposition identique au site (tests).
   final bool quinconce;
-  Dispositions(this.d, {this.quinconce = false});
+
+  /// Carte de marée : chaque espèce est posée sur l'anneau de sa zone (1 à 4).
+  final bool maree;
+  Dispositions(this.d, {this.quinconce = false, this.maree = false});
+
+  /// Écart entre deux anneaux de marée.
+  static const pasMaree = 340.0;
 
   Disposition get(String nom) => _calc[nom] ??= switch (nom) {
     'radial' => _quinconce(polaire_(-math.pi / 2, math.pi * 1.5, 'radial')),
@@ -115,7 +124,7 @@ class Dispositions {
   };
 
   Disposition _quinconce(Disposition L) {
-    if (!quinconce) return L;
+    if (!quinconce || maree) return L;
     final parite = <int, int>{};
     for (final f in d.feuilles) {
       final p = L.pos[f.id]!;
@@ -170,6 +179,8 @@ class Dispositions {
       double r;
       if (nd.prof == 0) {
         r = 0;
+      } else if (nd.sp != null && maree) {
+        r = R + ((nd.sp!.zone ?? 1).clamp(1, 4) - 1) * math.max(pasMaree, R * .14);
       } else if (nd.sp != null) {
         r = nd.pk
             ? r3
@@ -220,6 +231,7 @@ class Dispositions {
         rp: d.nbPack > 0 ? rp : 0,
         r3: r3,
         plein: plein,
+        anneaux: maree ? [for (var i = 0; i <= 4; i++) R + (i - 0.5) * math.max(pasMaree, R * .14)] : null,
         hub: (a, b) => [0, 0],
         region: (nd) {
           final P = pos[nd.id]!;

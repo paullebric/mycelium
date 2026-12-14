@@ -1000,7 +1000,7 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
     final sp = nd.sp!, st = sp.statut, cr = c.carnet;
     final conf = sp.confusions.where((x) => c.d.esp.containsKey(x)).toList();
     final nbM = conf.where((x) => c.d.esp[x]!.statutId == 'mortel').length;
-    final comest = sp.statutId == 'comestible';
+    final comest = app.mangeTous || sp.statutId == 'comestible';
     final numero = 'N° ${(nd.iF + 1).toString().padLeft(3, '0')}';
     final trouve = cr.trouve(sp.id), mange = cr.mange(sp.id);
     final mois = moisLisibles(sp.j['mois'] as List?);
@@ -1169,7 +1169,7 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
                                   text: '${conf.length} espèce${conf.length > 1 ? 's' : ''}',
                                   style: const TextStyle(fontWeight: FontWeight.w700),
                                 ),
-                                if (nbM > 0) TextSpan(text: ' dont $nbM mortel${nbM > 1 ? 's' : ''}'),
+                                if (nbM > 0) TextSpan(text: ' dont $nbM ${(nbM > 1 ? app.statuts['mortel']!.$2 : app.statuts['mortel']!.$1).toLowerCase()}'),
                               ],
                             ),
                             maxLines: 1,
@@ -1636,7 +1636,9 @@ class IconeCouverts extends StatelessWidget {
 class _PeintreCouverts extends CustomPainter {
   final Color couleur;
   _PeintreCouverts(this.couleur);
-  static final _p = [cheminSVG('M7 3v7M4.5 3v4.5a2.5 2.5 0 0 0 5 0V3M7 10v11'), cheminSVG('M17 21V3c-2.2 1.3-3.2 4-3.2 7.2 0 1.6.9 2.8 3.2 2.8')];
+  static final _couverts = [cheminSVG('M7 3v7M4.5 3v4.5a2.5 2.5 0 0 0 5 0V3M7 10v11'), cheminSVG('M17 21V3c-2.2 1.3-3.2 4-3.2 7.2 0 1.6.9 2.8 3.2 2.8')];
+  static final _photo = [cheminSVG('M3.5 8.5h3.6l1.6-2.5h6.6l1.6 2.5h3.6v11h-17z'), cheminSVG('M12 16.6a3.3 3.3 0 1 0 0-6.6 3.3 3.3 0 0 0 0 6.6z')];
+  static List<Path> get _p => app.iconeMange == 'photo' ? _photo : _couverts;
   @override
   void paint(Canvas canvas, Size size) {
     canvas.scale(size.width / 24);

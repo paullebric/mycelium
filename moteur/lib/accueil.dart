@@ -102,7 +102,7 @@ class _AvertissementState extends State<Avertissement> {
                                   TextSpan(
                                     style: mono_(12, couleur: texteDanger),
                                     children: [
-                                      const TextSpan(text: 'Intoxication : '),
+                                      TextSpan(text: '${app.urgence} : '),
                                       TextSpan(text: '15', style: mono_(12, couleur: texte, poids: FontWeight.w700)),
                                       const TextSpan(text: ' ou centre antipoison'),
                                     ],
@@ -335,7 +335,9 @@ class Tuto extends ChangeNotifier {
   }
 
   String texte(EtapeTuto e) => e.titre == '${app.mange} !'
-      ? (comestibleChoisi
+      ? app.mangeTous
+            ? 'Touchez « ${app.mange} ! » pour garder l\'espèce dans votre carnet.'
+            : (comestibleChoisi
             ? 'Pour une espèce comestible, touchez « ${app.mange} ! » une fois dégustée.'
             : 'Pour une espèce comestible, un bouton « ${app.mange} ! » apparaît à côté de l\'étoile.')
       : e.texte;

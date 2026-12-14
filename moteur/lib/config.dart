@@ -46,11 +46,47 @@ class ConfigApp {
   /// Reprise des données de l'ancienne app Capacitor de mycélium (première ouverture sur Android).
   final bool repriseCapacitor;
 
+  /// Bouton « mangé » (vocabulaire app.mange) proposé pour toutes les espèces, pas seulement les comestibles.
+  final bool mangeTous;
+
+  /// Icône du bouton « mangé » : 'couverts' ou 'photo'.
+  final String iconeMange;
+
+  /// Titre de la rubrique « usages » de la fiche.
+  final String rubriqueUsages;
+
+  /// Mot devant le numéro d'urgence de l'avertissement d'ouverture.
+  final String urgence;
+
+  /// Début de phrase de l'urgence dans les réglages.
+  final String urgenceCas;
+
+  /// Note sous le choix du mois dans les filtres.
+  final String noteMois;
+
+  /// Ligne de la légende pour le signe « précaution » (null : pas de ligne).
+  final String? legendePrecaution;
+
+  /// Titre court de l'onglet « mangés » du carnet (par défaut : manges).
+  final String? ongletManges;
+
+  /// Carte en anneaux de marée (Estran) : la distance au centre d'une espèce suit sa zone (1 à 4).
+  final Maree? maree;
+
   const ConfigApp({
     this.saisons,
     this.exempleTuto,
     this.casFiche,
     this.repriseCapacitor = false,
+    this.mangeTous = false,
+    this.iconeMange = 'couverts',
+    this.rubriqueUsages = 'USAGES',
+    this.urgence = 'Intoxication',
+    this.urgenceCas = 'En cas d\'intoxication',
+    this.noteMois = 'Tranches larges : la pousse varie selon la météo, l\'altitude et la région.',
+    this.legendePrecaution = 'Comestible seulement avec précautions',
+    this.ongletManges,
+    this.maree,
     required this.id,
     required this.nom,
     required this.statuts,
@@ -82,3 +118,16 @@ class ConfigApp {
 
 /// Configuration de l'app en cours, fixée par lancer() avant le premier écran.
 late ConfigApp app;
+
+/// Anneaux de marée : du haut de plage (zone 1) aux grandes marées (zone 4).
+class Maree {
+  /// Nom de chaque anneau, du centre vers le bord (ex. « Plage · toujours »).
+  final List<String> noms;
+
+  /// Teinte de fond de chaque anneau, du centre vers le bord.
+  final List<int> couleurs;
+
+  /// Coefficient de marée minimal pour atteindre chaque anneau (pour le filtre du coefficient du jour).
+  final List<int> coefMin;
+  const Maree({required this.noms, required this.couleurs, required this.coefMin});
+}

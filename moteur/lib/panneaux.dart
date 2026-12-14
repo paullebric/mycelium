@@ -372,7 +372,7 @@ class PanneauFiltres extends StatelessWidget {
           ),
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 6),
-            child: Text('Tranches larges : la pousse varie selon la météo, l\'altitude et la région.', style: mono_(11, couleur: gris2)),
+            child: Text(app.noteMois, style: mono_(11, couleur: gris2)),
           ),
           rubrique('STATUT', haut: 14),
           for (final s in ['comestible', 'sans-interet', 'toxique', 'mortel']) ...[
@@ -571,7 +571,7 @@ class PanneauLegende extends StatelessWidget {
             ),
           ),
         ligne(CustomPaint(size: const Size(40, 10), painter: _TraitLegende()), 'Sosies de l\'espèce sélectionnée'),
-        ligne(CustomPaint(size: const Size(22, 22), painter: _PrecLegende()), 'Comestible seulement avec précautions'),
+        if (app.legendePrecaution != null) ligne(CustomPaint(size: const Size(22, 22), painter: _PrecLegende()), app.legendePrecaution!),
         ligne(CustomPaint(size: const Size(22, 22), painter: _CarnetLegende()), 'Espèce de mon carnet (trouvée)'),
         ligne(
           CustomPaint(size: const Size(40, 22), painter: _CourbesLegende()),
@@ -981,7 +981,7 @@ class PanneauReglages extends StatelessWidget {
                               text: app.alerteFicheVerifier,
                               style: mono_(12.5, poids: FontWeight.w600, hauteur: 1.45),
                             ),
-                            const TextSpan(text: ' En cas d\'intoxication : '),
+                            TextSpan(text: ' ${app.urgenceCas} : '),
                             TextSpan(
                               text: '15',
                               style: mono_(12.5, poids: FontWeight.w600, hauteur: 1.45),
@@ -1186,7 +1186,7 @@ class _PanneauCarnetState extends State<PanneauCarnet> {
             child: Row(
               children: [
                 _onglet('trouves', '★ Trouvés $nbT', ambre),
-                _onglet('manges', '${app.manges} $nbM', comestible),
+                _onglet('manges', '${app.ongletManges ?? app.manges} $nbM', comestible),
                 _onglet('atrouver', 'À trouver', ambre),
                 _onglet('stats', 'Stats', ambre),
               ],
@@ -2219,7 +2219,7 @@ class _FicheState extends State<Fiche> {
             ),
           ),
       ],
-      if (sp.j['usages'] != null) ...[rubrique('USAGES'), Text('${sp.j['usages']}', style: mono_(12.5, hauteur: 1.5))],
+      if (sp.j['usages'] != null) ...[rubrique(app.rubriqueUsages), Text('${sp.j['usages']}', style: mono_(12.5, hauteur: 1.5))],
       const SizedBox(height: 12),
       for (final (dt, dd) in [('habitat', sp.j['habitat']), ('saison', sp.j['saison'])])
         if (dd != null && '$dd'.isNotEmpty && !(app.casFiche?.any((x) => x.$2 == dt) ?? false)) Padding(
@@ -2538,7 +2538,7 @@ class _FicheState extends State<Fiche> {
               child: Row(
                 children: [
                   bas(trouve ? '★ Trouvé' : '☆ Trouvé !', ambre, trouve, () => widget.carnet('trouve', sp, _rect(widget.cleTrouve)), cle: widget.cleTrouve),
-                  if (sp.statutId == 'comestible') ...[
+                  if (app.mangeTous || sp.statutId == 'comestible') ...[
                     const SizedBox(width: 8),
                     bas(
                       mange ? '${app.mange} ✓' : '${app.mange} !',

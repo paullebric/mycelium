@@ -467,7 +467,7 @@ class AccueilState extends State<Accueil> with TickerProviderStateMixin {
     }
     c.rafraichir();
     final apres = act == 'trouve' ? carnet.trouve(sp.id) : carnet.mange(sp.id);
-    tuto.comestibleChoisi = sp.statutId == 'comestible';
+    tuto.comestibleChoisi = app.mangeTous || sp.statutId == 'comestible';
     if (!avant && apres) {
       HapticFeedback.lightImpact();
       tuto.signal(act);

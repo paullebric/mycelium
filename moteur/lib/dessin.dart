@@ -24,6 +24,7 @@ class Dessin {
 
   final Map<String, Rect> boites = {}; // boîte de la carte de chaque question (unités locales)
   Path? _courbes, _maitresses;
+  ui.Picture? _fondMaree;
   Float32List? _cercleP;
   double _rc = 0;
   final Map<String, ui.Picture> _pics = {};
@@ -45,7 +46,13 @@ class Dessin {
 
   /// Préparation propre à une disposition : courbes de niveau, cercle des principaux.
   void preparer(Disposition L) {
-    _courbesDeNiveau(L);
+    _fondMaree?.dispose();
+    _fondMaree = L.anneaux != null && app.maree != null ? _enregistrer((cv) => _peindreMaree(cv, L.anneaux!, app.maree!, L.plein)) : null;
+    if (_fondMaree != null) {
+      _courbes = _maitresses = null;
+    } else {
+      _courbesDeNiveau(L);
+    }
     _cercleP = null;
     _rc = L.rc;
     // cercles pointillés : principaux, et limite des espèces du pack
@@ -78,6 +85,141 @@ class Dessin {
       : px * 10 < 8.5
       ? 2
       : 4;
+
+  /// Fond de la carte de marée : un anneau par zone, bords doucement ondulés, textures discrètes
+  /// (grains de sable, rides, rochers et fucus, laminaires et vaguelettes) et nom de chaque anneau en haut.
+  void _peindreMaree(Canvas c, List<double> rb, Maree m, bool plein) {
+    final pas = rb[1] - rb[0], u = pas / 40; // u : une unité de la maquette
+    final alea = math.Random(7);
+    Path bord(double r, double amp, int k, double ph) {
+      final p = Path();
+      for (var i = 0; i <= 360; i++) {
+        final a = i / 360 * 2 * math.pi;
+        final rr = r + amp * math.sin(k * a + ph) + amp * .5 * math.sin((k + 3) * a + ph * 2);
+        i == 0 ? p.moveTo(math.cos(a) * rr, math.sin(a) * rr) : p.lineTo(math.cos(a) * rr, math.sin(a) * rr);
+      }
+      return p..close();
+    }
+
+    const ph = [.3, 1.7, 2.9, 4.1, 5.3];
+    final bords = [for (var i = 0; i < 5; i++) bord(rb[i], i == 4 ? 0 : 4 * u, 9 + 2 * i, ph[i])];
+    // du bord vers le centre : chaque disque recouvre le précédent
+    for (var i = 3; i >= 0; i--) {
+      c.drawPath(bords[i + 1], Paint()..color = Color(m.couleurs[i]));
+    }
+    c.drawPath(bords[0], Paint()..color = Color.lerp(Color(m.couleurs[0]), const Color(0xFFFFFFFF), .72)!);
+    double rDans(int i) => rb[i] + (rb[i + 1] - rb[i]) * (.12 + .76 * alea.nextDouble());
+    Offset pt(double a, double r) => Offset(math.cos(a) * r, math.sin(a) * r);
+    int nb(int i, double surf) => (math.pi * (rb[i + 1] * rb[i + 1] - rb[i] * rb[i]) / (surf * u * u)).round();
+    // zone 1 : grains de sable
+    final grain = Paint()..color = const Color(0xFFC8B78A).withValues(alpha: .45);
+    for (var n = nb(0, 90); n > 0; n--) {
+      c.drawCircle(pt(alea.nextDouble() * 2 * math.pi, rDans(0)), (.6 + alea.nextDouble() * .7) * u, grain);
+    }
+    // zone 2 : rides de sable mouillé
+    final ride = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = u
+      ..strokeCap = StrokeCap.round
+      ..color = const Color(0xFFB8AE8C).withValues(alpha: .55);
+    for (var n = nb(1, 260); n > 0; n--) {
+      final a = alea.nextDouble() * 2 * math.pi, r = rDans(1), l = (6 + alea.nextDouble() * 6) * u, ta = a + math.pi / 2;
+      final o = pt(a, r);
+      c.drawPath(
+        Path()
+          ..moveTo(o.dx - l * math.cos(ta), o.dy - l * math.sin(ta))
+          ..quadraticBezierTo(o.dx + 2 * u * math.cos(a), o.dy + 2 * u * math.sin(a), o.dx + l * math.cos(ta), o.dy + l * math.sin(ta)),
+        ride,
+      );
+    }
+    // zone 3 : rochers et touffes de fucus
+    final roche = Paint()..color = const Color(0xFFA9B4AF).withValues(alpha: .75);
+    final fucus = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.6 * u
+      ..strokeCap = StrokeCap.round
+      ..color = const Color(0xFF8C8A4A).withValues(alpha: .65);
+    for (var n = nb(2, 520); n > 0; n--) {
+      final o = pt(alea.nextDouble() * 2 * math.pi, rDans(2)), w = (5 + alea.nextDouble() * 6) * u, h = (3.5 + alea.nextDouble() * 3) * u;
+      c.save();
+      c.translate(o.dx, o.dy);
+      c.rotate(alea.nextDouble() * math.pi);
+      c.drawOval(Rect.fromCenter(center: Offset.zero, width: 2 * w, height: 2 * h), roche);
+      c.restore();
+      if (alea.nextDouble() < .7) {
+        final fa = alea.nextDouble() * 2 * math.pi;
+        for (final d in const [.4, -1.0]) {
+          c.drawPath(
+            Path()
+              ..moveTo(o.dx, o.dy)
+              ..quadraticBezierTo(o.dx + 4 * u * math.cos(fa + d * .5), o.dy + 4 * u * math.sin(fa + d * .5), o.dx + 7 * u * math.cos(fa + d), o.dy + 7 * u * math.sin(fa + d)),
+            fucus,
+          );
+        }
+      }
+    }
+    // zone 4 : rubans de laminaires et vaguelettes
+    final lam = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.4 * u
+      ..strokeCap = StrokeCap.round
+      ..color = const Color(0xFF6F8B6A).withValues(alpha: .45);
+    final vague = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.2 * u
+      ..strokeCap = StrokeCap.round
+      ..color = const Color(0xFFFFFFFF).withValues(alpha: .7);
+    for (var n = nb(3, 300); n > 0; n--) {
+      final a = alea.nextDouble() * 2 * math.pi, o = pt(a, rDans(3));
+      if (n.isOdd) {
+        final ta = a + math.pi / 2, l = 5 * u;
+        c.drawPath(
+          Path()
+            ..moveTo(o.dx - l * math.cos(ta), o.dy - l * math.sin(ta))
+            ..quadraticBezierTo(o.dx + 2 * u * math.cos(a), o.dy + 2 * u * math.sin(a), o.dx, o.dy)
+            ..quadraticBezierTo(o.dx - 2 * u * math.cos(a) + l * .5 * math.cos(ta), o.dy - 2 * u * math.sin(a) + l * .5 * math.sin(ta), o.dx + l * math.cos(ta), o.dy + l * math.sin(ta)),
+          vague,
+        );
+      } else {
+        final dx = (3 + alea.nextDouble() * 3) * u;
+        c.drawPath(
+          Path()
+            ..moveTo(o.dx, o.dy)
+            ..quadraticBezierTo(o.dx + dx, o.dy - 4 * u, o.dx + (alea.nextDouble() * 2 - 1) * u, o.dy - 9 * u)
+            ..quadraticBezierTo(o.dx - dx * .6, o.dy - 13 * u, o.dx + alea.nextDouble() * 3 * u, o.dy - 17 * u),
+          lam,
+        );
+      }
+    }
+    // limites claires entre les anneaux
+    final lim = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.5 * u
+      ..color = const Color(0xFFFFFFFF).withValues(alpha: .7);
+    for (var i = 0; i < 4; i++) {
+      c.drawPath(bords[i], lim);
+    }
+    // nom de chaque anneau dans une pastille : à gauche (côté vide de l'éventail), en haut sur la carte ronde
+    for (var i = 0; i < 4 && i < m.noms.length; i++) {
+      final rm = (rb[i] + rb[i + 1]) / 2, st = styleCarte(mono, 11 * u, texte, poids: FontWeight.w600);
+      final w = (_para(m.noms[i], st).maxIntrinsicWidth + 14 * u) / 2, hh = 10 * u;
+      final x = plein ? 0.0 : -rm, y = plein ? -rm : 0.0;
+      c.save();
+      c.translate(x, y);
+      if (!plein) c.rotate(-math.pi / 2);
+      final r = RRect.fromRectAndRadius(Rect.fromLTRB(-w, -hh, w, hh), Radius.circular(hh));
+      c.drawRRect(r, Paint()..color = const Color(0xFFFFFFFF).withValues(alpha: .9));
+      c.drawRRect(
+        r,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = .8 * u
+          ..color = texte.withValues(alpha: .25),
+      );
+      _texte(c, m.noms[i], 0, 4 * u, st);
+      c.restore();
+    }
+  }
 
   void _courbesDeNiveau(Disposition L) {
     _courbes = _maitresses = null;
@@ -154,6 +296,9 @@ class Dessin {
     canvas.save();
     canvas.translate(cam.x, cam.y);
     canvas.scale(k);
+
+    // carte de marée : plage, sable mouillé, rochers, laminaires
+    if (_fondMaree != null) canvas.drawPicture(_fondMaree!);
 
     // courbes de niveau (épaisseur constante à l'écran)
     if (_courbes != null) {
@@ -399,6 +544,15 @@ class Dessin {
     // ---- réponses de la question en cours ----
     for (final r in c.repsPlacees) {
       if (r.alpha <= 0) continue;
+      if (r.lx != null) {
+        // trait fin qui relie la réponse au bout de sa branche
+        final coul = (r.chemin ? ambre : menthe).withValues(alpha: .8 * r.alpha);
+        canvas.drawLine(Offset(r.x, r.y), Offset(r.lx!, r.ly!), Paint()
+          ..color = coul
+          ..strokeWidth = 1.6 * r.s
+          ..strokeCap = StrokeCap.round);
+        canvas.drawCircle(Offset(r.lx!, r.ly!), 3.2 * r.s, Paint()..color = coul);
+      }
       canvas.save();
       canvas.translate(r.x, r.y);
       canvas.scale(r.s);

@@ -12,10 +12,10 @@ clé dichotomique, fiches, carnet, filtres, dons). Éditeur sur le Play Store : 
 | **Avis** | oiseaux | Avis · clé des oiseaux | idée |
 | **Sente** | mammifères (et leurs traces) | Sente · clé des mammifères | idée (nom provisoire) |
 | **Mue** | reptiles et amphibiens (~80 espèces) | Mue · reptiles et amphibiens | idée (nom provisoire) |
+| **Estran** | pêche à pied (coquillages, crabes, algues) | Estran · pêche à pied | idée |
 
 Idées pour plus tard : **insectes** (commencer par les papillons de jour ou les libellules ;
-noms possibles Élytre, Chrysalide, Envol) et **coquillages et bord de mer** (estran, pêche à pied ;
-noms possibles Estran, Laisse, Marée).
+noms possibles Élytre, Chrysalide, Envol) (le bord de mer est devenu Estran).
 
 ## Direction artistique
 
@@ -28,6 +28,7 @@ noms possibles Estran, Laisse, Marée).
 | **Posidonie** | entre-deux « bleu profond » | fond `#142D4C`, panneaux `#1A3658`/`#203F64`, texte `#EDF4FB`, accent bleu `#79C8F2`, corail `#FF9A7E` |
 | **Avis** | clair « blanc, noir & jaune » | fond `#FFFFFF`, panneau `#F5F2EA`, texte et accent noir `#1F1D1A`, jaune `#F2C230` |
 | **Sente** | sombre « nuit & ambre » | fond `#1A1C22`, panneau `#272A33`, texte `#F1E9DC`, accent ambre `#E8A04A`, crème `#F4E4C8` |
+| **Estran** | clair « écume, ardoise & algues » | fond `#FAFBF9`, panneau `#E5EDE9`, texte `#24323C`, accent ardoise `#3F5E6E`, vert fucus `#5E8F4E`, corail `#F08A6C` |
 | **Mue** | clair « sable & jade » | fond `#F3EEDF`, panneau `#FFFFFF`, texte `#26302C`, accent jade `#178A62`, ocre `#E0A83C` |
 
 - Logos de la même famille (`gamme/logos/`) : carré arrondi sur fond teinté (sombre pour mycélium et
@@ -36,7 +37,7 @@ noms possibles Estran, Laisse, Marée).
   Retenus : mycélium = champignon à anneau et volve ; Sylve = arbre et racines rouille sur lin ;
   Floréal = fleur verte à 5 pétales en petits arbres de clé, sur menthe pâle, points roses ; Posidonie = corail avec algue et bulles ;
   Avis = plume courbe noire dont les barbes se divisent, points jaunes ; Sente = empreinte de patte ambre ;
-  Mue = carapace de tortue en alvéoles, jade et ocre (propositions dans `gamme/propositions/`, `generateur4.py` / `generateur5.py`).
+  Mue = carapace de tortue en alvéoles, jade et ocre ; Estran = coquille Saint-Jacques ardoise, points vert fucus et corail (propositions dans `gamme/propositions/`, `generateur4.py` à `generateur7.py`).
   Sources SVG générées par `generateur.py` / `generateur2.py` / `generateur3.py` (fonds clairs) (version de travail, à affiner en HD).
 - Communs à toutes : polices, organisation des écrans, couleurs de danger (vert comestible,
   orange toxique, rouge mortel).

@@ -1,0 +1,780 @@
+{
+ "id": "racine",
+ "question": "Écailles ou peau nue ?",
+ "aide": "Presque tous les reptiles et amphibiens de France sont protégés : observez et photographiez sans toucher ni déplacer.",
+ "options": [
+  {
+   "reponse": "Peau sèche couverte d'écailles, ou carapace",
+   "suite": {
+    "id": "reptiles",
+    "question": "Carapace ou pattes ?",
+    "groupe": "Reptiles",
+    "options": [
+     {
+      "reponse": "Une carapace",
+      "suite": {
+       "id": "tortues",
+       "question": "Forme de la carapace et milieu ?",
+       "groupe": "Tortues",
+       "options": [
+        {
+         "reponse": "Bombée et haute, écailles jaunes et noires ; tortue terrestre du Var et de Corse",
+         "suite": {
+          "espece": "testudo-hermanni"
+         }
+        },
+        {
+         "reponse": "Plate ; tortue d'eau, dans les mares et les rivières",
+         "suite": {
+          "id": "tortues-eau",
+          "question": "Tête et carapace ?",
+          "aide": "La tortue de Floride est introduite et envahissante : ne la relâchez jamais dans la nature.",
+          "options": [
+           {
+            "reponse": "Tache rouge ou jaune vif derrière l'œil ; souvent au soleil sur un tronc, dans les parcs",
+            "suite": {
+             "espece": "trachemys-scripta"
+            }
+           },
+           {
+            "reponse": "Carapace et peau noires constellées de petits points jaunes",
+            "suite": {
+             "espece": "emys-orbicularis"
+            }
+           },
+           {
+            "reponse": "Carapace olive à brune, cou rayé de lignes jaunes à orange ; Sud",
+            "suite": {
+             "espece": "mauremys-leprosa"
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     },
+     {
+      "reponse": "Pas de pattes, ou presque",
+      "suite": {
+       "id": "sans-pattes",
+       "question": "Paupières et corps ?",
+       "options": [
+        {
+         "reponse": "Lézard luisant, petit, paupières mobiles ; queue qui se casse",
+         "suite": {
+          "espece": "anguis-fragilis"
+         }
+        },
+        {
+         "reponse": "Minuscules pattes à trois doigts ; corps très allongé, rayé ; Sud",
+         "suite": {
+          "espece": "chalcides-striatus"
+         }
+        },
+        {
+         "reponse": "Serpent : pas de paupières, langue fourchue, écailles mates",
+         "suite": {
+          "id": "serpents",
+          "question": "Pupille et forme de la tête ?",
+          "aide": "Regardez la pupille sur une photo zoomée, jamais de près. Toutes les vipères ont la pupille en fente ; aucune couleuvre de France.",
+          "options": [
+           {
+            "reponse": "Pupille verticale (en fente), tête triangulaire bien distincte du cou",
+            "suite": {
+             "id": "viperes",
+             "question": "Museau, taille et région ?",
+             "aide": "Ne vous approchez jamais à moins de deux mètres d'un serpent. En cas de morsure : restez calme, ne posez pas de garrot, appelez le 15.",
+             "groupe": "Vipères",
+             "options": [
+              {
+               "reponse": "Museau nettement retroussé ; Sud, Centre et Ouest",
+               "suite": {
+                "espece": "vipera-aspis"
+               }
+              },
+              {
+               "reponse": "Museau plat, zigzag noir continu sur le dos ; Nord, Massif central, Alpes",
+               "suite": {
+                "espece": "vipera-berus"
+               }
+              },
+              {
+               "reponse": "Petite (moins de 50 cm), zigzag bordé de noir ; prairies d'altitude du Sud-Est",
+               "suite": {
+                "espece": "vipera-ursinii"
+               }
+              },
+              {
+               "reponse": "Petite, motif variable ; Pays basque",
+               "suite": {
+                "espece": "vipera-seoanei"
+               }
+              }
+             ]
+            }
+           },
+           {
+            "reponse": "Pupille ronde, tête ovale",
+            "suite": {
+             "id": "couleuvres",
+             "question": "Où et comment est-elle ?",
+             "groupe": "Couleuvres",
+             "options": [
+              {
+               "reponse": "Dans ou près de l'eau",
+               "suite": {
+                "id": "couleuvres-eau",
+                "question": "Dessin derrière la tête et sur le dos ?",
+                "options": [
+                 {
+                  "reponse": "Collier jaune ou blanc bordé de noir derrière la tête ; corps gris-vert",
+                  "suite": {
+                   "espece": "natrix-helvetica"
+                  }
+                 },
+                 {
+                  "reponse": "Zigzag sombre comme une vipère, mais pupille ronde ; souvent dans l'eau",
+                  "suite": {
+                   "espece": "natrix-maura"
+                  }
+                 },
+                 {
+                  "reponse": "Damier de taches sombres, museau pointu ; rare, bords de lacs de l'Est",
+                  "suite": {
+                   "espece": "natrix-tessellata"
+                  }
+                 }
+                ]
+               }
+              },
+              {
+               "reponse": "Grande (plus d'un mètre adulte), terrestre",
+               "suite": {
+                "id": "grandes-couleuvres",
+                "question": "Couleur et dessin ?",
+                "aide": "La couleuvre de Montpellier a un venin à l'arrière de la bouche : ne la manipulez jamais.",
+                "options": [
+                 {
+                  "reponse": "Noire barrée de jaune vif ; très rapide",
+                  "suite": {
+                   "espece": "hierophis-viridiflavus"
+                  }
+                 },
+                 {
+                  "reponse": "Brun-olive uniforme, petits points blancs ; grimpe aux arbres",
+                  "suite": {
+                   "espece": "zamenis-longissimus"
+                  }
+                 },
+                 {
+                  "reponse": "Deux bandes sombres sur le dos (jeune : dessin en échelle) ; Sud",
+                  "suite": {
+                   "espece": "zamenis-scalaris"
+                  }
+                 },
+                 {
+                  "reponse": "Très grande, gris-olive, gros yeux sous des sourcils saillants ; Sud",
+                  "suite": {
+                   "espece": "malpolon-monspessulanus"
+                  }
+                 }
+                ]
+               }
+              },
+              {
+               "reponse": "Petite et mince, tête peu distincte du cou",
+               "suite": {
+                "id": "coronelles",
+                "question": "Tête et dessous ?",
+                "groupe": "Coronelles",
+                "options": [
+                 {
+                  "reponse": "Bande sombre de la narine à l'œil ; dos brun à taches par paires",
+                  "suite": {
+                   "espece": "coronella-austriaca"
+                  }
+                 },
+                 {
+                  "reponse": "Dessous en damier rouge et noir ; Sud-Ouest",
+                  "suite": {
+                   "espece": "coronella-girondica"
+                  }
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     },
+     {
+      "reponse": "Quatre pattes",
+      "suite": {
+       "id": "lezards",
+       "question": "Doigts et couleur ?",
+       "groupe": "Lézards",
+       "options": [
+        {
+         "reponse": "Doigts élargis en lamelles adhésives ; sur les murs, souvent la nuit (gecko)",
+         "suite": {
+          "id": "geckos",
+          "question": "Taille et peau ?",
+          "groupe": "Geckos",
+          "options": [
+           {
+            "reponse": "Gros et trapu, rangées de tubercules, lamelles sous tout le doigt",
+            "suite": {
+             "espece": "tarentola-mauritanica"
+            }
+           },
+           {
+            "reponse": "Plus petit, rosé et translucide, griffes visibles au bout des doigts",
+            "suite": {
+             "espece": "hemidactylus-turcicus"
+            }
+           },
+           {
+            "reponse": "Minuscule, peau lisse ; Corse et îles de Provence",
+            "suite": {
+             "espece": "euleptes-europaea"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "reponse": "Grand lézard vert",
+         "suite": {
+          "id": "lezards-verts",
+          "question": "Taille et dessin ?",
+          "options": [
+           {
+            "reponse": "Vert vif, 30 à 40 cm ; gorge bleue chez le mâle au printemps",
+            "suite": {
+             "espece": "lacerta-bilineata"
+            }
+           },
+           {
+            "reponse": "Très grand (50 à 70 cm), taches bleues sur les flancs ; Sud",
+            "suite": {
+             "espece": "timon-lepidus"
+            }
+           },
+           {
+            "reponse": "Trapu ; mâle aux flancs verts, dos brun à bande claire ; Nord-Est",
+            "suite": {
+             "espece": "lacerta-agilis"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "reponse": "Petit lézard brun, gris ou vert-brun",
+         "suite": {
+          "id": "petits-lezards",
+          "question": "Où l'avez-vous vu ?",
+          "options": [
+           {
+            "reponse": "En Corse",
+            "suite": {
+             "id": "lezards-corse",
+             "question": "Dessin, milieu et taille ?",
+             "options": [
+              {
+               "reponse": "Dos vert-brun finement réticulé ; très commun",
+               "suite": {
+                "espece": "podarcis-tiliguerta"
+               }
+              },
+              {
+               "reponse": "Tête aplatie, réseau noir serré ; montagne",
+               "suite": {
+                "espece": "archaeolacerta-bedriagae"
+               }
+              },
+              {
+               "reponse": "Minuscule, brun foncé, écailles carénées",
+               "suite": {
+                "espece": "algyroides-fitzingeri"
+               }
+              },
+              {
+               "reponse": "Vert à dos rayé ; côtes et villes",
+               "suite": {
+                "espece": "podarcis-siculus"
+               }
+              }
+             ]
+            }
+           },
+           {
+            "reponse": "Dans les Pyrénées, en haute montagne",
+            "suite": {
+             "id": "lezards-pyrenees",
+             "question": "Où dans les Pyrénées ?",
+             "aide": "Ces trois lézards de montagne se ressemblent beaucoup : la localité compte autant que l'aspect.",
+             "options": [
+              {
+               "reponse": "Hautes-Pyrénées, au-dessus de 1 800 m",
+               "suite": {
+                "espece": "iberolacerta-bonnali"
+               }
+              },
+              {
+               "reponse": "Val d'Aran et Haute-Garonne",
+               "suite": {
+                "espece": "iberolacerta-aranica"
+               }
+              },
+              {
+               "reponse": "Ariège, près de l'Andorre",
+               "suite": {
+                "espece": "iberolacerta-aurelioi"
+               }
+              }
+             ]
+            }
+           },
+           {
+            "reponse": "Ailleurs",
+            "suite": {
+             "id": "lezards-courants",
+             "question": "Milieu et silhouette ?",
+             "options": [
+              {
+               "reponse": "Sur les murs et les rochers ; queue longue, gorge tachée ; partout",
+               "suite": {
+                "espece": "podarcis-muralis"
+               }
+              },
+              {
+               "reponse": "Dos rayé de lignes claires ; Roussillon et Languedoc",
+               "suite": {
+                "espece": "podarcis-liolepis"
+               }
+              },
+              {
+               "reponse": "Trapu, tête courte ; prairies humides, tourbières, montagne",
+               "suite": {
+                "espece": "zootoca-vivipara"
+               }
+              },
+              {
+               "reponse": "Écailles du dos rugueuses, queue très longue ; Midi",
+               "suite": {
+                "id": "psammodromes",
+                "question": "Taille et milieu ?",
+                "options": [
+                 {
+                  "reponse": "Assez grand, deux lignes claires, queue très longue ; garrigues",
+                  "suite": {
+                   "espece": "psammodromus-algirus"
+                  }
+                 },
+                 {
+                  "reponse": "Petit, rayé ; sables du littoral méditerranéen",
+                  "suite": {
+                   "espece": "psammodromus-edwarsianus"
+                  }
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "reponse": "Peau nue, lisse ou verruqueuse, souvent humide",
+   "suite": {
+    "id": "amphibiens",
+    "question": "A-t-il une queue (adulte) ?",
+    "groupe": "Amphibiens",
+    "options": [
+     {
+      "reponse": "Oui : triton ou salamandre",
+      "suite": {
+       "id": "urodeles",
+       "question": "Peau et milieu ?",
+       "groupe": "Tritons et salamandres",
+       "options": [
+        {
+         "reponse": "Peau noire et jaune ou noire unie, à terre, souvent les nuits de pluie",
+         "suite": {
+          "id": "salamandres",
+          "question": "Couleur et région ?",
+          "aide": "La peau des salamandres sécrète un venin irritant : ne les touchez pas, lavez-vous les mains si c'est arrivé.",
+          "groupe": "Salamandres",
+          "options": [
+           {
+            "reponse": "Noire tachée de jaune vif ; continent",
+            "suite": {
+             "espece": "salamandra-salamandra"
+            }
+           },
+           {
+            "reponse": "Noire unie ; Alpes en altitude",
+            "suite": {
+             "espece": "salamandra-atra"
+            }
+           },
+           {
+            "reponse": "Noire tachée de jaune ; Corse",
+            "suite": {
+             "espece": "salamandra-corsica"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "reponse": "Dans les mares au printemps (triton)",
+         "suite": {
+          "id": "tritons",
+          "question": "Taille et ventre ?",
+          "groupe": "Tritons",
+          "options": [
+           {
+            "reponse": "Grand (12 à 18 cm)",
+            "suite": {
+             "id": "grands-tritons",
+             "question": "Couleur du dos ?",
+             "options": [
+              {
+               "reponse": "Noir, ventre jaune-orange taché de noir ; crête dentelée chez le mâle",
+               "suite": {
+                "espece": "triturus-cristatus"
+               }
+              },
+              {
+               "reponse": "Marbré de vert et de noir",
+               "suite": {
+                "espece": "triturus-marmoratus"
+               }
+              }
+             ]
+            }
+           },
+           {
+            "reponse": "Petit, ventre orange vif sans taches",
+            "suite": {
+             "espece": "ichthyosaura-alpestris"
+            }
+           },
+           {
+            "reponse": "Petit, ventre clair ou taché",
+            "suite": {
+             "id": "tritons-ventre-clair",
+             "question": "Pattes et queue du mâle ?",
+             "options": [
+              {
+               "reponse": "Pattes arrière palmées de noir, petit filament au bout de la queue",
+               "suite": {
+                "espece": "lissotriton-helveticus"
+               }
+              },
+              {
+               "reponse": "Ventre taché, haute crête ondulée sur le dos ; Nord",
+               "suite": {
+                "espece": "lissotriton-vulgaris"
+               }
+              }
+             ]
+            }
+           }
+          ]
+         }
+        },
+        {
+         "reponse": "Dans les torrents de montagne",
+         "suite": {
+          "id": "tritons-torrents",
+          "question": "Région ?",
+          "options": [
+           {
+            "reponse": "Pyrénées : peau rugueuse brune, ligne jaune sur le dos",
+            "suite": {
+             "espece": "calotriton-asper"
+            }
+           },
+           {
+            "reponse": "Corse",
+            "suite": {
+             "espece": "euproctus-montanus"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "reponse": "Dans les grottes, doigts palmés aplatis ; Alpes-Maritimes",
+         "suite": {
+          "espece": "speleomantes-strinatii"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "reponse": "Non : grenouille, crapaud ou rainette",
+      "suite": {
+       "id": "anoures",
+       "question": "Peau et silhouette ?",
+       "groupe": "Grenouilles et crapauds",
+       "options": [
+        {
+         "reponse": "Peau verruqueuse et sèche, marche plus qu'elle ne saute (crapaud)",
+         "suite": {
+          "id": "crapauds",
+          "question": "Couleur et pupille ?",
+          "aide": "La peau des crapauds est toxique : ne les portez pas à la bouche, lavez-vous les mains après.",
+          "groupe": "Crapauds",
+          "options": [
+           {
+            "reponse": "Gros, brun, yeux cuivrés à pupille horizontale",
+            "suite": {
+             "id": "crapauds-bruns",
+             "question": "Peau et région ?",
+             "aide": "Les deux crapauds communs se ressemblent beaucoup : la région aide.",
+             "options": [
+              {
+               "reponse": "Verrues arrondies ; Nord et Est",
+               "suite": {
+                "espece": "bufo-bufo"
+               }
+              },
+              {
+               "reponse": "Verrues pointues comme des épines ; Ouest et Sud",
+               "suite": {
+                "espece": "bufo-spinosus"
+               }
+              }
+             ]
+            }
+           },
+           {
+            "reponse": "Dos marqué de jaune ou de vert",
+            "suite": {
+             "id": "crapauds-colores",
+             "question": "Dessin du dos ?",
+             "options": [
+              {
+               "reponse": "Fine ligne jaune au milieu du dos",
+               "suite": {
+                "espece": "epidalea-calamita"
+               }
+              },
+              {
+               "reponse": "Grandes taches vertes sur fond clair",
+               "suite": {
+                "espece": "bufotes-viridis"
+               }
+              }
+             ]
+            }
+           },
+           {
+            "reponse": "Pupille verticale (en fente)",
+            "suite": {
+             "id": "crapauds-pupille-verticale",
+             "question": "Taille et signes ?",
+             "options": [
+              {
+               "reponse": "Petit (5 cm), le mâle porte les œufs sur ses pattes arrière",
+               "suite": {
+                "espece": "alytes-obstetricans"
+               }
+              },
+              {
+               "reponse": "Éperon noir tranchant sous les pattes arrière ; dunes et sables du Sud",
+               "suite": {
+                "espece": "pelobates-cultripes"
+               }
+              },
+              {
+               "reponse": "Éperon clair, bosse sur la tête ; Est, très rare",
+               "suite": {
+                "espece": "pelobates-fuscus"
+               }
+              },
+              {
+               "reponse": "Petit et élancé, points verts sur le dos",
+               "suite": {
+                "espece": "pelodytes-punctatus"
+               }
+              }
+             ]
+            }
+           },
+           {
+            "reponse": "Petit, ventre jaune vif taché de noir",
+            "suite": {
+             "espece": "bombina-variegata"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "reponse": "Doigts terminés par des ventouses ; grimpe dans les buissons",
+         "suite": {
+          "id": "rainettes",
+          "question": "Bande sombre sur le flanc ?",
+          "groupe": "Rainettes",
+          "options": [
+           {
+            "reponse": "Va de l'œil jusqu'à l'aine",
+            "suite": {
+             "espece": "hyla-arborea"
+            }
+           },
+           {
+            "reponse": "S'arrête à l'épaule ; Sud",
+            "suite": {
+             "espece": "hyla-meridionalis"
+            }
+           },
+           {
+            "reponse": "Petites taches sombres ; Corse",
+            "suite": {
+             "espece": "hyla-sarda"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "reponse": "Peau lisse, grands bonds (grenouille)",
+         "suite": {
+          "id": "grenouilles",
+          "question": "Couleur et taille ?",
+          "groupe": "Grenouilles",
+          "options": [
+           {
+            "reponse": "Brune avec un masque sombre derrière l'œil",
+            "suite": {
+             "id": "grenouilles-brunes",
+             "question": "Pattes, museau et milieu ?",
+             "groupe": "Grenouilles brunes",
+             "options": [
+              {
+               "reponse": "Trapue, pattes moyennes ; partout, pond très tôt",
+               "suite": {
+                "espece": "rana-temporaria"
+               }
+              },
+              {
+               "reponse": "Pattes arrière très longues, sauts immenses",
+               "suite": {
+                "espece": "rana-dalmatina"
+               }
+              },
+              {
+               "reponse": "Museau pointu, mâle bleuté au printemps ; Nord-Est, rare",
+               "suite": {
+                "espece": "rana-arvalis"
+               }
+              },
+              {
+               "reponse": "Petite, torrents des Pyrénées",
+               "suite": {
+                "espece": "rana-pyrenaica"
+               }
+              }
+             ]
+            }
+           },
+           {
+            "reponse": "Verte ou vert-brun, yeux rapprochés, toujours près de l'eau",
+            "suite": {
+             "id": "grenouilles-vertes",
+             "question": "Taille, couleur et région ?",
+             "aide": "Les grenouilles vertes s'hybrident : même les spécialistes les distinguent surtout au chant.",
+             "groupe": "Grenouilles vertes",
+             "options": [
+              {
+               "reponse": "Grande, vert-gris à brun, chant comme un rire",
+               "suite": {
+                "espece": "pelophylax-ridibundus"
+               }
+              },
+              {
+               "reponse": "Petite, vert vif, cuisses jaunes",
+               "suite": {
+                "espece": "pelophylax-lessonae"
+               }
+              },
+              {
+               "reponse": "Moyenne, vert à vert-brun ; la plus commune",
+               "suite": {
+                "espece": "pelophylax-esculentus"
+               }
+              },
+              {
+               "reponse": "Vert-brun ; Sud-Ouest et Languedoc",
+               "suite": {
+                "espece": "pelophylax-perezi"
+               }
+              }
+             ]
+            }
+           },
+           {
+            "reponse": "Énorme (jusqu'à 20 cm), tympan très grand",
+            "suite": {
+             "espece": "lithobates-catesbeianus"
+            }
+           },
+           {
+            "reponse": "Taches rondes cerclées de clair, pupille en forme de cœur",
+            "suite": {
+             "id": "discoglosses",
+             "question": "Région ?",
+             "options": [
+              {
+               "reponse": "Roussillon et Languedoc",
+               "suite": {
+                "espece": "discoglossus-pictus"
+               }
+              },
+              {
+               "reponse": "Corse",
+               "suite": {
+                "espece": "discoglossus-sardus"
+               }
+              }
+             ]
+            }
+           }
+          ]
+         }
+        },
+        {
+         "reponse": "Aplatie, griffes noires aux pattes arrière, ne sort jamais de l'eau",
+         "suite": {
+          "espece": "xenopus-laevis"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

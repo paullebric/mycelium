@@ -1,0 +1,2826 @@
+[
+ {
+  "id": "emys-orbicularis",
+  "latin": "Emys orbicularis",
+  "nom": "Cistude d'Europe",
+  "statut": "comestible",
+  "groupe": "tortue",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Tortue d'eau douce d'Europe"
+  ],
+  "criteres": [
+   "Carapace plate, noire à brun foncé, constellée de petits points jaunes",
+   "Tête et pattes noires piquetées de jaune",
+   "Se chauffe au soleil sur les berges et les troncs, plonge au moindre bruit",
+   "Longue queue, surtout chez le mâle"
+  ],
+  "confusions": [
+   "trachemys-scripta",
+   "mauremys-leprosa"
+  ],
+  "mois": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "12 à 20 cm (carapace)",
+  "habitat": "Étangs, marais, rivières lentes à végétation dense",
+  "region": "Centre, Ouest, Sud, Corse ; localisée",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger. En régression : signaler ses observations aux associations naturalistes.",
+  "distinguer": {
+   "trachemys-scripta": "La tortue de Floride a une tache rouge ou jaune vif derrière l'œil et des lignes jaunes sur le cou.",
+   "mauremys-leprosa": "L'émyde lépreuse a une carapace olive à brune et le cou rayé de lignes jaunes à orange."
+  }
+ },
+ {
+  "id": "mauremys-leprosa",
+  "latin": "Mauremys leprosa",
+  "nom": "Émyde lépreuse",
+  "statut": "comestible",
+  "groupe": "tortue",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Émyde sigillée"
+  ],
+  "criteres": [
+   "Carapace olive à brune, assez plate",
+   "Cou et pattes rayés de lignes jaunes à orange",
+   "Taches orangées sur la carapace des jeunes",
+   "Supporte les eaux troubles et les cours d'eau à sec en été"
+  ],
+  "confusions": [
+   "emys-orbicularis",
+   "trachemys-scripta"
+  ],
+  "mois": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "15 à 20 cm (carapace)",
+  "habitat": "Rivières, canaux et mares, même temporaires",
+  "region": "Pyrénées-Orientales et Languedoc ; rare",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger. Très rare en France : chaque observation compte.",
+  "distinguer": {
+   "emys-orbicularis": "La cistude est noire piquetée de points jaunes, sans lignes sur le cou.",
+   "trachemys-scripta": "La tortue de Floride a une tache rouge ou jaune vif derrière l'œil."
+  }
+ },
+ {
+  "id": "testudo-hermanni",
+  "latin": "Testudo hermanni",
+  "nom": "Tortue d'Hermann",
+  "statut": "comestible",
+  "groupe": "tortue",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [
+   "Carapace bombée et haute, écailles jaunes cernées de noir",
+   "Pattes épaisses à écailles, griffes",
+   "Ongle corné au bout de la queue",
+   "Seule tortue terrestre sauvage de France"
+  ],
+  "confusions": [
+   "emys-orbicularis"
+  ],
+  "mois": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "15 à 20 cm (carapace)",
+  "habitat": "Maquis, garrigues, forêts claires de chênes-lièges",
+  "region": "Var (massif des Maures) et Corse",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger. Menacée par les incendies, les débroussaillages et le ramassage : ne la rapportez jamais chez vous.",
+  "distinguer": {
+   "emys-orbicularis": "La cistude vit dans l'eau et a une carapace plate et noire."
+  }
+ },
+ {
+  "id": "trachemys-scripta",
+  "latin": "Trachemys scripta",
+  "nom": "Tortue de Floride",
+  "statut": "sans-interet",
+  "groupe": "tortue",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Tortue à tempes rouges",
+   "Trachémyde écrite"
+  ],
+  "criteres": [
+   "Tache rouge (ou jaune) vif derrière l'œil",
+   "Cou et pattes rayés de lignes jaunes",
+   "Carapace verte à brune, marquée de jaune",
+   "Souvent en groupes au soleil sur un tronc"
+  ],
+  "confusions": [
+   "emys-orbicularis",
+   "mauremys-leprosa"
+  ],
+  "mois": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "15 à 30 cm (carapace)",
+  "habitat": "Étangs de parcs, canaux, lacs",
+  "region": "Partout près des villes (relâchée)",
+  "usages": "Espèce introduite et envahissante, vendue autrefois comme animal de compagnie. Ne relâchez jamais une tortue dans la nature : contactez un refuge.",
+  "distinguer": {
+   "emys-orbicularis": "La cistude n'a pas de tache rouge à l'œil : elle est noire piquetée de jaune.",
+   "mauremys-leprosa": "L'émyde lépreuse n'a pas de tache rouge vif derrière l'œil."
+  }
+ },
+ {
+  "id": "tarentola-mauritanica",
+  "latin": "Tarentola mauritanica",
+  "nom": "Tarente de Maurétanie",
+  "statut": "comestible",
+  "groupe": "lezard",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Tarente",
+   "Gecko des murailles"
+  ],
+  "criteres": [
+   "Gros gecko trapu, gris à brun",
+   "Rangées de tubercules saillants sur le dos",
+   "Lamelles adhésives sous toute la longueur des doigts",
+   "Chasse les insectes autour des lampes la nuit"
+  ],
+  "confusions": [
+   "hemidactylus-turcicus"
+  ],
+  "mois": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "taille": "10 à 16 cm",
+  "habitat": "Murs, maisons, rochers ; souvent près des lampes la nuit",
+  "region": "Littoral méditerranéen, Corse",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger. Totalement inoffensif et utile contre les moustiques.",
+  "distinguer": {
+   "hemidactylus-turcicus": "L'hémidactyle est plus petit, rosé et translucide, avec des griffes au bout des doigts."
+  }
+ },
+ {
+  "id": "hemidactylus-turcicus",
+  "latin": "Hemidactylus turcicus",
+  "nom": "Hémidactyle verruqueux",
+  "statut": "comestible",
+  "groupe": "lezard",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Gecko turc"
+  ],
+  "criteres": [
+   "Petit gecko rosé, presque translucide",
+   "Tubercules blancs sur le dos",
+   "Griffes visibles au bout des doigts",
+   "Lamelles adhésives seulement sous l'extrémité des doigts"
+  ],
+  "confusions": [
+   "tarentola-mauritanica",
+   "euleptes-europaea"
+  ],
+  "mois": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "8 à 10 cm",
+  "habitat": "Murs et maisons, la nuit",
+  "region": "Littoral méditerranéen, localisé",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger.",
+  "distinguer": {
+   "tarentola-mauritanica": "La tarente est plus grosse, grise, avec des lamelles sous tout le doigt.",
+   "euleptes-europaea": "Le phyllodactyle est minuscule, à peau lisse, et vit en Corse et sur les îles."
+  }
+ },
+ {
+  "id": "euleptes-europaea",
+  "latin": "Euleptes europaea",
+  "nom": "Phyllodactyle d'Europe",
+  "statut": "comestible",
+  "groupe": "lezard",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Gecko d'Europe"
+  ],
+  "criteres": [
+   "Minuscule gecko à peau lisse",
+   "Dos marbré de gris et de brun",
+   "Doigts terminés par deux lamelles en spatule",
+   "Très discret, actif la nuit"
+  ],
+  "confusions": [
+   "hemidactylus-turcicus"
+  ],
+  "mois": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "5 à 7 cm",
+  "habitat": "Fissures de rochers, murets, sous les écorces",
+  "region": "Corse, îles d'Hyères, quelques points de Provence",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger. Le plus petit gecko d'Europe.",
+  "distinguer": {
+   "hemidactylus-turcicus": "L'hémidactyle est plus grand, rosé, couvert de tubercules."
+  }
+ },
+ {
+  "id": "podarcis-muralis",
+  "latin": "Podarcis muralis",
+  "nom": "Lézard des murailles",
+  "statut": "comestible",
+  "groupe": "lezard",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [
+   "Petit lézard brun à gris, à queue longue",
+   "Gorge et ventre souvent tachés de noir",
+   "Dessin variable : réseau ou bandes sur les flancs",
+   "Le lézard qu'on voit partout sur les murs ensoleillés"
+  ],
+  "confusions": [
+   "podarcis-liolepis",
+   "zootoca-vivipara"
+  ],
+  "mois": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "taille": "15 à 20 cm",
+  "habitat": "Murs, rochers, talus, voies ferrées, jardins",
+  "region": "Presque partout sauf le Nord-Ouest extrême et la Corse",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger.",
+  "distinguer": {
+   "podarcis-liolepis": "Le lézard catalan a le dos rayé de lignes claires nettes et vit dans le Roussillon et le Languedoc.",
+   "zootoca-vivipara": "Le lézard vivipare est trapu, à tête courte, et vit dans les lieux humides."
+  }
+ },
+ {
+  "id": "podarcis-siculus",
+  "latin": "Podarcis siculus",
+  "nom": "Lézard sicilien",
+  "statut": "comestible",
+  "groupe": "lezard",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Lézard des ruines"
+  ],
+  "criteres": [
+   "Dos vert à brun-vert, souvent rayé ou réticulé",
+   "Ventre blanc sans taches",
+   "Plus massif que le lézard des murailles",
+   "Très commun en Corse près des habitations"
+  ],
+  "confusions": [
+   "podarcis-tiliguerta",
+   "lacerta-bilineata"
+  ],
+  "mois": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "taille": "20 à 25 cm",
+  "habitat": "Jardins, ruines, bords de routes, côtes",
+  "region": "Corse ; quelques populations introduites sur le continent",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger.",
+  "distinguer": {
+   "podarcis-tiliguerta": "Le lézard tiliguerta est plus fin, au dos finement réticulé.",
+   "lacerta-bilineata": "Le lézard à deux raies est bien plus grand, vert vif."
+  }
+ },
+ {
+  "id": "podarcis-tiliguerta",
+  "latin": "Podarcis tiliguerta",
+  "nom": "Lézard tiliguerta",
+  "statut": "comestible",
+  "groupe": "lezard",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Lézard de Corse"
+  ],
+  "criteres": [
+   "Dos vert-brun finement réticulé de noir",
+   "Flancs tachés, parfois de bleu",
+   "Silhouette fine, tête pointue",
+   "Le lézard le plus commun de Corse"
+  ],
+  "confusions": [
+   "podarcis-siculus",
+   "archaeolacerta-bedriagae"
+  ],
+  "mois": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "taille": "15 à 20 cm",
+  "habitat": "Rochers, maquis, murets, du littoral à la montagne",
+  "region": "Corse (et Sardaigne)",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger. Endémique de Corse et de Sardaigne.",
+  "distinguer": {
+   "podarcis-siculus": "Le lézard sicilien est plus massif, à ventre blanc.",
+   "archaeolacerta-bedriagae": "Le lézard de Bedriaga a la tête aplatie et vit surtout en montagne."
+  }
+ },
+ {
+  "id": "podarcis-liolepis",
+  "latin": "Podarcis liolepis",
+  "nom": "Lézard catalan",
+  "statut": "comestible",
+  "groupe": "lezard",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Lézard hispanique"
+  ],
+  "criteres": [
+   "Petit lézard aplati",
+   "Dos rayé de lignes claires bien nettes",
+   "Ventre blanc à jaunâtre, peu taché",
+   "Grimpe agilement sur les rochers"
+  ],
+  "confusions": [
+   "podarcis-muralis"
+  ],
+  "mois": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "taille": "12 à 18 cm",
+  "habitat": "Murets, rochers, garrigues",
+  "region": "Pyrénées-Orientales, Aude, Hérault",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger.",
+  "distinguer": {
+   "podarcis-muralis": "Le lézard des murailles a un dessin plus brouillé et une gorge tachée de noir."
+  }
+ },
+ {
+  "id": "lacerta-bilineata",
+  "latin": "Lacerta bilineata",
+  "nom": "Lézard à deux raies",
+  "statut": "comestible",
+  "groupe": "lezard",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Lézard vert occidental"
+  ],
+  "criteres": [
+   "Grand lézard vert vif, finement piqueté de noir",
+   "Gorge bleue chez le mâle au printemps",
+   "Femelle souvent à deux raies claires sur le dos",
+   "Queue très longue, deux fois le corps"
+  ],
+  "confusions": [
+   "timon-lepidus",
+   "lacerta-agilis"
+  ],
+  "mois": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "30 à 40 cm",
+  "habitat": "Haies, lisières, talus, broussailles ensoleillées",
+  "region": "Presque toute la France sauf le Nord-Est",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger. Peut mordre si on le saisit, sans danger.",
+  "distinguer": {
+   "timon-lepidus": "Le lézard ocellé est bien plus grand, avec des taches bleues sur les flancs.",
+   "lacerta-agilis": "Le lézard des souches est trapu, au dos brun ; seuls les flancs du mâle sont verts."
+  }
+ },
+ {
+  "id": "lacerta-agilis",
+  "latin": "Lacerta agilis",
+  "nom": "Lézard des souches",
+  "statut": "comestible",
+  "groupe": "lezard",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [
+   "Lézard trapu, tête massive, pattes courtes",
+   "Dos brun avec une bande claire bordée de taches",
+   "Flancs verts chez le mâle au printemps",
+   "Ocelles clairs cerclés de noir sur les flancs"
+  ],
+  "confusions": [
+   "lacerta-bilineata",
+   "zootoca-vivipara"
+  ],
+  "mois": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "taille": "18 à 24 cm",
+  "habitat": "Landes, lisières, talus herbeux",
+  "region": "Nord-Est, Alpes, Massif central ; localisé",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger.",
+  "distinguer": {
+   "lacerta-bilineata": "Le lézard à deux raies est entièrement vert vif et plus élancé.",
+   "zootoca-vivipara": "Le lézard vivipare est plus petit et n'a jamais de vert."
+  }
+ },
+ {
+  "id": "timon-lepidus",
+  "latin": "Timon lepidus",
+  "nom": "Lézard ocellé",
+  "statut": "comestible",
+  "groupe": "lezard",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Lézard ocellé"
+  ],
+  "criteres": [
+   "Le plus grand lézard d'Europe",
+   "Taches bleues cerclées de noir sur les flancs (ocelles)",
+   "Dos vert réticulé de noir",
+   "Tête très massive chez le mâle"
+  ],
+  "confusions": [
+   "lacerta-bilineata"
+  ],
+  "mois": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "50 à 70 cm",
+  "habitat": "Garrigues, vignes, friches rocailleuses",
+  "region": "Sud : Provence, Languedoc, Roussillon, côte atlantique",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger. En fort déclin : chaque observation est précieuse. Peut mordre fort si on le saisit.",
+  "distinguer": {
+   "lacerta-bilineata": "Le lézard à deux raies est plus petit, sans ocelles bleus sur les flancs."
+  }
+ },
+ {
+  "id": "zootoca-vivipara",
+  "latin": "Zootoca vivipara",
+  "nom": "Lézard vivipare",
+  "statut": "comestible",
+  "groupe": "lezard",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [
+   "Petit lézard trapu, tête courte",
+   "Dos brun avec une ligne sombre au milieu",
+   "Ventre orangé chez le mâle, tacheté",
+   "Met bas des petits vivants dans les régions froides"
+  ],
+  "confusions": [
+   "podarcis-muralis",
+   "lacerta-agilis"
+  ],
+  "mois": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "12 à 18 cm",
+  "habitat": "Tourbières, prairies humides, lisières fraîches, montagne",
+  "region": "Nord, Est, montagnes",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger.",
+  "distinguer": {
+   "podarcis-muralis": "Le lézard des murailles est plus élancé et vit sur les murs secs.",
+   "lacerta-agilis": "Le lézard des souches est plus grand, à flancs verts chez le mâle."
+  }
+ },
+ {
+  "id": "iberolacerta-bonnali",
+  "latin": "Iberolacerta bonnali",
+  "nom": "Lézard de Bonnal",
+  "statut": "comestible",
+  "groupe": "lezard",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Lézard pyrénéen de Bonnal"
+  ],
+  "criteres": [
+   "Lézard de montagne aplati, brun-gris",
+   "Flancs sombres, dos finement taché",
+   "Ventre blanchâtre à verdâtre",
+   "Vit sur les rochers, très haut"
+  ],
+  "confusions": [
+   "iberolacerta-aranica",
+   "podarcis-muralis"
+  ],
+  "mois": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "taille": "12 à 16 cm",
+  "habitat": "Éboulis et pelouses rocheuses au-dessus de 1 800 m",
+  "region": "Hautes-Pyrénées",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger. Endémique des Pyrénées.",
+  "distinguer": {
+   "iberolacerta-aranica": "Le lézard du Val d'Aran vit plus à l'est : la localité les sépare.",
+   "podarcis-muralis": "Le lézard des murailles vit plus bas et a une queue plus longue."
+  }
+ },
+ {
+  "id": "iberolacerta-aranica",
+  "latin": "Iberolacerta aranica",
+  "nom": "Lézard du Val d'Aran",
+  "statut": "comestible",
+  "groupe": "lezard",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [
+   "Lézard de montagne, mâle au dos vert-gris",
+   "Femelle brune",
+   "Corps aplati, écailles fines",
+   "Aire minuscule autour du Val d'Aran"
+  ],
+  "confusions": [
+   "iberolacerta-bonnali",
+   "iberolacerta-aurelioi"
+  ],
+  "mois": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "taille": "12 à 15 cm",
+  "habitat": "Pelouses et éboulis d'altitude",
+  "region": "Val d'Aran, Haute-Garonne (frontière)",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger. Un des reptiles à l'aire la plus réduite d'Europe.",
+  "distinguer": {
+   "iberolacerta-bonnali": "Le lézard de Bonnal vit dans les Hautes-Pyrénées.",
+   "iberolacerta-aurelioi": "Le lézard d'Aurelio vit en Ariège, près de l'Andorre."
+  }
+ },
+ {
+  "id": "iberolacerta-aurelioi",
+  "latin": "Iberolacerta aurelioi",
+  "nom": "Lézard d'Aurelio",
+  "statut": "comestible",
+  "groupe": "lezard",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [
+   "Lézard de montagne aplati",
+   "Dos brun finement réticulé",
+   "Ventre jaunâtre à verdâtre",
+   "Vit très haut, sur les rochers"
+  ],
+  "confusions": [
+   "iberolacerta-aranica"
+  ],
+  "mois": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "taille": "12 à 15 cm",
+  "habitat": "Éboulis et rochers au-dessus de 2 000 m",
+  "region": "Ariège (frontière andorrane)",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger. Aire minuscule entre Ariège, Andorre et Catalogne.",
+  "distinguer": {
+   "iberolacerta-aranica": "Le lézard du Val d'Aran vit plus à l'ouest."
+  }
+ },
+ {
+  "id": "archaeolacerta-bedriagae",
+  "latin": "Archaeolacerta bedriagae",
+  "nom": "Lézard de Bedriaga",
+  "statut": "comestible",
+  "groupe": "lezard",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Lézard de Corse"
+  ],
+  "criteres": [
+   "Tête et corps très aplatis",
+   "Dos vert à brun couvert d'un réseau noir serré",
+   "Vit dans les fissures des rochers",
+   "Surtout en montagne"
+  ],
+  "confusions": [
+   "podarcis-tiliguerta"
+  ],
+  "mois": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "18 à 25 cm",
+  "habitat": "Rochers et éboulis de montagne",
+  "region": "Corse (et Sardaigne)",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger.",
+  "distinguer": {
+   "podarcis-tiliguerta": "Le lézard tiliguerta est moins aplati, plus commun, à tous les étages."
+  }
+ },
+ {
+  "id": "algyroides-fitzingeri",
+  "latin": "Algyroides fitzingeri",
+  "nom": "Algyroïde de Fitzinger",
+  "statut": "comestible",
+  "groupe": "lezard",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Algyroïde nain"
+  ],
+  "criteres": [
+   "Minuscule lézard brun foncé",
+   "Écailles du dos carénées, en tuiles",
+   "Gorge parfois jaune ou orange",
+   "Très vif et discret"
+  ],
+  "confusions": [
+   "podarcis-tiliguerta"
+  ],
+  "mois": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "8 à 10 cm",
+  "habitat": "Maquis, murets, lisières ombragées",
+  "region": "Corse (et Sardaigne)",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger.",
+  "distinguer": {
+   "podarcis-tiliguerta": "Le lézard tiliguerta est plus grand, au dos vert-brun réticulé."
+  }
+ },
+ {
+  "id": "psammodromus-algirus",
+  "latin": "Psammodromus algirus",
+  "nom": "Psammodrome algire",
+  "statut": "comestible",
+  "groupe": "lezard",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [
+   "Écailles du dos rugueuses et pointues",
+   "Deux lignes claires sur chaque flanc",
+   "Queue très longue, jusqu'à trois fois le corps",
+   "Taches bleues derrière les pattes avant chez le mâle"
+  ],
+  "confusions": [
+   "psammodromus-edwarsianus",
+   "podarcis-liolepis"
+  ],
+  "mois": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "20 à 30 cm",
+  "habitat": "Garrigues, maquis, pinèdes claires",
+  "region": "Languedoc, Roussillon, Provence",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger.",
+  "distinguer": {
+   "psammodromus-edwarsianus": "Le psammodrome d'Edwards est bien plus petit et vit sur les sables.",
+   "podarcis-liolepis": "Le lézard catalan a des écailles lisses et une queue plus courte."
+  }
+ },
+ {
+  "id": "psammodromus-edwarsianus",
+  "latin": "Psammodromus edwarsianus",
+  "nom": "Psammodrome d'Edwards",
+  "statut": "comestible",
+  "groupe": "lezard",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Psammodrome hispanique"
+  ],
+  "criteres": [
+   "Petit lézard rayé de lignes claires",
+   "Écailles rugueuses",
+   "Court très vite sur le sable",
+   "Ventre blanc"
+  ],
+  "confusions": [
+   "psammodromus-algirus"
+  ],
+  "mois": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "taille": "10 à 13 cm",
+  "habitat": "Sables du littoral, garrigues rases",
+  "region": "Littoral du Languedoc et du Roussillon",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger.",
+  "distinguer": {
+   "psammodromus-algirus": "Le psammodrome algire est bien plus grand, à queue très longue."
+  }
+ },
+ {
+  "id": "anguis-fragilis",
+  "latin": "Anguis fragilis",
+  "nom": "Orvet fragile",
+  "statut": "comestible",
+  "groupe": "lezard",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Serpent de verre"
+  ],
+  "criteres": [
+   "Lézard sans pattes, très lisse et luisant",
+   "Paupières mobiles : il cligne des yeux (pas un serpent)",
+   "Brun, cuivré ou gris",
+   "Queue qui se casse facilement"
+  ],
+  "confusions": [
+   "coronella-austriaca",
+   "chalcides-striatus"
+  ],
+  "mois": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "30 à 50 cm",
+  "habitat": "Jardins, prairies, lisières, sous les pierres et les tas de compost",
+  "region": "Presque partout sauf la Corse et le littoral méditerranéen",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger. Totalement inoffensif, mange les limaces : un ami du jardinier.",
+  "distinguer": {
+   "coronella-austriaca": "La coronelle est un serpent : pas de paupières, langue fourchue, écailles mates.",
+   "chalcides-striatus": "Le seps a de minuscules pattes et le corps rayé."
+  }
+ },
+ {
+  "id": "chalcides-striatus",
+  "latin": "Chalcides striatus",
+  "nom": "Seps strié",
+  "statut": "comestible",
+  "groupe": "lezard",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Seps tridactyle"
+  ],
+  "criteres": [
+   "Corps très allongé comme un petit serpent",
+   "Minuscules pattes à trois doigts",
+   "Dos bronze rayé de lignes sombres",
+   "Se faufile dans les herbes en ondulant"
+  ],
+  "confusions": [
+   "anguis-fragilis"
+  ],
+  "mois": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "taille": "30 à 40 cm",
+  "habitat": "Prairies sèches et herbes hautes",
+  "region": "Languedoc, Roussillon, Provence",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger.",
+  "distinguer": {
+   "anguis-fragilis": "L'orvet n'a aucune patte visible et vit plus au nord."
+  }
+ },
+ {
+  "id": "natrix-helvetica",
+  "latin": "Natrix helvetica",
+  "nom": "Couleuvre helvétique",
+  "statut": "comestible",
+  "groupe": "serpent",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Couleuvre à collier"
+  ],
+  "criteres": [
+   "Collier jaune ou blanc bordé de noir derrière la tête",
+   "Corps gris-vert à gris, petites barres noires sur les flancs",
+   "Pupille ronde",
+   "Nage très bien, chasse grenouilles et poissons"
+  ],
+  "confusions": [
+   "natrix-maura",
+   "vipera-aspis"
+  ],
+  "mois": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "70 à 120 cm",
+  "habitat": "Mares, étangs, rivières, prairies humides, jardins",
+  "region": "Partout",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger. Inoffensive : si on la dérange, elle fait la morte ou rejette une odeur forte.",
+  "distinguer": {
+   "natrix-maura": "La couleuvre vipérine a un zigzag sur le dos et pas de collier.",
+   "vipera-aspis": "La vipère a une pupille en fente, une tête triangulaire et pas de collier."
+  }
+ },
+ {
+  "id": "natrix-maura",
+  "latin": "Natrix maura",
+  "nom": "Couleuvre vipérine",
+  "statut": "comestible",
+  "groupe": "serpent",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [
+   "Zigzag sombre sur le dos, comme une vipère",
+   "Pupille ronde (différence clé avec la vipère)",
+   "Taches en ocelles sur les flancs",
+   "Presque toujours dans l'eau"
+  ],
+  "confusions": [
+   "vipera-aspis",
+   "natrix-helvetica"
+  ],
+  "mois": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "50 à 80 cm",
+  "habitat": "Dans l'eau : rivières, étangs, canaux",
+  "region": "Sud, Ouest, Centre",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger. Inoffensive mais souvent tuée par erreur à cause de son dessin de vipère.",
+  "distinguer": {
+   "vipera-aspis": "La vipère a la pupille en fente, le museau retroussé, et vit rarement dans l'eau.",
+   "natrix-helvetica": "La couleuvre helvétique a un collier clair derrière la tête."
+  }
+ },
+ {
+  "id": "natrix-tessellata",
+  "latin": "Natrix tessellata",
+  "nom": "Couleuvre tessellée",
+  "statut": "comestible",
+  "groupe": "serpent",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Couleuvre tesselée"
+  ],
+  "criteres": [
+   "Damier de taches sombres sur fond gris-vert",
+   "Museau pointu, tête étroite",
+   "Pupille ronde",
+   "Vit au bord de l'eau, pêche les poissons"
+  ],
+  "confusions": [
+   "natrix-maura"
+  ],
+  "mois": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "taille": "70 à 100 cm",
+  "habitat": "Rives de lacs et de rivières caillouteuses",
+  "region": "Très localisée (bords du Léman, Rhône)",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger. Très rare en France.",
+  "distinguer": {
+   "natrix-maura": "La couleuvre vipérine a un zigzag plutôt qu'un damier, et des ocelles sur les flancs."
+  }
+ },
+ {
+  "id": "zamenis-longissimus",
+  "latin": "Zamenis longissimus",
+  "nom": "Couleuvre d'Esculape",
+  "statut": "comestible",
+  "groupe": "serpent",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Couleuvre d'Esculape"
+  ],
+  "criteres": [
+   "Brun-olive uniforme, lisse et brillant",
+   "Petits points blancs sur les flancs",
+   "Pupille ronde, tête allongée",
+   "Grimpe aux arbres avec aisance"
+  ],
+  "confusions": [
+   "hierophis-viridiflavus",
+   "malpolon-monspessulanus"
+  ],
+  "mois": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "110 à 180 cm",
+  "habitat": "Haies, lisières, vieux murs, bois clairs",
+  "region": "Moitié sud et Ouest",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger. Le serpent du caducée des médecins et des pharmaciens.",
+  "distinguer": {
+   "hierophis-viridiflavus": "La couleuvre verte et jaune est noire barrée de jaune.",
+   "malpolon-monspessulanus": "La couleuvre de Montpellier a de gros yeux sous des sourcils saillants."
+  }
+ },
+ {
+  "id": "zamenis-scalaris",
+  "latin": "Zamenis scalaris",
+  "nom": "Couleuvre à échelons",
+  "statut": "comestible",
+  "groupe": "serpent",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Couleuvre à échelons"
+  ],
+  "criteres": [
+   "Deux bandes sombres parallèles sur le dos",
+   "Jeunes marqués d'un dessin en échelle",
+   "Pupille ronde",
+   "Corps massif, brun-jaune"
+  ],
+  "confusions": [
+   "zamenis-longissimus"
+  ],
+  "mois": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "100 à 160 cm",
+  "habitat": "Garrigues, vignes, murets",
+  "region": "Languedoc, Roussillon, Provence",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger. Peut mordre si on la saisit, sans venin.",
+  "distinguer": {
+   "zamenis-longissimus": "La couleuvre d'Esculape est unie, sans bandes sur le dos."
+  }
+ },
+ {
+  "id": "hierophis-viridiflavus",
+  "latin": "Hierophis viridiflavus",
+  "nom": "Couleuvre verte et jaune",
+  "statut": "comestible",
+  "groupe": "serpent",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Couleuvre verte et jaune"
+  ],
+  "criteres": [
+   "Noire barrée de petites taches jaunes",
+   "Très rapide, fuit vite",
+   "Pupille ronde, grands yeux",
+   "Queue fine et très longue"
+  ],
+  "confusions": [
+   "zamenis-longissimus",
+   "vipera-aspis"
+  ],
+  "mois": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "100 à 150 cm",
+  "habitat": "Haies, broussailles, murets, lisières ensoleillées",
+  "region": "Moitié sud, Ouest et Corse",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger. Sans venin, mais mord vivement si on la saisit.",
+  "distinguer": {
+   "zamenis-longissimus": "La couleuvre d'Esculape est brun-olive unie.",
+   "vipera-aspis": "La vipère est trapue, à pupille en fente, et se déplace lentement."
+  }
+ },
+ {
+  "id": "coronella-austriaca",
+  "latin": "Coronella austriaca",
+  "nom": "Coronelle lisse",
+  "statut": "comestible",
+  "groupe": "serpent",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Couleuvre lisse"
+  ],
+  "criteres": [
+   "Bande sombre de la narine à l'œil et au cou",
+   "Dos brun à taches sombres par paires",
+   "Pupille ronde, écailles lisses",
+   "Petite et mince"
+  ],
+  "confusions": [
+   "vipera-aspis",
+   "coronella-girondica",
+   "anguis-fragilis"
+  ],
+  "mois": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "50 à 70 cm",
+  "habitat": "Landes, éboulis, murets, talus secs",
+  "region": "Presque partout, discrète",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger. Inoffensive, souvent confondue avec une vipère.",
+  "distinguer": {
+   "vipera-aspis": "La vipère a la pupille en fente et une tête triangulaire.",
+   "coronella-girondica": "La coronelle girondine a le dessous en damier rouge et noir.",
+   "anguis-fragilis": "L'orvet est un lézard luisant, qui cligne des yeux."
+  }
+ },
+ {
+  "id": "coronella-girondica",
+  "latin": "Coronella girondica",
+  "nom": "Coronelle girondine",
+  "statut": "comestible",
+  "groupe": "serpent",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [
+   "Dessous en damier rouge-orange et noir",
+   "Dos gris-brun à barres sombres",
+   "Pupille ronde",
+   "Très discrète, active au crépuscule"
+  ],
+  "confusions": [
+   "coronella-austriaca",
+   "vipera-aspis"
+  ],
+  "mois": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "50 à 70 cm",
+  "habitat": "Garrigues, murets, coteaux secs",
+  "region": "Sud-Ouest, Languedoc, Provence",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger.",
+  "distinguer": {
+   "coronella-austriaca": "La coronelle lisse a le dessous gris ou brun, sans damier rouge.",
+   "vipera-aspis": "La vipère a la pupille en fente."
+  }
+ },
+ {
+  "id": "malpolon-monspessulanus",
+  "latin": "Malpolon monspessulanus",
+  "nom": "Couleuvre de Montpellier",
+  "statut": "toxique",
+  "groupe": "serpent",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": "Venin situé au fond de la bouche : morsure rare, car il faut que le serpent « mâche ». Douleur et gonflement possibles. Ne la manipulez jamais. En cas de morsure : 15 ou centre antipoison.",
+  "autres_noms": [],
+  "criteres": [
+   "Très grande couleuvre gris-olive",
+   "Gros yeux sous des sourcils saillants : regard « sévère »",
+   "Pupille ronde",
+   "Se dresse et siffle fort si on l'approche"
+  ],
+  "confusions": [
+   "zamenis-longissimus",
+   "zamenis-scalaris"
+  ],
+  "mois": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "120 à 200 cm",
+  "habitat": "Garrigues, vignes, friches",
+  "region": "Languedoc, Roussillon, Provence",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger. Le plus grand serpent de France.",
+  "distinguer": {
+   "zamenis-longissimus": "La couleuvre d'Esculape a de petits yeux sans sourcils saillants.",
+   "zamenis-scalaris": "La couleuvre à échelons a deux bandes sombres sur le dos."
+  }
+ },
+ {
+  "id": "vipera-aspis",
+  "latin": "Vipera aspis",
+  "nom": "Vipère aspic",
+  "statut": "mortel",
+  "groupe": "serpent",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": "Venimeuse. La morsure est rare (elle fuit) mais douloureuse : gonflement, malaise, parfois grave chez l'enfant. Ne pas inciser, ne pas sucer, pas de garrot : immobiliser le membre, retirer bagues et montres, appeler le 15.",
+  "autres_noms": [
+   "Aspic"
+  ],
+  "criteres": [
+   "Pupille verticale en fente",
+   "Museau nettement retroussé",
+   "Tête triangulaire bien distincte du cou",
+   "Corps trapu, dessin en barres ou en zigzag, queue courte"
+  ],
+  "confusions": [
+   "natrix-maura",
+   "coronella-austriaca",
+   "vipera-berus"
+  ],
+  "mois": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "50 à 75 cm",
+  "habitat": "Coteaux secs, lisières, murets, éboulis",
+  "region": "Sud, Centre, Ouest, Alpes",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger. Elle ne poursuit jamais : restez à distance et laissez-la partir.",
+  "distinguer": {
+   "natrix-maura": "La couleuvre vipérine a la pupille ronde et vit dans l'eau.",
+   "coronella-austriaca": "La coronelle lisse a la pupille ronde et une bande sombre à l'œil.",
+   "vipera-berus": "La péliade a le museau plat et un zigzag continu."
+  }
+ },
+ {
+  "id": "vipera-berus",
+  "latin": "Vipera berus",
+  "nom": "Vipère péliade",
+  "statut": "mortel",
+  "groupe": "serpent",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": "Venimeuse. Morsure douloureuse, rarement grave chez l'adulte en bonne santé, plus sérieuse chez l'enfant. Pas de garrot, pas d'aspiration : immobiliser, retirer les bagues, appeler le 15.",
+  "autres_noms": [
+   "Péliade"
+  ],
+  "criteres": [
+   "Pupille verticale en fente",
+   "Museau plat, non retroussé",
+   "Zigzag noir continu sur tout le dos",
+   "Mâle gris clair, femelle brune"
+  ],
+  "confusions": [
+   "vipera-aspis",
+   "coronella-austriaca"
+  ],
+  "mois": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "50 à 70 cm",
+  "habitat": "Landes, tourbières, prairies de montagne, lisières fraîches",
+  "region": "Nord, Bretagne, Massif central, Jura, Alpes",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger. En déclin dans les plaines.",
+  "distinguer": {
+   "vipera-aspis": "L'aspic a le museau retroussé et un dessin plus brouillé.",
+   "coronella-austriaca": "La coronelle a la pupille ronde."
+  }
+ },
+ {
+  "id": "vipera-ursinii",
+  "latin": "Vipera ursinii",
+  "nom": "Vipère d'Orsini",
+  "statut": "mortel",
+  "groupe": "serpent",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": "Venimeuse mais très peu dangereuse : venin faible, morsure exceptionnelle. Mêmes gestes que pour les autres vipères : 15.",
+  "autres_noms": [
+   "Vipère des prés"
+  ],
+  "criteres": [
+   "Très petite vipère",
+   "Zigzag sombre bordé de noir sur fond clair",
+   "Pupille verticale",
+   "Vit dans les pelouses rases d'altitude"
+  ],
+  "confusions": [
+   "vipera-aspis"
+  ],
+  "mois": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "taille": "35 à 50 cm",
+  "habitat": "Pelouses d'altitude du Sud-Est",
+  "region": "Alpes-de-Haute-Provence, Var, Alpes-Maritimes, Vaucluse",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger. La vipère la plus menacée de France, mange surtout des sauterelles.",
+  "distinguer": {
+   "vipera-aspis": "L'aspic est plus grande, au museau retroussé."
+  }
+ },
+ {
+  "id": "vipera-seoanei",
+  "latin": "Vipera seoanei",
+  "nom": "Vipère de Seoane",
+  "statut": "mortel",
+  "groupe": "serpent",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": "Venimeuse : mêmes précautions que pour l'aspic et la péliade. En cas de morsure : 15.",
+  "autres_noms": [
+   "Vipère du Portugal"
+  ],
+  "criteres": [
+   "Petite vipère au museau peu retroussé",
+   "Dessin très variable : zigzag, bandes ou uni",
+   "Pupille verticale",
+   "Seulement dans l'extrême Sud-Ouest"
+  ],
+  "confusions": [
+   "vipera-aspis",
+   "vipera-berus"
+  ],
+  "mois": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "45 à 65 cm",
+  "habitat": "Prairies, landes et bocage humides",
+  "region": "Pays basque",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger.",
+  "distinguer": {
+   "vipera-aspis": "L'aspic a le museau plus retroussé.",
+   "vipera-berus": "La péliade ne vit pas au Pays basque."
+  }
+ },
+ {
+  "id": "bufo-bufo",
+  "latin": "Bufo bufo",
+  "nom": "Crapaud commun",
+  "statut": "toxique",
+  "groupe": "anoure",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": "La peau sécrète des substances irritantes et toxiques : ne pas toucher, ne jamais porter à la bouche, se laver les mains après tout contact. Irritation des yeux possible. Surveillez enfants et chiens. En cas d'ingestion : centre antipoison ou 15.",
+  "autres_noms": [
+   "Crapaud épineux du Nord"
+  ],
+  "criteres": [
+   "Gros crapaud brun, peau couverte de verrues arrondies",
+   "Yeux cuivrés à pupille horizontale",
+   "Grosses glandes ovales derrière les yeux",
+   "Marche plus qu'il ne saute ; migre en masse vers les mares en février-mars"
+  ],
+  "confusions": [
+   "bufo-spinosus",
+   "epidalea-calamita"
+  ],
+  "mois": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "8 à 15 cm",
+  "habitat": "Bois, jardins, prairies ; pond dans les étangs",
+  "region": "Nord et Est",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger, ni prélever d'œufs ou de têtards. Aidez-le à traverser les routes lors des migrations de fin d'hiver.",
+  "distinguer": {
+   "bufo-spinosus": "Le crapaud épineux a des verrues pointues et vit dans l'Ouest et le Sud.",
+   "epidalea-calamita": "Le calamite a une fine ligne jaune au milieu du dos."
+  }
+ },
+ {
+  "id": "bufo-spinosus",
+  "latin": "Bufo spinosus",
+  "nom": "Crapaud épineux",
+  "statut": "toxique",
+  "groupe": "anoure",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": "La peau sécrète des substances irritantes et toxiques : ne pas toucher, ne jamais porter à la bouche, se laver les mains après tout contact. Irritation des yeux possible. Surveillez enfants et chiens. En cas d'ingestion : centre antipoison ou 15.",
+  "autres_noms": [
+   "Crapaud commun"
+  ],
+  "criteres": [
+   "Gros crapaud brun à verrues pointues comme des épines",
+   "Yeux cuivrés à pupille horizontale",
+   "Glandes derrière les yeux écartées",
+   "Les femelles peuvent être énormes"
+  ],
+  "confusions": [
+   "bufo-bufo"
+  ],
+  "mois": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "8 à 18 cm",
+  "habitat": "Bois, jardins, bocage ; pond dans les étangs",
+  "region": "Ouest, Centre, Sud",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger, ni prélever d'œufs ou de têtards.",
+  "distinguer": {
+   "bufo-bufo": "Le crapaud commun du Nord a des verrues plus arrondies ; la région aide."
+  }
+ },
+ {
+  "id": "epidalea-calamita",
+  "latin": "Epidalea calamita",
+  "nom": "Crapaud calamite",
+  "statut": "toxique",
+  "groupe": "anoure",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": "La peau sécrète des substances irritantes et toxiques : ne pas toucher, ne jamais porter à la bouche, se laver les mains après tout contact. Irritation des yeux possible. Surveillez enfants et chiens. En cas d'ingestion : centre antipoison ou 15.",
+  "autres_noms": [
+   "Crapaud des joncs"
+  ],
+  "criteres": [
+   "Fine ligne jaune au milieu du dos",
+   "Verrues tachées de rouge ou de vert",
+   "Court comme une souris plutôt que de sauter",
+   "Chant très fort, comme un roulement, les nuits de printemps"
+  ],
+  "confusions": [
+   "bufo-bufo",
+   "bufotes-viridis"
+  ],
+  "mois": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "taille": "5 à 8 cm",
+  "habitat": "Sables, carrières, dunes, mares temporaires peu profondes",
+  "region": "Presque partout, localisé",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger, ni prélever d'œufs ou de têtards. Dépend des mares temporaires : à préserver.",
+  "distinguer": {
+   "bufo-bufo": "Le crapaud commun est plus gros, sans ligne jaune.",
+   "bufotes-viridis": "Le crapaud vert a de grandes taches vertes et pas de ligne jaune."
+  }
+ },
+ {
+  "id": "bufotes-viridis",
+  "latin": "Bufotes viridis",
+  "nom": "Crapaud vert",
+  "statut": "toxique",
+  "groupe": "anoure",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": "La peau sécrète des substances irritantes et toxiques : ne pas toucher, ne jamais porter à la bouche, se laver les mains après tout contact. Irritation des yeux possible. Surveillez enfants et chiens. En cas d'ingestion : centre antipoison ou 15.",
+  "autres_noms": [],
+  "criteres": [
+   "Grandes taches vertes sur fond clair, presque blanc",
+   "Petites verrues rouges",
+   "Pupille horizontale",
+   "Chant comme un trille de grillon"
+  ],
+  "confusions": [
+   "epidalea-calamita"
+  ],
+  "mois": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "taille": "6 à 10 cm",
+  "habitat": "Friches, sablières, mares ensoleillées",
+  "region": "Nord-Est (Alsace, Lorraine) ; très localisé",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger, ni prélever d'œufs ou de têtards. Très rare en France.",
+  "distinguer": {
+   "epidalea-calamita": "Le calamite a une ligne jaune au milieu du dos et des taches plus ternes."
+  }
+ },
+ {
+  "id": "alytes-obstetricans",
+  "latin": "Alytes obstetricans",
+  "nom": "Alyte accoucheur",
+  "statut": "toxique",
+  "groupe": "anoure",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": "La peau sécrète des substances irritantes et toxiques : ne pas toucher, ne jamais porter à la bouche, se laver les mains après tout contact. Irritation des yeux possible. Surveillez enfants et chiens. En cas d'ingestion : centre antipoison ou 15.",
+  "autres_noms": [
+   "Crapaud accoucheur"
+  ],
+  "criteres": [
+   "Petit crapaud gris à pupille verticale",
+   "Le mâle porte les œufs enroulés autour de ses pattes arrière",
+   "Petites verrues rouges",
+   "Chant doux comme une flûte, « tûu… tûu », les soirs d'été"
+  ],
+  "confusions": [
+   "pelodytes-punctatus",
+   "bufo-bufo"
+  ],
+  "mois": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "4 à 5 cm",
+  "habitat": "Murets, talus, carrières, villages, près de l'eau",
+  "region": "Presque partout sauf le Sud-Est méditerranéen",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger, ni prélever d'œufs ou de têtards.",
+  "distinguer": {
+   "pelodytes-punctatus": "Le pélodyte est plus élancé, à points verts sur le dos.",
+   "bufo-bufo": "Le crapaud commun est bien plus gros, à pupille horizontale."
+  }
+ },
+ {
+  "id": "discoglossus-pictus",
+  "latin": "Discoglossus pictus",
+  "nom": "Discoglosse peint",
+  "statut": "sans-interet",
+  "groupe": "anoure",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [
+   "Taches rondes sombres cerclées de clair",
+   "Pupille en forme de cœur ou de goutte",
+   "Peau lisse, museau pointu",
+   "Souvent dans l'eau peu profonde"
+  ],
+  "confusions": [
+   "rana-dalmatina",
+   "discoglossus-sardus"
+  ],
+  "mois": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "5 à 7 cm",
+  "habitat": "Fossés, mares, ruisseaux",
+  "region": "Pyrénées-Orientales, Aude, Hérault",
+  "usages": "Espèce introduite d'Afrique du Nord, en expansion.",
+  "distinguer": {
+   "rana-dalmatina": "La grenouille agile a un masque sombre et une pupille horizontale.",
+   "discoglossus-sardus": "Le discoglosse sarde vit en Corse."
+  }
+ },
+ {
+  "id": "discoglossus-sardus",
+  "latin": "Discoglossus sardus",
+  "nom": "Discoglosse sarde",
+  "statut": "comestible",
+  "groupe": "anoure",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Discoglosse de Sardaigne"
+  ],
+  "criteres": [
+   "Grenouille trapue, peau lisse",
+   "Pupille en forme de cœur",
+   "Brun-gris taché",
+   "Près des ruisseaux et sources"
+  ],
+  "confusions": [
+   "hyla-sarda"
+  ],
+  "mois": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "5 à 7 cm",
+  "habitat": "Ruisseaux, sources, mares",
+  "region": "Corse",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger, ni prélever d'œufs ou de têtards.",
+  "distinguer": {
+   "hyla-sarda": "La rainette sarde a des ventouses et grimpe dans les buissons."
+  }
+ },
+ {
+  "id": "bombina-variegata",
+  "latin": "Bombina variegata",
+  "nom": "Sonneur à ventre jaune",
+  "statut": "toxique",
+  "groupe": "anoure",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": "La peau sécrète des substances irritantes et toxiques : ne pas toucher, ne jamais porter à la bouche, se laver les mains après tout contact. Irritation des yeux possible. Surveillez enfants et chiens. En cas d'ingestion : centre antipoison ou 15.",
+  "autres_noms": [],
+  "criteres": [
+   "Dos gris-brun très verruqueux",
+   "Ventre jaune vif taché de noir",
+   "Pupille en forme de cœur",
+   "Dérangé, il se cambre pour montrer son ventre jaune"
+  ],
+  "confusions": [
+   "alytes-obstetricans"
+  ],
+  "mois": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "taille": "4 à 5 cm",
+  "habitat": "Ornières, flaques de chemins forestiers, petites mares",
+  "region": "Est, Centre, Bourgogne, Jura",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger, ni prélever d'œufs ou de têtards. Dépend des ornières et flaques : à préserver lors des travaux forestiers.",
+  "distinguer": {
+   "alytes-obstetricans": "L'alyte n'a pas de ventre jaune taché."
+  }
+ },
+ {
+  "id": "pelobates-cultripes",
+  "latin": "Pelobates cultripes",
+  "nom": "Pélobate cultripède",
+  "statut": "comestible",
+  "groupe": "anoure",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Pélobate à couteaux"
+  ],
+  "criteres": [
+   "Éperon noir et tranchant sous chaque pied arrière",
+   "Grands yeux à pupille verticale",
+   "Peau lisse tachée de brun",
+   "S'enterre à reculons dans le sable"
+  ],
+  "confusions": [
+   "pelobates-fuscus",
+   "pelodytes-punctatus"
+  ],
+  "mois": [
+   2,
+   3,
+   4,
+   5,
+   9,
+   10,
+   11
+  ],
+  "taille": "7 à 10 cm",
+  "habitat": "Dunes, sables, garrigues ; mares temporaires",
+  "region": "Littoral atlantique et méditerranéen ; rare",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger, ni prélever d'œufs ou de têtards. En fort déclin.",
+  "distinguer": {
+   "pelobates-fuscus": "Le pélobate brun a un éperon clair et vit dans l'Est.",
+   "pelodytes-punctatus": "Le pélodyte est plus petit, à points verts."
+  }
+ },
+ {
+  "id": "pelobates-fuscus",
+  "latin": "Pelobates fuscus",
+  "nom": "Pélobate brun",
+  "statut": "comestible",
+  "groupe": "anoure",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [
+   "Éperon clair sous les pieds arrière",
+   "Bosse sur le sommet de la tête",
+   "Pupille verticale",
+   "Odeur d'ail quand on le dérange"
+  ],
+  "confusions": [
+   "pelobates-cultripes"
+  ],
+  "mois": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "taille": "5 à 8 cm",
+  "habitat": "Sols sableux, cultures, mares",
+  "region": "Alsace, Lorraine ; très rare",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger, ni prélever d'œufs ou de têtards. Au bord de la disparition en France.",
+  "distinguer": {
+   "pelobates-cultripes": "Le pélobate cultripède a un éperon noir et vit sur les littoraux."
+  }
+ },
+ {
+  "id": "pelodytes-punctatus",
+  "latin": "Pelodytes punctatus",
+  "nom": "Pélodyte ponctué",
+  "statut": "comestible",
+  "groupe": "anoure",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Pélodyte"
+  ],
+  "criteres": [
+   "Petit et élancé",
+   "Petits points verts sur le dos",
+   "Pupille verticale",
+   "Grimpe et saute bien"
+  ],
+  "confusions": [
+   "alytes-obstetricans"
+  ],
+  "mois": [
+   2,
+   3,
+   4,
+   5,
+   9,
+   10,
+   11
+  ],
+  "taille": "3 à 5 cm",
+  "habitat": "Mares, carrières, fossés, friches",
+  "region": "Ouest, Sud, Centre",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger, ni prélever d'œufs ou de têtards.",
+  "distinguer": {
+   "alytes-obstetricans": "L'alyte est plus trapu, sans points verts."
+  }
+ },
+ {
+  "id": "hyla-arborea",
+  "latin": "Hyla arborea",
+  "nom": "Rainette verte",
+  "statut": "comestible",
+  "groupe": "anoure",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Rainette arboricole"
+  ],
+  "criteres": [
+   "Petite grenouille vert vif, peau lisse",
+   "Ventouses au bout des doigts",
+   "Bande sombre de l'œil jusqu'à l'aine, avec une boucle sur la hanche",
+   "Chant très puissant en chœur les nuits de printemps"
+  ],
+  "confusions": [
+   "hyla-meridionalis",
+   "pelophylax-esculentus"
+  ],
+  "mois": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "3 à 5 cm",
+  "habitat": "Haies, roselières, buissons près des mares",
+  "region": "Moitié nord et Est",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger, ni prélever d'œufs ou de têtards.",
+  "distinguer": {
+   "hyla-meridionalis": "La rainette méridionale a une bande qui s'arrête à l'épaule.",
+   "pelophylax-esculentus": "La grenouille verte n'a pas de ventouses et vit dans l'eau."
+  }
+ },
+ {
+  "id": "hyla-meridionalis",
+  "latin": "Hyla meridionalis",
+  "nom": "Rainette méridionale",
+  "statut": "comestible",
+  "groupe": "anoure",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [
+   "Petite grenouille vert vif à ventouses",
+   "Bande sombre qui s'arrête à l'épaule",
+   "Chant lent et grave, « crôa… crôa »",
+   "Peut changer de couleur (vert, brun, gris)"
+  ],
+  "confusions": [
+   "hyla-arborea"
+  ],
+  "mois": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "4 à 6 cm",
+  "habitat": "Jardins, haies, roseaux près de l'eau",
+  "region": "Sud et Ouest",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger, ni prélever d'œufs ou de têtards.",
+  "distinguer": {
+   "hyla-arborea": "La rainette verte a une bande qui court jusqu'à l'aine."
+  }
+ },
+ {
+  "id": "hyla-sarda",
+  "latin": "Hyla sarda",
+  "nom": "Rainette sarde",
+  "statut": "comestible",
+  "groupe": "anoure",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Rainette tyrrhénienne"
+  ],
+  "criteres": [
+   "Petite rainette verte ou grise",
+   "Petites taches sombres sur le dos",
+   "Ventouses au bout des doigts",
+   "Seule rainette de Corse"
+  ],
+  "confusions": [
+   "discoglossus-sardus"
+  ],
+  "mois": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "3 à 4 cm",
+  "habitat": "Mares, ruisseaux, buissons",
+  "region": "Corse",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger, ni prélever d'œufs ou de têtards.",
+  "distinguer": {
+   "discoglossus-sardus": "Le discoglosse n'a pas de ventouses et vit près de l'eau."
+  }
+ },
+ {
+  "id": "rana-temporaria",
+  "latin": "Rana temporaria",
+  "nom": "Grenouille rousse",
+  "statut": "comestible",
+  "groupe": "anoure",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [
+   "Brune, trapue, masque sombre derrière l'œil",
+   "Museau arrondi, pattes arrière moyennes",
+   "Pond en masse très tôt, dès février",
+   "Monte jusqu'à 2 500 m"
+  ],
+  "confusions": [
+   "rana-dalmatina",
+   "rana-arvalis"
+  ],
+  "mois": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "6 à 10 cm",
+  "habitat": "Bois, prairies humides, montagne ; pond dans les mares",
+  "region": "Presque partout sauf le pourtour méditerranéen",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger, ni prélever d'œufs ou de têtards. Sa pêche et sa consommation sont interdites, sauf dérogations locales encadrées.",
+  "distinguer": {
+   "rana-dalmatina": "La grenouille agile a des pattes arrière très longues et un tympan plus grand.",
+   "rana-arvalis": "La grenouille des champs a un museau pointu."
+  }
+ },
+ {
+  "id": "rana-dalmatina",
+  "latin": "Rana dalmatina",
+  "nom": "Grenouille agile",
+  "statut": "comestible",
+  "groupe": "anoure",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [
+   "Brune, élancée, masque sombre derrière l'œil",
+   "Pattes arrière très longues : sauts de 2 m",
+   "Grand tympan, proche de l'œil",
+   "Ventre blanc sans taches"
+  ],
+  "confusions": [
+   "rana-temporaria"
+  ],
+  "mois": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "6 à 9 cm",
+  "habitat": "Bois clairs, lisières, prairies ; mares forestières",
+  "region": "Presque partout en plaine",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger, ni prélever d'œufs ou de têtards.",
+  "distinguer": {
+   "rana-temporaria": "La grenouille rousse est plus trapue, à pattes plus courtes et ventre taché."
+  }
+ },
+ {
+  "id": "rana-arvalis",
+  "latin": "Rana arvalis",
+  "nom": "Grenouille des champs",
+  "statut": "comestible",
+  "groupe": "anoure",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [
+   "Brune à museau pointu",
+   "Bande claire sur le dos",
+   "Mâle bleuté au moment de la reproduction",
+   "Masque sombre derrière l'œil"
+  ],
+  "confusions": [
+   "rana-temporaria"
+  ],
+  "mois": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "taille": "5 à 7 cm",
+  "habitat": "Prairies inondables, tourbières, marais",
+  "region": "Nord-Est (Alsace) ; très rare",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger, ni prélever d'œufs ou de têtards. Très rare en France.",
+  "distinguer": {
+   "rana-temporaria": "La grenouille rousse a le museau arrondi."
+  }
+ },
+ {
+  "id": "rana-pyrenaica",
+  "latin": "Rana pyrenaica",
+  "nom": "Grenouille des Pyrénées",
+  "statut": "comestible",
+  "groupe": "anoure",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [
+   "Petite grenouille brune",
+   "Vit dans les torrents",
+   "Masque peu marqué",
+   "Pattes arrière longues"
+  ],
+  "confusions": [
+   "rana-temporaria"
+  ],
+  "mois": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "taille": "4 à 5 cm",
+  "habitat": "Torrents et ruisseaux froids de montagne",
+  "region": "Pyrénées occidentales",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger, ni prélever d'œufs ou de têtards. Endémique des Pyrénées.",
+  "distinguer": {
+   "rana-temporaria": "La grenouille rousse est plus grande et vit surtout dans les mares."
+  }
+ },
+ {
+  "id": "pelophylax-ridibundus",
+  "latin": "Pelophylax ridibundus",
+  "nom": "Grenouille rieuse",
+  "statut": "comestible",
+  "groupe": "anoure",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Grenouille verte rieuse"
+  ],
+  "criteres": [
+   "Grande grenouille vert-gris à brune",
+   "Chant comme un rire sonore",
+   "Sacs vocaux gris de part et d'autre de la bouche",
+   "Vit toujours dans l'eau ou au bord"
+  ],
+  "confusions": [
+   "pelophylax-esculentus",
+   "lithobates-catesbeianus"
+  ],
+  "mois": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "9 à 15 cm",
+  "habitat": "Grands étangs, rivières, lacs",
+  "region": "Est, Sud ; s'étend",
+  "usages": "Protection partielle : la pêche et la consommation sont réglementées.",
+  "distinguer": {
+   "pelophylax-esculentus": "La grenouille verte est plus petite et plus verte.",
+   "lithobates-catesbeianus": "La grenouille taureau est énorme, avec un très grand tympan."
+  }
+ },
+ {
+  "id": "pelophylax-lessonae",
+  "latin": "Pelophylax lessonae",
+  "nom": "Grenouille de Lessona",
+  "statut": "comestible",
+  "groupe": "anoure",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Petite grenouille verte"
+  ],
+  "criteres": [
+   "Petite, vert vif",
+   "Arrière des cuisses jaune",
+   "Sacs vocaux blancs",
+   "Ligne claire au milieu du dos"
+  ],
+  "confusions": [
+   "pelophylax-esculentus"
+  ],
+  "mois": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "5 à 7 cm",
+  "habitat": "Mares, tourbières, petits étangs",
+  "region": "Nord, Centre, Est",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger, ni prélever d'œufs ou de têtards.",
+  "distinguer": {
+   "pelophylax-esculentus": "La grenouille verte est plus grande et moins jaune aux cuisses."
+  }
+ },
+ {
+  "id": "pelophylax-esculentus",
+  "latin": "Pelophylax kl. esculentus",
+  "nom": "Grenouille verte",
+  "statut": "comestible",
+  "groupe": "anoure",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Grenouille commune"
+  ],
+  "criteres": [
+   "Vert à vert-brun, taché de noir",
+   "Yeux rapprochés, sur le dessus de la tête",
+   "Toujours dans l'eau ou au bord",
+   "Chœurs bruyants les soirs de mai-juin"
+  ],
+  "confusions": [
+   "pelophylax-ridibundus",
+   "pelophylax-lessonae",
+   "hyla-arborea"
+  ],
+  "mois": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "6 à 10 cm",
+  "habitat": "Étangs, mares, fossés, canaux",
+  "region": "Partout",
+  "usages": "Hybride des grenouilles rieuse et de Lessona. Pêche et consommation réglementées.",
+  "distinguer": {
+   "pelophylax-ridibundus": "La grenouille rieuse est plus grande et plus grise.",
+   "pelophylax-lessonae": "La grenouille de Lessona est plus petite, cuisses jaunes.",
+   "hyla-arborea": "La rainette a des ventouses et vit dans les buissons."
+  }
+ },
+ {
+  "id": "pelophylax-perezi",
+  "latin": "Pelophylax perezi",
+  "nom": "Grenouille de Perez",
+  "statut": "comestible",
+  "groupe": "anoure",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Grenouille ibérique"
+  ],
+  "criteres": [
+   "Grenouille vert-brun tachée",
+   "Toujours près de l'eau",
+   "Sacs vocaux gris",
+   "Remplace les autres grenouilles vertes dans le Sud-Ouest"
+  ],
+  "confusions": [
+   "pelophylax-esculentus"
+  ],
+  "mois": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "6 à 10 cm",
+  "habitat": "Rivières, canaux, mares",
+  "region": "Sud-Ouest, Languedoc, Roussillon",
+  "usages": "Protection partielle.",
+  "distinguer": {
+   "pelophylax-esculentus": "La grenouille verte vit plus au nord ; la région aide."
+  }
+ },
+ {
+  "id": "lithobates-catesbeianus",
+  "latin": "Lithobates catesbeianus",
+  "nom": "Grenouille taureau",
+  "statut": "sans-interet",
+  "groupe": "anoure",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Ouaouaron"
+  ],
+  "criteres": [
+   "Énorme grenouille verte à brune",
+   "Tympan très grand, plus grand que l'œil chez le mâle",
+   "Chant grave comme un mugissement",
+   "Mange tout, y compris les autres grenouilles"
+  ],
+  "confusions": [
+   "pelophylax-ridibundus"
+  ],
+  "mois": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "taille": "12 à 20 cm",
+  "habitat": "Étangs, lacs",
+  "region": "Gironde, Sologne ; localisée",
+  "usages": "Espèce introduite et très envahissante : signalez toute observation à l'Office français de la biodiversité.",
+  "distinguer": {
+   "pelophylax-ridibundus": "La grenouille rieuse est plus petite, avec un tympan bien plus petit."
+  }
+ },
+ {
+  "id": "xenopus-laevis",
+  "latin": "Xenopus laevis",
+  "nom": "Xénope lisse",
+  "statut": "sans-interet",
+  "groupe": "anoure",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Xénope du Cap"
+  ],
+  "criteres": [
+   "Corps aplati, yeux sur le dessus de la tête",
+   "Griffes noires aux doigts des pattes arrière",
+   "Pas de langue",
+   "Ne sort jamais de l'eau"
+  ],
+  "confusions": [
+   "pelophylax-esculentus"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "6 à 12 cm",
+  "habitat": "Mares et étangs, sans jamais en sortir",
+  "region": "Deux-Sèvres, Maine-et-Loire",
+  "usages": "Espèce introduite (élevée en laboratoire) et envahissante : signalez-la.",
+  "distinguer": {
+   "pelophylax-esculentus": "La grenouille verte a la peau tachée, pas de griffes, et sort sur les berges."
+  }
+ },
+ {
+  "id": "salamandra-salamandra",
+  "latin": "Salamandra salamandra",
+  "nom": "Salamandre tachetée",
+  "statut": "toxique",
+  "groupe": "urodele",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": "La peau sécrète des substances irritantes et toxiques : ne pas toucher, ne jamais porter à la bouche, se laver les mains après tout contact. Irritation des yeux possible. Surveillez enfants et chiens. En cas d'ingestion : centre antipoison ou 15.",
+  "autres_noms": [
+   "Salamandre de feu"
+  ],
+  "criteres": [
+   "Noire tachée de jaune vif (parfois orange)",
+   "Grosses glandes derrière les yeux",
+   "Marche lentement, surtout les nuits de pluie",
+   "Larves dans les ruisseaux, avec une tache claire en haut de chaque patte"
+  ],
+  "confusions": [
+   "salamandra-atra",
+   "triturus-cristatus"
+  ],
+  "mois": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "taille": "15 à 20 cm",
+  "habitat": "Forêts humides de feuillus ; ruisseaux pour les larves",
+  "region": "Presque partout sauf la Corse",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger, ni prélever d'œufs ou de têtards. Menacée par un champignon (Bsal) : ne la manipulez pas pour ne pas le propager.",
+  "distinguer": {
+   "salamandra-atra": "La salamandre noire est entièrement noire et vit en altitude dans les Alpes.",
+   "triturus-cristatus": "Le triton crêté vit dans les mares et a le ventre orange."
+  }
+ },
+ {
+  "id": "salamandra-atra",
+  "latin": "Salamandra atra",
+  "nom": "Salamandre noire",
+  "statut": "toxique",
+  "groupe": "urodele",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": "La peau sécrète des substances irritantes et toxiques : ne pas toucher, ne jamais porter à la bouche, se laver les mains après tout contact. Irritation des yeux possible. Surveillez enfants et chiens. En cas d'ingestion : centre antipoison ou 15.",
+  "autres_noms": [
+   "Salamandre alpestre"
+  ],
+  "criteres": [
+   "Entièrement noire et brillante",
+   "Glandes saillantes en rangées sur les flancs",
+   "Sort après les pluies d'été",
+   "Met bas deux petits déjà formés"
+  ],
+  "confusions": [
+   "salamandra-salamandra"
+  ],
+  "mois": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "taille": "11 à 15 cm",
+  "habitat": "Forêts et pelouses de montagne, 800 à 2 800 m",
+  "region": "Alpes du Nord",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger, ni prélever d'œufs ou de têtards.",
+  "distinguer": {
+   "salamandra-salamandra": "La salamandre tachetée a des taches jaunes."
+  }
+ },
+ {
+  "id": "salamandra-corsica",
+  "latin": "Salamandra corsica",
+  "nom": "Salamandre de Corse",
+  "statut": "toxique",
+  "groupe": "urodele",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": "La peau sécrète des substances irritantes et toxiques : ne pas toucher, ne jamais porter à la bouche, se laver les mains après tout contact. Irritation des yeux possible. Surveillez enfants et chiens. En cas d'ingestion : centre antipoison ou 15.",
+  "autres_noms": [],
+  "criteres": [
+   "Noire tachée de jaune",
+   "Seule salamandre de Corse",
+   "Tête large, arrondie",
+   "Sort les nuits de pluie"
+  ],
+  "confusions": [
+   "euproctus-montanus"
+  ],
+  "mois": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   9,
+   10,
+   11
+  ],
+  "taille": "15 à 20 cm",
+  "habitat": "Forêts humides de montagne",
+  "region": "Corse",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger, ni prélever d'œufs ou de têtards. Endémique de Corse.",
+  "distinguer": {
+   "euproctus-montanus": "L'euprocte est brun, sans taches jaunes, et vit dans les torrents."
+  }
+ },
+ {
+  "id": "calotriton-asper",
+  "latin": "Calotriton asper",
+  "nom": "Calotriton des Pyrénées",
+  "statut": "comestible",
+  "groupe": "urodele",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Euprocte des Pyrénées"
+  ],
+  "criteres": [
+   "Peau rugueuse brun-gris",
+   "Ligne jaune sur le dos (souvent chez les jeunes)",
+   "Ventre orangé taché",
+   "Vit sous les pierres des torrents"
+  ],
+  "confusions": [
+   "ichthyosaura-alpestris"
+  ],
+  "mois": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "10 à 16 cm",
+  "habitat": "Torrents et lacs froids de montagne",
+  "region": "Pyrénées",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger, ni prélever d'œufs ou de têtards. Endémique des Pyrénées.",
+  "distinguer": {
+   "ichthyosaura-alpestris": "Le triton alpestre a la peau lisse et vit dans les mares."
+  }
+ },
+ {
+  "id": "euproctus-montanus",
+  "latin": "Euproctus montanus",
+  "nom": "Euprocte de Corse",
+  "statut": "comestible",
+  "groupe": "urodele",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Euprocte de Corse"
+  ],
+  "criteres": [
+   "Petit triton brun, peau granuleuse",
+   "Tête aplatie",
+   "Vit sous les pierres des ruisseaux",
+   "Seul triton de Corse"
+  ],
+  "confusions": [
+   "salamandra-corsica"
+  ],
+  "mois": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "8 à 11 cm",
+  "habitat": "Torrents et ruisseaux de montagne",
+  "region": "Corse",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger, ni prélever d'œufs ou de têtards. Endémique de Corse.",
+  "distinguer": {
+   "salamandra-corsica": "La salamandre de Corse est noire tachée de jaune."
+  }
+ },
+ {
+  "id": "ichthyosaura-alpestris",
+  "latin": "Ichthyosaura alpestris",
+  "nom": "Triton alpestre",
+  "statut": "comestible",
+  "groupe": "urodele",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Triton alpestre"
+  ],
+  "criteres": [
+   "Ventre orange vif, sans taches",
+   "Dos bleu-gris chez le mâle au printemps",
+   "Flancs piquetés de points noirs et blancs",
+   "Petite crête basse et droite chez le mâle"
+  ],
+  "confusions": [
+   "triturus-cristatus",
+   "lissotriton-helveticus"
+  ],
+  "mois": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "8 à 12 cm",
+  "habitat": "Mares forestières, lacs de montagne",
+  "region": "Nord, Est, montagnes",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger, ni prélever d'œufs ou de têtards.",
+  "distinguer": {
+   "triturus-cristatus": "Le triton crêté est plus grand, au ventre taché de noir.",
+   "lissotriton-helveticus": "Le triton palmé a le ventre clair, jaunâtre."
+  }
+ },
+ {
+  "id": "lissotriton-helveticus",
+  "latin": "Lissotriton helveticus",
+  "nom": "Triton palmé",
+  "statut": "comestible",
+  "groupe": "urodele",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [
+   "Petit triton brun-olive à ventre clair, jaunâtre",
+   "Mâle : pattes arrière palmées de noir",
+   "Mâle : petit filament au bout de la queue",
+   "Le triton le plus commun"
+  ],
+  "confusions": [
+   "lissotriton-vulgaris"
+  ],
+  "mois": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "6 à 9 cm",
+  "habitat": "Mares, fossés, ornières, même en forêt",
+  "region": "Presque partout sauf le Sud-Est",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger, ni prélever d'œufs ou de têtards.",
+  "distinguer": {
+   "lissotriton-vulgaris": "Le triton ponctué a le ventre taché et une haute crête ondulée."
+  }
+ },
+ {
+  "id": "lissotriton-vulgaris",
+  "latin": "Lissotriton vulgaris",
+  "nom": "Triton ponctué",
+  "statut": "comestible",
+  "groupe": "urodele",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [],
+  "criteres": [
+   "Ventre clair à orangé, couvert de taches rondes",
+   "Mâle à haute crête ondulée au printemps",
+   "Bandes sombres sur la tête",
+   "Gorge tachée"
+  ],
+  "confusions": [
+   "lissotriton-helveticus"
+  ],
+  "mois": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "7 à 11 cm",
+  "habitat": "Mares, fossés, étangs",
+  "region": "Nord, Nord-Est",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger, ni prélever d'œufs ou de têtards.",
+  "distinguer": {
+   "lissotriton-helveticus": "Le triton palmé a la gorge claire non tachée et pas de haute crête."
+  }
+ },
+ {
+  "id": "triturus-cristatus",
+  "latin": "Triturus cristatus",
+  "nom": "Triton crêté",
+  "statut": "toxique",
+  "groupe": "urodele",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": "La peau sécrète des substances irritantes et toxiques : ne pas toucher, ne jamais porter à la bouche, se laver les mains après tout contact. Irritation des yeux possible. Surveillez enfants et chiens. En cas d'ingestion : centre antipoison ou 15.",
+  "autres_noms": [],
+  "criteres": [
+   "Grand triton noir à peau granuleuse",
+   "Ventre jaune-orange taché de noir",
+   "Mâle à haute crête dentelée au printemps",
+   "Points blancs sur les flancs"
+  ],
+  "confusions": [
+   "triturus-marmoratus",
+   "ichthyosaura-alpestris"
+  ],
+  "mois": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "12 à 18 cm",
+  "habitat": "Mares bocagères profondes et ensoleillées",
+  "region": "Nord, Centre, Est",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger, ni prélever d'œufs ou de têtards. En déclin avec la disparition des mares.",
+  "distinguer": {
+   "triturus-marmoratus": "Le triton marbré est marbré de vert.",
+   "ichthyosaura-alpestris": "Le triton alpestre est plus petit, à ventre orange sans taches."
+  }
+ },
+ {
+  "id": "triturus-marmoratus",
+  "latin": "Triturus marmoratus",
+  "nom": "Triton marbré",
+  "statut": "toxique",
+  "groupe": "urodele",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": "La peau sécrète des substances irritantes et toxiques : ne pas toucher, ne jamais porter à la bouche, se laver les mains après tout contact. Irritation des yeux possible. Surveillez enfants et chiens. En cas d'ingestion : centre antipoison ou 15.",
+  "autres_noms": [],
+  "criteres": [
+   "Dos marbré de vert et de noir",
+   "Ligne orange sur le dos de la femelle",
+   "Mâle à crête rayée noir et blanc au printemps",
+   "Grand triton à peau granuleuse"
+  ],
+  "confusions": [
+   "triturus-cristatus"
+  ],
+  "mois": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "12 à 16 cm",
+  "habitat": "Mares, landes, bocage",
+  "region": "Ouest et Sud-Ouest",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger, ni prélever d'œufs ou de têtards.",
+  "distinguer": {
+   "triturus-cristatus": "Le triton crêté est noir, sans vert."
+  }
+ },
+ {
+  "id": "speleomantes-strinatii",
+  "latin": "Speleomantes strinatii",
+  "nom": "Spélerpès de Strinati",
+  "statut": "comestible",
+  "groupe": "urodele",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Hydromante de Strinati"
+  ],
+  "criteres": [
+   "Petite salamandre sans poumons",
+   "Doigts palmés et aplatis, qui collent aux parois",
+   "Brun-gris marbré",
+   "Vit dans les grottes et fissures"
+  ],
+  "confusions": [
+   "salamandra-salamandra"
+  ],
+  "mois": [
+   3,
+   4,
+   5,
+   6,
+   9,
+   10,
+   11
+  ],
+  "taille": "9 à 12 cm",
+  "habitat": "Grottes, fissures et éboulis humides",
+  "region": "Alpes-Maritimes (frontière italienne)",
+  "usages": "Espèce protégée : ne pas capturer, déplacer ni déranger, ni prélever d'œufs ou de têtards. Très localisée : ne pas déranger les grottes.",
+  "distinguer": {
+   "salamandra-salamandra": "La salamandre tachetée est noire et jaune."
+  }
+ }
+]

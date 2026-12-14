@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 110 110">
+<path d="M40,70 Q14,72 20,88 Q30,92 20,96" stroke="#5EB84A" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M20,96 l-8,3 M20,96 l-6,6 M20,96 l-2,7" stroke="#5EB84A" stroke-width="2" stroke-linecap="round"/>
+<path d="M38,40 Q24,44 26,56" stroke="#5EB84A" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M26,56 L21.0,60" stroke="#5EB84A" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="21.0" cy="60" r="1.7" fill="#5EB84A" stroke="#2A2E2A" stroke-width=".4"/>
+<path d="M26,56 L23.0,60" stroke="#5EB84A" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="23.0" cy="60" r="1.7" fill="#5EB84A" stroke="#2A2E2A" stroke-width=".4"/>
+<path d="M26,56 L25.0,60" stroke="#5EB84A" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="25.0" cy="60" r="1.7" fill="#5EB84A" stroke="#2A2E2A" stroke-width=".4"/>
+<path d="M60,70 Q86,72 80,88 Q70,92 80,96" stroke="#5EB84A" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M80,96 l8,3 M80,96 l6,6 M80,96 l2,7" stroke="#5EB84A" stroke-width="2" stroke-linecap="round"/>
+<path d="M62,40 Q76,44 74,56" stroke="#5EB84A" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M74,56 L75.0,60" stroke="#5EB84A" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="75.0" cy="60" r="1.7" fill="#5EB84A" stroke="#2A2E2A" stroke-width=".4"/>
+<path d="M74,56 L77.0,60" stroke="#5EB84A" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="77.0" cy="60" r="1.7" fill="#5EB84A" stroke="#2A2E2A" stroke-width=".4"/>
+<path d="M74,56 L79.0,60" stroke="#5EB84A" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="79.0" cy="60" r="1.7" fill="#5EB84A" stroke="#2A2E2A" stroke-width=".4"/>
+<ellipse cx="50" cy="52" rx="19" ry="27" fill="#5EB84A" stroke="#2A2E2A" stroke-width="1.1"/>
+<path d="M36,34 Q50,14 64,34" fill="#5EB84A" stroke="#2A2E2A" stroke-width="1.1"/>
+<path d="M41,30 Q31,50 35,72" stroke="#3A3A2A" stroke-width="2" fill="none"/>
+<path d="M59,30 Q69,50 65,72" stroke="#3A3A2A" stroke-width="2" fill="none"/>
+<circle cx="42.0" cy="30.0" r="3" fill="#F4E9C8" stroke="#2A2E2A" stroke-width=".6"/><circle cx="42.0" cy="30.0" r="1.5" fill="#2A2E2A"/><circle cx="58.0" cy="30.0" r="3" fill="#F4E9C8" stroke="#2A2E2A" stroke-width=".6"/><circle cx="58.0" cy="30.0" r="1.5" fill="#2A2E2A"/>
+</svg>

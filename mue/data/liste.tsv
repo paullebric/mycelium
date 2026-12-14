@@ -1,0 +1,74 @@
+# id	latin	nom	statut	groupe	note
+# statuts (identifiants du moteur) : mortel = Venimeux, toxique = Ne pas toucher, comestible = Inoffensif, sans-interet = Introduite
+emys-orbicularis	Emys orbicularis	Cistude d'Europe	comestible	tortue	
+mauremys-leprosa	Mauremys leprosa	Émyde lépreuse	comestible	tortue	
+testudo-hermanni	Testudo hermanni	Tortue d'Hermann	comestible	tortue	
+trachemys-scripta	Trachemys scripta	Tortue de Floride	sans-interet	tortue	introduite, invasive
+tarentola-mauritanica	Tarentola mauritanica	Tarente de Maurétanie	comestible	lezard	
+hemidactylus-turcicus	Hemidactylus turcicus	Hémidactyle verruqueux	comestible	lezard	
+euleptes-europaea	Euleptes europaea	Phyllodactyle d'Europe	comestible	lezard	
+podarcis-muralis	Podarcis muralis	Lézard des murailles	comestible	lezard	
+podarcis-siculus	Podarcis siculus	Lézard sicilien	comestible	lezard	
+podarcis-tiliguerta	Podarcis tiliguerta	Lézard tiliguerta	comestible	lezard	Corse
+podarcis-liolepis	Podarcis liolepis	Lézard catalan	comestible	lezard	
+lacerta-bilineata	Lacerta bilineata	Lézard à deux raies	comestible	lezard	
+lacerta-agilis	Lacerta agilis	Lézard des souches	comestible	lezard	
+timon-lepidus	Timon lepidus	Lézard ocellé	comestible	lezard	
+zootoca-vivipara	Zootoca vivipara	Lézard vivipare	comestible	lezard	
+iberolacerta-bonnali	Iberolacerta bonnali	Lézard de Bonnal	comestible	lezard	Pyrénées
+iberolacerta-aranica	Iberolacerta aranica	Lézard du Val d'Aran	comestible	lezard	Pyrénées
+iberolacerta-aurelioi	Iberolacerta aurelioi	Lézard d'Aurelio	comestible	lezard	Pyrénées
+archaeolacerta-bedriagae	Archaeolacerta bedriagae	Lézard de Bedriaga	comestible	lezard	Corse
+algyroides-fitzingeri	Algyroides fitzingeri	Algyroïde de Fitzinger	comestible	lezard	Corse
+psammodromus-algirus	Psammodromus algirus	Psammodrome algire	comestible	lezard	
+psammodromus-edwarsianus	Psammodromus edwarsianus	Psammodrome d'Edwards	comestible	lezard	
+anguis-fragilis	Anguis fragilis	Orvet fragile	comestible	lezard	lézard sans pattes
+chalcides-striatus	Chalcides striatus	Seps strié	comestible	lezard	
+natrix-helvetica	Natrix helvetica	Couleuvre helvétique	comestible	serpent	ex-couleuvre à collier
+natrix-maura	Natrix maura	Couleuvre vipérine	comestible	serpent	
+natrix-tessellata	Natrix tessellata	Couleuvre tessellée	comestible	serpent	
+zamenis-longissimus	Zamenis longissimus	Couleuvre d'Esculape	comestible	serpent	
+zamenis-scalaris	Zamenis scalaris	Couleuvre à échelons	comestible	serpent	
+hierophis-viridiflavus	Hierophis viridiflavus	Couleuvre verte et jaune	comestible	serpent	mord si on la saisit
+coronella-austriaca	Coronella austriaca	Coronelle lisse	comestible	serpent	
+coronella-girondica	Coronella girondica	Coronelle girondine	comestible	serpent	
+malpolon-monspessulanus	Malpolon monspessulanus	Couleuvre de Montpellier	toxique	serpent	venin à l'arrière de la bouche, morsure rare
+vipera-aspis	Vipera aspis	Vipère aspic	mortel	serpent	
+vipera-berus	Vipera berus	Vipère péliade	mortel	serpent	
+vipera-ursinii	Vipera ursinii	Vipère d'Orsini	mortel	serpent	
+vipera-seoanei	Vipera seoanei	Vipère de Seoane	mortel	serpent	
+bufo-bufo	Bufo bufo	Crapaud commun	toxique	anoure	
+bufo-spinosus	Bufo spinosus	Crapaud épineux	toxique	anoure	
+epidalea-calamita	Epidalea calamita	Crapaud calamite	toxique	anoure	
+bufotes-viridis	Bufotes viridis	Crapaud vert	toxique	anoure	
+alytes-obstetricans	Alytes obstetricans	Alyte accoucheur	toxique	anoure	
+discoglossus-pictus	Discoglossus pictus	Discoglosse peint	sans-interet	anoure	introduit
+discoglossus-sardus	Discoglossus sardus	Discoglosse sarde	comestible	anoure	Corse
+bombina-variegata	Bombina variegata	Sonneur à ventre jaune	toxique	anoure	
+pelobates-cultripes	Pelobates cultripes	Pélobate cultripède	comestible	anoure	
+pelobates-fuscus	Pelobates fuscus	Pélobate brun	comestible	anoure	
+pelodytes-punctatus	Pelodytes punctatus	Pélodyte ponctué	comestible	anoure	
+hyla-arborea	Hyla arborea	Rainette verte	comestible	anoure	
+hyla-meridionalis	Hyla meridionalis	Rainette méridionale	comestible	anoure	
+hyla-sarda	Hyla sarda	Rainette sarde	comestible	anoure	Corse
+rana-temporaria	Rana temporaria	Grenouille rousse	comestible	anoure	
+rana-dalmatina	Rana dalmatina	Grenouille agile	comestible	anoure	
+rana-arvalis	Rana arvalis	Grenouille des champs	comestible	anoure	
+rana-pyrenaica	Rana pyrenaica	Grenouille des Pyrénées	comestible	anoure	Pyrénées
+pelophylax-ridibundus	Pelophylax ridibundus	Grenouille rieuse	comestible	anoure	
+pelophylax-lessonae	Pelophylax lessonae	Grenouille de Lessona	comestible	anoure	
+pelophylax-esculentus	Pelophylax kl. esculentus	Grenouille verte	comestible	anoure	hybride
+pelophylax-perezi	Pelophylax perezi	Grenouille de Perez	comestible	anoure	
+lithobates-catesbeianus	Lithobates catesbeianus	Grenouille taureau	sans-interet	anoure	introduite, invasive
+xenopus-laevis	Xenopus laevis	Xénope lisse	sans-interet	anoure	introduit, invasif
+salamandra-salamandra	Salamandra salamandra	Salamandre tachetée	toxique	urodele	
+salamandra-atra	Salamandra atra	Salamandre noire	toxique	urodele	Alpes
+salamandra-corsica	Salamandra corsica	Salamandre de Corse	toxique	urodele	Corse
+calotriton-asper	Calotriton asper	Calotriton des Pyrénées	comestible	urodele	Pyrénées
+euproctus-montanus	Euproctus montanus	Euprocte de Corse	comestible	urodele	Corse
+ichthyosaura-alpestris	Ichthyosaura alpestris	Triton alpestre	comestible	urodele	
+lissotriton-helveticus	Lissotriton helveticus	Triton palmé	comestible	urodele	
+lissotriton-vulgaris	Lissotriton vulgaris	Triton ponctué	comestible	urodele	
+triturus-cristatus	Triturus cristatus	Triton crêté	toxique	urodele	
+triturus-marmoratus	Triturus marmoratus	Triton marbré	toxique	urodele	
+speleomantes-strinatii	Speleomantes strinatii	Spélerpès de Strinati	comestible	urodele	Alpes-Maritimes

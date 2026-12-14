@@ -1,0 +1,181 @@
+{
+ "tortues-eau": [
+  "Tache rouge à l'œil",
+  "Points jaunes",
+  "Cou rayé"
+ ],
+ "tortues": [
+  "Bombée, terrestre",
+  "Plate, aquatique"
+ ],
+ "viperes": [
+  "Museau retroussé",
+  "Zigzag continu",
+  "Petite, Sud-Est",
+  "Pays basque"
+ ],
+ "couleuvres-eau": [
+  "Collier clair",
+  "Zigzag, pupille ronde",
+  "Damier"
+ ],
+ "grandes-couleuvres": [
+  "Noire et jaune",
+  "Brun-olive uni",
+  "Deux bandes",
+  "Sourcils saillants"
+ ],
+ "coronelles": [
+  "Bande à l'œil",
+  "Dessous en damier"
+ ],
+ "couleuvres": [
+  "Près de l'eau",
+  "Grande, terrestre",
+  "Petite, mince"
+ ],
+ "serpents": [
+  "Pupille en fente",
+  "Pupille ronde"
+ ],
+ "sans-pattes": [
+  "Luisant, paupières",
+  "Minuscules pattes",
+  "Serpent"
+ ],
+ "geckos": [
+  "Gros, tubercules",
+  "Rosé, translucide",
+  "Minuscule, Corse"
+ ],
+ "lezards-verts": [
+  "Vert vif, gorge bleue",
+  "Très grand, ocelles",
+  "Trapu, dos brun"
+ ],
+ "lezards-corse": [
+  "Réticulé, commun",
+  "Montagne, tête plate",
+  "Minuscule",
+  "Vert, rayé"
+ ],
+ "lezards-pyrenees": [
+  "Hautes-Pyrénées",
+  "Val d'Aran",
+  "Ariège"
+ ],
+ "psammodromes": [
+  "Grand, garrigue",
+  "Petit, sables"
+ ],
+ "lezards-courants": [
+  "Murs, partout",
+  "Rayé, Roussillon",
+  "Trapu, humide",
+  "Rugueux, Midi"
+ ],
+ "petits-lezards": [
+  "Corse",
+  "Pyrénées",
+  "Ailleurs"
+ ],
+ "lezards": [
+  "Gecko",
+  "Grand, vert",
+  "Petit, brun"
+ ],
+ "reptiles": [
+  "Carapace",
+  "Sans pattes",
+  "Quatre pattes"
+ ],
+ "salamandres": [
+  "Noire et jaune",
+  "Noire unie",
+  "Corse"
+ ],
+ "grands-tritons": [
+  "Noir, ventre orange",
+  "Marbré de vert"
+ ],
+ "tritons-ventre-clair": [
+  "Filament à la queue",
+  "Crête ondulée"
+ ],
+ "tritons": [
+  "Grand",
+  "Ventre orange uni",
+  "Ventre clair"
+ ],
+ "tritons-torrents": [
+  "Pyrénées",
+  "Corse"
+ ],
+ "urodeles": [
+  "Noire et jaune",
+  "Triton de mare",
+  "Torrent",
+  "Grotte"
+ ],
+ "crapauds-bruns": [
+  "Nord et Est",
+  "Ouest et Sud"
+ ],
+ "crapauds-colores": [
+  "Ligne jaune",
+  "Taches vertes"
+ ],
+ "crapauds-pupille-verticale": [
+  "Mâle porteur d'œufs",
+  "Éperon noir, Sud",
+  "Est, très rare",
+  "Points verts"
+ ],
+ "crapauds": [
+  "Gros, brun",
+  "Jaune ou vert",
+  "Pupille en fente",
+  "Ventre jaune"
+ ],
+ "rainettes": [
+  "Jusqu'à l'aine",
+  "S'arrête à l'épaule",
+  "Corse"
+ ],
+ "grenouilles-brunes": [
+  "Trapue, partout",
+  "Pattes très longues",
+  "Museau pointu",
+  "Torrents pyrénéens"
+ ],
+ "grenouilles-vertes": [
+  "Grande, rire",
+  "Petite, vert vif",
+  "La plus commune",
+  "Sud-Ouest"
+ ],
+ "discoglosses": [
+  "Roussillon",
+  "Corse"
+ ],
+ "grenouilles": [
+  "Masque brun",
+  "Verte",
+  "Énorme",
+  "Pupille en cœur"
+ ],
+ "anoures": [
+  "Crapaud",
+  "Ventouses",
+  "Grenouille",
+  "Toujours dans l'eau"
+ ],
+ "amphibiens": [
+  "Avec queue",
+  "Sans queue"
+ ],
+ "racine": [
+  "Écailles",
+  "Peau nue"
+ ]
+}

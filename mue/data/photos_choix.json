@@ -1,0 +1,19 @@
+{"adulte": {
+ "emys-orbicularis": 2, "mauremys-leprosa": 3, "testudo-hermanni": 3, "trachemys-scripta": 1,
+ "tarentola-mauritanica": 4, "hemidactylus-turcicus": 5, "euleptes-europaea": 2,
+ "podarcis-muralis": 0, "podarcis-siculus": 1, "podarcis-tiliguerta": 5, "podarcis-liolepis": 4, "lacerta-bilineata": 5,
+ "lacerta-agilis": 4, "timon-lepidus": 4, "zootoca-vivipara": 5, "iberolacerta-bonnali": 1, "iberolacerta-aranica": 1,
+ "iberolacerta-aurelioi": 4, "archaeolacerta-bedriagae": 2, "algyroides-fitzingeri": 1, "psammodromus-algirus": 4,
+ "psammodromus-edwarsianus": 5, "anguis-fragilis": 4, "chalcides-striatus": 3,
+ "natrix-helvetica": 4, "natrix-maura": 5, "natrix-tessellata": 5, "zamenis-longissimus": 0, "zamenis-scalaris": 1,
+ "hierophis-viridiflavus": 1, "coronella-austriaca": 5, "coronella-girondica": 5, "malpolon-monspessulanus": 3,
+ "vipera-aspis": 3, "vipera-berus": 1, "vipera-ursinii": 3, "vipera-seoanei": 3,
+ "bufo-bufo": 1, "bufo-spinosus": 4, "epidalea-calamita": 5, "bufotes-viridis": 2, "alytes-obstetricans": 4,
+ "discoglossus-pictus": 2, "discoglossus-sardus": 1, "bombina-variegata": 0, "pelobates-cultripes": 2, "pelobates-fuscus": 4,
+ "pelodytes-punctatus": 5, "hyla-arborea": 1, "hyla-meridionalis": 1, "hyla-sarda": 3, "rana-temporaria": 2,
+ "rana-dalmatina": 5, "rana-arvalis": 3, "rana-pyrenaica": 1, "pelophylax-ridibundus": 5, "pelophylax-lessonae": 4,
+ "pelophylax-esculentus": 5, "pelophylax-perezi": 3, "lithobates-catesbeianus": 5, "xenopus-laevis": 4,
+ "salamandra-salamandra": 5, "salamandra-atra": 3, "salamandra-corsica": 5, "calotriton-asper": 1, "euproctus-montanus": 2,
+ "ichthyosaura-alpestris": 0, "lissotriton-helveticus": 4, "lissotriton-vulgaris": 4, "triturus-cristatus": 2,
+ "triturus-marmoratus": 0, "speleomantes-strinatii": 1
+}}

@@ -11,7 +11,7 @@ clé dichotomique, fiches, carnet, filtres, dons). Éditeur sur le Play Store : 
 | **Posidonie** | vie sous-marine (Méditerranée) | Posidonie · clé de la mer | à faire |
 | **Avis** | oiseaux | Avis · clé des oiseaux | idée |
 | **Sente** | mammifères (et leurs traces) | Sente · clé des mammifères | idée (nom provisoire) |
-| **Mue** | reptiles (et amphibiens ?) | Mue · clé des reptiles | idée (nom provisoire) |
+| **Mue** | reptiles et amphibiens (~80 espèces) | Mue · reptiles et amphibiens | idée (nom provisoire) |
 
 ## Direction artistique
 

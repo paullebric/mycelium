@@ -54,7 +54,7 @@ const paletteSylveHiver = Palette(
 
 const configSylve = ConfigApp(
   id: 'sylve',
-  nom: 'Sylve',
+  nom: 'sylve',
   saisons: Saisons(paletteHiver: paletteSylveHiver),
   exempleTuto: 'castanea-sativa',
   casFiche: [('Feuillage', 'feuillage'), ('Hauteur', 'hauteur'), ('Fruits', 'fruits'), ('Milieu', 'habitat')],

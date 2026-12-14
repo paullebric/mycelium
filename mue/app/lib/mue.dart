@@ -30,7 +30,7 @@ const paletteMue = Palette(
 
 const configMue = ConfigApp(
   id: 'mue',
-  nom: 'Mue',
+  nom: 'mue',
   exempleTuto: 'salamandra-salamandra',
   casFiche: [('Taille', 'taille'), ('Région', 'region'), ('Milieu', 'habitat')],
   mangeTous: true,

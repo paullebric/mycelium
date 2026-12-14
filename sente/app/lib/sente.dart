@@ -29,7 +29,7 @@ const paletteSente = Palette(
 
 const configSente = ConfigApp(
   id: 'sente',
-  nom: 'Sente',
+  nom: 'sente',
   exempleTuto: 'vulpes-vulpes',
   casFiche: [('Taille', 'taille'), ('Région', 'region'), ('Milieu', 'habitat')],
   mangeTous: true,

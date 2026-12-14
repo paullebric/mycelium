@@ -1,4 +1,4 @@
-# Mue dans la Play Console : création et test interne
+# mue dans la Play Console : création et test interne
 
 Identifiant : `fr.ombelle.mue` · version 0.1 (code 1) · éditeur Ombelle.
 
@@ -8,7 +8,7 @@ Play Console → **Toutes les applications** → **Créer une application**
 
 | Champ | Réponse |
 |---|---|
-| Nom de l'application | Mue · reptiles et amphibiens |
+| Nom de l'application | mue · reptiles et amphibiens |
 | Langue par défaut | Français (France) – fr-FR |
 | Application ou jeu | Application |
 | Gratuite ou payante | Gratuite |
@@ -18,14 +18,14 @@ Play Console → **Toutes les applications** → **Créer une application**
 
 **Tester → Tests internes**
 
-1. Onglet **Testeurs** → choisir la liste « Ombelle testeurs » (celle de mycélium et Sylve).
+1. Onglet **Testeurs** → choisir la liste « Ombelle testeurs » (celle de mycélium et sylve).
 2. **Créer une version** :
    - signature : accepter **« Utiliser la signature d'application Play »** ;
    - importer `mue-0.1.aab` ;
    - nom de la version : `0.1` ;
    - notes de version (fr-FR) :
      ```
-     Première version de test de Mue : 72 reptiles et amphibiens de France (tortues, lézards, serpents, grenouilles, crapauds, tritons, salamandres), une clé pas à pas, des fiches complètes avec photos et schémas.
+     Première version de test de mue : 72 reptiles et amphibiens de France (tortues, lézards, serpents, grenouilles, crapauds, tritons, salamandres), une clé pas à pas, des fiches complètes avec photos et schémas.
      ```
 3. **Enregistrer → Examiner la version → Lancer le déploiement**.
 4. Onglet **Testeurs** → copier le **lien d'inscription** et l'envoyer aux testeurs.
@@ -47,14 +47,14 @@ Play Console → **Toutes les applications** → **Créer une application**
 
 ## 4. Fiche Play Store (Développer la présence → Fiche principale)
 
-- **Nom** : Mue · reptiles et amphibiens
+- **Nom** : mue · reptiles et amphibiens
 - **Description courte** (80 car. max) :
   ```
   Identifiez les reptiles et amphibiens de France pas à pas, sans connexion.
   ```
 - **Description complète** :
   ```
-  Mue vous aide à reconnaître les reptiles et les amphibiens de France, question après question, sur une carte en forme d'arbre.
+  mue vous aide à reconnaître les reptiles et les amphibiens de France, question après question, sur une carte en forme d'arbre.
 
   🦎 72 espèces
   Tortues, geckos, lézards, orvet, couleuvres et vipères ; grenouilles, crapauds, rainettes, tritons et salamandres. Corse et montagnes comprises, ainsi que les espèces introduites (tortue de Floride, grenouille taureau…).
@@ -72,7 +72,7 @@ Play Console → **Toutes les applications** → **Créer une application**
   ✓ Fonctionne sans connexion
   ✓ Gratuite, sans publicité, sans compte, aucune donnée collectée
 
-  Mue fait partie de la gamme Ombelle, avec mycélium (champignons) et Sylve (arbres).
+  mue fait partie de la gamme Ombelle, avec mycélium (champignons) et sylve (arbres).
   ```
 - **Icône** : `mue-icone-512.png` · **Image de présentation** : `mue-banniere-1024x500.png`
 - **Captures (téléphone)** : `mue-capture-1-carte.png` à `mue-capture-4-aide.png` (1080 × 2160)
@@ -82,7 +82,7 @@ Play Console → **Toutes les applications** → **Créer une application**
 ## 5. Dons (après le premier envoi d'un AAB)
 
 **Monétiser → Produits → Produits intégrés** : créer `don_2`, `don_5`, `don_10`
-(consommables, « Don de 2 € / 5 € / 10 € », description « Soutenir Mue, rien n'est débloqué »).
+(consommables, « Don de 2 € / 5 € / 10 € », description « Soutenir mue, rien n'est débloqué »).
 
 ## Clé d'envoi
 

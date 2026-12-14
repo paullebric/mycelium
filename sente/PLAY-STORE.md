@@ -1,4 +1,4 @@
-# Sente dans la Play Console : création et test interne
+# sente dans la Play Console : création et test interne
 
 Identifiant : `fr.ombelle.sente` · version 0.1 (code 1) · éditeur Ombelle.
 
@@ -8,7 +8,7 @@ Play Console → **Toutes les applications** → **Créer une application**
 
 | Champ | Réponse |
 |---|---|
-| Nom de l'application | Sente · mammifères |
+| Nom de l'application | sente · mammifères |
 | Langue par défaut | Français (France) – fr-FR |
 | Application ou jeu | Application |
 | Gratuite ou payante | Gratuite |
@@ -18,14 +18,14 @@ Play Console → **Toutes les applications** → **Créer une application**
 
 **Tester → Tests internes**
 
-1. Onglet **Testeurs** → choisir la liste « Ombelle testeurs » (celle de mycélium et Sylve).
+1. Onglet **Testeurs** → choisir la liste « Ombelle testeurs » (celle de mycélium et sylve).
 2. **Créer une version** :
    - signature : accepter **« Utiliser la signature d'application Play »** ;
    - importer `sente-0.1.aab` ;
    - nom de la version : `0.1` ;
    - notes de version (fr-FR) :
      ```
-     Première version de test de Sente : 67 mammifères de France (cerfs, sanglier, renard, mustélidés, écureuils, micromammifères, chauves-souris), une clé pas à pas, des fiches complètes avec photos et schémas.
+     Première version de test de sente : 67 mammifères de France (cerfs, sanglier, renard, mustélidés, écureuils, micromammifères, chauves-souris), une clé pas à pas, des fiches complètes avec photos et schémas.
      ```
 3. **Enregistrer → Examiner la version → Lancer le déploiement**.
 4. Onglet **Testeurs** → copier le **lien d'inscription** et l'envoyer aux testeurs.
@@ -47,14 +47,14 @@ Play Console → **Toutes les applications** → **Créer une application**
 
 ## 4. Fiche Play Store (Développer la présence → Fiche principale)
 
-- **Nom** : Sente · mammifères
+- **Nom** : sente · mammifères
 - **Description courte** (80 car. max) :
   ```
   Identifiez les mammifères de France pas à pas, sans connexion.
   ```
 - **Description complète** :
   ```
-  Sente vous aide à reconnaître les mammifères de France, question après question, sur une carte en forme d'arbre.
+  sente vous aide à reconnaître les mammifères de France, question après question, sur une carte en forme d'arbre.
 
   🦊 67 espèces
   Cerfs, chevreuil, sanglier, chamois, bouquetin ; renard, loup, lynx, ours, blaireau, martre, loutre ; lièvre, lapin, écureuil, castor, marmotte ; souris, mulots, campagnols, musaraignes, hérisson, taupe ; et les chauves-souris les plus courantes.
@@ -75,7 +75,7 @@ Play Console → **Toutes les applications** → **Créer une application**
   ✓ Fonctionne sans connexion
   ✓ Gratuite, sans publicité, sans compte, aucune donnée collectée
 
-  Sente fait partie de la gamme Ombelle, avec mycélium (champignons), Sylve (arbres) et Mue (reptiles et amphibiens).
+  sente fait partie de la gamme Ombelle, avec mycélium (champignons), sylve (arbres) et mue (reptiles et amphibiens).
   ```
 - **Icône** : `sente-icone-512.png` · **Image de présentation** : `sente-banniere-1024x500.png`
 - **Captures (téléphone)** : `sente-capture-1-carte.png` à `sente-capture-4-aide.png` (1080 × 2160)
@@ -85,7 +85,7 @@ Play Console → **Toutes les applications** → **Créer une application**
 ## 5. Dons (après le premier envoi d'un AAB)
 
 **Monétiser → Produits → Produits intégrés** : créer `don_2`, `don_5`, `don_10`
-(consommables, « Don de 2 € / 5 € / 10 € », description « Soutenir Sente, rien n'est débloqué »).
+(consommables, « Don de 2 € / 5 € / 10 € », description « Soutenir sente, rien n'est débloqué »).
 
 ## Clé d'envoi
 

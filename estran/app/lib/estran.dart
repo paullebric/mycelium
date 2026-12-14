@@ -31,7 +31,7 @@ const paletteEstran = Palette(
 
 const configEstran = ConfigApp(
   id: 'estran',
-  nom: 'Estran',
+  nom: 'estran',
   exempleTuto: 'cerastoderma-edule',
   casFiche: [('Marée', 'maree'), ('Taille minimale', 'taille_min'), ('Taille', 'taille'), ('Milieu', 'habitat'), ('Côtes', 'region')],
   rubriqueUsages: 'PÊCHE ET CUISINE',

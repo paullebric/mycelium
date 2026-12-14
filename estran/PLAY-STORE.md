@@ -1,4 +1,4 @@
-# Estran dans la Play Console : création et test interne
+# estran dans la Play Console : création et test interne
 
 Identifiant : `fr.ombelle.estran` · version 0.1 (code 1) · éditeur Ombelle.
 
@@ -8,7 +8,7 @@ Play Console → **Toutes les applications** → **Créer une application**
 
 | Champ | Réponse |
 |---|---|
-| Nom de l'application | Estran · pêche à pied |
+| Nom de l'application | estran · pêche à pied |
 | Langue par défaut | Français (France) – fr-FR |
 | Application ou jeu | Application |
 | Gratuite ou payante | Gratuite |
@@ -25,7 +25,7 @@ Play Console → **Toutes les applications** → **Créer une application**
    - nom de la version : `0.1` ;
    - notes de version (fr-FR) :
      ```
-     Première version de test d'Estran : 93 espèces de l'estran (coquillages, crabes et crevettes, oursins, méduses, algues), une clé pas à pas et une carte en anneaux de marée, de la plage aux grandes marées.
+     Première version de test d'estran : 93 espèces de l'estran (coquillages, crabes et crevettes, oursins, méduses, algues), une clé pas à pas et une carte en anneaux de marée, de la plage aux grandes marées.
      ```
 3. **Enregistrer → Examiner la version → Lancer le déploiement**.
 4. Onglet **Testeurs** → copier le **lien d'inscription** et l'envoyer aux testeurs.
@@ -47,14 +47,14 @@ Play Console → **Toutes les applications** → **Créer une application**
 
 ## 4. Fiche Play Store (Développer la présence → Fiche principale)
 
-- **Nom** : Estran · pêche à pied
+- **Nom** : estran · pêche à pied
 - **Description courte** (80 car. max) :
   ```
   Reconnaissez coquillages, crabes et algues de l'estran, sans connexion.
   ```
 - **Description complète** :
   ```
-  Estran vous aide à reconnaître ce que vous trouvez à marée basse, question après question, sur une carte en forme d'arbre.
+  estran vous aide à reconnaître ce que vous trouvez à marée basse, question après question, sur une carte en forme d'arbre.
 
   🌊 Une carte en anneaux de marée
   Plus une espèce est loin du centre, plus il faut un fort coefficient pour l'atteindre : du haut de plage (toujours accessible) au sable mouillé, aux rochers, jusqu'aux laminaires des grandes marées.
@@ -75,7 +75,7 @@ Play Console → **Toutes les applications** → **Créer une application**
   ✓ Fonctionne sans connexion
   ✓ Gratuite, sans publicité, sans compte, aucune donnée collectée
 
-  Estran fait partie de la gamme Ombelle, avec mycélium (champignons), Sylve (arbres), Mue (reptiles et amphibiens) et Sente (mammifères).
+  estran fait partie de la gamme Ombelle, avec mycélium (champignons), sylve (arbres), mue (reptiles et amphibiens) et sente (mammifères).
   ```
 - **Icône** : `estran-icone-512.png` · **Image de présentation** : `estran-banniere-1024x500.png`
 - **Captures (téléphone)** : `estran-capture-1-carte.png` à `estran-capture-5-fiche.png` (1080 × 2160)
@@ -85,7 +85,7 @@ Play Console → **Toutes les applications** → **Créer une application**
 ## 5. Dons (après le premier envoi d'un AAB)
 
 **Monétiser → Produits → Produits intégrés** : créer `don_2`, `don_5`, `don_10`
-(consommables, « Don de 2 € / 5 € / 10 € », description « Soutenir Estran, rien n'est débloqué »).
+(consommables, « Don de 2 € / 5 € / 10 € », description « Soutenir estran, rien n'est débloqué »).
 
 ## 6. À vérifier avant la production
 

@@ -1,4 +1,4 @@
-# Sylve dans la Play Console : création et test interne
+# sylve dans la Play Console : création et test interne
 
 Identifiant : `fr.ombelle.sylve` · version 0.1 (code 1) · éditeur Ombelle.
 
@@ -8,7 +8,7 @@ Play Console → **Toutes les applications** → **Créer une application**
 
 | Champ | Réponse |
 |---|---|
-| Nom de l'application | Sylve · clé des arbres |
+| Nom de l'application | sylve · clé des arbres |
 | Langue par défaut | Français (France) – fr-FR |
 | Application ou jeu | Application |
 | Gratuite ou payante | Gratuite |
@@ -25,7 +25,7 @@ Play Console → **Toutes les applications** → **Créer une application**
    - nom de la version : `0.1` ;
    - notes de version (fr-FR) :
      ```
-     Première version de test de Sylve : 80 arbres de France, une clé avec feuilles et une clé d'hiver (bourgeons, écorce), fiches complètes. Les photos arrivent dans une prochaine version.
+     Première version de test de sylve : 80 arbres de France, une clé avec feuilles et une clé d'hiver (bourgeons, écorce), fiches complètes. Les photos arrivent dans une prochaine version.
      ```
 3. **Enregistrer → Examiner la version → Lancer le déploiement**.
 4. Onglet **Testeurs** → copier le **lien d'inscription** et l'envoyer aux testeurs.
@@ -49,18 +49,18 @@ Play Console → **Toutes les applications** → **Créer une application**
 
 Pas obligatoire pour le test interne, mais à remplir avant le test fermé.
 
-- **Nom** : Sylve · clé des arbres
+- **Nom** : sylve · clé des arbres
 - **Description courte** (80 car. max) :
   ```
   Identifiez les arbres de France pas à pas, avec ou sans feuilles, hors ligne.
   ```
 - **Description complète** :
   ```
-  Sylve vous aide à reconnaître les arbres de France, question après question, sur une carte en forme d'arbre.
+  sylve vous aide à reconnaître les arbres de France, question après question, sur une carte en forme d'arbre.
 
   🌿 Deux clés selon la saison
   Avec feuilles : aiguilles ou feuilles larges, simples ou composées, opposées ou alternes, lobées, dentées…
-  En hiver : bourgeons, écorce, épines, fruits restés sur l'arbre. Sylve choisit la bonne clé selon la date, et vous pouvez en changer à tout moment.
+  En hiver : bourgeons, écorce, épines, fruits restés sur l'arbre. sylve choisit la bonne clé selon la date, et vous pouvez en changer à tout moment.
 
   🌳 80 arbres
   Forêts, haies, parcs et villes : chênes, hêtre, érables, tilleuls, pins, sapin, cèdres, fruitiers sauvages, arbres d'ornement…
@@ -69,13 +69,13 @@ Pas obligatoire pour le test interne, mais à remplir avant le test fermé.
   Critères avec feuilles et en hiver, hauteur, fruits, milieu, floraison, usages, et les arbres à ne pas confondre.
 
   ⚠️ Prudence
-  Les arbres toxiques et mortels (if, cytise, laurier-cerise, marronnier…) sont signalés clairement. Sylve est un outil pédagogique : ne goûtez jamais un fruit ou une feuille sur la seule base de l'application.
+  Les arbres toxiques et mortels (if, cytise, laurier-cerise, marronnier…) sont signalés clairement. sylve est un outil pédagogique : ne goûtez jamais un fruit ou une feuille sur la seule base de l'application.
 
   ✓ Carnet de vos trouvailles, avec statistiques
   ✓ Fonctionne sans connexion
   ✓ Gratuite, sans publicité, sans compte, aucune donnée collectée
 
-  Sylve fait partie de la gamme Ombelle, avec mycélium (clé des champignons).
+  sylve fait partie de la gamme Ombelle, avec mycélium (clé des champignons).
   ```
 - **Icône** : `sylve-icone-512.png` · **Image de présentation** : `sylve-banniere-1024x500.png`
 - **Captures (téléphone)** : `sylve-capture-1-question.png` à `sylve-capture-4-hiver.png` (1080 × 2160)
@@ -85,7 +85,7 @@ Pas obligatoire pour le test interne, mais à remplir avant le test fermé.
 ## 5. Dons (après le premier envoi d'un AAB)
 
 **Monétiser → Produits → Produits intégrés** : créer `don_2`, `don_5`, `don_10` comme pour mycélium
-(consommables, « Don de 2 € / 5 € / 10 € », description « Soutenir Sylve, rien n'est débloqué »).
+(consommables, « Don de 2 € / 5 € / 10 € », description « Soutenir sylve, rien n'est débloqué »).
 Tant qu'ils n'existent pas, l'encart des dons s'affiche « indisponible », sans gêner le reste.
 
 ## Clé d'envoi

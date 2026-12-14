@@ -27,7 +27,7 @@ def get(url, binaire=False):
 
 def taxon_id(latin):
     r = get('https://api.inaturalist.org/v1/taxa?q=' + urllib.parse.quote(latin))['results']
-    r = [t for t in r if t['name'].lower() == latin.lower().replace('×', '').replace('  ', ' ')] or r
+    r = [t for t in r if t['name'].lower().replace('× ', '').replace('×', '') == latin.lower()] or r
     return r[0]['id'] if r else None
 
 
@@ -42,6 +42,7 @@ cand = json.load(open(fc, encoding='utf-8')) if os.path.exists(fc) else {}
 for sid in ids:
     if sid in cand: continue
     latin = E[sid]['latin'].replace(' × ', ' ').replace('×', '')
+    latin = latin.split(" '")[0] + (' italica' if "'Italica'" in E[sid]['latin'] else '')
     try:
         tid = taxon_id(latin)
     except Exception as x:

@@ -57,7 +57,7 @@ import galerie as G
 for e in especes:
     sid = e['id']
     dispo = {}
-    if sid in photos: dispo[G.BASE[sid]] = sid
+    if sid in photos: dispo[G.BASE.get(sid, 'feuille')] = sid
     for _, i, _, et in G.NOUVELLES:
         if i == sid and sid + '--' + et in photos: dispo[et] = sid + '--' + et
     if sid + '--hiver' in photos: dispo['hiver'] = sid + '--hiver'
@@ -66,7 +66,7 @@ for e in especes:
             if x in dispo: return dispo[x]
     if not dispo: continue
     e['galerie'] = [[dispo[x], G.NOMS[x]] for x in G.ORDRE if x in dispo]
-    f, h = G.CARTE[sid]
+    f, h = G.CARTE.get(sid, (G.BASE.get(sid, 'feuille'), 'hiver'))
     e['photoCarte'] = {'feuilles': choisir(f), 'hiver': choisir(h)}
 json.dump({'cles': cles, 'especes': especes, 'photos': photos, 'aide': {}, 'version': version, 'packs': {}},
           open(os.path.join(APP, 'donnees', 'donnees.json'), 'w', encoding='utf8'), ensure_ascii=False)

@@ -4,33 +4,81 @@
   "Écorce noirâtre",
   "Cime en parasol"
  ],
+ "pins-courts": [
+  "Écorce orangée",
+  "Cônes à crochets"
+ ],
  "pins-2": [
-  "Courtes, bleutées",
+  "Courtes",
   "Fines, vert clair",
   "Longues, raides"
+ ],
+ "pins-5": [
+  "Raides, montagne",
+  "Souples, longs cônes"
  ],
  "pins": [
   "Par 2",
   "Par 5"
  ],
+ "ecailles-plans": [
+  "Odeur d'ananas",
+  "Dessous vert-jaune",
+  "X blancs, pointe penchée",
+  "Haie, plans irréguliers"
+ ],
+ "cypres": [
+  "Colonne, vert foncé",
+  "Bleu-gris",
+  "Baies bleu-noir"
+ ],
+ "alenes": [
+  "Écorce spongieuse",
+  "Aiguilles courbées"
+ ],
  "ecailles": [
-  "Cônes ronds",
-  "Rameaux aplatis",
-  "Écorce rousse épaisse"
+  "Aplatis en plans",
+  "Ronds",
+  "Écailles en alène",
+  "Grandes écailles piquantes"
  ],
  "cedres": [
   "Branches montantes",
-  "Étages horizontaux"
+  "Étages horizontaux",
+  "Pointe qui retombe"
+ ],
+ "melezes": [
+  "Écailles droites",
+  "Cônes en rose"
  ],
  "touffes": [
   "Tombent en hiver",
   "Persistantes"
  ],
- "isolees": [
+ "aiguilles-caduques": [
+  "Opposées",
+  "Alternes, bord de l'eau"
+ ],
+ "epiceas": [
+  "Grands cônes",
+  "Très piquantes, bleutées"
+ ],
+ "sapins": [
+  "Peigne irrégulier",
+  "Denses, luisantes",
+  "Odeur d'orange"
+ ],
+ "isolees-autres": [
   "Baies rouges",
-  "Bandes blanches, cônes dressés",
   "Cônes à trois pointes",
-  "Piquantes, carrées"
+  "Écorce rousse fibreuse",
+  "Par trois, garrigue"
+ ],
+ "isolees": [
+  "Tombent en hiver",
+  "Piquantes, carrées",
+  "Cônes dressés",
+  "Autres"
  ],
  "coniferes": [
   "En bouquets",
@@ -38,29 +86,56 @@
   "Une à une",
   "Écailles"
  ],
+ "palmiers": [
+  "En éventail",
+  "En plume"
+ ],
  "composees-epines": [
   "Épines par paires",
   "Épines ramifiées"
  ],
- "composees-dentees": [
+ "sorbiers-composes": [
   "Baies rouges",
-  "Petites poires",
-  "Odeur de noix"
+  "Petites poires"
  ],
- "composees-lisses": [
+ "composees-dentees": [
+  "Baies, petites poires",
+  "Odeur de noix",
+  "Longues grappes ailées",
+  "Lanternes"
+ ],
+ "composees-odeur": [
   "Odeur de noix",
   "Odeur désagréable",
-  "Gousses en chapelet"
+  "Odeur de résine"
+ ],
+ "composees-gousses": [
+  "Gousses en chapelet",
+  "Folioles coriaces"
+ ],
+ "composees-lisses": [
+  "Odeur",
+  "Gousses"
+ ],
+ "bipennees": [
+  "Boules jaunes",
+  "Pompons roses"
  ],
  "composees-alternes": [
+  "Plume fine",
   "Épineux",
   "Folioles dentées",
   "Bord lisse"
  ],
  "composees-opposees": [
   "Bourgeons noirs",
+  "Bourgeons gris, fleurs",
   "Rameaux verts",
   "Odeur forte, moelle blanche"
+ ],
+ "marronniers": [
+  "Fleurs blanches",
+  "Fleurs rouges"
  ],
  "composees": [
   "En main",
@@ -68,31 +143,68 @@
   "En plume, opposées",
   "En plume, alternes"
  ],
- "erables": [
+ "erables-petits": [
   "3 lobes, petite",
   "5 lobes arrondis",
+  "Lobes peu profonds"
+ ],
+ "erables-grands": [
   "Lobes en pointes fines",
-  "Lobes dentés"
+  "Lobes dentés",
+  "Très découpée, argentée"
+ ],
+ "erables": [
+  "Lobes arrondis",
+  "Lobes pointus"
  ],
  "grandes-coeur": [
   "Velouté, fleurs mauves",
   "Longs haricots"
  ],
+ "opposees-persistantes": [
+  "Étroite, argentée",
+  "Ovale, luisante"
+ ],
+ "opposees-ovales": [
+  "Nervures courbes",
+  "Écorce qui pèle",
+  "Grenades"
+ ],
  "simples-opposees": [
   "Lobée en main",
   "Très grande, en cœur",
-  "Étroite, argentée"
+  "Persistante",
+  "Ovale, caduque"
+ ],
+ "chenes-velus": [
+  "Lobes peu profonds",
+  "Lobes profonds, velouté"
  ],
  "chenes-lobes": [
   "Oreillettes, glands à queue",
   "Pétiole long",
-  "Duveteux"
+  "Duveteux",
+  "Cupule chevelue"
+ ],
+ "chenes-americains": [
+  "Peu profonds",
+  "Creux en U",
+  "Creux en C"
  ],
  "lobees-main": [
   "Écorce en plaques",
   "En étoile",
   "Rugueuse, latex",
   "Sommet coupé net"
+ ],
+ "lobees-dessous-blanc": [
+  "Écorce blanche",
+  "Lobes courts",
+  "Lobes à la base"
+ ],
+ "muriers": [
+  "Lisse, luisante",
+  "Rêche"
  ],
  "lobees-petites": [
   "Épines, petite",
@@ -106,16 +218,37 @@
   "Lobes en main",
   "Petits lobes"
  ],
+ "persistantes-odeur": [
+  "Laurier",
+  "Amande amère",
+  "Eucalyptus"
+ ],
  "entieres-persistantes": [
+  "Odeur forte",
   "Très grande, dessous roux",
-  "Odeur de laurier",
-  "Odeur d'amande",
   "Petite, dessous gris"
  ],
- "entieres-caduques": [
+ "entieres-bord": [
   "Bord cilié",
+  "Ondulée au sommet"
+ ],
+ "entieres-rondes": [
+  "En cœur, fleurs roses",
+  "Panaches plumeux"
+ ],
+ "entieres-luisantes": [
+  "Kakis",
+  "Rouge vif en automne"
+ ],
+ "entieres-mates": [
+  "Dessous velouté",
+  "Fleurs en tulipe"
+ ],
+ "entieres-caduques": [
+  "Bord cilié ou ondulé",
   "Ronde",
-  "Dessous velouté"
+  "Luisante",
+  "Mate"
  ],
  "entieres": [
   "Persistante",
@@ -127,45 +260,103 @@
   "Grande, bogues"
  ],
  "peupliers": [
-  "Triangulaire",
+  "Triangulaire, étalé",
+  "Silhouette en colonne",
+  "Plantations en lignes",
   "Ronde"
  ],
  "tilleuls": [
   "Poils roux",
-  "Poils blancs"
+  "Feuille velue",
+  "Lisse, arbre de rue",
+  "Dessous argenté"
+ ],
+ "dentees-en-coeur": [
+  "Base asymétrique",
+  "Bractées blanches"
  ],
  "bouleaux": [
   "Rameaux à verrues",
   "Rameaux duveteux"
  ],
- "dentees-rondes": [
+ "aulnes": [
   "Bout échancré",
-  "Courte pointe, velue"
+  "En cœur, luisante",
+  "Dessous gris"
+ ],
+ "noisetiers": [
+  "En touffe",
+  "Grand arbre"
+ ],
+ "dentees-rondes": [
+  "Petits cônes",
+  "Noisettes"
  ],
  "dentees-coeur": [
   "Pétiole aplati",
-  "Cœur asymétrique",
+  "En cœur",
   "Losange, écorce blanche",
   "Ronde"
  ],
- "dentees-asymetriques": [
+ "ormes": [
   "Petite, lisse",
   "Grande, rugueuse",
-  "Longue pointe"
+  "Fruits à longue queue",
+  "Très petite"
+ ],
+ "micocouliers": [
+  "Longue pointe",
+  "Pointe courte"
+ ],
+ "dentees-asymetriques": [
+  "Dents doubles",
+  "Trois nervures",
+  "Dents régulières"
+ ],
+ "persistantes-epineuses": [
+  "Grande, baies rouges",
+  "Petite, garrigue"
+ ],
+ "persistantes-grandes": [
+  "Gaufrée, dessous roux",
+  "Pétiole rouge"
  ],
  "ovales-persistantes": [
   "Épineuse",
   "Écorce en liège",
-  "Fruits granuleux"
+  "Fruits granuleux",
+  "Grande"
+ ],
+ "prunus-grands": [
+  "Cerises",
+  "Fleurs roses doubles",
+  "Grappes pendantes"
+ ],
+ "prunus-petits": [
+  "Prunes",
+  "Poils roux dessous",
+  "Presque ronde"
  ],
  "prunus": [
-  "Grande, cerises",
-  "Petite, prunes"
+  "Grande",
+  "Petite"
+ ],
+ "pommiers": [
+  "Petites pommes",
+  "Grosses pommes"
+ ],
+ "poiriers": [
+  "Épineux",
+  "Grosses poires"
  ],
  "pommes-poires": [
-  "Petites pommes",
-  "Petites poires",
-  "Velue, nèfles"
+  "Pommes",
+  "Poires",
+  "Nèfles"
+ ],
+ "charmes": [
+  "Écorce lisse",
+  "Cônes de houblon"
  ],
  "ovales-caduques": [
   "Plissée",
@@ -199,6 +390,7 @@
  ],
  "racine": [
   "Aiguilles ou écailles",
-  "Feuilles larges"
+  "Feuilles larges",
+  "Palmier"
  ]
 }

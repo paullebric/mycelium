@@ -1000,5 +1000,731 @@
   "auteur": "(c) Росица Делчева ППМГ Сливен, some rights reserved (CC BY-NC)",
   "licence": "CC BY-NC",
   "url": "https://www.inaturalist.org/photos/528604446"
+ },
+ "tilia-x-europaea": {
+  "fichier": "iNaturalist photo 498605472",
+  "auteur": "(c) Patrick Hacker, some rights reserved (CC BY)",
+  "licence": "CC BY",
+  "url": "https://www.inaturalist.org/photos/498605472"
+ },
+ "tilia-tomentosa": {
+  "fichier": "iNaturalist photo 498708443",
+  "auteur": "(c) Patrick Hacker, some rights reserved (CC BY)",
+  "licence": "CC BY",
+  "url": "https://www.inaturalist.org/photos/498708443"
+ },
+ "acer-saccharinum": {
+  "fichier": "iNaturalist photo 767934837",
+  "auteur": "(c) maldonadofatima, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/767934837"
+ },
+ "aesculus-x-carnea": {
+  "fichier": "iNaturalist photo 285173319",
+  "auteur": "(c) Mike King, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/285173319"
+ },
+ "populus-nigra-italica": {
+  "fichier": "iNaturalist photo 665456141",
+  "auteur": "(c) fangmeier, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/665456141"
+ },
+ "corylus-colurna": {
+  "fichier": "iNaturalist photo 92795083",
+  "auteur": "(c) Роман, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/92795083"
+ },
+ "alnus-cordata": {
+  "fichier": "iNaturalist photo 43935567",
+  "auteur": "(c) Karim Haddad, some rights reserved (CC BY)",
+  "licence": "CC BY",
+  "url": "https://www.inaturalist.org/photos/43935567"
+ },
+ "morus-nigra": {
+  "fichier": "iNaturalist photo 549934541",
+  "auteur": "(c) yossarianc, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/549934541"
+ },
+ "koelreuteria-paniculata": {
+  "fichier": "iNaturalist photo 382427608",
+  "auteur": "(c) Alli, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/382427608"
+ },
+ "albizia-julibrissin": {
+  "fichier": "iNaturalist photo 509310938",
+  "auteur": "(c) Michael J. Papay, some rights reserved (CC BY)",
+  "licence": "CC BY",
+  "url": "https://www.inaturalist.org/photos/509310938"
+ },
+ "lagerstroemia-indica": {
+  "fichier": "iNaturalist photo 476849046",
+  "auteur": "(c) Valeria Vieira, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/476849046"
+ },
+ "cupressus-x-leylandii": {
+  "fichier": "iNaturalist photo 174847635",
+  "auteur": "no rights reserved",
+  "licence": "CC0",
+  "url": "https://www.inaturalist.org/photos/174847635"
+ },
+ "thuja-occidentalis": {
+  "fichier": "iNaturalist photo 86394823",
+  "auteur": "(c) Tyler Jean, some rights reserved (CC BY)",
+  "licence": "CC BY",
+  "url": "https://www.inaturalist.org/photos/86394823"
+ },
+ "chamaecyparis-lawsoniana": {
+  "fichier": "iNaturalist photo 666032006",
+  "auteur": "(c) Nicolas Schwab, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/666032006"
+ },
+ "prunus-lusitanica": {
+  "fichier": "iNaturalist photo 620391490",
+  "auteur": "(c) veamos15, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/620391490"
+ },
+ "prunus-serrulata": {
+  "fichier": "iNaturalist photo 445197256",
+  "auteur": "(c) Hannes Marais, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/445197256"
+ },
+ "malus-domestica": {
+  "fichier": "iNaturalist photo 655195968",
+  "auteur": "(c) Emily Scherer, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/655195968"
+ },
+ "pyrus-communis": {
+  "fichier": "iNaturalist photo 755360522",
+  "auteur": "(c) Alexander Baransky, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/755360522"
+ },
+ "ostrya-carpinifolia": {
+  "fichier": "iNaturalist photo 5403401",
+  "auteur": "(c) daviderusso, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/5403401"
+ },
+ "fraxinus-ornus": {
+  "fichier": "iNaturalist photo 661994401",
+  "auteur": "(c) berni13, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/661994401"
+ },
+ "quercus-cerris": {
+  "fichier": "iNaturalist photo 433434696",
+  "auteur": "(c) Mark, some rights reserved (CC BY)",
+  "licence": "CC BY",
+  "url": "https://www.inaturalist.org/photos/433434696"
+ },
+ "quercus-pyrenaica": {
+  "fichier": "iNaturalist photo 546389562",
+  "auteur": "(c) Luka Meléndez Arteaga, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/546389562"
+ },
+ "prunus-padus": {
+  "fichier": "iNaturalist photo 31377158",
+  "auteur": "(c) Константин Самодуров, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/31377158"
+ },
+ "prunus-serotina": {
+  "fichier": "iNaturalist photo 638824640",
+  "auteur": "(c) M. Whitson, some rights reserved (CC BY)",
+  "licence": "CC BY",
+  "url": "https://www.inaturalist.org/photos/638824640"
+ },
+ "ulmus-laevis": {
+  "fichier": "iNaturalist photo 682001327",
+  "auteur": "(c) Марія Камериста, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/682001327"
+ },
+ "pinus-uncinata": {
+  "fichier": "iNaturalist photo 737041069",
+  "auteur": "(c) Peter Oehler, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/737041069"
+ },
+ "pinus-strobus": {
+  "fichier": "iNaturalist photo 91354060",
+  "auteur": "(c) Bonnie Semmling, some rights reserved (CC BY)",
+  "licence": "CC BY",
+  "url": "https://www.inaturalist.org/photos/91354060"
+ },
+ "abies-nordmanniana": {
+  "fichier": "iNaturalist photo 763341554",
+  "auteur": "(c) Andra Temruk, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/763341554"
+ },
+ "abies-grandis": {
+  "fichier": "iNaturalist photo 445436901",
+  "auteur": "(c) jtanney0, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/445436901"
+ },
+ "picea-sitchensis": {
+  "fichier": "iNaturalist photo 627611712",
+  "auteur": "(c) Alexandria 'Alex' Wenninger, some rights reserved (CC BY)",
+  "licence": "CC BY",
+  "url": "https://www.inaturalist.org/photos/627611712"
+ },
+ "larix-kaempferi": {
+  "fichier": "iNaturalist photo 39248113",
+  "auteur": "(c) Marco Mussita, some rights reserved (CC BY)",
+  "licence": "CC BY",
+  "url": "https://www.inaturalist.org/photos/39248113"
+ },
+ "alnus-incana": {
+  "fichier": "iNaturalist photo 32465196",
+  "auteur": "(c) Owen Clarkin, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/32465196"
+ },
+ "acer-opalus": {
+  "fichier": "iNaturalist photo 643020111",
+  "auteur": "(c) Maxime VASSEUR, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/643020111"
+ },
+ "sorbus-latifolia": {
+  "fichier": "iNaturalist photo 507231892",
+  "auteur": "(c) zorille, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/507231892"
+ },
+ "sorbus-intermedia": {
+  "fichier": "iNaturalist photo 669715112",
+  "auteur": "(c) esdena, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/669715112"
+ },
+ "juniperus-oxycedrus": {
+  "fichier": "iNaturalist photo 24893097",
+  "auteur": "(c) Karim Haddad, some rights reserved (CC BY)",
+  "licence": "CC BY",
+  "url": "https://www.inaturalist.org/photos/24893097"
+ },
+ "juniperus-thurifera": {
+  "fichier": "iNaturalist photo 270810807",
+  "auteur": "(c) David Ballesteros, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/270810807"
+ },
+ "cupressus-arizonica": {
+  "fichier": "iNaturalist photo 164160022",
+  "auteur": "(c) Terry Lee Crane, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/164160022"
+ },
+ "pistacia-terebinthus": {
+  "fichier": "iNaturalist photo 219173966",
+  "auteur": "(c) zorille, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/219173966"
+ },
+ "ceratonia-siliqua": {
+  "fichier": "iNaturalist photo 42887893",
+  "auteur": "(c) Rieff Perçuku, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/42887893"
+ },
+ "phillyrea-latifolia": {
+  "fichier": "iNaturalist photo 755369773",
+  "auteur": "(c) Giorgos Nikolakakis, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/755369773"
+ },
+ "quercus-coccifera": {
+  "fichier": "iNaturalist photo 764772932",
+  "auteur": "(c) stefanostokatlidis, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/764772932"
+ },
+ "prunus-mahaleb": {
+  "fichier": "iNaturalist photo 525936373",
+  "auteur": "(c) Norbert Sauberer, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/525936373"
+ },
+ "acacia-dealbata": {
+  "fichier": "iNaturalist photo 611372984",
+  "auteur": "(c) Irina Mitine, some rights reserved (CC BY)",
+  "licence": "CC BY",
+  "url": "https://www.inaturalist.org/photos/611372984"
+ },
+ "eucalyptus-globulus": {
+  "fichier": "iNaturalist photo 561338420",
+  "auteur": "(c) psball, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/561338420"
+ },
+ "trachycarpus-fortunei": {
+  "fichier": "iNaturalist photo 574952139",
+  "auteur": "(c) w_ben1, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/574952139"
+ },
+ "phoenix-canariensis": {
+  "fichier": "iNaturalist photo 340948503",
+  "auteur": "(c) Andreas Duckwe, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/340948503"
+ },
+ "eriobotrya-japonica": {
+  "fichier": "iNaturalist photo 291224844",
+  "auteur": "(c) rizobrelan, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/291224844"
+ },
+ "diospyros-kaki": {
+  "fichier": "iNaturalist photo 579998509",
+  "auteur": "(c) naonao71, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/579998509"
+ },
+ "punica-granatum": {
+  "fichier": "iNaturalist photo 730148237",
+  "auteur": "(c) Claudia Fernández Bagan, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/730148237"
+ },
+ "sequoia-sempervirens": {
+  "fichier": "iNaturalist photo 427331199",
+  "auteur": "(c) brantacanadensis1, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/427331199"
+ },
+ "metasequoia-glyptostroboides": {
+  "fichier": "iNaturalist photo 1159000",
+  "auteur": "(c) Damon Tighe, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/1159000"
+ },
+ "taxodium-distichum": {
+  "fichier": "iNaturalist photo 421566777",
+  "auteur": "(c) Anthony Sousa, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/421566777"
+ },
+ "cryptomeria-japonica": {
+  "fichier": "iNaturalist photo 662481744",
+  "auteur": "(c) Scott Bennett, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/662481744"
+ },
+ "araucaria-araucana": {
+  "fichier": "iNaturalist photo 394260894",
+  "auteur": "(c) Nolan Exe, some rights reserved (CC BY)",
+  "licence": "CC BY",
+  "url": "https://www.inaturalist.org/photos/394260894"
+ },
+ "cedrus-deodara": {
+  "fichier": "iNaturalist photo 739317092",
+  "auteur": "(c) Xthnob, some rights reserved (CC BY)",
+  "licence": "CC BY",
+  "url": "https://www.inaturalist.org/photos/739317092"
+ },
+ "quercus-palustris": {
+  "fichier": "iNaturalist photo 739691544",
+  "auteur": "(c) Mark Jacobs, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/739691544"
+ },
+ "quercus-coccinea": {
+  "fichier": "iNaturalist photo 549911503",
+  "auteur": "(c) gavin_miller, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/549911503"
+ },
+ "pterocarya-fraxinifolia": {
+  "fichier": "iNaturalist photo 395273299",
+  "auteur": "(c) Kian Hayles-Cotton, some rights reserved (CC BY)",
+  "licence": "CC BY",
+  "url": "https://www.inaturalist.org/photos/395273299"
+ },
+ "zelkova-serrata": {
+  "fichier": "iNaturalist photo 537363627",
+  "auteur": "(c) u-tank, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/537363627"
+ },
+ "ulmus-pumila": {
+  "fichier": "iNaturalist photo 541411704",
+  "auteur": "(c) Norbert Sauberer, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/541411704"
+ },
+ "celtis-occidentalis": {
+  "fichier": "iNaturalist photo 423580960",
+  "auteur": "(c) Gerleine, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/423580960"
+ },
+ "nyssa-sylvatica": {
+  "fichier": "iNaturalist photo 432891768",
+  "auteur": "(c) Ashley M Bradford, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/432891768"
+ },
+ "parrotia-persica": {
+  "fichier": "iNaturalist photo 484868982",
+  "auteur": "(c) Emad Tahaei, some rights reserved (CC BY)",
+  "licence": "CC BY",
+  "url": "https://www.inaturalist.org/photos/484868982"
+ },
+ "davidia-involucrata": {
+  "fichier": "iNaturalist photo 745825705",
+  "auteur": "(c) D M, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/745825705"
+ },
+ "cotinus-coggygria": {
+  "fichier": "iNaturalist photo 681074895",
+  "auteur": "(c) Pantazi Katerina, some rights reserved (CC BY)",
+  "licence": "CC BY",
+  "url": "https://www.inaturalist.org/photos/681074895"
+ },
+ "cornus-mas": {
+  "fichier": "iNaturalist photo 309651610",
+  "auteur": "(c) Олексій, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/309651610"
+ },
+ "populus-nigra-italica--feuille": {
+  "fichier": "iNaturalist photo 608248548",
+  "auteur": "(c) Patrick Hacker, some rights reserved (CC BY)",
+  "licence": "CC BY",
+  "url": "https://www.inaturalist.org/photos/608248548"
+ },
+ "pyrus-communis--fleur": {
+  "fichier": "iNaturalist photo 188757873",
+  "auteur": "(c) Σάββας Ζαφειρίου (Savvas Zafeiriou), some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/188757873"
+ },
+ "ostrya-carpinifolia--feuille": {
+  "fichier": "iNaturalist photo 746324444",
+  "auteur": "(c) Andra Temruk, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/746324444"
+ },
+ "quercus-cerris--feuille": {
+  "fichier": "iNaturalist photo 553068626",
+  "auteur": "(c) madelaine_g, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/553068626"
+ },
+ "picea-sitchensis--feuille": {
+  "fichier": "iNaturalist photo 407650262",
+  "auteur": "(c) giantcicada, some rights reserved (CC BY)",
+  "licence": "CC BY",
+  "url": "https://www.inaturalist.org/photos/407650262"
+ },
+ "sorbus-intermedia--fruit": {
+  "fichier": "iNaturalist photo 324943218",
+  "auteur": "(c) Antti Henttonen, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/324943218"
+ },
+ "acacia-dealbata--feuille": {
+  "fichier": "iNaturalist photo 507874810",
+  "auteur": "(c) Goria Stella Saenz Gutierrez, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/507874810"
+ },
+ "eucalyptus-globulus--fleur": {
+  "fichier": "iNaturalist photo 572651576",
+  "auteur": "(c) williambennett75, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/572651576"
+ },
+ "eriobotrya-japonica--fruit": {
+  "fichier": "iNaturalist photo 769845038",
+  "auteur": "(c) gisshin, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/769845038"
+ },
+ "punica-granatum--fleur": {
+  "fichier": "iNaturalist photo 293238957",
+  "auteur": "(c) almerj, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/293238957"
+ },
+ "araucaria-araucana--silhouette": {
+  "fichier": "iNaturalist photo 111832818",
+  "auteur": "(c) Michelle Delaloye, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/111832818"
+ },
+ "cedrus-deodara--fruit": {
+  "fichier": "iNaturalist photo 735853546",
+  "auteur": "(c) Chevalier Bernadette, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/735853546"
+ },
+ "celtis-occidentalis--ecorce": {
+  "fichier": "iNaturalist photo 723667448",
+  "auteur": "(c) Sara Spaid, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/723667448"
+ },
+ "parrotia-persica--fruit": {
+  "fichier": "iNaturalist photo 415964271",
+  "auteur": "(c) MRN, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/415964271"
+ },
+ "cornus-mas--feuille": {
+  "fichier": "iNaturalist photo 704853136",
+  "auteur": "no rights reserved",
+  "licence": "CC0",
+  "url": "https://www.inaturalist.org/photos/704853136"
+ },
+ "acer-saccharinum--hiver": {
+  "fichier": "iNaturalist photo 480925447",
+  "auteur": "(c) Loïc Mathieu, some rights reserved (CC BY)",
+  "licence": "CC BY",
+  "url": "https://www.inaturalist.org/photos/480925447"
+ },
+ "populus-x-canadensis--hiver": {
+  "fichier": "iNaturalist photo 607013036",
+  "auteur": "(c) evie94278, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/607013036"
+ },
+ "populus-nigra-italica--hiver": {
+  "fichier": "iNaturalist photo 467709908",
+  "auteur": "(c) Bryce, some rights reserved (CC BY)",
+  "licence": "CC BY",
+  "url": "https://www.inaturalist.org/photos/467709908"
+ },
+ "corylus-colurna--hiver": {
+  "fichier": "iNaturalist photo 259763619",
+  "auteur": "(c) François Plourde - Renard frak, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/259763619"
+ },
+ "alnus-cordata--hiver": {
+  "fichier": "iNaturalist photo 475001771",
+  "auteur": "(c) Maxime VASSEUR, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/475001771"
+ },
+ "koelreuteria-paniculata--hiver": {
+  "fichier": "iNaturalist photo 172456928",
+  "auteur": "(c) Bojan Rantasa, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/172456928"
+ },
+ "albizia-julibrissin--hiver": {
+  "fichier": "iNaturalist photo 612276208",
+  "auteur": "(c) Linda Jo Conn, some rights reserved (CC BY)",
+  "licence": "CC BY",
+  "url": "https://www.inaturalist.org/photos/612276208"
+ },
+ "lagerstroemia-indica--hiver": {
+  "fichier": "iNaturalist photo 611488153",
+  "auteur": "(c) MKuyoth, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/611488153"
+ },
+ "malus-domestica--hiver": {
+  "fichier": "iNaturalist photo 460649959",
+  "auteur": "(c) Jami Gramore, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/460649959"
+ },
+ "pyrus-communis--hiver": {
+  "fichier": "iNaturalist photo 467796690",
+  "auteur": "(c) Benjamín Jarčuška, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/467796690"
+ },
+ "ostrya-carpinifolia--hiver": {
+  "fichier": "iNaturalist photo 605342271",
+  "auteur": "(c) laurettanoris, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/605342271"
+ },
+ "fraxinus-ornus--hiver": {
+  "fichier": "iNaturalist photo 355669437",
+  "auteur": "(c) mircogruppi, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/355669437"
+ },
+ "quercus-cerris--hiver": {
+  "fichier": "iNaturalist photo 474404161",
+  "auteur": "(c) Mirko Tomasi, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/474404161"
+ },
+ "quercus-pyrenaica--hiver": {
+  "fichier": "iNaturalist photo 620135575",
+  "auteur": "(c) Luis de Ossorno, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/620135575"
+ },
+ "prunus-padus--hiver": {
+  "fichier": "iNaturalist photo 625938098",
+  "auteur": "(c) Ольга Курякова, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/625938098"
+ },
+ "prunus-serotina--hiver": {
+  "fichier": "iNaturalist photo 627778827",
+  "auteur": "(c) betsyyyy, some rights reserved (CC BY)",
+  "licence": "CC BY",
+  "url": "https://www.inaturalist.org/photos/627778827"
+ },
+ "ulmus-laevis--hiver": {
+  "fichier": "iNaturalist photo 472353464",
+  "auteur": "(c) Arne Beck, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/472353464"
+ },
+ "larix-kaempferi--hiver": {
+  "fichier": "iNaturalist photo 346299378",
+  "auteur": "(c) Jennifer Rycenga, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/346299378"
+ },
+ "alnus-incana--hiver": {
+  "fichier": "iNaturalist photo 638646173",
+  "auteur": "(c) Gintautas Steiblys, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/638646173"
+ },
+ "acer-opalus--hiver": {
+  "fichier": "iNaturalist photo 457015325",
+  "auteur": "(c) Bastien Le Mort, some rights reserved (CC BY)",
+  "licence": "CC BY",
+  "url": "https://www.inaturalist.org/photos/457015325"
+ },
+ "sorbus-latifolia--hiver": {
+  "fichier": "iNaturalist photo 458704287",
+  "auteur": "(c) Miguel Ángel Bermejo Roa, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/458704287"
+ },
+ "pistacia-terebinthus--hiver": {
+  "fichier": "iNaturalist photo 620899147",
+  "auteur": "(c) john-walsh, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/620899147"
+ },
+ "prunus-mahaleb--hiver": {
+  "fichier": "iNaturalist photo 607272837",
+  "auteur": "(c) Kurt Nadler, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/607272837"
+ },
+ "diospyros-kaki--hiver": {
+  "fichier": "iNaturalist photo 596854502",
+  "auteur": "(c) Shin.YD -iKBM, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/596854502"
+ },
+ "punica-granatum--hiver": {
+  "fichier": "iNaturalist photo 460938554",
+  "auteur": "(c) Claudia Fernández Bagan, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/460938554"
+ },
+ "taxodium-distichum--hiver": {
+  "fichier": "iNaturalist photo 625154895",
+  "auteur": "no rights reserved",
+  "licence": "CC0",
+  "url": "https://www.inaturalist.org/photos/625154895"
+ },
+ "quercus-palustris--hiver": {
+  "fichier": "iNaturalist photo 623388186",
+  "auteur": "no rights reserved",
+  "licence": "CC0",
+  "url": "https://www.inaturalist.org/photos/623388186"
+ },
+ "quercus-coccinea--hiver": {
+  "fichier": "iNaturalist photo 251231483",
+  "auteur": "(c) Benigno Veraz, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/251231483"
+ },
+ "zelkova-serrata--hiver": {
+  "fichier": "iNaturalist photo 609633623",
+  "auteur": "(c) 小铖/Smalltown, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/609633623"
+ },
+ "ulmus-pumila--hiver": {
+  "fichier": "iNaturalist photo 641848284",
+  "auteur": "(c) Douglas Goldman, some rights reserved (CC BY-SA)",
+  "licence": "CC BY-SA",
+  "url": "https://www.inaturalist.org/photos/641848284"
+ },
+ "celtis-occidentalis--hiver": {
+  "fichier": "iNaturalist photo 471483016",
+  "auteur": "(c) gdahl96, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/471483016"
+ },
+ "nyssa-sylvatica--hiver": {
+  "fichier": "iNaturalist photo 469960773",
+  "auteur": "(c) Skye van der Laan, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/469960773"
+ },
+ "parrotia-persica--hiver": {
+  "fichier": "iNaturalist photo 612520554",
+  "auteur": "(c) Abolfazl Sharifian, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/612520554"
+ },
+ "cotinus-coggygria--hiver": {
+  "fichier": "iNaturalist photo 467558352",
+  "auteur": "(c) mihailovujic, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/467558352"
+ },
+ "cornus-mas--hiver": {
+  "fichier": "iNaturalist photo 624525944",
+  "auteur": "(c) Thomas Brunner, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/624525944"
+ },
+ "magnolia-x-soulangeana": {
+  "fichier": "iNaturalist photo 628154961",
+  "auteur": "(c) Mirko Tomasi, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/628154961"
+ },
+ "koelreuteria-paniculata--fleur": {
+  "fichier": "iNaturalist photo 207866448",
+  "auteur": "(c) J. Richard Abbott, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/207866448"
+ },
+ "eriobotrya-japonica--fleur": {
+  "fichier": "iNaturalist photo 3677136",
+  "auteur": "(c) Katy Johns, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/3677136"
+ },
+ "davidia-involucrata--fleur": {
+  "fichier": "iNaturalist photo 297560368",
+  "auteur": "(c) georgeyang, some rights reserved (CC BY-NC)",
+  "licence": "CC BY-NC",
+  "url": "https://www.inaturalist.org/photos/297560368"
  }
 }

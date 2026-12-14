@@ -85,3 +85,21 @@ REPLI = {
 }
 NOMS = {'feuille': 'Feuille', 'fruit': 'Fruit', 'ecorce': 'Écorce', 'fleur': 'Fleur', 'silhouette': 'Silhouette', 'hiver': 'Hiver'}
 ORDRE = ['feuille', 'fruit', 'fleur', 'ecorce', 'silhouette', 'hiver']
+
+# ---- arbres ajoutés en 0.7 (photos_choix2.py) ----
+import photos_choix2 as _P2
+for _i, (_n, _e) in _P2.PRINCIPALE.items(): BASE[_i] = _e
+for _i, (_d, _n, _e) in _P2.PRINCIPALE_AUTRE.items(): BASE[_i] = _e
+NOUVELLES += [x for x in _P2.EN_PLUS]
+# par défaut : (étiquette de la photo principale, hiver)
+CARTE.update({
+  'lagerstroemia-indica': ('ecorce', 'hiver'), 'koelreuteria-paniculata': ('fruit', 'hiver'), 'albizia-julibrissin': ('fleur', 'hiver'),
+  'prunus-serrulata': ('fleur', 'ecorce'), 'malus-domestica': ('fruit', 'hiver'), 'pyrus-communis': ('fruit', 'hiver'),
+  'ulmus-laevis': ('fruit', 'hiver'), 'larix-kaempferi': ('fruit', 'hiver'), 'punica-granatum': ('fruit', 'hiver'),
+  'diospyros-kaki': ('fruit', 'hiver'), 'davidia-involucrata': ('fleur', 'fruit'), 'cornus-mas': ('feuille', 'hiver'),
+  'parrotia-persica': ('feuille', 'hiver'), 'zelkova-serrata': ('ecorce', 'ecorce'), 'celtis-occidentalis': ('feuille', 'hiver'),
+  'taxodium-distichum': ('silhouette', 'hiver'), 'sequoia-sempervirens': ('ecorce', 'ecorce'), 'acacia-dealbata': ('fleur', 'fleur'),
+  'populus-nigra-italica': ('silhouette', 'silhouette'), 'corylus-colurna': ('silhouette', 'hiver'), 'acer-saccharinum': ('feuille', 'hiver'),
+  'magnolia-x-soulangeana': ('fleur', 'hiver'), 'cotinus-coggygria': ('fleur', 'hiver'), 'fraxinus-ornus': ('fleur', 'hiver'),
+  'aesculus-x-carnea': ('fleur', 'hiver'), 'cedrus-deodara': ('silhouette', 'silhouette'), 'eriobotrya-japonica': ('feuille', 'fleur'),
+})

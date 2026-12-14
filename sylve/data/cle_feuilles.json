@@ -25,9 +25,24 @@
           "question": "Longueur et aspect des aiguilles ?",
           "options": [
            {
-            "reponse": "Courtes (3 à 7 cm), bleu-vert, vrillées ; écorce orangée en haut du tronc",
+            "reponse": "Courtes (3 à 7 cm), raides",
             "suite": {
-             "espece": "pinus-sylvestris"
+             "id": "pins-courts",
+             "question": "Couleur des aiguilles, écorce et cônes ?",
+             "options": [
+              {
+               "reponse": "Bleu-vert, vrillées ; écorce orangée en haut du tronc",
+               "suite": {
+                "espece": "pinus-sylvestris"
+               }
+              },
+              {
+               "reponse": "Vert sombre, serrées ; écorce grise ; écailles du cône en crochet ; haute montagne",
+               "suite": {
+                "espece": "pinus-uncinata"
+               }
+              }
+             ]
             }
            },
            {
@@ -68,9 +83,24 @@
          }
         },
         {
-         "reponse": "Cinq, raides ; arbre de haute montagne",
+         "reponse": "Cinq",
          "suite": {
-          "espece": "pinus-cembra"
+          "id": "pins-5",
+          "question": "Aiguilles et cônes ?",
+          "options": [
+           {
+            "reponse": "Raides et denses ; cônes dressés qui tombent sans s'ouvrir ; haute montagne",
+            "suite": {
+             "espece": "pinus-cembra"
+            }
+           },
+           {
+            "reponse": "Fines et très souples, bleu-vert ; longs cônes pendants (10 à 20 cm) ; parcs, plantations",
+            "suite": {
+             "espece": "pinus-strobus"
+            }
+           }
+          ]
          }
         }
        ]
@@ -81,12 +111,27 @@
       "suite": {
        "id": "touffes",
        "question": "Les aiguilles restent-elles l'hiver ?",
-       "groupe": "Cèdres et mélèze",
+       "groupe": "Cèdres et mélèzes",
        "options": [
         {
          "reponse": "Non : souples, vert tendre, elles jaunissent et tombent en automne",
          "suite": {
-          "espece": "larix-decidua"
+          "id": "melezes",
+          "question": "Rameaux et cônes ?",
+          "options": [
+           {
+            "reponse": "Rameaux jaunâtres ; cônes ovoïdes à écailles droites",
+            "suite": {
+             "espece": "larix-decidua"
+            }
+           },
+           {
+            "reponse": "Rameaux rougeâtres ; aiguilles bleu-vert ; cônes en petite rose à écailles recourbées",
+            "suite": {
+             "espece": "larix-kaempferi"
+            }
+           }
+          ]
          }
         },
         {
@@ -106,6 +151,12 @@
             "suite": {
              "espece": "cedrus-libani"
             }
+           },
+           {
+            "reponse": "Rameaux et pointe de l'arbre qui retombent ; aiguilles longues (3 à 5 cm)",
+            "suite": {
+             "espece": "cedrus-deodara"
+            }
            }
           ]
          }
@@ -114,34 +165,115 @@
       }
      },
      {
-      "reponse": "Isolées, insérées une à une sur le rameau",
+      "reponse": "Isolées, insérées une à une (ou par trois) sur le rameau",
       "suite": {
        "id": "isolees",
-       "question": "Comment sont les aiguilles et les fruits ?",
-       "aide": "L'if est mortel : toutes ses parties sauf la chair rouge de la baie. Ne goûtez rien.",
+       "question": "Comment sont les aiguilles ?",
        "options": [
         {
-         "reponse": "Plates, vert sombre, sans bandes blanches nettes ; petites baies rouges, pas de cônes",
+         "reponse": "Souples, elles tombent en automne avec leurs petits rameaux",
          "suite": {
-          "espece": "taxus-baccata"
+          "id": "aiguilles-caduques",
+          "question": "Disposition des aiguilles et des rameaux ?",
+          "aide": "Ces deux conifères perdent leurs aiguilles en automne, avec les petits rameaux qui les portent.",
+          "options": [
+           {
+            "reponse": "Opposées deux à deux sur des rameaux opposés",
+            "suite": {
+             "espece": "metasequoia-glyptostroboides"
+            }
+           },
+           {
+            "reponse": "Alternes ; souvent au bord de l'eau, avec des « genoux » de bois qui sortent du sol",
+            "suite": {
+             "espece": "taxodium-distichum"
+            }
+           }
+          ]
          }
         },
         {
-         "reponse": "Plates, deux bandes blanches dessous, bout échancré ; cônes dressés qui se défont sur l'arbre",
+         "reponse": "Piquantes, à section carrée, sur de petits coussinets",
          "suite": {
-          "espece": "abies-alba"
+          "id": "epiceas",
+          "question": "Aiguilles et cônes ?",
+          "groupe": "Épicéas",
+          "options": [
+           {
+            "reponse": "Vert foncé, peu piquantes ; cônes de 10 à 16 cm",
+            "suite": {
+             "espece": "picea-abies"
+            }
+           },
+           {
+            "reponse": "Très piquantes, dessous bleu-blanc ; cônes de 6 à 10 cm à écailles fines comme du papier",
+            "suite": {
+             "espece": "picea-sitchensis"
+            }
+           }
+          ]
          }
         },
         {
-         "reponse": "Plates et souples, odeur fruitée au froissement ; cônes pendants à bractées en trois pointes",
+         "reponse": "Plates, deux bandes blanches dessous ; cônes dressés qui se défont sur l'arbre",
          "suite": {
-          "espece": "pseudotsuga-menziesii"
+          "id": "sapins",
+          "question": "Longueur, disposition et odeur des aiguilles ?",
+          "groupe": "Sapins",
+          "options": [
+           {
+            "reponse": "2 à 3 cm, bout échancré, en peigne un peu irrégulier",
+            "suite": {
+             "espece": "abies-alba"
+            }
+           },
+           {
+            "reponse": "Denses, vert très foncé luisant, couvrant le dessus du rameau ; sapin de Noël",
+            "suite": {
+             "espece": "abies-nordmanniana"
+            }
+           },
+           {
+            "reponse": "Longues (2 à 6 cm), en peigne très plat ; odeur d'orange au froissement",
+            "suite": {
+             "espece": "abies-grandis"
+            }
+           }
+          ]
          }
         },
         {
-         "reponse": "Piquantes, à section carrée, sur de petits coussinets ; cônes pendants qui tombent entiers",
+         "reponse": "Autres : cônes pendants, petites baies…",
          "suite": {
-          "espece": "picea-abies"
+          "id": "isolees-autres",
+          "question": "Comment sont les aiguilles et les fruits ?",
+          "aide": "L'if est mortel : toutes ses parties sauf la chair rouge de la baie. Ne goûtez rien.",
+          "options": [
+           {
+            "reponse": "Plates, vert sombre, sans bandes blanches nettes ; petites baies rouges, pas de cônes",
+            "suite": {
+             "espece": "taxus-baccata"
+            }
+           },
+           {
+            "reponse": "Plates et souples, odeur fruitée au froissement ; cônes pendants à bractées en trois pointes",
+            "suite": {
+             "espece": "pseudotsuga-menziesii"
+            }
+           },
+           {
+            "reponse": "Plates, de deux longueurs, deux bandes blanches dessous ; petits cônes ronds ; écorce rousse fibreuse",
+            "suite": {
+             "espece": "sequoia-sempervirens"
+            }
+           },
+           {
+            "reponse": "Piquantes, par trois, deux bandes blanches dessus ; baies rouge-brun ; garrigue",
+            "suite": {
+             "espece": "juniperus-oxycedrus"
+            }
+           }
+          ]
          }
         }
        ]
@@ -151,24 +283,94 @@
       "reponse": "Minuscules écailles plaquées sur les rameaux",
       "suite": {
        "id": "ecailles",
-       "question": "Comment sont les rameaux et les cônes ?",
+       "question": "Comment sont les rameaux ?",
        "options": [
         {
-         "reponse": "Rameaux partant dans tous les sens ; cônes ronds de 2 à 4 cm ; silhouette en colonne",
+         "reponse": "Aplatis en plans, comme des éventails",
          "suite": {
-          "espece": "cupressus-sempervirens"
+          "id": "ecailles-plans",
+          "question": "Dessous des rameaux, odeur et cônes ?",
+          "aide": "Retournez un rameau : le dessin du dessous et l'odeur au froissement font la différence.",
+          "options": [
+           {
+            "reponse": "Dessous marqué de taches blanches ; odeur fruitée d'ananas ; petits cônes en urne",
+            "suite": {
+             "espece": "thuja-plicata"
+            }
+           },
+           {
+            "reponse": "Dessous vert-jaune sans taches nettes ; odeur de pomme ; petits cônes ovoïdes",
+            "suite": {
+             "espece": "thuja-occidentalis"
+            }
+           },
+           {
+            "reponse": "Dessous marqué de X blancs ; pointe de l'arbre qui retombe ; petits cônes ronds (8 mm)",
+            "suite": {
+             "espece": "chamaecyparis-lawsoniana"
+            }
+           },
+           {
+            "reponse": "Plans irréguliers, vert sombre, sans odeur marquée ; croissance très rapide (haies)",
+            "suite": {
+             "espece": "cupressus-x-leylandii"
+            }
+           }
+          ]
          }
         },
         {
-         "reponse": "Rameaux aplatis en plans ; odeur fruitée au froissement ; petits cônes en urne",
+         "reponse": "Ronds, partant dans tous les sens",
          "suite": {
-          "espece": "thuja-plicata"
+          "id": "cypres",
+          "question": "Couleur, cônes et silhouette ?",
+          "options": [
+           {
+            "reponse": "Vert foncé ; cônes ronds de 2 à 4 cm ; silhouette en colonne",
+            "suite": {
+             "espece": "cupressus-sempervirens"
+            }
+           },
+           {
+            "reponse": "Bleu-gris ; cônes ronds de 2 à 3 cm ; écorce rouge qui s'écaille",
+            "suite": {
+             "espece": "cupressus-arizonica"
+            }
+           },
+           {
+            "reponse": "Petites baies bleu-noir pruineuses ; montagnes sèches du Midi",
+            "suite": {
+             "espece": "juniperus-thurifera"
+            }
+           }
+          ]
          }
         },
         {
-         "reponse": "Écailles pointues sur des rameaux ronds ; tronc énorme à écorce rousse et spongieuse",
+         "reponse": "Couverts d'écailles pointues en alène",
          "suite": {
-          "espece": "sequoiadendron-giganteum"
+          "id": "alenes",
+          "question": "Tronc et cônes ?",
+          "options": [
+           {
+            "reponse": "Tronc énorme à écorce rousse spongieuse ; cônes ovoïdes de 5 à 8 cm",
+            "suite": {
+             "espece": "sequoiadendron-giganteum"
+            }
+           },
+           {
+            "reponse": "Aiguilles en alène courbées vers l'avant ; écorce rousse en lanières ; petits cônes ronds hérissés",
+            "suite": {
+             "espece": "cryptomeria-japonica"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "reponse": "Couverts de grandes écailles triangulaires, raides et très piquantes ; branches en candélabre",
+         "suite": {
+          "espece": "araucaria-araucana"
          }
         }
        ]
@@ -200,32 +402,62 @@
             "reponse": "Lobée en main (3 à 5 lobes) ; fruits à deux ailes",
             "suite": {
              "id": "erables",
-             "question": "Taille et forme des lobes ?",
+             "question": "Taille de la feuille et forme des lobes ?",
              "aide": "Cassez le pétiole d'une feuille : un latex blanc perle chez l'érable plane et l'érable champêtre.",
              "groupe": "Érables",
              "options": [
               {
-               "reponse": "3 lobes arrondis, petite feuille coriace (3 à 6 cm) ; Midi",
+               "reponse": "Petite ou moyenne, lobes arrondis ou obtus",
                "suite": {
-                "espece": "acer-monspessulanum"
+                "id": "erables-petits",
+                "question": "Nombre de lobes et région ?",
+                "options": [
+                 {
+                  "reponse": "3 lobes arrondis, petite feuille coriace (3 à 6 cm) ; Midi",
+                  "suite": {
+                   "espece": "acer-monspessulanum"
+                  }
+                 },
+                 {
+                  "reponse": "5 lobes arrondis, petite feuille (5 à 10 cm) ; latex blanc dans le pétiole",
+                  "suite": {
+                   "espece": "acer-campestre"
+                  }
+                 },
+                 {
+                  "reponse": "3 à 5 lobes peu profonds et obtus, feuille large (6 à 12 cm) ; montagnes du Sud",
+                  "suite": {
+                   "espece": "acer-opalus"
+                  }
+                 }
+                ]
                }
               },
               {
-               "reponse": "5 lobes arrondis, petite feuille (5 à 10 cm) ; latex blanc dans le pétiole",
+               "reponse": "Grande (10 à 20 cm), lobes pointus ou dentés",
                "suite": {
-                "espece": "acer-campestre"
-               }
-              },
-              {
-               "reponse": "5 lobes terminés en longues pointes fines ; latex blanc dans le pétiole",
-               "suite": {
-                "espece": "acer-platanoides"
-               }
-              },
-              {
-               "reponse": "5 lobes grossièrement dentés, sans pointes fines ; pas de latex",
-               "suite": {
-                "espece": "acer-pseudoplatanus"
+                "id": "erables-grands",
+                "question": "Forme des lobes ?",
+                "options": [
+                 {
+                  "reponse": "5 lobes terminés en longues pointes fines ; latex blanc dans le pétiole",
+                  "suite": {
+                   "espece": "acer-platanoides"
+                  }
+                 },
+                 {
+                  "reponse": "5 lobes grossièrement dentés, sans pointes fines ; pas de latex",
+                  "suite": {
+                   "espece": "acer-pseudoplatanus"
+                  }
+                 },
+                 {
+                  "reponse": "5 lobes très profonds et découpés ; dessous blanc argenté",
+                  "suite": {
+                   "espece": "acer-saccharinum"
+                  }
+                 }
+                ]
                }
               }
              ]
@@ -253,9 +485,51 @@
             }
            },
            {
-            "reponse": "Étroite et coriace, vert-gris dessus, argentée dessous",
+            "reponse": "Épaisse et coriace, persistante",
             "suite": {
-             "espece": "olea-europaea"
+             "id": "opposees-persistantes",
+             "question": "Forme de la feuille ?",
+             "options": [
+              {
+               "reponse": "Étroite, vert-gris dessus, argentée dessous ; olives",
+               "suite": {
+                "espece": "olea-europaea"
+               }
+              },
+              {
+               "reponse": "Ovale, vert sombre luisant, souvent finement dentée ; petits fruits noirs",
+               "suite": {
+                "espece": "phillyrea-latifolia"
+               }
+              }
+             ]
+            }
+           },
+           {
+            "reponse": "Ovale ou étroite, mince, caduque",
+            "suite": {
+             "id": "opposees-ovales",
+             "question": "Feuille, écorce et fruits ?",
+             "options": [
+              {
+               "reponse": "Nervures courbées vers la pointe ; fleurs jaunes dès février ; fruits rouges allongés",
+               "suite": {
+                "espece": "cornus-mas"
+               }
+              },
+              {
+               "reponse": "Petite, presque sans pétiole ; écorce lisse qui pèle ; fleurs froissées roses en été",
+               "suite": {
+                "espece": "lagerstroemia-indica"
+               }
+              },
+              {
+               "reponse": "Étroite et luisante ; rameaux un peu épineux ; grenades",
+               "suite": {
+                "espece": "punica-granatum"
+               }
+              }
+             ]
             }
            }
           ]
@@ -278,7 +552,7 @@
                "reponse": "Lobes arrondis de chaque côté de la nervure centrale (feuille de chêne)",
                "suite": {
                 "id": "chenes-lobes",
-                "question": "Pétiole, base de la feuille et glands ?",
+                "question": "Pétiole, poils et glands ?",
                 "aide": "Comparez plusieurs feuilles : chênes pédonculé et sessile s'hybrident souvent.",
                 "groupe": "Chênes",
                 "options": [
@@ -295,18 +569,61 @@
                   }
                  },
                  {
-                  "reponse": "Dessous et jeunes rameaux duveteux ; petites feuilles ; Sud, sols calcaires",
+                  "reponse": "Dessous et jeunes rameaux duveteux",
                   "suite": {
-                   "espece": "quercus-pubescens"
+                   "id": "chenes-velus",
+                   "question": "Lobes et région ?",
+                   "options": [
+                    {
+                     "reponse": "Lobes peu profonds ; petites feuilles ; Sud, sols calcaires",
+                     "suite": {
+                      "espece": "quercus-pubescens"
+                     }
+                    },
+                    {
+                     "reponse": "Lobes profonds et étroits ; dessous très velouté ; Ouest et Sud-Ouest, sols sableux",
+                     "suite": {
+                      "espece": "quercus-pyrenaica"
+                     }
+                    }
+                   ]
+                  }
+                 },
+                 {
+                  "reponse": "Lobes irréguliers un peu pointus ; longs filaments autour des bourgeons ; cupule chevelue",
+                  "suite": {
+                   "espece": "quercus-cerris"
                   }
                  }
                 ]
                }
               },
               {
-               "reponse": "Lobes pointus terminés par une soie ; grande feuille, rouge en automne",
+               "reponse": "Lobes pointus terminés par une soie",
                "suite": {
-                "espece": "quercus-rubra"
+                "id": "chenes-americains",
+                "question": "Profondeur des lobes ?",
+                "groupe": "Chênes d'Amérique",
+                "options": [
+                 {
+                  "reponse": "Lobes peu profonds (jusqu'au tiers) ; grande feuille",
+                  "suite": {
+                   "espece": "quercus-rubra"
+                  }
+                 },
+                 {
+                  "reponse": "Lobes profonds, creux en U ; feuille moyenne ; branches basses retombantes",
+                  "suite": {
+                   "espece": "quercus-palustris"
+                  }
+                 },
+                 {
+                  "reponse": "Lobes très profonds, creux arrondis en C ; rouge écarlate en automne",
+                  "suite": {
+                   "espece": "quercus-coccinea"
+                  }
+                 }
+                ]
                }
               },
               {
@@ -355,21 +672,58 @@
                   }
                  },
                  {
-                  "reponse": "Lobes triangulaires pointus ; fruits bruns ponctués",
+                  "reponse": "Lobes triangulaires pointus, dessous vert ; fruits bruns ponctués",
                   "suite": {
                    "espece": "sorbus-torminalis"
                   }
                  },
                  {
-                  "reponse": "Dessous blanc cotonneux ; écorce blanche marquée de losanges",
+                  "reponse": "Dessous blanc ou gris feutré",
                   "suite": {
-                   "espece": "populus-alba"
+                   "id": "lobees-dessous-blanc",
+                   "question": "Lobes et écorce ?",
+                   "options": [
+                    {
+                     "reponse": "Lobes en main ; écorce blanche marquée de losanges",
+                     "suite": {
+                      "espece": "populus-alba"
+                     }
+                    },
+                    {
+                     "reponse": "Lobes courts et triangulaires tout autour ; dessous gris ; fruits orangés",
+                     "suite": {
+                      "espece": "sorbus-latifolia"
+                     }
+                    },
+                    {
+                     "reponse": "Lobes plus marqués vers la base ; dessous gris-jaune ; fruits rouges",
+                     "suite": {
+                      "espece": "sorbus-intermedia"
+                     }
+                    }
+                   ]
                   }
                  },
                  {
-                  "reponse": "Luisante, lobée de façon irrégulière ou pas du tout ; mûres",
+                  "reponse": "Lobée de façon irrégulière ou pas du tout ; mûres",
                   "suite": {
-                   "espece": "morus-alba"
+                   "id": "muriers",
+                   "question": "Surface de la feuille et fruits ?",
+                   "groupe": "Mûriers",
+                   "options": [
+                    {
+                     "reponse": "Luisante et lisse ; mûres blanches, roses ou noires",
+                     "suite": {
+                      "espece": "morus-alba"
+                     }
+                    },
+                    {
+                     "reponse": "Rêche dessus, velue dessous ; grosses mûres noires très juteuses",
+                     "suite": {
+                      "espece": "morus-nigra"
+                     }
+                    }
+                   ]
                   }
                  }
                 ]
@@ -389,24 +743,39 @@
                "suite": {
                 "id": "entieres-persistantes",
                 "question": "Taille, odeur et dessous ?",
-                "aide": "Laurier-sauce et laurier-cerise se ressemblent : seul le premier se cuisine. Au moindre doute, n'utilisez pas la feuille.",
                 "options": [
+                 {
+                  "reponse": "Forte odeur quand on la froisse",
+                  "suite": {
+                   "id": "persistantes-odeur",
+                   "question": "Quelle odeur ?",
+                   "aide": "Laurier-sauce et laurier-cerise se ressemblent : seul le premier se cuisine. Au moindre doute, n'utilisez pas la feuille.",
+                   "options": [
+                    {
+                     "reponse": "De laurier ; 8 à 10 cm, bord ondulé",
+                     "suite": {
+                      "espece": "laurus-nobilis"
+                     }
+                    },
+                    {
+                     "reponse": "D'amande amère ; 10 à 20 cm, très luisante, petites glandes à la base",
+                     "suite": {
+                      "espece": "prunus-laurocerasus"
+                     }
+                    },
+                    {
+                     "reponse": "D'eucalyptus ; longue feuille en faux, pendante, gris-vert",
+                     "suite": {
+                      "espece": "eucalyptus-globulus"
+                     }
+                    }
+                   ]
+                  }
+                 },
                  {
                   "reponse": "Très grande (15 à 25 cm), dessous roux feutré ; grandes fleurs blanches",
                   "suite": {
                    "espece": "magnolia-grandiflora"
-                  }
-                 },
-                 {
-                  "reponse": "8 à 10 cm, odeur de laurier au froissement, bord ondulé",
-                  "suite": {
-                   "espece": "laurus-nobilis"
-                  }
-                 },
-                 {
-                  "reponse": "10 à 20 cm, très luisante, petites glandes à la base ; odeur d'amande amère",
-                  "suite": {
-                   "espece": "prunus-laurocerasus"
                   }
                  },
                  {
@@ -425,21 +794,87 @@
                 "question": "Forme de la feuille ?",
                 "options": [
                  {
-                  "reponse": "Ovale, bord ondulé et cilié, nervures bien parallèles",
+                  "reponse": "Bord cilié ou ondulé",
                   "suite": {
-                   "espece": "fagus-sylvatica"
+                   "id": "entieres-bord",
+                   "question": "Bord et base de la feuille ?",
+                   "options": [
+                    {
+                     "reponse": "Bord cilié, nervures bien parallèles, base symétrique",
+                     "suite": {
+                      "espece": "fagus-sylvatica"
+                     }
+                    },
+                    {
+                     "reponse": "Bord ondulé seulement vers le sommet, base asymétrique ; écorce en plaques",
+                     "suite": {
+                      "espece": "parrotia-persica"
+                     }
+                    }
+                   ]
                   }
                  },
                  {
-                  "reponse": "Ronde, en cœur ; fleurs roses directement sur les branches",
+                  "reponse": "Ronde ou en cœur",
                   "suite": {
-                   "espece": "cercis-siliquastrum"
+                   "id": "entieres-rondes",
+                   "question": "Forme et fleurs ?",
+                   "options": [
+                    {
+                     "reponse": "En cœur ; fleurs roses directement sur les branches ; gousses",
+                     "suite": {
+                      "espece": "cercis-siliquastrum"
+                     }
+                    },
+                    {
+                     "reponse": "Ovale-ronde à long pétiole ; fleurs en panaches plumeux comme une perruque",
+                     "suite": {
+                      "espece": "cotinus-coggygria"
+                     }
+                    }
+                   ]
                   }
                  },
                  {
-                  "reponse": "Ovale, dessous gris velouté",
+                  "reponse": "Ovale, épaisse et luisante",
                   "suite": {
-                   "espece": "salix-caprea"
+                   "id": "entieres-luisantes",
+                   "question": "Taille et fruits ?",
+                   "options": [
+                    {
+                     "reponse": "Grande (10 à 18 cm), coriace ; kakis orange",
+                     "suite": {
+                      "espece": "diospyros-kaki"
+                     }
+                    },
+                    {
+                     "reponse": "Moyenne (5 à 12 cm), groupée au bout des rameaux ; rouge vif en automne ; lieux humides",
+                     "suite": {
+                      "espece": "nyssa-sylvatica"
+                     }
+                    }
+                   ]
+                  }
+                 },
+                 {
+                  "reponse": "Ovale, mate",
+                  "suite": {
+                   "id": "entieres-mates",
+                   "question": "Taille et fleurs ?",
+                   "options": [
+                    {
+                     "reponse": "Ovale, dessous gris velouté ; chatons argentés au printemps",
+                     "suite": {
+                      "espece": "salix-caprea"
+                     }
+                    },
+                    {
+                     "reponse": "Grande (10 à 20 cm), plus large au sommet ; grosses fleurs roses en tulipe avant les feuilles",
+                     "suite": {
+                      "espece": "magnolia-x-soulangeana"
+                     }
+                    }
+                   ]
                   }
                  }
                 ]
@@ -491,12 +926,25 @@
                   "reponse": "Pétiole aplati sur les côtés : la feuille tremble au vent",
                   "suite": {
                    "id": "peupliers",
-                   "question": "Forme de la feuille ?",
+                   "question": "Forme de la feuille et silhouette ?",
+                   "groupe": "Peupliers",
                    "options": [
                     {
-                     "reponse": "Triangulaire, pointue, bord finement crénelé",
+                     "reponse": "Triangulaire, pointue ; arbre étalé, tronc à grosses bosses",
                      "suite": {
                       "espece": "populus-nigra"
+                     }
+                    },
+                    {
+                     "reponse": "En losange, plus large que longue ; silhouette en colonne étroite",
+                     "suite": {
+                      "espece": "populus-nigra-italica"
+                     }
+                    },
+                    {
+                     "reponse": "Triangulaire large, bord cilié ; deux glandes en haut du pétiole ; plantations en lignes",
+                     "suite": {
+                      "espece": "populus-x-canadensis"
                      }
                     },
                     {
@@ -509,22 +957,49 @@
                   }
                  },
                  {
-                  "reponse": "En cœur à base asymétrique ; touffes de poils dessous",
+                  "reponse": "En cœur, pointue",
                   "suite": {
-                   "id": "tilleuls",
-                   "question": "Taille et poils du dessous ?",
-                   "groupe": "Tilleuls",
+                   "id": "dentees-en-coeur",
+                   "question": "Base et dents de la feuille ?",
                    "options": [
                     {
-                     "reponse": "3 à 8 cm ; touffes de poils roux à l'aisselle des nervures, dessous bleuté",
+                     "reponse": "Base asymétrique, dents fines ; touffes de poils dessous",
                      "suite": {
-                      "espece": "tilia-cordata"
+                      "id": "tilleuls",
+                      "question": "Taille et dessous de la feuille ?",
+                      "groupe": "Tilleuls",
+                      "options": [
+                       {
+                        "reponse": "3 à 8 cm ; touffes de poils roux à l'aisselle des nervures, dessous bleuté",
+                        "suite": {
+                         "espece": "tilia-cordata"
+                        }
+                       },
+                       {
+                        "reponse": "6 à 12 cm ; poils blancs, feuille velue",
+                        "suite": {
+                         "espece": "tilia-platyphyllos"
+                        }
+                       },
+                       {
+                        "reponse": "6 à 10 cm, lisse ; petites touffes de poils clairs dessous ; arbre de rue",
+                        "suite": {
+                         "espece": "tilia-x-europaea"
+                        }
+                       },
+                       {
+                        "reponse": "Dessous blanc argenté feutré",
+                        "suite": {
+                         "espece": "tilia-tomentosa"
+                        }
+                       }
+                      ]
                      }
                     },
                     {
-                     "reponse": "6 à 12 cm ; poils blancs, feuille velue",
+                     "reponse": "Base symétrique, grosses dents pointues ; grandes bractées blanches au printemps",
                      "suite": {
-                      "espece": "tilia-platyphyllos"
+                      "espece": "davidia-involucrata"
                      }
                     }
                    ]
@@ -553,21 +1028,58 @@
                   }
                  },
                  {
-                  "reponse": "Ronde, bout arrondi ou échancré",
+                  "reponse": "Ronde à ovale large ; petits cônes ou noisettes",
                   "suite": {
                    "id": "dentees-rondes",
-                   "question": "Bout de la feuille et fruits ?",
+                   "question": "Quels fruits ?",
                    "options": [
                     {
-                     "reponse": "Bout tronqué ou échancré, feuille collante jeune ; petits cônes noirs",
+                     "reponse": "Petits cônes noirs",
                      "suite": {
-                      "espece": "alnus-glutinosa"
+                      "id": "aulnes",
+                      "question": "Forme et dessous de la feuille ?",
+                      "groupe": "Aulnes",
+                      "options": [
+                       {
+                        "reponse": "Bout tronqué ou échancré, feuille collante jeune",
+                        "suite": {
+                         "espece": "alnus-glutinosa"
+                        }
+                       },
+                       {
+                        "reponse": "En cœur, luisante, finement dentée ; cônes plus gros (2 à 3 cm)",
+                        "suite": {
+                         "espece": "alnus-cordata"
+                        }
+                       },
+                       {
+                        "reponse": "Ovale pointue, dessous gris velu, doublement dentée ; montagne",
+                        "suite": {
+                         "espece": "alnus-incana"
+                        }
+                       }
+                      ]
                      }
                     },
                     {
-                     "reponse": "Ronde avec une courte pointe, velue et rêche ; noisettes",
+                     "reponse": "Noisettes",
                      "suite": {
-                      "espece": "corylus-avellana"
+                      "id": "noisetiers",
+                      "question": "Port de l'arbre ?",
+                      "options": [
+                       {
+                        "reponse": "Arbuste en touffe de nombreuses tiges ; noisettes dans un étui court",
+                        "suite": {
+                         "espece": "corylus-avellana"
+                        }
+                       },
+                       {
+                        "reponse": "Grand arbre à tronc unique, écorce liégeuse ; noisettes dans un étui frangé",
+                        "suite": {
+                         "espece": "corylus-colurna"
+                        }
+                       }
+                      ]
                      }
                     }
                    ]
@@ -580,24 +1092,68 @@
                "reponse": "Ovale, base asymétrique",
                "suite": {
                 "id": "dentees-asymetriques",
-                "question": "Taille, surface et pointe ?",
+                "question": "Nervures et dents ?",
                 "options": [
                  {
-                  "reponse": "Petite et lisse (4 à 8 cm)",
+                  "reponse": "Nombreuses nervures parallèles, dents doubles",
                   "suite": {
-                   "espece": "ulmus-minor"
+                   "id": "ormes",
+                   "question": "Taille, surface et fruits ?",
+                   "groupe": "Ormes",
+                   "options": [
+                    {
+                     "reponse": "Petite et lisse (4 à 8 cm), base asymétrique",
+                     "suite": {
+                      "espece": "ulmus-minor"
+                     }
+                    },
+                    {
+                     "reponse": "Grande et rugueuse, souvent trois pointes au sommet",
+                     "suite": {
+                      "espece": "ulmus-glabra"
+                     }
+                    },
+                    {
+                     "reponse": "Base très asymétrique ; fruits ciliés sur de longues queues",
+                     "suite": {
+                      "espece": "ulmus-laevis"
+                     }
+                    },
+                    {
+                     "reponse": "Très petite (2 à 6 cm), presque symétrique, dents simples",
+                     "suite": {
+                      "espece": "ulmus-pumila"
+                     }
+                    }
+                   ]
                   }
                  },
                  {
-                  "reponse": "Grande et rugueuse, souvent trois pointes au sommet",
+                  "reponse": "Trois nervures partant de la base",
                   "suite": {
-                   "espece": "ulmus-glabra"
+                   "id": "micocouliers",
+                   "question": "Pointe, dents et surface ?",
+                   "groupe": "Micocouliers",
+                   "options": [
+                    {
+                     "reponse": "Longue pointe effilée, dentée jusqu'à la base, rêche",
+                     "suite": {
+                      "espece": "celtis-australis"
+                     }
+                    },
+                    {
+                     "reponse": "Plus large, pointe courte, dents surtout dans le haut, lisse",
+                     "suite": {
+                      "espece": "celtis-occidentalis"
+                     }
+                    }
+                   ]
                   }
                  },
                  {
-                  "reponse": "Longue pointe effilée, trois nervures partant de la base, rêche",
+                  "reponse": "Dents simples, régulières, en pointes arrondies ; écorce qui s'écaille en plaques orangées",
                   "suite": {
-                   "espece": "celtis-australis"
+                   "espece": "zelkova-serrata"
                   }
                  }
                 ]
@@ -614,12 +1170,27 @@
                   "suite": {
                    "id": "ovales-persistantes",
                    "question": "Bord et écorce ?",
-                   "aide": "Les baies de houx sont toxiques.",
                    "options": [
                     {
-                     "reponse": "Bord ondulé à grosses épines",
+                     "reponse": "Bord ondulé à épines",
                      "suite": {
-                      "espece": "ilex-aquifolium"
+                      "id": "persistantes-epineuses",
+                      "question": "Taille de la feuille et port ?",
+                      "aide": "Les baies de houx sont toxiques.",
+                      "options": [
+                       {
+                        "reponse": "5 à 10 cm, luisante ; baies rouges",
+                        "suite": {
+                         "espece": "ilex-aquifolium"
+                        }
+                       },
+                       {
+                        "reponse": "2 à 4 cm, raide, verte des deux côtés ; buisson de garrigue à glands",
+                        "suite": {
+                         "espece": "quercus-coccifera"
+                        }
+                       }
+                      ]
                      }
                     },
                     {
@@ -629,9 +1200,30 @@
                      }
                     },
                     {
-                     "reponse": "Finement dentée, luisante ; fruits rouges ronds et granuleux",
+                     "reponse": "Moyenne, finement dentée, luisante ; fruits rouges ronds et granuleux",
                      "suite": {
                       "espece": "arbutus-unedo"
+                     }
+                    },
+                    {
+                     "reponse": "Grande (10 cm et plus)",
+                     "suite": {
+                      "id": "persistantes-grandes",
+                      "question": "Surface, dessous et pétiole ?",
+                      "options": [
+                       {
+                        "reponse": "Très grande (15 à 30 cm), gaufrée, dessous roux feutré ; fleurs en hiver",
+                        "suite": {
+                         "espece": "eriobotrya-japonica"
+                        }
+                       },
+                       {
+                        "reponse": "10 à 15 cm, lisse et luisante, pétiole rouge ; fleurs blanches en longues grappes",
+                        "suite": {
+                         "espece": "prunus-lusitanica"
+                        }
+                       }
+                      ]
                      }
                     }
                    ]
@@ -646,7 +1238,22 @@
                     {
                      "reponse": "Nervures parallèles très marquées, feuille plissée, dents doubles",
                      "suite": {
-                      "espece": "carpinus-betulus"
+                      "id": "charmes",
+                      "question": "Écorce et fruits ?",
+                      "options": [
+                       {
+                        "reponse": "Écorce grise lisse, tronc cannelé ; fruits à trois ailes",
+                        "suite": {
+                         "espece": "carpinus-betulus"
+                        }
+                       },
+                       {
+                        "reponse": "Écorce brune qui s'écaille en lanières ; fruits en cônes de houblon",
+                        "suite": {
+                         "espece": "ostrya-carpinifolia"
+                        }
+                       }
+                      ]
                      }
                     },
                     {
@@ -659,18 +1266,61 @@
                      "reponse": "Deux petites glandes sur le pétiole près du limbe",
                      "suite": {
                       "id": "prunus",
-                      "question": "Taille de la feuille et fruits ?",
+                      "question": "Taille de la feuille ?",
+                      "groupe": "Cerisiers et pruniers",
                       "options": [
                        {
-                        "reponse": "Grande (8 à 15 cm), pendante ; cerises",
+                        "reponse": "Grande (8 à 15 cm)",
                         "suite": {
-                         "espece": "prunus-avium"
+                         "id": "prunus-grands",
+                         "question": "Fleurs et fruits ?",
+                         "options": [
+                          {
+                           "reponse": "Pendante ; fleurs blanches simples ; cerises",
+                           "suite": {
+                            "espece": "prunus-avium"
+                           }
+                          },
+                          {
+                           "reponse": "Longue pointe, dents en arêtes ; fleurs roses doubles ; arbre de rue ou de jardin",
+                           "suite": {
+                            "espece": "prunus-serrulata"
+                           }
+                          },
+                          {
+                           "reponse": "Fleurs blanches en grappes pendantes ; petits fruits noirs amers",
+                           "suite": {
+                            "espece": "prunus-padus"
+                           }
+                          }
+                         ]
                         }
                        },
                        {
-                        "reponse": "Petite (4 à 7 cm) ; fleurs blanches très tôt au printemps ; prunes rondes",
+                        "reponse": "Petite à moyenne (3 à 8 cm)",
                         "suite": {
-                         "espece": "prunus-cerasifera"
+                         "id": "prunus-petits",
+                         "question": "Forme de la feuille et fruits ?",
+                         "options": [
+                          {
+                           "reponse": "Ovale, mate ; fleurs blanches très tôt au printemps ; prunes rondes",
+                           "suite": {
+                            "espece": "prunus-cerasifera"
+                           }
+                          },
+                          {
+                           "reponse": "Étroite et luisante, poils roux le long de la nervure dessous ; fruits noirs en grappes",
+                           "suite": {
+                            "espece": "prunus-serotina"
+                           }
+                          },
+                          {
+                           "reponse": "Presque ronde, petite et luisante ; odeur de foin coupé ; Midi",
+                           "suite": {
+                            "espece": "prunus-mahaleb"
+                           }
+                          }
+                         ]
                         }
                        }
                       ]
@@ -680,22 +1330,52 @@
                      "reponse": "Ni glandes ni duvet blanc ; fruit en pomme ou en poire",
                      "suite": {
                       "id": "pommes-poires",
-                      "question": "Forme de la feuille, rameaux et fruits ?",
+                      "question": "Quels fruits ?",
                       "options": [
                        {
-                        "reponse": "Ovale arrondie, pétiole court ; petites pommes",
+                        "reponse": "Des pommes",
                         "suite": {
-                         "espece": "malus-sylvestris"
+                         "id": "pommiers",
+                         "question": "Dessous de la feuille et fruits ?",
+                         "options": [
+                          {
+                           "reponse": "Feuille glabre ; rameaux parfois épineux ; petites pommes acides",
+                           "suite": {
+                            "espece": "malus-sylvestris"
+                           }
+                          },
+                          {
+                           "reponse": "Dessous duveteux ; grosses pommes",
+                           "suite": {
+                            "espece": "malus-domestica"
+                           }
+                          }
+                         ]
                         }
                        },
                        {
-                        "reponse": "Ovale arrondie à long pétiole ; rameaux épineux ; petites poires",
+                        "reponse": "Des poires ; feuille ronde à long pétiole",
                         "suite": {
-                         "espece": "pyrus-pyraster"
+                         "id": "poiriers",
+                         "question": "Rameaux et fruits ?",
+                         "options": [
+                          {
+                           "reponse": "Rameaux épineux ; petites poires âpres",
+                           "suite": {
+                            "espece": "pyrus-pyraster"
+                           }
+                          },
+                          {
+                           "reponse": "Pas d'épines ; grosses poires",
+                           "suite": {
+                            "espece": "pyrus-communis"
+                           }
+                          }
+                         ]
                         }
                        },
                        {
-                        "reponse": "Grande, étroite et velue, bord presque entier ; nèfles",
+                        "reponse": "Des nèfles ; feuille grande, étroite et velue, bord presque entier",
                         "suite": {
                          "espece": "mespilus-germanica"
                         }
@@ -735,7 +1415,23 @@
         {
          "reponse": "En main : 5 à 7 grandes folioles partant d'un même point",
          "suite": {
-          "espece": "aesculus-hippocastanum"
+          "id": "marronniers",
+          "question": "Folioles et fleurs ?",
+          "groupe": "Marronniers",
+          "options": [
+           {
+            "reponse": "5 à 7 grandes folioles sans queue ; fleurs blanches ; bogue épineuse",
+            "suite": {
+             "espece": "aesculus-hippocastanum"
+            }
+           },
+           {
+            "reponse": "5 folioles plus sombres et gaufrées ; fleurs rose-rouge ; bogue presque lisse",
+            "suite": {
+             "espece": "aesculus-x-carnea"
+            }
+           }
+          ]
          }
         },
         {
@@ -754,6 +1450,12 @@
             "reponse": "9 à 13 folioles dentées ; gros bourgeons noirs",
             "suite": {
              "espece": "fraxinus-excelsior"
+            }
+           },
+           {
+            "reponse": "5 à 9 folioles à petite queue ; bourgeons gris ; fleurs blanches plumeuses en mai",
+            "suite": {
+             "espece": "fraxinus-ornus"
             }
            },
            {
@@ -777,6 +1479,27 @@
           "id": "composees-alternes",
           "question": "Rameaux et folioles ?",
           "options": [
+           {
+            "reponse": "Deux fois divisée : une fine plume de petites folioles, sans épines",
+            "suite": {
+             "id": "bipennees",
+             "question": "Feuillage et fleurs ?",
+             "options": [
+              {
+               "reponse": "Persistant, gris-bleu argenté ; fleurs en petites boules jaunes en plein hiver",
+               "suite": {
+                "espece": "acacia-dealbata"
+               }
+              },
+              {
+               "reponse": "Caduc, vert ; fleurs en pompons roses soyeux en été",
+               "suite": {
+                "espece": "albizia-julibrissin"
+               }
+              }
+             ]
+            }
+           },
            {
             "reponse": "Rameaux épineux",
             "suite": {
@@ -802,24 +1525,45 @@
             "reponse": "Folioles dentées en scie",
             "suite": {
              "id": "composees-dentees",
-             "question": "Nombre de folioles et fruits ?",
+             "question": "Folioles, odeur et fruits ?",
              "options": [
               {
-               "reponse": "9 à 19 folioles ; petites baies rouge orangé en bouquets",
+               "reponse": "Fruits en baies ou en petites poires",
                "suite": {
-                "espece": "sorbus-aucuparia"
-               }
-              },
-              {
-               "reponse": "13 à 21 folioles ; fruits en petites poires ou pommes ; écorce en écailles",
-               "suite": {
-                "espece": "sorbus-domestica"
+                "id": "sorbiers-composes",
+                "question": "Nombre de folioles et fruits ?",
+                "options": [
+                 {
+                  "reponse": "9 à 19 folioles ; petites baies rouge orangé en bouquets",
+                  "suite": {
+                   "espece": "sorbus-aucuparia"
+                  }
+                 },
+                 {
+                  "reponse": "13 à 21 folioles ; fruits en petites poires ou pommes ; écorce en écailles",
+                  "suite": {
+                   "espece": "sorbus-domestica"
+                  }
+                 }
+                ]
                }
               },
               {
                "reponse": "15 à 23 longues folioles, odeur de noix ; grosse noix ronde dans une enveloppe verte",
                "suite": {
                 "espece": "juglans-nigra"
+               }
+              },
+              {
+               "reponse": "Très longue feuille (jusqu'à 50 cm) ; fruits ailés en longues grappes pendantes",
+               "suite": {
+                "espece": "pterocarya-fraxinifolia"
+               }
+              },
+              {
+               "reponse": "Folioles grossièrement dentées ou découpées ; fruits en lanternes de papier",
+               "suite": {
+                "espece": "koelreuteria-paniculata"
                }
               }
              ]
@@ -829,24 +1573,54 @@
             "reponse": "Folioles à bord lisse ou presque",
             "suite": {
              "id": "composees-lisses",
-             "question": "Nombre et forme des folioles ?",
+             "question": "Qu'est-ce qui la distingue ?",
              "options": [
               {
-               "reponse": "5 à 9 grandes folioles, odeur de noix au froissement ; noix dans une enveloppe verte",
+               "reponse": "Une odeur nette au froissement",
                "suite": {
-                "espece": "juglans-regia"
+                "id": "composees-odeur",
+                "question": "Odeur au froissement et fruits ?",
+                "options": [
+                 {
+                  "reponse": "Odeur de noix ; 5 à 9 grandes folioles ; noix dans une enveloppe verte",
+                  "suite": {
+                   "espece": "juglans-regia"
+                  }
+                 },
+                 {
+                  "reponse": "Odeur désagréable ; 13 à 25 folioles avec 1 ou 2 dents à la base ; fruits ailés en grappes",
+                  "suite": {
+                   "espece": "ailanthus-altissima"
+                  }
+                 },
+                 {
+                  "reponse": "Odeur de résine (térébenthine) ; 5 à 11 folioles ; petits fruits rouges puis bruns ; Midi",
+                  "suite": {
+                   "espece": "pistacia-terebinthus"
+                  }
+                 }
+                ]
                }
               },
               {
-               "reponse": "13 à 25 folioles avec 1 ou 2 dents à la base, odeur désagréable ; fruits ailés en grappes",
+               "reponse": "Des fruits en gousses",
                "suite": {
-                "espece": "ailanthus-altissima"
-               }
-              },
-              {
-               "reponse": "9 à 17 petites folioles pointues ; gousses étranglées en chapelet",
-               "suite": {
-                "espece": "styphnolobium-japonicum"
+                "id": "composees-gousses",
+                "question": "Gousses et feuillage ?",
+                "options": [
+                 {
+                  "reponse": "Gousses étranglées en chapelet ; 9 à 17 petites folioles pointues ; caduc",
+                  "suite": {
+                   "espece": "styphnolobium-japonicum"
+                  }
+                 },
+                 {
+                  "reponse": "Grandes gousses brunes ; folioles rondes, coriaces et persistantes ; Midi",
+                  "suite": {
+                   "espece": "ceratonia-siliqua"
+                  }
+                 }
+                ]
                }
               }
              ]
@@ -856,6 +1630,28 @@
          }
         }
        ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "reponse": "Palmes géantes au sommet d'un tronc sans branches",
+   "suite": {
+    "id": "palmiers",
+    "question": "Forme des palmes ?",
+    "groupe": "Palmiers",
+    "options": [
+     {
+      "reponse": "En éventail ; tronc couvert de fibres brunes",
+      "suite": {
+       "espece": "trachycarpus-fortunei"
+      }
+     },
+     {
+      "reponse": "En plume, très longues ; gros tronc marqué de cicatrices en losanges",
+      "suite": {
+       "espece": "phoenix-canariensis"
       }
      }
     ]

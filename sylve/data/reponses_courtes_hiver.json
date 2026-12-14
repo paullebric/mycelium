@@ -2,7 +2,8 @@
  "h-racine": [
   "Aiguilles, écailles",
   "Feuilles persistantes",
-  "Branches nues"
+  "Branches nues",
+  "Palmier"
  ],
  "h-coniferes": [
   "En bouquets",
@@ -15,55 +16,121 @@
   "Par 5"
  ],
  "pins-2": [
-  "Courtes, bleutées",
+  "Courtes",
   "Fines, vert clair",
   "Longues, raides"
+ ],
+ "pins-courts": [
+  "Écorce orangée",
+  "Cônes à crochets"
  ],
  "pins-longs": [
   "Grand cône luisant",
   "Écorce noirâtre",
   "Cime en parasol"
  ],
+ "pins-5": [
+  "Raides, montagne",
+  "Souples, longs cônes"
+ ],
  "h-cedres": [
   "Branches montantes",
-  "Étages horizontaux"
+  "Étages horizontaux",
+  "Pointe qui retombe"
  ],
- "isolees": [
+ "h-isolees": [
+  "Piquantes, carrées",
+  "Cônes dressés",
+  "Autres"
+ ],
+ "epiceas": [
+  "Grands cônes",
+  "Très piquantes, bleutées"
+ ],
+ "sapins": [
+  "Peigne irrégulier",
+  "Denses, luisantes",
+  "Odeur d'orange"
+ ],
+ "isolees-autres": [
   "Baies rouges",
-  "Bandes blanches, cônes dressés",
   "Cônes à trois pointes",
-  "Piquantes, carrées"
+  "Écorce rousse fibreuse",
+  "Par trois, garrigue"
  ],
  "ecailles": [
-  "Cônes ronds",
-  "Rameaux aplatis",
-  "Écorce rousse épaisse"
+  "Aplatis en plans",
+  "Ronds",
+  "Écailles en alène",
+  "Grandes écailles piquantes"
+ ],
+ "ecailles-plans": [
+  "Odeur d'ananas",
+  "Dessous vert-jaune",
+  "X blancs, pointe penchée",
+  "Haie, plans irréguliers"
+ ],
+ "cypres": [
+  "Colonne, vert foncé",
+  "Bleu-gris",
+  "Baies bleu-noir"
+ ],
+ "alenes": [
+  "Écorce spongieuse",
+  "Aiguilles courbées"
  ],
  "h-persistants": [
+  "Composée",
   "Épineuse",
+  "Opposée",
+  "Alterne"
+ ],
+ "h-composees-persistantes": [
+  "Gousses brunes",
+  "Boules jaunes"
+ ],
+ "h-persistantes-epineuses": [
+  "Grande, baies rouges",
+  "Petite, garrigue"
+ ],
+ "h-opposees-persistantes": [
   "Étroite, argentée",
+  "Ovale, luisante"
+ ],
+ "h-persistantes-alternes": [
   "Petite, dessous gris",
-  "Grande, luisante"
+  "Odeur forte",
+  "Très grande",
+  "Finement dentée"
  ],
  "h-chenes-persistants": [
   "Écorce grise",
   "Écorce en liège"
  ],
- "h-persistantes-luisantes": [
-  "Très grande, dessous roux",
-  "Odeur de laurier",
-  "Odeur d'amande",
-  "Fruits granuleux"
+ "persistantes-odeur": [
+  "Laurier",
+  "Amande amère",
+  "Eucalyptus"
+ ],
+ "h-persistantes-tres-grandes": [
+  "Bord lisse",
+  "Gaufrée, fleurs en hiver"
+ ],
+ "h-persistantes-dentees": [
+  "Fruits granuleux",
+  "Pétiole rouge"
  ],
  "h-nus": [
   "Opposés",
   "Alternes",
-  "Courts moignons"
+  "Courts moignons",
+  "Conifère nu"
  ],
  "h-opposes": [
   "Gros, à moelle",
   "Pruine bleutée",
-  "Bourgeons visibles"
+  "Bourgeons visibles",
+  "Petit arbre"
  ],
  "h-moelle": [
   "Moelle blanche",
@@ -71,15 +138,36 @@
   "Longs haricots"
  ],
  "h-opposes-bourgeons": [
-  "Gros et collants",
+  "Très gros",
+  "Noirs ou gris",
+  "Écailles visibles"
+ ],
+ "h-marronniers": [
+  "Très collants",
+  "Peu collants"
+ ],
+ "h-frenes": [
   "Noirs",
-  "Verts ou bruns"
+  "Gris"
  ],
  "h-erables": [
+  "Gros",
+  "Petits, bruns"
+ ],
+ "h-erables-gros": [
   "Bourgeons verts",
   "Bourgeons rouges",
+  "Fleurs en février"
+ ],
+ "h-erables-petits": [
   "Ailes de liège",
-  "Midi, tortueux"
+  "Midi, tortueux",
+  "Montagnes du Sud"
+ ],
+ "h-opposes-petits": [
+  "Fleurs jaunes en février",
+  "Écorce qui pèle",
+  "Grenades"
  ],
  "h-alternes": [
   "Épines",
@@ -99,6 +187,11 @@
   "Losanges sombres",
   "Brun-rouge cerclée"
  ],
+ "h-plaques": [
+  "Boules pendantes",
+  "Bourgeons noirs velus",
+  "Plaques orangées"
+ ],
  "h-bouleaux": [
   "Pendants, verruqueux",
   "Dressés, duveteux"
@@ -107,20 +200,39 @@
   "Duvet blanc",
   "Bourgeons luisants"
  ],
+ "h-cerisiers-ecorce": [
+  "Grand arbre",
+  "Port en vase"
+ ],
  "h-fruits": [
   "Gousses",
-  "Autres fruits secs"
+  "Petits cônes noirs",
+  "Autres fruits secs",
+  "Gros fruits ronds"
  ],
  "h-gousses": [
   "En chapelet",
   "Bourgeons argentés",
-  "Gousses violacées"
+  "Gousses violacées",
+  "Port en parasol"
+ ],
+ "h-aulnes": [
+  "Bourgeons violets",
+  "Gros cônes",
+  "Bourgeons gris"
  ],
  "h-fruits-secs": [
-  "Fruits ailés torsadés",
+  "Grappes",
   "Tulipes sèches",
-  "Boules épineuses",
-  "Petits cônes noirs"
+  "Boules épineuses"
+ ],
+ "h-grappes": [
+  "Ailés torsadés",
+  "Lanternes"
+ ],
+ "h-fruits-ronds": [
+  "Kakis orange",
+  "Fruits pendants"
  ],
  "h-bourgeons": [
   "En bouquet",
@@ -129,15 +241,41 @@
   "Autre"
  ],
  "h-chenes": [
-  "Arrondis, glabres",
-  "Gros, pointus",
+  "Glabres",
   "Duveteux",
+  "Filaments",
   "Écorce lisse"
+ ],
+ "h-chenes-glabres": [
+  "Arrondis",
+  "Gros, pointus"
+ ],
+ "h-chenes-duveteux": [
+  "Sud, calcaire",
+  "Ouest, sable"
+ ],
+ "h-chenes-americains": [
+  "Cupule plate",
+  "Branches retombantes",
+  "Bourgeons blanchâtres"
  ],
  "h-fuseau": [
   "Très longs",
-  "Plaqués, zigzag",
+  "Plus petits",
   "Collants, odorants"
+ ],
+ "h-charmes": [
+  "Écorce lisse",
+  "Écorce en lanières"
+ ],
+ "h-peupliers-baume": [
+  "Tronc à bosses",
+  "En colonne",
+  "Plantations en lignes"
+ ],
+ "h-capuchon": [
+  "Petits",
+  "Très gros, velus"
  ],
  "h-saules": [
   "Rameaux dressés",
@@ -151,16 +289,36 @@
   "Bruns"
  ],
  "h-bourgeons-rouges": [
+  "Deux écailles",
+  "Bogues au pied",
+  "Fleurs en février",
+  "Écorce odorante"
+ ],
+ "h-tilleuls": [
   "Petits, glabres",
   "Rameaux duveteux",
-  "Bogues au pied",
-  "Fleurs en février"
+  "Bosses au pied",
+  "Rameaux feutrés"
+ ],
+ "h-prunus-odeur": [
+  "Odeur désagréable",
+  "Amande amère",
+  "Foin coupé"
  ],
  "h-bourgeons-noirs": [
   "Moelle cloisonnée",
+  "En zigzag"
+ ],
+ "h-noyers": [
+  "Écorce grise",
   "Écorce noire",
-  "Petits, zigzag",
-  "Poils roux"
+  "Bourgeons nus"
+ ],
+ "h-ormes": [
+  "Ailes de liège",
+  "Poils roux",
+  "Brun clair, pointus",
+  "Ronds, rameaux fins"
  ],
  "h-bourgeons-verts": [
   "Cône pointu",
@@ -168,19 +326,59 @@
   "Pointe blanche",
   "Globuleux"
  ],
+ "h-alisiers-blancs": [
+  "Sans lobes",
+  "Lobes courts",
+  "Lobes à la base"
+ ],
  "h-bourgeons-bruns": [
   "Chatons",
   "Violet-noir velus",
-  "Écorce lisse",
+  "Écorce grise",
   "Petits"
+ ],
+ "h-noisetiers": [
+  "En touffe",
+  "Grand arbre"
+ ],
+ "h-micocouliers": [
+  "Lisse",
+  "Crêtes liégeuses"
  ],
  "h-bruns-petits": [
   "Nèfles",
-  "Rameaux trapus",
-  "Sève laiteuse"
+  "Pommier ou poirier",
+  "Sève laiteuse",
+  "Autre"
+ ],
+ "h-pommiers-poiriers": [
+  "Pommier sauvage",
+  "Bourgeons velus",
+  "Plaques carrées"
+ ],
+ "h-muriers": [
+  "Écorce orangée",
+  "Rameaux épais"
+ ],
+ "h-bruns-divers": [
+  "Résine, Midi",
+  "Petit arbre touffu",
+  "Rameaux à angle droit"
  ],
  "h-moignons": [
   "Petits cônes",
   "Bourgeons en dôme"
+ ],
+ "h-melezes": [
+  "Écailles droites",
+  "Cônes en rose"
+ ],
+ "h-coniferes-nus": [
+  "Bourgeons opposés",
+  "Genoux de bois"
+ ],
+ "palmiers": [
+  "En éventail",
+  "En plume"
  ]
 }

@@ -242,6 +242,56 @@ def eventail(cx=50, cy=92):
     return o
 
 
+def palme_eventail(cx=50, cy=96):
+    o = [f'<path d="M{cx},{cy} L{cx},{cy-40}" stroke="{SOMBRE}" stroke-width="2"/>']
+    for i in range(15):
+        a = -math.pi * .95 + math.pi * .9 * i / 14
+        L = 46 + 4 * math.sin(i)
+        ex, ey = cx + L * math.cos(a), cy - 40 + L * math.sin(a)
+        o.append(f'<path d="M{cx},{cy-40} L{f(ex)},{f(ey)}" stroke="{VERT2}" stroke-width="4.2" stroke-linecap="round"/>')
+        o.append(f'<path d="M{cx},{cy-40} L{f(ex)},{f(ey)}" stroke="{NERV}" stroke-width=".5"/>')
+    return o
+
+
+def palme_plume(cx=12, cy=92):
+    o = [f'<path d="M{cx},{cy} Q50,30 92,18" stroke="{SOMBRE}" stroke-width="2" fill="none"/>']
+    for k in range(22):
+        t = .08 + .9 * k / 21
+        x = (1 - t) ** 2 * cx + 2 * (1 - t) * t * 50 + t * t * 92
+        y = (1 - t) ** 2 * cy + 2 * (1 - t) * t * 30 + t * t * 18
+        L = 26 * (1 - .55 * t)
+        for s in (1, -1):
+            a = -math.pi / 2 + s * 1.0 - .5
+            o.append(f'<path d="M{f(x)},{f(y)} l{f(L*math.cos(a))},{f(L*math.sin(a))}" stroke="{VERT2}" stroke-width="1.5" stroke-linecap="round"/>')
+    return o
+
+
+def bipennee(cx=50, cy=98, L=88, n=6, coul=VERT):
+    o = [f'<path d="M{cx},{cy} L{cx},{cy-L}" stroke="{SOMBRE}" stroke-width="1.4"/>']
+    for k in range(n):
+        t = .14 + .82 * k / (n - 1)
+        y = cy - L * t
+        for s in (1, -1):
+            lp = 30 * (1 - .4 * t)
+            ex = cx + s * lp
+            o.append(f'<path d="M{cx},{f(y)} L{f(ex)},{f(y - 8)}" stroke="{SOMBRE}" stroke-width=".8"/>')
+            for j in range(9):
+                u = .12 + .85 * j / 8
+                px, py = cx + s * lp * u, y - 8 * u
+                for s2 in (1, -1):
+                    o.append(f'<path d="M{f(px)},{f(py)} l{f(1.2*s)},{f(-3.4*s2)}" stroke="{coul}" stroke-width="1.7" stroke-linecap="round"/>')
+    return o
+
+
+def araucaria():
+    o = rameau(50, 98, 50, 6, 7)
+    for k in range(16):
+        y = 92 - k * 5.4
+        for s in (1, -1):
+            o.append(f'<path d="M{50 + s * 3},{f(y)} l{s * 9},{-6} l{-s * 6},{1}z" fill="{VERT2}" stroke="{SOMBRE}" stroke-width=".7"/>')
+    return o
+
+
 # ---------------------------------------------------------------- fruits (pictogrammes, coin bas droit)
 def fruit(sorte, x=84, y=84):
     B, R = '#8A5A34', '#C0392B'
@@ -285,6 +335,23 @@ def fruit(sorte, x=84, y=84):
         'graine_ginkgo': f'<circle cx="{x}" cy="{y}" r="6" fill="#E0C25A" stroke="#9A7E22" stroke-width=".8"/>',
         'mure': ''.join(f'<circle cx="{x+dx}" cy="{y+dy}" r="1.9" fill="#4A1E3A"/>' for dx, dy in [(0, -6), (-2, -3), (2, -3), (-2, 0), (2, 0), (0, 3), (-1, 6), (1, 6)]),
         'micocoule': f'<path d="M{x},{y-14} v8" stroke="{BOIS}" stroke-width="1"/><circle cx="{x}" cy="{y}" r="4.5" fill="#2E2A3A"/>',
+        'lanterne': f'<path d="M{x},{y-10} q9,5 7,12 q-3,6 -7,7 q-4,-1 -7,-7 q-2,-7 7,-12z" fill="#D9A86A" stroke="#8A5A2A" stroke-width=".8"/><path d="M{x},{y-10} v19" stroke="#8A5A2A" stroke-width=".6"/>',
+        'pompon': ''.join(f'<path d="M{x},{y+4} l{f(9*math.cos(a))},{f(9*math.sin(a))}" stroke="#E88AAE" stroke-width=".9"/>' for a in [-math.pi + i * .26 for i in range(13)]),
+        'kaki': f'<circle cx="{x}" cy="{y+1}" r="7" fill="#E8862A" stroke="#9A4A12" stroke-width=".8"/><path d="M{x-4},{y-6} l4,2 l4,-2 l-1,3 l-6,0z" fill="#5E7A3A"/>',
+        'grenade': f'<circle cx="{x}" cy="{y+1}" r="7" fill="#C0392B" stroke="#6E1C12" stroke-width=".8"/><path d="M{x-3},{y-6} l1,-4 l2,3 l2,-3 l1,4z" fill="#8A2A1E"/>',
+        'cornouille': ''.join(f'<ellipse cx="{x+dx}" cy="{y+dy}" rx="2.6" ry="4" fill="#C0302B" stroke="#6E1C12" stroke-width=".5"/>' for dx, dy in [(-4, 0), (2, -2), (5, 4)]),
+        'cone_rose': f'<circle cx="{x}" cy="{y}" r="6.5" fill="{B}" stroke="#4A2E18" stroke-width=".8"/>' + ''.join(f'<path d="M{x},{y} l{f(6.5*math.cos(a))},{f(6.5*math.sin(a))}" stroke="#4A2E18" stroke-width=".6"/>' for a in [i * 1.05 for i in range(6)]),
+        'houblon': ''.join(f'<ellipse cx="{x}" cy="{y-8+k*5}" rx="{5-k*.6:.1f}" ry="3" fill="#D8D2A0" stroke="#8A8442" stroke-width=".6"/>' for k in range(4)),
+        'baies_bleues': ''.join(f'<circle cx="{x+dx}" cy="{y+dy}" r="2.8" fill="#4A5A7A" stroke="#2A3248" stroke-width=".5"/>' for dx, dy in [(-4, -2), (2, -4), (4, 2), (-2, 3)]),
+        'baies_brunes': ''.join(f'<circle cx="{x+dx}" cy="{y+dy}" r="3.2" fill="#A0522D" stroke="#5A2A12" stroke-width=".5"/>' for dx, dy in [(-4, -2), (3, -3), (1, 4)]),
+        'capsule_euca': f'<path d="M{x-6},{y-5} h12 l-3,10 h-6z" fill="#8A9A9A" stroke="#4A5A5A" stroke-width=".8"/><path d="M{x-4},{y-5} l4,-3 l4,3" stroke="#4A5A5A" stroke-width=".8" fill="none"/>',
+        'datte': ''.join(f'<ellipse cx="{x+dx}" cy="{y+dy}" rx="2" ry="3.2" fill="#E89A2A" stroke="#9A5A12" stroke-width=".4"/>' for dx, dy in [(-5, -2), (-1, 1), (3, -2), (6, 2), (1, 5)]),
+        'grappe_ailee': f'<path d="M{x},{y-18} q2,12 0,26" stroke="{BOIS}" stroke-width=".8" fill="none"/>' + ''.join(f'<path d="M{x},{y-15+k*5} l-4,-1 l4,3 l4,-3z" fill="#B8C27A" stroke="#6E7A3A" stroke-width=".5"/>' for k in range(5)),
+        'boule_verte': f'<path d="M{x},{y-16} v9" stroke="{BOIS}" stroke-width="1"/><circle cx="{x}" cy="{y}" r="6" fill="#7A8A4A" stroke="#4A5A2A" stroke-width=".8"/>',
+        'fleur_rose': ''.join(f'<ellipse cx="{f(x+4*math.cos(a))}" cy="{f(y+4*math.sin(a))}" rx="3.4" ry="2.2" transform="rotate({f(a*57.3)} {f(x+4*math.cos(a))} {f(y+4*math.sin(a))})" fill="#F0A8C0" stroke="#B05A7A" stroke-width=".5"/>' for a in [i * 1.257 for i in range(5)]) + f'<circle cx="{x}" cy="{y}" r="1.6" fill="#E8C84A"/>',
+        'boules_jaunes': ''.join(f'<circle cx="{x+dx}" cy="{y+dy}" r="2.4" fill="#F2D23A" stroke="#B0961A" stroke-width=".4"/>' for dx, dy in [(-5, -3), (0, -5), (5, -2), (-3, 2), (3, 3), (-6, 5), (6, 6)]),
+        'mouchoir': f'<path d="M{x},{y-14} v5" stroke="{BOIS}" stroke-width="1"/><path d="M{x-8},{y-8} q8,-2 16,0 q-2,10 -8,16 q-6,-6 -8,-16z" fill="#F4F4EE" stroke="#9A9A8A" stroke-width=".8"/>',
+        'panache': ''.join(f'<path d="M{x},{y+8} q{f(dx/2)},-6 {dx},-14" stroke="#D8A8B8" stroke-width="1.2" fill="none"/>' for dx in (-9, -5, -2, 2, 5, 9)),
         'fruit_aile_tordu': f'<path d="M{x-8},{y+6} q4,-10 8,-12 q4,2 8,12 q-8,-4 -16,0z" fill="#D9B88A" stroke="#8A6A3E" stroke-width=".8"/>',
     }
     return [s[sorte]] if sorte in s else []
@@ -372,6 +439,75 @@ A = {
   'liquidambar-styraciflua': lambda: palmee(50, 92, 44, 5, True, .45, dents=3, petiole=12, ouverture=1.0) + fruit('boule_epineuse'),
   'paulownia-tomentosa': lambda: feuille(50, 96, 88, 44, 'coeur', base_coeur=True, nerv=6, coul='#A9C88A') + fruit('capsule'),
   'catalpa-bignonioides': lambda: feuille(50, 96, 86, 42, 'coeur', base_coeur=True, nerv=6) + fruit('gousse_longue'),
+  'tilia-x-europaea': lambda: feuille(50, 92, 66, 36, 'coeur', 'dente', dents=16, asym=.25, base_coeur=True) + fruit('samare_ronde'),
+  'tilia-tomentosa': lambda: feuille(50, 92, 66, 38, 'coeur', 'dente', dents=16, asym=.2, base_coeur=True, coul='#C8D4BC') + fruit('samare_ronde'),
+  'acer-saccharinum': lambda: palmee(50, 92, 46, 5, True, .6, dents=5, ouverture=1.0, coul='#A9C2A0') + fruit('samare2'),
+  'aesculus-x-carnea': lambda: palmee_composee(50, 92, 5, 38, 13, ouverture=3.0, petiole=18, coul='#6E9A4E') + fruit('fleur_rose'),
+  'populus-x-canadensis': lambda: feuille(50, 92, 66, 40, 'triangle', 'crenele', dents=18, petiole=.25) + fruit('chaton'),
+  'populus-nigra-italica': lambda: feuille(50, 90, 56, 38, 'losange', 'crenele', dents=14, petiole=.28) + fruit('chaton'),
+  'corylus-colurna': lambda: feuille(50, 92, 72, 34, 'coeur', 'double', dents=16, nerv=6, base_coeur=True) + fruit('noisette'),
+  'alnus-cordata': lambda: feuille(50, 92, 64, 34, 'coeur', 'dente', dents=18, base_coeur=True, coul='#5E8A3E') + fruit('strobile'),
+  'morus-nigra': lambda: feuille(50, 92, 70, 36, 'coeur', 'dente', dents=14, base_coeur=True, coul='#7FA65A') + fruit('mure'),
+  'koelreuteria-paniculata': lambda: composee(50, 96, 84, 4, True, (18, 8), 'ovale', 'dente') + fruit('lanterne'),
+  'albizia-julibrissin': lambda: bipennee() + fruit('pompon'),
+  'lagerstroemia-indica': lambda: feuille(50, 88, 52, 26, 'elliptique', petiole=.04, nerv=5) + fruit('capsule'),
+  'cupressus-x-leylandii': lambda: ecailles('plan', '#3E6A3A') + fruit('cone_rond'),
+  'thuja-occidentalis': lambda: ecailles('plan', '#8AA85A') + fruit('cone_dresse', 86, 86),
+  'chamaecyparis-lawsoniana': lambda: ecailles('plan', '#5E8A6A') + fruit('cone_rond'),
+  'prunus-lusitanica': lambda: feuille(50, 94, 80, 28, 'elliptique', 'dente', dents=20, nerv=7, coul='#3E6A2A') + fruit('baies_noires'),
+  'prunus-serrulata': lambda: feuille(50, 96, 86, 30, 'acuminee', 'double', dents=22, nerv=9) + fruit('fleur_rose'),
+  'malus-domestica': lambda: feuille(50, 90, 66, 32, 'ovale', 'crenele', dents=14, coul='#8FB07A') + fruit('pomme'),
+  'pyrus-communis': lambda: feuille(50, 90, 62, 32, 'ronde', 'crenele', dents=18, petiole=.35, coul='#6E9A4E') + fruit('poire'),
+  'ostrya-carpinifolia': lambda: feuille(50, 94, 76, 26, 'ovale', 'double', dents=20, nerv=12) + fruit('houblon'),
+  'fraxinus-ornus': lambda: composee(50, 96, 82, 3, True, (20, 8), 'ovale', 'dente') + fruit('samare1'),
+  'quercus-cerris': lambda: feuille(50, 96, 84, 26, 'ovale', lobes=6, prof=.45, pointus=True, petiole=.1) + fruit('gland'),
+  'quercus-pyrenaica': lambda: feuille(50, 96, 84, 32, 'obovale', lobes=5, prof=.7, petiole=.08, coul='#A9BC8A') + fruit('gland'),
+  'prunus-padus': lambda: feuille(50, 94, 76, 30, 'obovale', 'dente', dents=24, nerv=8) + fruit('baies_noires'),
+  'prunus-serotina': lambda: feuille(50, 94, 80, 22, 'lanceolee', 'crenele', dents=24, nerv=9, coul='#4E7A3A') + fruit('baies_noires'),
+  'ulmus-laevis': lambda: feuille(50, 94, 78, 32, 'obovale', 'double', dents=18, asym=.6, nerv=12) + fruit('samare_ronde'),
+  'pinus-uncinata': lambda: aiguilles_faisceaux(2, 16, 5, '#3E6A2A') + fruit('cone_pendant'),
+  'pinus-strobus': lambda: aiguilles_faisceaux(5, 30, 4, '#8AB0A0') + fruit('cone_pendant'),
+  'abies-nordmanniana': lambda: isolees('brosse', '#2E5A2A') + fruit('cone_dresse'),
+  'abies-grandis': lambda: isolees('peigne', '#4E8A3E', bandes=True) + fruit('cone_dresse'),
+  'picea-sitchensis': lambda: isolees('brosse', '#6E9A9A') + fruit('cone_pendant'),
+  'larix-kaempferi': lambda: rosettes(False, '#7FA6A0') + fruit('cone_rose'),
+  'alnus-incana': lambda: feuille(50, 92, 66, 30, 'ovale', 'double', dents=14, nerv=8, coul='#A9BCA0') + fruit('strobile'),
+  'acer-opalus': lambda: palmee(50, 90, 38, 5, False, .2, ouverture=.9) + fruit('samare2'),
+  'sorbus-latifolia': lambda: palmee(50, 90, 36, 7, True, .14, ouverture=.75, petiole=12, coul='#A9BCA0') + fruit('baies_brunes'),
+  'sorbus-intermedia': lambda: feuille(50, 92, 70, 30, 'ovale', lobes=5, prof=.28, pointus=True, coul='#A9BCA0') + fruit('baies_rouges'),
+  'juniperus-oxycedrus': lambda: isolees('peigne', '#6E8A5A', bandes=True) + fruit('baies_brunes'),
+  'juniperus-thurifera': lambda: ecailles('colonne', '#6E8A5A') + fruit('baies_bleues'),
+  'cupressus-arizonica': lambda: ecailles('colonne', '#8AA0A8') + fruit('cone_rond'),
+  'pistacia-terebinthus': lambda: composee(50, 96, 80, 4, True, (16, 7), 'elliptique', 'entier') + fruit('baies_rouges'),
+  'ceratonia-siliqua': lambda: composee(50, 96, 78, 3, False, (20, 13), 'ronde', 'entier', coul='#4E7A3A') + fruit('gousse'),
+  'phillyrea-latifolia': lambda: feuille(50, 90, 60, 24, 'ovale', 'dente', dents=12, coul='#3E6A3A') + fruit('baies_bleues'),
+  'quercus-coccifera': lambda: feuille(50, 88, 50, 26, 'ovale', 'epineux', dents=5, coul='#5E8A3E') + fruit('gland'),
+  'prunus-mahaleb': lambda: feuille(50, 88, 52, 34, 'ronde', 'crenele', dents=14, coul='#5E8A3E') + fruit('baies_noires'),
+  'acacia-dealbata': lambda: bipennee(coul='#9AB0B8') + fruit('boules_jaunes'),
+  'eucalyptus-globulus': lambda: feuille(50, 98, 94, 16, 'lanceolee', ang=.18, coul='#8FA8A0', nerv=6) + fruit('capsule_euca'),
+  'trachycarpus-fortunei': lambda: palme_eventail() + fruit('baies_bleues'),
+  'phoenix-canariensis': lambda: palme_plume() + fruit('datte'),
+  'eriobotrya-japonica': lambda: feuille(50, 98, 94, 30, 'obovale', 'dente', dents=12, nerv=12, coul='#4E7A3A') + fruit('prune'),
+  'diospyros-kaki': lambda: feuille(50, 94, 80, 40, 'elliptique', nerv=6, coul='#5E8A3E') + fruit('kaki'),
+  'punica-granatum': lambda: feuille(50, 90, 56, 16, 'lanceolee', nerv=0, coul='#5E8A3E') + fruit('grenade'),
+  'sequoia-sempervirens': lambda: isolees('peigne', '#4E7A3A', bandes=True) + fruit('cone_rond'),
+  'metasequoia-glyptostroboides': lambda: isolees('peigne', '#9CC27A') + fruit('cone_rond'),
+  'taxodium-distichum': lambda: isolees('peigne', '#8AB06A') + fruit('cone_rond'),
+  'cryptomeria-japonica': lambda: ecailles('alene', '#4E7A3A') + fruit('cone_rond'),
+  'araucaria-araucana': lambda: araucaria() + fruit('cone_rond'),
+  'cedrus-deodara': lambda: rosettes(True, '#5E8A6A') + fruit('cone_dresse'),
+  'quercus-palustris': lambda: feuille(50, 94, 76, 34, 'ovale', lobes=3, prof=.72, pointus=True, petiole=.14) + fruit('gland'),
+  'quercus-coccinea': lambda: feuille(50, 96, 82, 36, 'ovale', lobes=3, prof=.8, pointus=True, petiole=.14, coul='#C0392B') + fruit('gland'),
+  'pterocarya-fraxinifolia': lambda: composee(50, 98, 92, 8, True, (13, 4.5), 'lanceolee', 'dente', sessile=True) + fruit('grappe_ailee'),
+  'zelkova-serrata': lambda: feuille(50, 92, 70, 26, 'acuminee', 'dente', dents=10, nerv=9) + fruit('micocoule'),
+  'ulmus-pumila': lambda: feuille(50, 84, 44, 18, 'elliptique', 'dente', dents=14, nerv=7) + fruit('samare_ronde'),
+  'celtis-occidentalis': lambda: feuille(50, 94, 74, 30, 'ovale', 'dente', dents=10, asym=.25, nerv=5) + fruit('micocoule'),
+  'nyssa-sylvatica': lambda: feuille(50, 92, 66, 30, 'obovale', nerv=6, coul='#C9553A') + fruit('baies_bleues'),
+  'parrotia-persica': lambda: feuille(50, 92, 68, 32, 'obovale', 'ondule', dents=5, asym=.3, nerv=6, coul='#C9A03A') + fruit('capsule'),
+  'davidia-involucrata': lambda: feuille(50, 94, 76, 40, 'coeur', 'dente', dents=12, base_coeur=True, nerv=7) + fruit('mouchoir'),
+  'magnolia-x-soulangeana': lambda: feuille(50, 96, 86, 36, 'obovale', nerv=7) + fruit('fleur_rose'),
+  'cotinus-coggygria': lambda: feuille(50, 88, 50, 34, 'ronde', petiole=.3, nerv=6, coul='#8A5A6A') + fruit('panache'),
+  'cornus-mas': lambda: feuille(50, 92, 66, 30, 'elliptique', nerv=5) + fruit('cornouille'),
 }
 
 if __name__ == '__main__':

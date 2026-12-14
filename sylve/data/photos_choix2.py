@@ -48,3 +48,16 @@ PRINCIPALE_AUTRE = {'magnolia-x-soulangeana': ('fleur', 0, 'fleur')}
 EN_PLUS += [
   ('fleur', 'koelreuteria-paniculata', 4, 'fleur'), ('fleur', 'eriobotrya-japonica', 4, 'fleur'), ('fleur', 'davidia-involucrata', 0, 'fleur'),
 ]
+EN_PLUS += [
+  ('fruit', 'koelreuteria-paniculata', 4, 'fruit'), ('fruit', 'malus-domestica', 0, 'fruit'), ('fruit', 'pyrus-communis', 5, 'fruit'),
+  ('fruit', 'prunus-padus', 3, 'fruit'), ('fruit', 'prunus-serotina', 4, 'fruit'), ('fruit', 'ulmus-laevis', 2, 'fruit'),
+  ('fruit', 'alnus-cordata', 2, 'fruit'), ('fruit', 'sorbus-latifolia', 1, 'fruit'), ('fruit', 'phillyrea-latifolia', 5, 'fruit'),
+  ('fruit', 'quercus-palustris', 0, 'fruit'), ('fruit', 'quercus-coccinea', 1, 'fruit'), ('fruit', 'pterocarya-fraxinifolia', 0, 'fruit'),
+  ('fruit', 'ulmus-pumila', 4, 'fruit'), ('fruit', 'celtis-occidentalis', 2, 'fruit'),
+]
+EN_PLUS += [
+  ('ecorce', 'acer-saccharinum', 11, 'ecorce'), ('ecorce', 'corylus-colurna', 10, 'ecorce'), ('ecorce', 'quercus-cerris', 9, 'ecorce'),
+  ('ecorce', 'eucalyptus-globulus', 0, 'ecorce'), ('ecorce', 'trachycarpus-fortunei', 8, 'silhouette'),
+  ('ecorce', 'metasequoia-glyptostroboides', 3, 'ecorce'), ('ecorce', 'cryptomeria-japonica', 9, 'ecorce'),
+  ('ecorce', 'zelkova-serrata', 4, 'ecorce'), ('ecorce', 'parrotia-persica', 11, 'ecorce'),
+]

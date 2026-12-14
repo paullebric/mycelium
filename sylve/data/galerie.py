@@ -101,5 +101,6 @@ CARTE.update({
   'taxodium-distichum': ('silhouette', 'hiver'), 'sequoia-sempervirens': ('ecorce', 'ecorce'), 'acacia-dealbata': ('fleur', 'fleur'),
   'populus-nigra-italica': ('silhouette', 'silhouette'), 'corylus-colurna': ('silhouette', 'hiver'), 'acer-saccharinum': ('feuille', 'hiver'),
   'magnolia-x-soulangeana': ('fleur', 'hiver'), 'cotinus-coggygria': ('fleur', 'hiver'), 'fraxinus-ornus': ('fleur', 'hiver'),
+  'pterocarya-fraxinifolia': ('fruit', 'hiver'),
   'aesculus-x-carnea': ('fleur', 'hiver'), 'cedrus-deodara': ('silhouette', 'silhouette'), 'eriobotrya-japonica': ('feuille', 'fleur'),
 })

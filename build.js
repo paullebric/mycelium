@@ -164,6 +164,8 @@ self.addEventListener('fetch', e => {
   fs.writeFileSync(D('.nojekyll'), '');
   if (fs.existsSync(R('src/confidentialite.html'))) fs.copyFileSync(R('src/confidentialite.html'), D('confidentialite.html')); // politique de confidentialité (Play Store)
   if (fs.existsSync(R('src/confidentialite-sylve.html'))) fs.copyFileSync(R('src/confidentialite-sylve.html'), D('confidentialite-sylve.html')); // politique de confidentialité de Sylve
+  if (fs.existsSync(R('src/confidentialite-mue.html'))) fs.copyFileSync(R('src/confidentialite-mue.html'), D('confidentialite-mue.html')); // politique de confidentialité de Mue
+  if (fs.existsSync(R('src/confidentialite-sente.html'))) fs.copyFileSync(R('src/confidentialite-sente.html'), D('confidentialite-sente.html')); // politique de confidentialité de Sente
   if (fs.existsSync(R('src/README-depot.md'))) fs.copyFileSync(R('src/README-depot.md'), D('README.md')); // présentation du dépôt GitHub
   const taille = fichiersHD.reduce((a, [src]) => a + fs.statSync(src).size, 0) + fs.statSync(D('index.html')).size;
   console.log(`PWA prête dans dist/pwa/ : index.html + ${fichiersHD.length} photos HD (${(taille / 1048576).toFixed(1)} Mo au total), version ${version}`);

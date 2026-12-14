@@ -1,0 +1,97 @@
+# id	latin	nom	statut	groupe	zone	taille_min	note
+# statuts (identifiants du moteur) : comestible = Comestible, sans-interet = Sans intérêt, toxique = Protégé / interdit, mortel = Dangereux
+# zones de marée : 1 haut de plage (toujours), 2 mi-marée (coef < 70), 3 bas d'estran (70 à 95), 4 grandes marées (> 95)
+# taille_min : taille minimale de capture nationale (Manche-Atlantique) à revérifier avant publication ; des arrêtés locaux peuvent être plus stricts
+cerastoderma-edule	Cerastoderma edule	Coque	comestible	bivalve	2	2,7 cm	sable et vase
+ruditapes-decussatus	Ruditapes decussatus	Palourde européenne	comestible	bivalve	2	4 cm	
+ruditapes-philippinarum	Ruditapes philippinarum	Palourde japonaise	comestible	bivalve	2	3,5 cm	introduite pour l'élevage
+polititapes-aureus	Polititapes aureus	Palourde jaune	comestible	bivalve	3		
+venus-verrucosa	Venus verrucosa	Praire	comestible	bivalve	3	4 cm	
+glycymeris-glycymeris	Glycymeris glycymeris	Amande de mer	comestible	bivalve	4	4 cm	
+callista-chione	Callista chione	Vernis	comestible	bivalve	4	6 cm	
+spisula-solida	Spisula solida	Spisule	comestible	bivalve	3		
+donax-trunculus	Donax trunculus	Telline	comestible	bivalve	2	2,5 cm	plages de sable fin
+scrobicularia-plana	Scrobicularia plana	Lavignon	comestible	bivalve	2	3 cm	vase
+mya-arenaria	Mya arenaria	Mye des sables	comestible	bivalve	2		
+ensis-siliqua	Ensis siliqua	Couteau droit	comestible	bivalve	3	10 cm	
+ensis-ensis	Ensis ensis	Couteau courbe	comestible	bivalve	3	10 cm	
+solen-marginatus	Solen marginatus	Couteau à sillon	comestible	bivalve	2	10 cm	
+mytilus-edulis	Mytilus edulis	Moule commune	comestible	bivalve	2	4 cm	
+mytilus-galloprovincialis	Mytilus galloprovincialis	Moule méditerranéenne	comestible	bivalve	2	4 cm	
+magallana-gigas	Magallana gigas	Huître creuse	comestible	bivalve	2	5 cm	
+ostrea-edulis	Ostrea edulis	Huître plate	comestible	bivalve	3	6 cm	
+pecten-maximus	Pecten maximus	Coquille Saint-Jacques	comestible	bivalve	4	10 à 11 cm	
+mimachlamys-varia	Mimachlamys varia	Pétoncle noir	comestible	bivalve	4	4 cm	
+aequipecten-opercularis	Aequipecten opercularis	Vanneau	comestible	bivalve	4	4 cm	
+crepidula-fornicata	Crepidula fornicata	Crépidule	sans-interet	gasteropode	3		introduite, en chaînes
+pinna-nobilis	Pinna nobilis	Grande nacre	toxique	bivalve	4		protégée, Méditerranée
+lithophaga-lithophaga	Lithophaga lithophaga	Datte de mer	toxique	bivalve	3		pêche interdite, Méditerranée
+littorina-littorea	Littorina littorea	Bigorneau	comestible	gasteropode	1		
+littorina-obtusata	Littorina obtusata	Littorine obtuse	sans-interet	gasteropode	1		
+patella-vulgata	Patella vulgata	Patelle	comestible	gasteropode	1		
+patella-ferruginea	Patella ferruginea	Patelle géante	toxique	gasteropode	2		protégée, Méditerranée
+phorcus-lineatus	Phorcus lineatus	Gibbule épaisse	sans-interet	gasteropode	1		
+steromphala-umbilicalis	Steromphala umbilicalis	Gibbule ombiliquée	sans-interet	gasteropode	1		
+haliotis-tuberculata	Haliotis tuberculata	Ormeau	comestible	gasteropode	4	9 cm	
+buccinum-undatum	Buccinum undatum	Bulot	comestible	gasteropode	4	4,5 cm	
+hexaplex-trunculus	Hexaplex trunculus	Rocher fascié	comestible	gasteropode	3		Méditerranée
+bolinus-brandaris	Bolinus brandaris	Murex épineux	comestible	gasteropode	4		Méditerranée
+charonia-lampas	Charonia lampas	Triton	toxique	gasteropode	4		protégé en Méditerranée
+nucella-lapillus	Nucella lapillus	Pourpre	sans-interet	gasteropode	2		
+tritia-reticulata	Tritia reticulata	Nasse réticulée	sans-interet	gasteropode	2		
+aplysia-punctata	Aplysia punctata	Lièvre de mer	sans-interet	gasteropode	3		
+cancer-pagurus	Cancer pagurus	Tourteau	comestible	crustace	4	14 cm	
+necora-puber	Necora puber	Étrille	comestible	crustace	3	6,5 cm	
+maja-brachydactyla	Maja brachydactyla	Araignée de mer	comestible	crustace	4	12 cm	
+carcinus-maenas	Carcinus maenas	Crabe vert	comestible	crustace	2		
+homarus-gammarus	Homarus gammarus	Homard	comestible	crustace	4	8,7 cm (céphalothorax)	
+palinurus-elephas	Palinurus elephas	Langouste	comestible	crustace	4		
+crangon-crangon	Crangon crangon	Crevette grise	comestible	crustace	2		
+palaemon-serratus	Palaemon serratus	Bouquet	comestible	crustace	3	5 cm	
+pollicipes-pollicipes	Pollicipes pollicipes	Pouce-pied	comestible	crustace	3		pêche très encadrée
+galathea-squamifera	Galathea squamifera	Galathée	sans-interet	crustace	3		
+pachygrapsus-marmoratus	Pachygrapsus marmoratus	Crabe marbré	sans-interet	crustace	1		
+porcellana-platycheles	Porcellana platycheles	Crabe porcelaine	sans-interet	crustace	2		
+pagurus-bernhardus	Pagurus bernhardus	Bernard-l'ermite	sans-interet	crustace	2		
+semibalanus-balanoides	Semibalanus balanoides	Balane	sans-interet	crustace	1		
+lepas-anatifera	Lepas anatifera	Anatife	sans-interet	crustace	1		échouée sur bois flotté
+ligia-oceanica	Ligia oceanica	Ligie	sans-interet	crustace	1		
+talitrus-saltator	Talitrus saltator	Puce de mer	sans-interet	crustace	1		
+paracentrotus-lividus	Paracentrotus lividus	Oursin violet	comestible	autre	4	5 cm (sans piquants)	
+psammechinus-miliaris	Psammechinus miliaris	Oursin grimpeur	sans-interet	autre	3		
+arbacia-lixula	Arbacia lixula	Oursin noir	sans-interet	autre	3		Méditerranée
+centrostephanus-longispinus	Centrostephanus longispinus	Oursin diadème	toxique	autre	4		protégé, Méditerranée
+asterias-rubens	Asterias rubens	Étoile de mer commune	sans-interet	autre	3		
+marthasterias-glacialis	Marthasterias glacialis	Étoile glaciaire	sans-interet	autre	4		
+asterina-gibbosa	Asterina gibbosa	Étoile-coussin	sans-interet	autre	2		
+ophiothrix-fragilis	Ophiothrix fragilis	Ophiure	sans-interet	autre	3		
+octopus-vulgaris	Octopus vulgaris	Poulpe	comestible	autre	4		
+actinia-equina	Actinia equina	Anémone tomate	sans-interet	autre	1		
+anemonia-viridis	Anemonia viridis	Anémone verte	sans-interet	autre	2		urticante
+lipophrys-pholis	Lipophrys pholis	Blennie	sans-interet	autre	2		
+echiichthys-vipera	Echiichthys vipera	Petite vive	mortel	autre	2		piqûre très douloureuse, enfouie dans le sable
+trachinus-draco	Trachinus draco	Grande vive	mortel	autre	4		piqûre très douloureuse
+physalia-physalis	Physalia physalis	Galère portugaise	mortel	autre	1		échouée, piqûre grave
+pelagia-noctiluca	Pelagia noctiluca	Pélagie	mortel	autre	1		méduse très urticante
+cyanea-capillata	Cyanea capillata	Cyanée chevelue	mortel	autre	1		méduse très urticante
+chrysaora-hysoscella	Chrysaora hysoscella	Méduse rayonnée	mortel	autre	1		urticante
+rhizostoma-pulmo	Rhizostoma pulmo	Rhizostome	sans-interet	autre	1		peu urticante
+aurelia-aurita	Aurelia aurita	Aurélie	sans-interet	autre	1		peu urticante
+palmaria-palmata	Palmaria palmata	Dulse	comestible	algue	3		
+ulva-lactuca	Ulva lactuca	Laitue de mer	comestible	algue	2		
+porphyra-umbilicalis	Porphyra umbilicalis	Nori	comestible	algue	1		
+chondrus-crispus	Chondrus crispus	Pioka	comestible	algue	3		
+himanthalia-elongata	Himanthalia elongata	Haricot de mer	comestible	algue	3		
+fucus-vesiculosus	Fucus vesiculosus	Fucus vésiculeux	comestible	algue	1		
+fucus-serratus	Fucus serratus	Fucus denté	sans-interet	algue	2		
+ascophyllum-nodosum	Ascophyllum nodosum	Ascophylle	sans-interet	algue	2		
+pelvetia-canaliculata	Pelvetia canaliculata	Pelvétie	sans-interet	algue	1		
+undaria-pinnatifida	Undaria pinnatifida	Wakamé	comestible	algue	4		introduite
+alaria-esculenta	Alaria esculenta	Wakamé atlantique	comestible	algue	4		
+laminaria-digitata	Laminaria digitata	Kombu	comestible	algue	4		
+saccharina-latissima	Saccharina latissima	Kombu royal	comestible	algue	4		
+sargassum-muticum	Sargassum muticum	Sargasse	sans-interet	algue	3		introduite
+corallina-officinalis	Corallina officinalis	Coralline	sans-interet	algue	2		
+salicornia-europaea	Salicornia europaea	Salicorne	comestible	plante	1		prés salés, cueillette réglementée par endroits
+crithmum-maritimum	Crithmum maritimum	Criste-marine	comestible	plante	1		falaises et rochers
+zostera-marina	Zostera marina	Zostère	toxique	plante	4		herbier protégé, ne pas piétiner ni arracher

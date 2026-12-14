@@ -1,0 +1,4275 @@
+[
+ {
+  "id": "cerastoderma-edule",
+  "latin": "Cerastoderma edule",
+  "nom": "Coque",
+  "statut": "comestible",
+  "groupe": "bivalve",
+  "zone": 2,
+  "maree": "Mi-marée, coef < 70",
+  "taille_min": "2,7 cm",
+  "rang": "principal",
+  "precaution": "Avant de ramasser, vérifiez que la zone est ouverte à la pêche à pied (classement sanitaire, biotoxines) : renseignez-vous en mairie ou auprès de l'ARS.",
+  "toxicite": null,
+  "autres_noms": [
+   "Hénon",
+   "Rigadeau"
+  ],
+  "criteres": [
+   "Coquille bombée en cœur vue de profil",
+   "22 à 28 côtes en rayons bien nettes",
+   "Blanc-crème à brun clair",
+   "Enfouie à peine sous la surface : deux petits trous trahissent les siphons"
+  ],
+  "confusions": [
+   "venus-verrucosa",
+   "ruditapes-decussatus"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "3 à 5 cm",
+  "habitat": "Sable vaseux et vase des baies abritées",
+  "region": "Manche, Atlantique",
+  "usages": "Se ramasse au râteau à dents espacées ou à la main. Laisser dégorger quelques heures dans l'eau de mer.",
+  "distinguer": {
+   "venus-verrucosa": "La praire a des lamelles en cercles, pas des côtes en rayons.",
+   "ruditapes-decussatus": "La palourde est plus plate et ovale, avec un fin quadrillage."
+  }
+ },
+ {
+  "id": "ruditapes-decussatus",
+  "latin": "Ruditapes decussatus",
+  "nom": "Palourde européenne",
+  "statut": "comestible",
+  "groupe": "bivalve",
+  "zone": 2,
+  "maree": "Mi-marée, coef < 70",
+  "taille_min": "4 cm",
+  "rang": "principal",
+  "precaution": "Avant de ramasser, vérifiez que la zone est ouverte à la pêche à pied (classement sanitaire, biotoxines) : renseignez-vous en mairie ou auprès de l'ARS.",
+  "toxicite": null,
+  "autres_noms": [
+   "Palourde grise",
+   "Clovisse"
+  ],
+  "criteres": [
+   "Ovale allongé, assez plat",
+   "Fin quadrillage très net (stries en rayons et en cercles)",
+   "Couleurs ternes, beige à gris",
+   "Deux siphons séparés jusqu'à la base (deux trous écartés dans le sable)"
+  ],
+  "confusions": [
+   "ruditapes-philippinarum",
+   "polititapes-aureus"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "4 à 7 cm",
+  "habitat": "Sable vaseux et graviers, sous quelques centimètres",
+  "region": "Manche, Atlantique, Méditerranée",
+  "usages": "Très recherchée. Se trouve grâce aux deux trous des siphons ; ne pas retourner tout le sable.",
+  "distinguer": {
+   "ruditapes-philippinarum": "La japonaise a des siphons soudés sur une partie et des motifs plus colorés.",
+   "polititapes-aureus": "La palourde jaune est lisse et dorée, sans quadrillage marqué."
+  }
+ },
+ {
+  "id": "ruditapes-philippinarum",
+  "latin": "Ruditapes philippinarum",
+  "nom": "Palourde japonaise",
+  "statut": "comestible",
+  "groupe": "bivalve",
+  "zone": 2,
+  "maree": "Mi-marée, coef < 70",
+  "taille_min": "3,5 cm",
+  "rang": "principal",
+  "precaution": "Avant de ramasser, vérifiez que la zone est ouverte à la pêche à pied (classement sanitaire, biotoxines) : renseignez-vous en mairie ou auprès de l'ARS.",
+  "toxicite": null,
+  "autres_noms": [
+   "Palourde du Pacifique"
+  ],
+  "criteres": [
+   "Ovale, un peu plus bombée que l'européenne",
+   "Quadrillage net, plus marqué à l'arrière",
+   "Couleurs et dessins très variables (zébrures, taches)",
+   "Siphons soudés sur une partie de leur longueur"
+  ],
+  "confusions": [
+   "ruditapes-decussatus"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "3 à 6 cm",
+  "habitat": "Sable vaseux des baies et lagunes",
+  "region": "Manche, Atlantique, quelques lagunes méditerranéennes",
+  "usages": "Introduite pour l'élevage et désormais la plus ramassée. Même usage que la palourde européenne.",
+  "distinguer": {
+   "ruditapes-decussatus": "L'européenne a des couleurs plus ternes et deux siphons bien séparés."
+  }
+ },
+ {
+  "id": "polititapes-aureus",
+  "latin": "Polititapes aureus",
+  "nom": "Palourde jaune",
+  "statut": "comestible",
+  "groupe": "bivalve",
+  "zone": 3,
+  "maree": "Bas d'estran, coef 70 à 95",
+  "taille_min": "Voir arrêtés locaux",
+  "rang": "principal",
+  "precaution": "Avant de ramasser, vérifiez que la zone est ouverte à la pêche à pied (classement sanitaire, biotoxines) : renseignez-vous en mairie ou auprès de l'ARS.",
+  "toxicite": null,
+  "autres_noms": [
+   "Clovisse jaune"
+  ],
+  "criteres": [
+   "Ovale, assez plat",
+   "Surface presque lisse, fines stries en cercles",
+   "Couleur dorée à jaune, parfois rayée de brun",
+   "Intérieur souvent jaune ou orangé"
+  ],
+  "confusions": [
+   "ruditapes-decussatus",
+   "spisula-solida"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "3 à 5 cm",
+  "habitat": "Sable et graviers propres, bas de l'estran",
+  "region": "Manche, Atlantique, Méditerranée",
+  "usages": "Comestible comme les autres palourdes, moins abondante.",
+  "distinguer": {
+   "ruditapes-decussatus": "La palourde européenne porte un quadrillage bien visible.",
+   "spisula-solida": "La spisule est plus épaisse, triangulaire et blanc-crème."
+  }
+ },
+ {
+  "id": "venus-verrucosa",
+  "latin": "Venus verrucosa",
+  "nom": "Praire",
+  "statut": "comestible",
+  "groupe": "bivalve",
+  "zone": 3,
+  "maree": "Bas d'estran, coef 70 à 95",
+  "taille_min": "4 cm",
+  "rang": "principal",
+  "precaution": "Avant de ramasser, vérifiez que la zone est ouverte à la pêche à pied (classement sanitaire, biotoxines) : renseignez-vous en mairie ou auprès de l'ARS.",
+  "toxicite": null,
+  "autres_noms": [
+   "Vénus verruqueuse"
+  ],
+  "criteres": [
+   "Coquille épaisse et lourde, ronde",
+   "Lamelles en cercles, rugueuses, qui forment des bosses vers l'arrière",
+   "Beige à brun-gris",
+   "Intérieur blanc, bord finement crénelé"
+  ],
+  "confusions": [
+   "cerastoderma-edule",
+   "glycymeris-glycymeris"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "4 à 6 cm",
+  "habitat": "Sable grossier et graviers, au plus bas des marées",
+  "region": "Manche ouest, Atlantique, Méditerranée",
+  "usages": "Très appréciée, crue ou farcie. Se cherche aux grandes marées, souvent au râteau.",
+  "distinguer": {
+   "cerastoderma-edule": "La coque a des côtes en rayons et un profil en cœur.",
+   "glycymeris-glycymeris": "L'amande est presque lisse et marbrée en zigzag."
+  }
+ },
+ {
+  "id": "glycymeris-glycymeris",
+  "latin": "Glycymeris glycymeris",
+  "nom": "Amande de mer",
+  "statut": "comestible",
+  "groupe": "bivalve",
+  "zone": 4,
+  "maree": "Grandes marées, coef > 95",
+  "taille_min": "4 cm",
+  "rang": "principal",
+  "precaution": "Avant de ramasser, vérifiez que la zone est ouverte à la pêche à pied (classement sanitaire, biotoxines) : renseignez-vous en mairie ou auprès de l'ARS.",
+  "toxicite": null,
+  "autres_noms": [
+   "Amande",
+   "Pétoncle (par erreur)"
+  ],
+  "criteres": [
+   "Presque ronde, épaisse et lourde",
+   "Surface presque lisse, veloutée",
+   "Marbrures brunes en zigzag sur fond crème",
+   "Charnière en peigne (rangée de petites dents)"
+  ],
+  "confusions": [
+   "venus-verrucosa",
+   "callista-chione"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "5 à 8 cm",
+  "habitat": "Sable grossier et graviers, au-delà des basses mers",
+  "region": "Manche, Atlantique",
+  "usages": "Comestible, un peu ferme ; souvent cuisinée farcie. Surtout ramassée aux très grandes marées.",
+  "distinguer": {
+   "venus-verrucosa": "La praire est couverte de lamelles rugueuses.",
+   "callista-chione": "Le vernis est ovale, très brillant et brun-roux uni."
+  }
+ },
+ {
+  "id": "callista-chione",
+  "latin": "Callista chione",
+  "nom": "Vernis",
+  "statut": "comestible",
+  "groupe": "bivalve",
+  "zone": 4,
+  "maree": "Grandes marées, coef > 95",
+  "taille_min": "6 cm",
+  "rang": "principal",
+  "precaution": "Avant de ramasser, vérifiez que la zone est ouverte à la pêche à pied (classement sanitaire, biotoxines) : renseignez-vous en mairie ou auprès de l'ARS.",
+  "toxicite": null,
+  "autres_noms": [
+   "Grande palourde lisse"
+  ],
+  "criteres": [
+   "Grand ovale régulier",
+   "Très lisse et brillant comme verni",
+   "Brun-roux avec des rayons plus sombres",
+   "Intérieur blanc"
+  ],
+  "confusions": [
+   "glycymeris-glycymeris",
+   "polititapes-aureus"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "6 à 10 cm",
+  "habitat": "Sable fin propre, bas de plage",
+  "region": "Atlantique, Méditerranée, Manche ouest",
+  "usages": "Excellent cru. Se trouve aux grandes marées, souvent sur des bancs localisés.",
+  "distinguer": {
+   "glycymeris-glycymeris": "L'amande est ronde, mate et marbrée.",
+   "polititapes-aureus": "La palourde jaune est plus petite et moins brillante."
+  }
+ },
+ {
+  "id": "spisula-solida",
+  "latin": "Spisula solida",
+  "nom": "Spisule",
+  "statut": "comestible",
+  "groupe": "bivalve",
+  "zone": 3,
+  "maree": "Bas d'estran, coef 70 à 95",
+  "taille_min": "Voir arrêtés locaux",
+  "rang": "principal",
+  "precaution": "Avant de ramasser, vérifiez que la zone est ouverte à la pêche à pied (classement sanitaire, biotoxines) : renseignez-vous en mairie ou auprès de l'ARS.",
+  "toxicite": null,
+  "autres_noms": [
+   "Palourde blanche"
+  ],
+  "criteres": [
+   "Triangle arrondi, épais",
+   "Blanc-crème, fines stries en cercles",
+   "Sommet bien central",
+   "Souvent rejetée en nombre après les tempêtes"
+  ],
+  "confusions": [
+   "donax-trunculus",
+   "polititapes-aureus"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "3 à 4,5 cm",
+  "habitat": "Sable propre des plages exposées",
+  "region": "Manche, Atlantique",
+  "usages": "Comestible, peu ramassée. Bien la laisser dégorger, elle garde du sable.",
+  "distinguer": {
+   "donax-trunculus": "La telline est plus allongée, aplatie, avec un bord intérieur dentelé.",
+   "polititapes-aureus": "La palourde jaune est plus plate et dorée."
+  }
+ },
+ {
+  "id": "donax-trunculus",
+  "latin": "Donax trunculus",
+  "nom": "Telline",
+  "statut": "comestible",
+  "groupe": "bivalve",
+  "zone": 2,
+  "maree": "Mi-marée, coef < 70",
+  "taille_min": "2,5 cm",
+  "rang": "principal",
+  "precaution": "Avant de ramasser, vérifiez que la zone est ouverte à la pêche à pied (classement sanitaire, biotoxines) : renseignez-vous en mairie ou auprès de l'ARS.",
+  "toxicite": null,
+  "autres_noms": [
+   "Flion",
+   "Olive de mer"
+  ],
+  "criteres": [
+   "Petit triangle allongé et aplati",
+   "Lisse et brillant, souvent rayé de violet ou de jaune",
+   "Bord intérieur finement dentelé",
+   "S'enfouit très vite au passage de la vague"
+  ],
+  "confusions": [
+   "spisula-solida",
+   "scrobicularia-plana"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "2,5 à 4 cm",
+  "habitat": "Sable fin des plages battues, juste au bord de l'eau",
+  "region": "Atlantique, Méditerranée",
+  "usages": "Se pêche au tellinier (filet à racler) au bord de l'eau. Délicieuse en persillade.",
+  "distinguer": {
+   "spisula-solida": "La spisule est plus épaisse et blanche, sans dentelure.",
+   "scrobicularia-plana": "Le lavignon est plus grand, rond et très fin, dans la vase."
+  }
+ },
+ {
+  "id": "scrobicularia-plana",
+  "latin": "Scrobicularia plana",
+  "nom": "Lavignon",
+  "statut": "comestible",
+  "groupe": "bivalve",
+  "zone": 2,
+  "maree": "Mi-marée, coef < 70",
+  "taille_min": "3 cm",
+  "rang": "principal",
+  "precaution": "Avant de ramasser, vérifiez que la zone est ouverte à la pêche à pied (classement sanitaire, biotoxines) : renseignez-vous en mairie ou auprès de l'ARS.",
+  "toxicite": null,
+  "autres_noms": [
+   "Lavignon",
+   "Palourde des vases"
+  ],
+  "criteres": [
+   "Ovale presque rond, très plat",
+   "Coquille mince et fragile",
+   "Blanc-gris à jaunâtre",
+   "Laisse des traces en étoile autour de son trou dans la vase"
+  ],
+  "confusions": [
+   "donax-trunculus",
+   "mya-arenaria"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "3 à 6 cm",
+  "habitat": "Vase des estuaires et des baies",
+  "region": "Manche, Atlantique",
+  "usages": "Comestible mais souvent sableux et vaseux : faire dégorger longuement.",
+  "distinguer": {
+   "donax-trunculus": "La telline vit dans le sable propre et est plus petite, triangulaire.",
+   "mya-arenaria": "La mye est plus épaisse, entrouverte, avec un gros siphon."
+  }
+ },
+ {
+  "id": "mya-arenaria",
+  "latin": "Mya arenaria",
+  "nom": "Mye des sables",
+  "statut": "comestible",
+  "groupe": "bivalve",
+  "zone": 2,
+  "maree": "Mi-marée, coef < 70",
+  "taille_min": "Voir arrêtés locaux",
+  "rang": "principal",
+  "precaution": "Avant de ramasser, vérifiez que la zone est ouverte à la pêche à pied (classement sanitaire, biotoxines) : renseignez-vous en mairie ou auprès de l'ARS.",
+  "toxicite": null,
+  "autres_noms": [
+   "Mye",
+   "Clam"
+  ],
+  "criteres": [
+   "Ovale, blanc-gris, assez épais",
+   "Bâille à l'arrière : un gros siphon dépasse",
+   "Enfouie à 20 ou 30 cm",
+   "Jet d'eau quand on marche à côté"
+  ],
+  "confusions": [
+   "scrobicularia-plana"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "6 à 12 cm",
+  "habitat": "Vase sableuse profonde, estuaires",
+  "region": "Manche, Atlantique",
+  "usages": "Comestible, se cuisine comme un clam. Demande de creuser profondément.",
+  "distinguer": {
+   "scrobicularia-plana": "Le lavignon est très plat et ne bâille pas."
+  }
+ },
+ {
+  "id": "ensis-siliqua",
+  "latin": "Ensis siliqua",
+  "nom": "Couteau droit",
+  "statut": "comestible",
+  "groupe": "bivalve",
+  "zone": 3,
+  "maree": "Bas d'estran, coef 70 à 95",
+  "taille_min": "10 cm",
+  "rang": "principal",
+  "precaution": "Avant de ramasser, vérifiez que la zone est ouverte à la pêche à pied (classement sanitaire, biotoxines) : renseignez-vous en mairie ou auprès de l'ARS.",
+  "toxicite": null,
+  "autres_noms": [
+   "Couteau",
+   "Grand couteau"
+  ],
+  "criteres": [
+   "Très allongé et parfaitement droit",
+   "Brun-olive brillant à l'extérieur",
+   "Bouts arrondis",
+   "Trou en forme de serrure dans le sable"
+  ],
+  "confusions": [
+   "ensis-ensis",
+   "solen-marginatus"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "12 à 20 cm",
+  "habitat": "Sable fin, bas de l'estran",
+  "region": "Manche, Atlantique",
+  "usages": "Une pincée de gros sel dans le trou le fait remonter. Se cuisine à la plancha.",
+  "distinguer": {
+   "ensis-ensis": "Le couteau courbe est plus court et légèrement arqué.",
+   "solen-marginatus": "Le solen a les bouts coupés carrés et un sillon le long du bord."
+  }
+ },
+ {
+  "id": "ensis-ensis",
+  "latin": "Ensis ensis",
+  "nom": "Couteau courbe",
+  "statut": "comestible",
+  "groupe": "bivalve",
+  "zone": 3,
+  "maree": "Bas d'estran, coef 70 à 95",
+  "taille_min": "10 cm",
+  "rang": "principal",
+  "precaution": "Avant de ramasser, vérifiez que la zone est ouverte à la pêche à pied (classement sanitaire, biotoxines) : renseignez-vous en mairie ou auprès de l'ARS.",
+  "toxicite": null,
+  "autres_noms": [
+   "Couteau courbe"
+  ],
+  "criteres": [
+   "Allongé et légèrement courbé",
+   "Plus étroit et plus court que le grand couteau",
+   "Brun-olive brillant",
+   "Bouts arrondis"
+  ],
+  "confusions": [
+   "ensis-siliqua",
+   "solen-marginatus"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "9 à 13 cm",
+  "habitat": "Sable fin, bas de l'estran",
+  "region": "Manche, Atlantique, Méditerranée",
+  "usages": "Même pêche et même cuisine que le couteau droit.",
+  "distinguer": {
+   "ensis-siliqua": "Le grand couteau est parfaitement droit et plus long.",
+   "solen-marginatus": "Le solen est droit, avec des bouts carrés."
+  }
+ },
+ {
+  "id": "solen-marginatus",
+  "latin": "Solen marginatus",
+  "nom": "Couteau à sillon",
+  "statut": "comestible",
+  "groupe": "bivalve",
+  "zone": 2,
+  "maree": "Mi-marée, coef < 70",
+  "taille_min": "10 cm",
+  "rang": "principal",
+  "precaution": "Avant de ramasser, vérifiez que la zone est ouverte à la pêche à pied (classement sanitaire, biotoxines) : renseignez-vous en mairie ou auprès de l'ARS.",
+  "toxicite": null,
+  "autres_noms": [
+   "Couteau",
+   "Solen"
+  ],
+  "criteres": [
+   "Allongé et droit",
+   "Bouts coupés carrés",
+   "Un sillon net court le long d'un bord, près de la charnière",
+   "Jaune-brun clair"
+  ],
+  "confusions": [
+   "ensis-siliqua",
+   "ensis-ensis"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "10 à 13 cm",
+  "habitat": "Sable vaseux, mi-marée",
+  "region": "Atlantique, Méditerranée",
+  "usages": "Se pêche au sel comme les autres couteaux, souvent plus haut sur la plage.",
+  "distinguer": {
+   "ensis-siliqua": "Le grand couteau a les bouts arrondis et pas de sillon.",
+   "ensis-ensis": "Le couteau courbe est arqué, bouts arrondis."
+  }
+ },
+ {
+  "id": "mytilus-edulis",
+  "latin": "Mytilus edulis",
+  "nom": "Moule commune",
+  "statut": "comestible",
+  "groupe": "bivalve",
+  "zone": 2,
+  "maree": "Mi-marée, coef < 70",
+  "taille_min": "4 cm",
+  "rang": "principal",
+  "precaution": "Avant de ramasser, vérifiez que la zone est ouverte à la pêche à pied (classement sanitaire, biotoxines) : renseignez-vous en mairie ou auprès de l'ARS. Les moules concentrent vite les toxines : ne les ramassez jamais près d'un rejet ou d'un port.",
+  "toxicite": null,
+  "autres_noms": [
+   "Moule de bouchot"
+  ],
+  "criteres": [
+   "Allongée en poire, bleu-noir",
+   "Attachée par des fils (le byssus)",
+   "Intérieur nacré bleuté",
+   "Bout pointu un peu recourbé"
+  ],
+  "confusions": [
+   "mytilus-galloprovincialis"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "4 à 8 cm",
+  "habitat": "Rochers, pieux, digues, en bancs serrés",
+  "region": "Manche, Atlantique",
+  "usages": "Ramasser les plus grosses en coupant le byssus, sans arracher le banc. Jeter celles qui restent ouvertes.",
+  "distinguer": {
+   "mytilus-galloprovincialis": "La moule méditerranéenne est plus large et anguleuse ; les deux se croisent sur l'Atlantique."
+  }
+ },
+ {
+  "id": "mytilus-galloprovincialis",
+  "latin": "Mytilus galloprovincialis",
+  "nom": "Moule méditerranéenne",
+  "statut": "comestible",
+  "groupe": "bivalve",
+  "zone": 2,
+  "maree": "Mi-marée, coef < 70",
+  "taille_min": "4 cm",
+  "rang": "principal",
+  "precaution": "Avant de ramasser, vérifiez que la zone est ouverte à la pêche à pied (classement sanitaire, biotoxines) : renseignez-vous en mairie ou auprès de l'ARS.",
+  "toxicite": null,
+  "autres_noms": [
+   "Moule de Méditerranée"
+  ],
+  "criteres": [
+   "Bleu-noir, plus large et anguleuse que la moule commune",
+   "Bord supérieur nettement anguleux",
+   "Attachée par des fils",
+   "Intérieur nacré violacé"
+  ],
+  "confusions": [
+   "mytilus-edulis"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "5 à 10 cm",
+  "habitat": "Rochers et digues",
+  "region": "Méditerranée, sud de l'Atlantique",
+  "usages": "Même usage que la moule commune.",
+  "distinguer": {
+   "mytilus-edulis": "La moule commune est plus étroite et régulière ; la mer suffit souvent à trancher."
+  }
+ },
+ {
+  "id": "magallana-gigas",
+  "latin": "Magallana gigas",
+  "nom": "Huître creuse",
+  "statut": "comestible",
+  "groupe": "bivalve",
+  "zone": 2,
+  "maree": "Mi-marée, coef < 70",
+  "taille_min": "5 cm",
+  "rang": "principal",
+  "precaution": "Avant de ramasser, vérifiez que la zone est ouverte à la pêche à pied (classement sanitaire, biotoxines) : renseignez-vous en mairie ou auprès de l'ARS. Ne ramassez jamais dans un parc ostréicole : c'est du vol.",
+  "toxicite": null,
+  "autres_noms": [
+   "Huître japonaise",
+   "Huître du Pacifique"
+  ],
+  "criteres": [
+   "Allongée, très irrégulière",
+   "Valve inférieure creuse, collée au support",
+   "Bords en vagues tranchantes",
+   "Gris à violacé"
+  ],
+  "confusions": [
+   "ostrea-edulis"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "8 à 20 cm",
+  "habitat": "Rochers, parcs, digues, vase",
+  "region": "Manche, Atlantique, Méditerranée",
+  "usages": "Devenue sauvage partout. Attention aux coupures : portez des gants et des chaussures.",
+  "distinguer": {
+   "ostrea-edulis": "L'huître plate est ronde et plate, à écailles fines."
+  }
+ },
+ {
+  "id": "ostrea-edulis",
+  "latin": "Ostrea edulis",
+  "nom": "Huître plate",
+  "statut": "comestible",
+  "groupe": "bivalve",
+  "zone": 3,
+  "maree": "Bas d'estran, coef 70 à 95",
+  "taille_min": "6 cm",
+  "rang": "principal",
+  "precaution": "Avant de ramasser, vérifiez que la zone est ouverte à la pêche à pied (classement sanitaire, biotoxines) : renseignez-vous en mairie ou auprès de l'ARS.",
+  "toxicite": null,
+  "autres_noms": [
+   "Belon",
+   "Huître plate européenne"
+  ],
+  "criteres": [
+   "Ronde et plate",
+   "Écailles fines en couches",
+   "Valve supérieure presque plate",
+   "Brun-vert à grisâtre"
+  ],
+  "confusions": [
+   "magallana-gigas"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "6 à 12 cm",
+  "habitat": "Fonds rocheux ou graveleux, au plus bas des marées",
+  "region": "Manche, Atlantique, Méditerranée",
+  "usages": "Devenue rare à l'état sauvage : mieux vaut la laisser se reproduire.",
+  "distinguer": {
+   "magallana-gigas": "L'huître creuse est allongée et très creuse."
+  }
+ },
+ {
+  "id": "pecten-maximus",
+  "latin": "Pecten maximus",
+  "nom": "Coquille Saint-Jacques",
+  "statut": "comestible",
+  "groupe": "bivalve",
+  "zone": 4,
+  "maree": "Grandes marées, coef > 95",
+  "taille_min": "10 à 11 cm",
+  "rang": "principal",
+  "precaution": "Avant de ramasser, vérifiez que la zone est ouverte à la pêche à pied (classement sanitaire, biotoxines) : renseignez-vous en mairie ou auprès de l'ARS. Pêche très encadrée (périodes d'ouverture, taille minimale) : renseignez-vous localement.",
+  "toxicite": null,
+  "autres_noms": [
+   "Saint-Jacques"
+  ],
+  "criteres": [
+   "Grande coquille en éventail",
+   "Valve du dessous bombée, valve du dessus plate",
+   "14 à 16 grosses côtes en rayons",
+   "Deux oreillettes égales"
+  ],
+  "confusions": [
+   "mimachlamys-varia",
+   "aequipecten-opercularis"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "10 à 15 cm",
+  "habitat": "Sable et graviers, sous la limite des plus basses mers",
+  "region": "Manche, Atlantique",
+  "usages": "Rarement accessible à pied, seulement aux plus grandes marées.",
+  "distinguer": {
+   "mimachlamys-varia": "Le pétoncle noir est petit, avec des oreillettes inégales.",
+   "aequipecten-opercularis": "Le vanneau est petit, avec deux valves bombées."
+  }
+ },
+ {
+  "id": "mimachlamys-varia",
+  "latin": "Mimachlamys varia",
+  "nom": "Pétoncle noir",
+  "statut": "comestible",
+  "groupe": "bivalve",
+  "zone": 4,
+  "maree": "Grandes marées, coef > 95",
+  "taille_min": "4 cm",
+  "rang": "principal",
+  "precaution": "Avant de ramasser, vérifiez que la zone est ouverte à la pêche à pied (classement sanitaire, biotoxines) : renseignez-vous en mairie ou auprès de l'ARS.",
+  "toxicite": null,
+  "autres_noms": [
+   "Pétoncle"
+  ],
+  "criteres": [
+   "Petit éventail allongé",
+   "Une vingtaine de côtes rugueuses, épineuses",
+   "Oreillettes très inégales",
+   "Couleur variable : noir, violet, rouge, orange"
+  ],
+  "confusions": [
+   "aequipecten-opercularis",
+   "pecten-maximus"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "4 à 6 cm",
+  "habitat": "Rochers et graviers, au plus bas des marées",
+  "region": "Manche, Atlantique, Méditerranée",
+  "usages": "Comestible, se ramasse sous les pierres aux grandes marées.",
+  "distinguer": {
+   "aequipecten-opercularis": "Le vanneau a des côtes lisses et des oreillettes presque égales.",
+   "pecten-maximus": "La Saint-Jacques est bien plus grande, avec une valve plate."
+  }
+ },
+ {
+  "id": "aequipecten-opercularis",
+  "latin": "Aequipecten opercularis",
+  "nom": "Vanneau",
+  "statut": "comestible",
+  "groupe": "bivalve",
+  "zone": 4,
+  "maree": "Grandes marées, coef > 95",
+  "taille_min": "4 cm",
+  "rang": "principal",
+  "precaution": "Avant de ramasser, vérifiez que la zone est ouverte à la pêche à pied (classement sanitaire, biotoxines) : renseignez-vous en mairie ou auprès de l'ARS.",
+  "toxicite": null,
+  "autres_noms": [
+   "Pétoncle blanc",
+   "Olivette"
+  ],
+  "criteres": [
+   "Éventail presque rond",
+   "Deux valves bombées",
+   "Une vingtaine de côtes lisses et arrondies",
+   "Oreillettes presque égales"
+  ],
+  "confusions": [
+   "mimachlamys-varia",
+   "pecten-maximus"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "5 à 9 cm",
+  "habitat": "Sable et graviers, sous les plus basses mers",
+  "region": "Manche, Atlantique",
+  "usages": "Comestible, rarement trouvé vivant à pied.",
+  "distinguer": {
+   "mimachlamys-varia": "Le pétoncle noir a des côtes rugueuses et des oreillettes inégales.",
+   "pecten-maximus": "La Saint-Jacques est plus grande avec une valve plate."
+  }
+ },
+ {
+  "id": "crepidula-fornicata",
+  "latin": "Crepidula fornicata",
+  "nom": "Crépidule",
+  "statut": "sans-interet",
+  "groupe": "gasteropode",
+  "zone": 3,
+  "maree": "Bas d'estran, coef 70 à 95",
+  "taille_min": null,
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Berlingot de mer"
+  ],
+  "criteres": [
+   "Petit sabot ovale",
+   "Cloison blanche à l'intérieur, comme une demi-étagère",
+   "Empilées les unes sur les autres en chaînes",
+   "Souvent rejetée en tas sur la plage"
+  ],
+  "confusions": [
+   "patella-vulgata"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "2 à 5 cm",
+  "habitat": "Fonds de sable, sur les coquilles, en chaînes",
+  "region": "Manche, Atlantique",
+  "usages": "Introduite d'Amérique, elle envahit les baies. Comestible mais peu consommée.",
+  "distinguer": {
+   "patella-vulgata": "La patelle est un cône sans cloison, seule sur le rocher."
+  }
+ },
+ {
+  "id": "pinna-nobilis",
+  "latin": "Pinna nobilis",
+  "nom": "Grande nacre",
+  "statut": "toxique",
+  "groupe": "bivalve",
+  "zone": 4,
+  "maree": "Grandes marées, coef > 95",
+  "taille_min": null,
+  "rang": "principal",
+  "precaution": "Espèce strictement protégée et en danger critique d'extinction : ne la touchez pas, même morte. Signalez toute observation.",
+  "toxicite": null,
+  "autres_noms": [
+   "Jambonneau",
+   "Nacre"
+  ],
+  "criteres": [
+   "Très grande coquille en jambon",
+   "Plantée verticalement dans le sable, pointe en bas",
+   "Brun-rouge, écailles sur le dessus",
+   "Intérieur nacré"
+  ],
+  "confusions": [
+   "mytilus-galloprovincialis"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "30 cm à 1 m",
+  "habitat": "Herbiers de posidonie et sable, Méditerranée",
+  "region": "Méditerranée",
+  "usages": "Interdite à la pêche et au ramassage.",
+  "distinguer": {
+   "mytilus-galloprovincialis": "La moule est petite (moins de 10 cm) et vit en grappes sur la roche."
+  }
+ },
+ {
+  "id": "lithophaga-lithophaga",
+  "latin": "Lithophaga lithophaga",
+  "nom": "Datte de mer",
+  "statut": "toxique",
+  "groupe": "bivalve",
+  "zone": 3,
+  "maree": "Bas d'estran, coef 70 à 95",
+  "taille_min": null,
+  "rang": "principal",
+  "precaution": "Pêche, transport et vente interdits : la récolter oblige à détruire la roche et tout ce qui y vit.",
+  "toxicite": null,
+  "autres_noms": [
+   "Datte"
+  ],
+  "criteres": [
+   "Forme de datte allongée",
+   "Brune et lisse",
+   "Vit dans un trou qu'elle creuse dans la roche calcaire",
+   "Ne se voit qu'en cassant la roche"
+  ],
+  "confusions": [
+   "mytilus-galloprovincialis"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "5 à 10 cm",
+  "habitat": "Creusée dans le calcaire, Méditerranée",
+  "region": "Méditerranée",
+  "usages": "Interdite.",
+  "distinguer": {
+   "mytilus-galloprovincialis": "La moule vit fixée à la surface de la roche, pas dedans."
+  }
+ },
+ {
+  "id": "littorina-littorea",
+  "latin": "Littorina littorea",
+  "nom": "Bigorneau",
+  "statut": "comestible",
+  "groupe": "gasteropode",
+  "zone": 1,
+  "maree": "Haut de plage, toujours",
+  "taille_min": "Voir arrêtés locaux",
+  "rang": "principal",
+  "precaution": "Avant de ramasser, vérifiez que la zone est ouverte à la pêche à pied (classement sanitaire, biotoxines) : renseignez-vous en mairie ou auprès de l'ARS.",
+  "toxicite": null,
+  "autres_noms": [
+   "Bigorneau noir",
+   "Vignot"
+  ],
+  "criteres": [
+   "Spirale courte et pointue",
+   "Gris-noir, souvent strié de lignes sombres",
+   "Ouverture ronde fermée par un opercule corné",
+   "Très commun en grappes sur les rochers"
+  ],
+  "confusions": [
+   "phorcus-lineatus",
+   "nucella-lapillus"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "2 à 3,5 cm",
+  "habitat": "Rochers, algues, galets, du haut au milieu de l'estran",
+  "region": "Manche, Atlantique",
+  "usages": "Cuit quelques minutes dans l'eau salée, il se déguste avec une épingle. Ne ramasser que les plus gros.",
+  "distinguer": {
+   "phorcus-lineatus": "La gibbule a des reflets nacrés et des lignes en zigzag.",
+   "nucella-lapillus": "La pourpre est blanche à jaune, avec un petit canal à l'ouverture."
+  }
+ },
+ {
+  "id": "littorina-obtusata",
+  "latin": "Littorina obtusata",
+  "nom": "Littorine obtuse",
+  "statut": "sans-interet",
+  "groupe": "gasteropode",
+  "zone": 1,
+  "maree": "Haut de plage, toujours",
+  "taille_min": null,
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Littorine des algues"
+  ],
+  "criteres": [
+   "Petite et ronde, spirale presque plate",
+   "Jaune, olive ou brune",
+   "Ressemble aux flotteurs des algues",
+   "Lisse et brillante"
+  ],
+  "confusions": [
+   "littorina-littorea"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "1 à 1,5 cm",
+  "habitat": "Sur le fucus et l'ascophylle",
+  "region": "Manche, Atlantique",
+  "usages": "Sans intérêt culinaire. Jolie à observer sur les algues.",
+  "distinguer": {
+   "littorina-littorea": "Le bigorneau est plus grand, gris-noir, avec une vraie pointe."
+  }
+ },
+ {
+  "id": "patella-vulgata",
+  "latin": "Patella vulgata",
+  "nom": "Patelle",
+  "statut": "comestible",
+  "groupe": "gasteropode",
+  "zone": 1,
+  "maree": "Haut de plage, toujours",
+  "taille_min": "Voir arrêtés locaux",
+  "rang": "principal",
+  "precaution": "Avant de ramasser, vérifiez que la zone est ouverte à la pêche à pied (classement sanitaire, biotoxines) : renseignez-vous en mairie ou auprès de l'ARS.",
+  "toxicite": null,
+  "autres_noms": [
+   "Bernique",
+   "Chapeau chinois"
+  ],
+  "criteres": [
+   "Cône pointu sans spirale",
+   "Collée très fort au rocher",
+   "Côtes en rayons irrégulières",
+   "Laisse une marque ronde sur la roche, où elle revient toujours"
+  ],
+  "confusions": [
+   "patella-ferruginea",
+   "crepidula-fornicata"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "3 à 6 cm",
+  "habitat": "Rochers du haut et du milieu de l'estran",
+  "region": "Manche, Atlantique",
+  "usages": "Comestible, ferme. Se décolle d'un coup sec avec une lame, avant qu'elle ne se serre.",
+  "distinguer": {
+   "patella-ferruginea": "La patelle géante a des côtes très saillantes et un bord en étoile ; Méditerranée seulement.",
+   "crepidula-fornicata": "La crépidule a une cloison à l'intérieur et vit empilée."
+  }
+ },
+ {
+  "id": "patella-ferruginea",
+  "latin": "Patella ferruginea",
+  "nom": "Patelle géante",
+  "statut": "toxique",
+  "groupe": "gasteropode",
+  "zone": 2,
+  "maree": "Mi-marée, coef < 70",
+  "taille_min": null,
+  "rang": "principal",
+  "precaution": "Espèce strictement protégée, parmi les plus menacées de Méditerranée : ne la décollez jamais.",
+  "toxicite": null,
+  "autres_noms": [
+   "Patelle ferrugineuse"
+  ],
+  "criteres": [
+   "Grand cône aux côtes très saillantes",
+   "Bord découpé en étoile",
+   "Brun-rouille",
+   "Au niveau de la mer"
+  ],
+  "confusions": [
+   "patella-vulgata"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "5 à 10 cm",
+  "habitat": "Rochers battus, Méditerranée",
+  "region": "Méditerranée (Corse surtout)",
+  "usages": "Interdite.",
+  "distinguer": {
+   "patella-vulgata": "La patelle commune a des côtes plus fines et vit en Manche et Atlantique."
+  }
+ },
+ {
+  "id": "phorcus-lineatus",
+  "latin": "Phorcus lineatus",
+  "nom": "Gibbule épaisse",
+  "statut": "sans-interet",
+  "groupe": "gasteropode",
+  "zone": 1,
+  "maree": "Haut de plage, toujours",
+  "taille_min": null,
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Monodonte",
+   "Bigorneau gris"
+  ],
+  "criteres": [
+   "Toupie épaisse",
+   "Lignes sombres en zigzag",
+   "Une dent nette dans l'ouverture",
+   "Nacre visible quand la coquille est usée"
+  ],
+  "confusions": [
+   "steromphala-umbilicalis",
+   "littorina-littorea"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "2 à 3 cm",
+  "habitat": "Rochers du haut de l'estran",
+  "region": "Manche ouest, Atlantique",
+  "usages": "Parfois mangé comme le bigorneau, peu recherché.",
+  "distinguer": {
+   "steromphala-umbilicalis": "La gibbule ombiliquée a un trou bien ouvert dessous.",
+   "littorina-littorea": "Le bigorneau n'a pas de nacre ni de dent."
+  }
+ },
+ {
+  "id": "steromphala-umbilicalis",
+  "latin": "Steromphala umbilicalis",
+  "nom": "Gibbule ombiliquée",
+  "statut": "sans-interet",
+  "groupe": "gasteropode",
+  "zone": 1,
+  "maree": "Haut de plage, toujours",
+  "taille_min": null,
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Gibbule"
+  ],
+  "criteres": [
+   "Petite toupie aplatie",
+   "Rayures obliques rouges ou violettes",
+   "Trou rond (ombilic) bien ouvert sous la coquille",
+   "Nacrée à l'intérieur"
+  ],
+  "confusions": [
+   "phorcus-lineatus"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "1,5 à 2 cm",
+  "habitat": "Rochers et flaques, milieu de l'estran",
+  "region": "Manche, Atlantique",
+  "usages": "Sans intérêt culinaire.",
+  "distinguer": {
+   "phorcus-lineatus": "La gibbule épaisse est plus grosse, avec des zigzags et une dent."
+  }
+ },
+ {
+  "id": "haliotis-tuberculata",
+  "latin": "Haliotis tuberculata",
+  "nom": "Ormeau",
+  "statut": "comestible",
+  "groupe": "gasteropode",
+  "zone": 4,
+  "maree": "Grandes marées, coef > 95",
+  "taille_min": "9 cm",
+  "rang": "principal",
+  "precaution": "Avant de ramasser, vérifiez que la zone est ouverte à la pêche à pied (classement sanitaire, biotoxines) : renseignez-vous en mairie ou auprès de l'ARS. Remettez chaque pierre retournée dans le même sens : des centaines d'animaux vivent dessous. Pêche très encadrée (taille minimale, périodes de fermeture, quotas).",
+  "toxicite": null,
+  "autres_noms": [
+   "Oreille de mer"
+  ],
+  "criteres": [
+   "Coquille plate en forme d'oreille",
+   "Rangée de 5 à 7 trous ouverts le long du bord",
+   "Intérieur très nacré",
+   "Pied musclé qui s'agrippe à la roche"
+  ],
+  "confusions": [
+   "patella-vulgata"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "7 à 12 cm",
+  "habitat": "Sous les gros blocs, au plus bas des grandes marées",
+  "region": "Manche ouest, Atlantique",
+  "usages": "Très recherché et devenu rare : ne prenez que le quota autorisé.",
+  "distinguer": {
+   "patella-vulgata": "La patelle est un cône sans trous ni nacre visible dehors."
+  }
+ },
+ {
+  "id": "buccinum-undatum",
+  "latin": "Buccinum undatum",
+  "nom": "Bulot",
+  "statut": "comestible",
+  "groupe": "gasteropode",
+  "zone": 4,
+  "maree": "Grandes marées, coef > 95",
+  "taille_min": "4,5 cm",
+  "rang": "principal",
+  "precaution": "Avant de ramasser, vérifiez que la zone est ouverte à la pêche à pied (classement sanitaire, biotoxines) : renseignez-vous en mairie ou auprès de l'ARS.",
+  "toxicite": null,
+  "autres_noms": [
+   "Buccin",
+   "Ran"
+  ],
+  "criteres": [
+   "Grande spirale haute",
+   "Beige à brun clair, côtes ondulées",
+   "Grande ouverture ovale",
+   "Souvent rejeté vide sur les plages"
+  ],
+  "confusions": [
+   "hexaplex-trunculus",
+   "nucella-lapillus"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "6 à 10 cm",
+  "habitat": "Sable et graviers sous les plus basses mers",
+  "region": "Manche, Atlantique",
+  "usages": "Rarement vivant à pied ; se pêche surtout au casier.",
+  "distinguer": {
+   "hexaplex-trunculus": "Le rocher fascié est trapu, à épines, en Méditerranée.",
+   "nucella-lapillus": "La pourpre est bien plus petite (moins de 4 cm)."
+  }
+ },
+ {
+  "id": "hexaplex-trunculus",
+  "latin": "Hexaplex trunculus",
+  "nom": "Rocher fascié",
+  "statut": "comestible",
+  "groupe": "gasteropode",
+  "zone": 3,
+  "maree": "Bas d'estran, coef 70 à 95",
+  "taille_min": "Voir arrêtés locaux",
+  "rang": "principal",
+  "precaution": "Avant de ramasser, vérifiez que la zone est ouverte à la pêche à pied (classement sanitaire, biotoxines) : renseignez-vous en mairie ou auprès de l'ARS.",
+  "toxicite": null,
+  "autres_noms": [
+   "Murex fascié"
+  ],
+  "criteres": [
+   "Coquille trapue et épaisse",
+   "Bandes sombres en spirale",
+   "Épines courtes ou bosses",
+   "Ouverture prolongée par un canal court"
+  ],
+  "confusions": [
+   "bolinus-brandaris",
+   "buccinum-undatum"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "5 à 9 cm",
+  "habitat": "Rochers et herbiers, Méditerranée",
+  "region": "Méditerranée",
+  "usages": "Comestible, consommé localement.",
+  "distinguer": {
+   "bolinus-brandaris": "Le murex épineux a une longue pointe en bas.",
+   "buccinum-undatum": "Le bulot est sans épines, en Manche et Atlantique."
+  }
+ },
+ {
+  "id": "bolinus-brandaris",
+  "latin": "Bolinus brandaris",
+  "nom": "Murex épineux",
+  "statut": "comestible",
+  "groupe": "gasteropode",
+  "zone": 4,
+  "maree": "Grandes marées, coef > 95",
+  "taille_min": "Voir arrêtés locaux",
+  "rang": "principal",
+  "precaution": "Avant de ramasser, vérifiez que la zone est ouverte à la pêche à pied (classement sanitaire, biotoxines) : renseignez-vous en mairie ou auprès de l'ARS.",
+  "toxicite": null,
+  "autres_noms": [
+   "Murex",
+   "Rocher épineux"
+  ],
+  "criteres": [
+   "Corps rond prolongé par un long canal en pointe",
+   "Épines sur les tours",
+   "Beige à brun",
+   "Allure de massue"
+  ],
+  "confusions": [
+   "hexaplex-trunculus"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "6 à 9 cm",
+  "habitat": "Sable vaseux, Méditerranée",
+  "region": "Méditerranée",
+  "usages": "Comestible, consommé en Méditerranée.",
+  "distinguer": {
+   "hexaplex-trunculus": "Le rocher fascié est trapu, sans longue pointe."
+  }
+ },
+ {
+  "id": "charonia-lampas",
+  "latin": "Charonia lampas",
+  "nom": "Triton",
+  "statut": "toxique",
+  "groupe": "gasteropode",
+  "zone": 4,
+  "maree": "Grandes marées, coef > 95",
+  "taille_min": null,
+  "rang": "principal",
+  "precaution": "Protégé en Méditerranée : ne le prélevez pas, même vide s'il est habité.",
+  "toxicite": null,
+  "autres_noms": [
+   "Conque",
+   "Triton"
+  ],
+  "criteres": [
+   "Très grande spirale",
+   "Bosses et côtes en spirale",
+   "Brun marbré",
+   "Grande ouverture dentée"
+  ],
+  "confusions": [
+   "buccinum-undatum"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "20 à 35 cm",
+  "habitat": "Fonds rocheux, Méditerranée",
+  "region": "Méditerranée, rare en Atlantique",
+  "usages": "Interdit.",
+  "distinguer": {
+   "buccinum-undatum": "Le bulot est bien plus petit (moins de 10 cm)."
+  }
+ },
+ {
+  "id": "nucella-lapillus",
+  "latin": "Nucella lapillus",
+  "nom": "Pourpre",
+  "statut": "sans-interet",
+  "groupe": "gasteropode",
+  "zone": 2,
+  "maree": "Mi-marée, coef < 70",
+  "taille_min": null,
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Pourpre",
+   "Bigorneau perceur"
+  ],
+  "criteres": [
+   "Coquille épaisse et pointue",
+   "Blanche, jaune ou brune, parfois rayée",
+   "Petit canal au bas de l'ouverture",
+   "Perce les moules et les balanes pour les manger"
+  ],
+  "confusions": [
+   "littorina-littorea"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "2 à 4 cm",
+  "habitat": "Rochers battus, au milieu des balanes et des moules",
+  "region": "Manche, Atlantique",
+  "usages": "Sans intérêt culinaire.",
+  "distinguer": {
+   "littorina-littorea": "Le bigorneau est gris-noir avec une ouverture ronde sans canal."
+  }
+ },
+ {
+  "id": "tritia-reticulata",
+  "latin": "Tritia reticulata",
+  "nom": "Nasse réticulée",
+  "statut": "sans-interet",
+  "groupe": "gasteropode",
+  "zone": 2,
+  "maree": "Mi-marée, coef < 70",
+  "taille_min": null,
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Nasse"
+  ],
+  "criteres": [
+   "Spirale pointue",
+   "Quadrillage en relief très net",
+   "Brun-beige",
+   "Ouverture avec un petit canal"
+  ],
+  "confusions": [
+   "nucella-lapillus"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "2 à 3 cm",
+  "habitat": "Sable vaseux et graviers",
+  "region": "Manche, Atlantique, Méditerranée",
+  "usages": "Sans intérêt culinaire. Charognard : accourt vers les appâts.",
+  "distinguer": {
+   "nucella-lapillus": "La pourpre est plus trapue et lisse, sans quadrillage."
+  }
+ },
+ {
+  "id": "aplysia-punctata",
+  "latin": "Aplysia punctata",
+  "nom": "Lièvre de mer",
+  "statut": "sans-interet",
+  "groupe": "gasteropode",
+  "zone": 3,
+  "maree": "Bas d'estran, coef 70 à 95",
+  "taille_min": null,
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Limace de mer"
+  ],
+  "criteres": [
+   "Corps mou, sans coquille visible",
+   "Deux « oreilles » sur la tête",
+   "Brun-rouge à olive, taché",
+   "Lâche une encre violette quand on la dérange"
+  ],
+  "confusions": [
+   "octopus-vulgaris"
+  ],
+  "mois": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "taille": "7 à 20 cm",
+  "habitat": "Herbiers et algues, flaques",
+  "region": "Manche, Atlantique, Méditerranée",
+  "usages": "Sans intérêt culinaire. À observer sans la sortir de l'eau.",
+  "distinguer": {
+   "octopus-vulgaris": "Le poulpe a huit bras à ventouses."
+  }
+ },
+ {
+  "id": "cancer-pagurus",
+  "latin": "Cancer pagurus",
+  "nom": "Tourteau",
+  "statut": "comestible",
+  "groupe": "crustace",
+  "zone": 4,
+  "maree": "Grandes marées, coef > 95",
+  "taille_min": "14 cm",
+  "rang": "principal",
+  "precaution": "Remettez chaque pierre retournée dans le même sens : des centaines d'animaux vivent dessous. Taille minimale mesurée en largeur de carapace.",
+  "toxicite": null,
+  "autres_noms": [
+   "Dormeur",
+   "Clos-poing"
+  ],
+  "criteres": [
+   "Carapace ovale brun-rouge",
+   "Bord festonné comme une croûte de pâté",
+   "Grosses pinces aux bouts noirs",
+   "Lent, se cache au fond des trous"
+  ],
+  "confusions": [
+   "necora-puber",
+   "carcinus-maenas"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "15 à 25 cm de large",
+  "habitat": "Sous les gros rochers et dans les failles, grandes marées",
+  "region": "Manche, Atlantique",
+  "usages": "Se cherche au crochet dans les failles aux grandes marées. Femelles grainées (avec des œufs) à relâcher.",
+  "distinguer": {
+   "necora-puber": "L'étrille a les yeux rouges, des poils et des pattes en palette.",
+   "carcinus-maenas": "Le crabe vert est plus petit, vert-olive, à cinq dents de chaque côté."
+  }
+ },
+ {
+  "id": "necora-puber",
+  "latin": "Necora puber",
+  "nom": "Étrille",
+  "statut": "comestible",
+  "groupe": "crustace",
+  "zone": 3,
+  "maree": "Bas d'estran, coef 70 à 95",
+  "taille_min": "6,5 cm",
+  "rang": "principal",
+  "precaution": "Remettez chaque pierre retournée dans le même sens : des centaines d'animaux vivent dessous.",
+  "toxicite": null,
+  "autres_noms": [
+   "Crabe à laine",
+   "Crabe velours"
+  ],
+  "criteres": [
+   "Yeux rouge vif",
+   "Carapace couverte d'un fin duvet",
+   "Dernière paire de pattes aplatie en palette (nage)",
+   "Très agressif : se dresse pinces ouvertes"
+  ],
+  "confusions": [
+   "carcinus-maenas",
+   "cancer-pagurus"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "6 à 10 cm de large",
+  "habitat": "Sous les pierres et dans les algues, bas de l'estran",
+  "region": "Manche, Atlantique",
+  "usages": "Excellente en soupe ou à la vapeur. Attention, elle pince fort.",
+  "distinguer": {
+   "carcinus-maenas": "Le crabe vert n'a ni yeux rouges ni pattes en palette.",
+   "cancer-pagurus": "Le tourteau est plus grand, lisse, aux pinces noires."
+  }
+ },
+ {
+  "id": "maja-brachydactyla",
+  "latin": "Maja brachydactyla",
+  "nom": "Araignée de mer",
+  "statut": "comestible",
+  "groupe": "crustace",
+  "zone": 4,
+  "maree": "Grandes marées, coef > 95",
+  "taille_min": "12 cm",
+  "rang": "principal",
+  "precaution": "Remettez chaque pierre retournée dans le même sens : des centaines d'animaux vivent dessous.",
+  "toxicite": null,
+  "autres_noms": [
+   "Araignée",
+   "Moussette (jeune)"
+  ],
+  "criteres": [
+   "Carapace bombée en poire, couverte d'épines",
+   "Longues pattes fines",
+   "Souvent couverte d'algues et d'éponges",
+   "Pinces fines"
+  ],
+  "confusions": [
+   "cancer-pagurus"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "12 à 20 cm de carapace",
+  "habitat": "Fonds rocheux et sableux, grandes marées",
+  "region": "Manche, Atlantique",
+  "usages": "Très appréciée. Surtout accessible au printemps, quand elle se rapproche des côtes.",
+  "distinguer": {
+   "cancer-pagurus": "Le tourteau est lisse, ovale, avec de grosses pinces."
+  }
+ },
+ {
+  "id": "carcinus-maenas",
+  "latin": "Carcinus maenas",
+  "nom": "Crabe vert",
+  "statut": "comestible",
+  "groupe": "crustace",
+  "zone": 2,
+  "maree": "Mi-marée, coef < 70",
+  "taille_min": "Voir arrêtés locaux",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Crabe enragé",
+   "Crabe de plage"
+  ],
+  "criteres": [
+   "Carapace vert-olive (parfois orangée)",
+   "Cinq dents pointues de chaque côté des yeux",
+   "Trois petites dents entre les yeux",
+   "Très commun et vif"
+  ],
+  "confusions": [
+   "necora-puber",
+   "pachygrapsus-marmoratus"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "5 à 8 cm de large",
+  "habitat": "Partout : rochers, vase, sable, flaques",
+  "region": "Manche, Atlantique, Méditerranée",
+  "usages": "Comestible en soupe ou en bisque. Très commun, pas de taille minimale nationale.",
+  "distinguer": {
+   "necora-puber": "L'étrille a les yeux rouges et des pattes en palette.",
+   "pachygrapsus-marmoratus": "Le crabe marbré a une carapace carrée et marbrée."
+  }
+ },
+ {
+  "id": "homarus-gammarus",
+  "latin": "Homarus gammarus",
+  "nom": "Homard",
+  "statut": "comestible",
+  "groupe": "crustace",
+  "zone": 4,
+  "maree": "Grandes marées, coef > 95",
+  "taille_min": "8,7 cm (céphalothorax)",
+  "rang": "principal",
+  "precaution": "Remettez chaque pierre retournée dans le même sens : des centaines d'animaux vivent dessous. Taille minimale mesurée sur le céphalothorax. Femelles grainées interdites.",
+  "toxicite": null,
+  "autres_noms": [
+   "Homard européen"
+  ],
+  "criteres": [
+   "Grand, bleu foncé tacheté",
+   "Deux énormes pinces différentes (une pour broyer, une pour couper)",
+   "Longues antennes rouges",
+   "Queue large repliée"
+  ],
+  "confusions": [
+   "palinurus-elephas"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "25 à 50 cm",
+  "habitat": "Failles et trous de rochers, au plus bas des grandes marées",
+  "region": "Manche, Atlantique",
+  "usages": "Rarissime à pied. Sa pince peut blesser gravement.",
+  "distinguer": {
+   "palinurus-elephas": "La langouste n'a pas de grosses pinces et ses antennes sont énormes."
+  }
+ },
+ {
+  "id": "palinurus-elephas",
+  "latin": "Palinurus elephas",
+  "nom": "Langouste",
+  "statut": "comestible",
+  "groupe": "crustace",
+  "zone": 4,
+  "maree": "Grandes marées, coef > 95",
+  "taille_min": "Voir arrêtés locaux",
+  "rang": "principal",
+  "precaution": "Remettez chaque pierre retournée dans le même sens : des centaines d'animaux vivent dessous. Pêche très réglementée.",
+  "toxicite": null,
+  "autres_noms": [
+   "Langouste rouge"
+  ],
+  "criteres": [
+   "Corps brun-rouge épineux",
+   "Antennes très longues et épaisses",
+   "Pas de grosses pinces",
+   "Taches claires sur la queue"
+  ],
+  "confusions": [
+   "homarus-gammarus"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "20 à 40 cm",
+  "habitat": "Fonds rocheux, au-delà des plus basses mers",
+  "region": "Atlantique, Méditerranée, Manche ouest",
+  "usages": "Exceptionnelle à pied, aux toutes plus grandes marées.",
+  "distinguer": {
+   "homarus-gammarus": "Le homard a deux grosses pinces et il est bleu."
+  }
+ },
+ {
+  "id": "crangon-crangon",
+  "latin": "Crangon crangon",
+  "nom": "Crevette grise",
+  "statut": "comestible",
+  "groupe": "crustace",
+  "zone": 2,
+  "maree": "Mi-marée, coef < 70",
+  "taille_min": "Voir arrêtés locaux",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Crevette grise",
+   "Boucaud"
+  ],
+  "criteres": [
+   "Couleur sable, tachetée",
+   "Corps un peu aplati",
+   "Pas de pointe dentelée sur la tête",
+   "S'enfouit dans le sable"
+  ],
+  "confusions": [
+   "palaemon-serratus"
+  ],
+  "mois": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "4 à 8 cm",
+  "habitat": "Sable des plages et des estuaires, dans les flaques",
+  "region": "Manche, Atlantique",
+  "usages": "Se pêche au haveneau poussé dans l'eau peu profonde. Cuite vivante dans l'eau très salée.",
+  "distinguer": {
+   "palaemon-serratus": "Le bouquet est transparent, rayé, avec une pointe dentelée sur la tête."
+  }
+ },
+ {
+  "id": "palaemon-serratus",
+  "latin": "Palaemon serratus",
+  "nom": "Bouquet",
+  "statut": "comestible",
+  "groupe": "crustace",
+  "zone": 3,
+  "maree": "Bas d'estran, coef 70 à 95",
+  "taille_min": "5 cm",
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Crevette rose",
+   "Crevette bouquet"
+  ],
+  "criteres": [
+   "Corps transparent avec des lignes sombres",
+   "Longue pointe dentelée relevée sur la tête",
+   "Longues antennes",
+   "Devient rose à la cuisson"
+  ],
+  "confusions": [
+   "crangon-crangon"
+  ],
+  "mois": [
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "taille": "6 à 11 cm",
+  "habitat": "Flaques, herbiers et rochers, bas de l'estran",
+  "region": "Manche, Atlantique, Méditerranée",
+  "usages": "Se pêche au haveneau sous les algues et le long des rochers.",
+  "distinguer": {
+   "crangon-crangon": "La crevette grise est couleur sable, sans pointe sur la tête."
+  }
+ },
+ {
+  "id": "pollicipes-pollicipes",
+  "latin": "Pollicipes pollicipes",
+  "nom": "Pouce-pied",
+  "statut": "comestible",
+  "groupe": "crustace",
+  "zone": 3,
+  "maree": "Bas d'estran, coef 70 à 95",
+  "taille_min": "Voir arrêtés locaux",
+  "rang": "principal",
+  "precaution": "Récolte soumise à autorisation et à quotas selon les secteurs ; les rochers battus sont dangereux.",
+  "toxicite": null,
+  "autres_noms": [
+   "Pousse-pied",
+   "Percebe"
+  ],
+  "criteres": [
+   "Pied charnu brun et écailleux",
+   "Tête en griffe faite de plaques blanches",
+   "En grappes serrées dans les fissures",
+   "Toujours là où les vagues frappent"
+  ],
+  "confusions": [
+   "lepas-anatifera"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "3 à 8 cm",
+  "habitat": "Rochers très battus par les vagues",
+  "region": "Bretagne, Atlantique",
+  "usages": "Très recherché, se mange cuit quelques minutes. Ne jamais tourner le dos aux vagues.",
+  "distinguer": {
+   "lepas-anatifera": "L'anatife a un long pied souple et vit sur du bois flotté."
+  }
+ },
+ {
+  "id": "galathea-squamifera",
+  "latin": "Galathea squamifera",
+  "nom": "Galathée",
+  "statut": "sans-interet",
+  "groupe": "crustace",
+  "zone": 3,
+  "maree": "Bas d'estran, coef 70 à 95",
+  "taille_min": null,
+  "rang": "principal",
+  "precaution": "Remettez chaque pierre retournée dans le même sens : des centaines d'animaux vivent dessous.",
+  "toxicite": null,
+  "autres_noms": [
+   "Galathée"
+  ],
+  "criteres": [
+   "Petit corps aplati brun-vert",
+   "Longues pinces étendues devant",
+   "Queue repliée sous le corps",
+   "Recule très vite d'un coup de queue"
+  ],
+  "confusions": [
+   "palaemon-serratus"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "4 à 6 cm",
+  "habitat": "Sous les pierres, bas de l'estran",
+  "region": "Manche, Atlantique, Méditerranée",
+  "usages": "Sans intérêt culinaire.",
+  "distinguer": {
+   "palaemon-serratus": "Le bouquet est une crevette transparente sans grandes pinces."
+  }
+ },
+ {
+  "id": "pachygrapsus-marmoratus",
+  "latin": "Pachygrapsus marmoratus",
+  "nom": "Crabe marbré",
+  "statut": "sans-interet",
+  "groupe": "crustace",
+  "zone": 1,
+  "maree": "Haut de plage, toujours",
+  "taille_min": null,
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Crabe de roche"
+  ],
+  "criteres": [
+   "Carapace presque carrée",
+   "Marbrures violettes et brunes",
+   "Très rapide, file de côté",
+   "Hors de l'eau sur les rochers"
+  ],
+  "confusions": [
+   "carcinus-maenas"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "3 à 4 cm",
+  "habitat": "Rochers du haut de l'estran",
+  "region": "Atlantique sud, Méditerranée, gagne la Manche",
+  "usages": "Sans intérêt culinaire.",
+  "distinguer": {
+   "carcinus-maenas": "Le crabe vert a une carapace en éventail à cinq dents."
+  }
+ },
+ {
+  "id": "porcellana-platycheles",
+  "latin": "Porcellana platycheles",
+  "nom": "Crabe porcelaine",
+  "statut": "sans-interet",
+  "groupe": "crustace",
+  "zone": 2,
+  "maree": "Mi-marée, coef < 70",
+  "taille_min": null,
+  "rang": "principal",
+  "precaution": "Remettez chaque pierre retournée dans le même sens : des centaines d'animaux vivent dessous.",
+  "toxicite": null,
+  "autres_noms": [
+   "Porcellane"
+  ],
+  "criteres": [
+   "Tout petit crabe plat et rond",
+   "Larges pinces aplaties bordées de poils",
+   "Gris-brun",
+   "Collé sous les pierres"
+  ],
+  "confusions": [
+   "carcinus-maenas"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "1 à 1,5 cm",
+  "habitat": "Sous les pierres posées sur la vase",
+  "region": "Manche, Atlantique",
+  "usages": "Sans intérêt culinaire.",
+  "distinguer": {
+   "carcinus-maenas": "Le crabe vert est bien plus grand, sans pinces poilues."
+  }
+ },
+ {
+  "id": "pagurus-bernhardus",
+  "latin": "Pagurus bernhardus",
+  "nom": "Bernard-l'ermite",
+  "statut": "sans-interet",
+  "groupe": "crustace",
+  "zone": 2,
+  "maree": "Mi-marée, coef < 70",
+  "taille_min": null,
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Pagure"
+  ],
+  "criteres": [
+   "Vit dans une coquille vide (bigorneau, bulot)",
+   "Pince droite plus grosse",
+   "Corps rouge-orangé",
+   "Change de coquille en grandissant"
+  ],
+  "confusions": [
+   "buccinum-undatum"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "3 à 10 cm",
+  "habitat": "Flaques et sable, dans des coquilles vides",
+  "region": "Manche, Atlantique",
+  "usages": "Sans intérêt culinaire. Ne ramassez pas de coquilles habitées.",
+  "distinguer": {
+   "buccinum-undatum": "Un bulot vivant a un pied mou et un opercule, pas des pattes."
+  }
+ },
+ {
+  "id": "semibalanus-balanoides",
+  "latin": "Semibalanus balanoides",
+  "nom": "Balane",
+  "statut": "sans-interet",
+  "groupe": "crustace",
+  "zone": 1,
+  "maree": "Haut de plage, toujours",
+  "taille_min": null,
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Gland de mer",
+   "Chapeau chinois (par erreur)"
+  ],
+  "criteres": [
+   "Petits cônes blancs serrés",
+   "Plaques qui s'ouvrent sous l'eau",
+   "Couvrent la roche en tapis rugueux",
+   "Coupantes sous les pieds"
+  ],
+  "confusions": [
+   "patella-vulgata"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "0,5 à 1,5 cm",
+  "habitat": "Rochers du haut de l'estran, en tapis",
+  "region": "Manche, Atlantique",
+  "usages": "Sans intérêt culinaire. Les balanes coupent : marchez avec des chaussures.",
+  "distinguer": {
+   "patella-vulgata": "La patelle est un seul cône bien plus grand, qui se déplace."
+  }
+ },
+ {
+  "id": "lepas-anatifera",
+  "latin": "Lepas anatifera",
+  "nom": "Anatife",
+  "statut": "sans-interet",
+  "groupe": "crustace",
+  "zone": 1,
+  "maree": "Haut de plage, toujours",
+  "taille_min": null,
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Pouce-pied des épaves"
+  ],
+  "criteres": [
+   "Long pied souple et sombre",
+   "Tête aplatie faite de plaques blanc-bleuté",
+   "En grappes sur un objet flottant",
+   "Arrive avec le large"
+  ],
+  "confusions": [
+   "pollicipes-pollicipes"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "5 à 15 cm avec le pied",
+  "habitat": "Sur le bois flotté et les objets échoués",
+  "region": "Toutes les côtes, après les tempêtes",
+  "usages": "Sans intérêt culinaire.",
+  "distinguer": {
+   "pollicipes-pollicipes": "Le pouce-pied a un pied court et épais et vit sur la roche."
+  }
+ },
+ {
+  "id": "ligia-oceanica",
+  "latin": "Ligia oceanica",
+  "nom": "Ligie",
+  "statut": "sans-interet",
+  "groupe": "crustace",
+  "zone": 1,
+  "maree": "Haut de plage, toujours",
+  "taille_min": null,
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Cloporte de mer"
+  ],
+  "criteres": [
+   "Grand cloporte gris-vert",
+   "Longues antennes",
+   "Court très vite sur les rochers",
+   "Sort surtout la nuit"
+  ],
+  "confusions": [
+   "talitrus-saltator"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "2 à 3 cm",
+  "habitat": "Fissures et rochers du haut de plage",
+  "region": "Manche, Atlantique",
+  "usages": "Sans intérêt culinaire.",
+  "distinguer": {
+   "talitrus-saltator": "La puce de mer saute et vit dans le sable et les algues échouées."
+  }
+ },
+ {
+  "id": "talitrus-saltator",
+  "latin": "Talitrus saltator",
+  "nom": "Puce de mer",
+  "statut": "sans-interet",
+  "groupe": "crustace",
+  "zone": 1,
+  "maree": "Haut de plage, toujours",
+  "taille_min": null,
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Talitre"
+  ],
+  "criteres": [
+   "Petit, beige",
+   "Saute en tous sens quand on soulève les algues",
+   "Corps aplati sur les côtés",
+   "Actif la nuit"
+  ],
+  "confusions": [
+   "ligia-oceanica"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "1 à 2 cm",
+  "habitat": "Sable du haut de plage, sous les algues échouées",
+  "region": "Toutes les côtes sableuses",
+  "usages": "Sans intérêt culinaire. Ne pique pas.",
+  "distinguer": {
+   "ligia-oceanica": "La ligie ne saute pas et court sur les rochers."
+  }
+ },
+ {
+  "id": "paracentrotus-lividus",
+  "latin": "Paracentrotus lividus",
+  "nom": "Oursin violet",
+  "statut": "comestible",
+  "groupe": "autre",
+  "zone": 4,
+  "maree": "Grandes marées, coef > 95",
+  "taille_min": "5 cm (sans piquants)",
+  "rang": "principal",
+  "precaution": "Avant de ramasser, vérifiez que la zone est ouverte à la pêche à pied (classement sanitaire, biotoxines) : renseignez-vous en mairie ou auprès de l'ARS. Pêche ouverte seulement en hiver dans la plupart des départements, avec taille minimale et quotas.",
+  "toxicite": null,
+  "autres_noms": [
+   "Châtaigne de mer",
+   "Oursin comestible"
+  ],
+  "criteres": [
+   "Piquants assez longs, violets, verts ou bruns",
+   "Se loge dans un creux de la roche",
+   "Se couvre de petits débris (coquilles, algues)",
+   "Bouche en dessous, au centre"
+  ],
+  "confusions": [
+   "psammechinus-miliaris",
+   "arbacia-lixula"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   11,
+   12
+  ],
+  "taille": "5 à 7 cm sans les piquants",
+  "habitat": "Rochers et flaques, souvent dans des creux qu'il a creusés",
+  "region": "Atlantique, Méditerranée, Manche ouest",
+  "usages": "On mange les cinq langues orange (les gonades). Gants épais indispensables.",
+  "distinguer": {
+   "psammechinus-miliaris": "L'oursin grimpeur est petit et vert, aux piquants courts.",
+   "arbacia-lixula": "L'oursin noir est noir mat, sans débris sur lui, et ne se mange pas."
+  }
+ },
+ {
+  "id": "psammechinus-miliaris",
+  "latin": "Psammechinus miliaris",
+  "nom": "Oursin grimpeur",
+  "statut": "sans-interet",
+  "groupe": "autre",
+  "zone": 3,
+  "maree": "Bas d'estran, coef 70 à 95",
+  "taille_min": null,
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Oursin vert"
+  ],
+  "criteres": [
+   "Petit, vert",
+   "Piquants courts à bout violet",
+   "Souvent caché sous les pierres",
+   "Se couvre parfois de débris"
+  ],
+  "confusions": [
+   "paracentrotus-lividus"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "2 à 4 cm",
+  "habitat": "Sous les pierres et dans les algues",
+  "region": "Manche, Atlantique",
+  "usages": "Sans intérêt culinaire, trop petit.",
+  "distinguer": {
+   "paracentrotus-lividus": "L'oursin violet est plus grand, aux piquants longs."
+  }
+ },
+ {
+  "id": "arbacia-lixula",
+  "latin": "Arbacia lixula",
+  "nom": "Oursin noir",
+  "statut": "sans-interet",
+  "groupe": "autre",
+  "zone": 3,
+  "maree": "Bas d'estran, coef 70 à 95",
+  "taille_min": null,
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Oursin noir"
+  ],
+  "criteres": [
+   "Noir mat, sans reflets",
+   "Piquants longs et rigides",
+   "Ne se couvre jamais de débris",
+   "Sur la roche nue"
+  ],
+  "confusions": [
+   "paracentrotus-lividus"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "4 à 6 cm",
+  "habitat": "Rochers éclairés, Méditerranée",
+  "region": "Méditerranée",
+  "usages": "Non comestible (presque pas de gonades). Ses piquants cassent dans la peau.",
+  "distinguer": {
+   "paracentrotus-lividus": "L'oursin violet a des reflets colorés et se couvre de débris."
+  }
+ },
+ {
+  "id": "centrostephanus-longispinus",
+  "latin": "Centrostephanus longispinus",
+  "nom": "Oursin diadème",
+  "statut": "toxique",
+  "groupe": "autre",
+  "zone": 4,
+  "maree": "Grandes marées, coef > 95",
+  "taille_min": null,
+  "rang": "principal",
+  "precaution": "Espèce protégée : ne la touchez pas.",
+  "toxicite": null,
+  "autres_noms": [
+   "Oursin à longs piquants"
+  ],
+  "criteres": [
+   "Piquants très longs et fins",
+   "Annelés de violet et de blanc",
+   "Bouge ses piquants quand on approche",
+   "Plutôt en profondeur"
+  ],
+  "confusions": [
+   "arbacia-lixula"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "4 à 6 cm, piquants jusqu'à 15 cm",
+  "habitat": "Fonds rocheux, Méditerranée",
+  "region": "Méditerranée",
+  "usages": "Interdit.",
+  "distinguer": {
+   "arbacia-lixula": "L'oursin noir a des piquants bien plus courts, noirs."
+  }
+ },
+ {
+  "id": "asterias-rubens",
+  "latin": "Asterias rubens",
+  "nom": "Étoile de mer commune",
+  "statut": "sans-interet",
+  "groupe": "autre",
+  "zone": 3,
+  "maree": "Bas d'estran, coef 70 à 95",
+  "taille_min": null,
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Étoile commune",
+   "Étoile rouge"
+  ],
+  "criteres": [
+   "Cinq bras assez épais",
+   "Orangée à violacée",
+   "Rangée de petites bosses blanches sur chaque bras",
+   "Souvent sur les moules qu'elle mange"
+  ],
+  "confusions": [
+   "marthasterias-glacialis",
+   "asterina-gibbosa"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "10 à 30 cm",
+  "habitat": "Rochers, moulières, sable",
+  "region": "Manche, Atlantique",
+  "usages": "Sans intérêt culinaire. Remettez-la à l'eau : elle meurt vite au soleil.",
+  "distinguer": {
+   "marthasterias-glacialis": "L'étoile glaciaire est grise-verte, hérissée de grosses épines.",
+   "asterina-gibbosa": "L'étoile-coussin est petite et presque pentagonale."
+  }
+ },
+ {
+  "id": "marthasterias-glacialis",
+  "latin": "Marthasterias glacialis",
+  "nom": "Étoile glaciaire",
+  "statut": "sans-interet",
+  "groupe": "autre",
+  "zone": 4,
+  "maree": "Grandes marées, coef > 95",
+  "taille_min": null,
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Étoile épineuse"
+  ],
+  "criteres": [
+   "Grands bras longs et fins",
+   "Hérissée de grosses épines blanches",
+   "Gris-vert à brun-rose",
+   "Bras qui se terminent en pointe relevée"
+  ],
+  "confusions": [
+   "asterias-rubens"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "20 à 50 cm",
+  "habitat": "Fonds rocheux, bas de l'estran",
+  "region": "Manche, Atlantique, Méditerranée",
+  "usages": "Sans intérêt culinaire.",
+  "distinguer": {
+   "asterias-rubens": "L'étoile commune est orangée et sans grosses épines."
+  }
+ },
+ {
+  "id": "asterina-gibbosa",
+  "latin": "Asterina gibbosa",
+  "nom": "Étoile-coussin",
+  "statut": "sans-interet",
+  "groupe": "autre",
+  "zone": 2,
+  "maree": "Mi-marée, coef < 70",
+  "taille_min": null,
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Étoile bossue"
+  ],
+  "criteres": [
+   "Petite, presque pentagonale",
+   "Bras très courts",
+   "Vert olive à orangé",
+   "Dessus un peu bombé, rugueux"
+  ],
+  "confusions": [
+   "asterias-rubens"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "2 à 5 cm",
+  "habitat": "Sous les pierres et dans les flaques",
+  "region": "Manche, Atlantique, Méditerranée",
+  "usages": "Sans intérêt culinaire.",
+  "distinguer": {
+   "asterias-rubens": "L'étoile commune a de longs bras bien séparés."
+  }
+ },
+ {
+  "id": "ophiothrix-fragilis",
+  "latin": "Ophiothrix fragilis",
+  "nom": "Ophiure",
+  "statut": "sans-interet",
+  "groupe": "autre",
+  "zone": 3,
+  "maree": "Bas d'estran, coef 70 à 95",
+  "taille_min": null,
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Ophiure fragile"
+  ],
+  "criteres": [
+   "Petit disque central bien distinct",
+   "Cinq bras très fins et épineux",
+   "Bouge en serpentant",
+   "Perd facilement un bras"
+  ],
+  "confusions": [
+   "asterina-gibbosa"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "Disque de 2 cm, bras de 10 cm",
+  "habitat": "Sous les pierres, bas de l'estran",
+  "region": "Manche, Atlantique, Méditerranée",
+  "usages": "Sans intérêt culinaire. Très fragile : ne la saisissez pas par un bras.",
+  "distinguer": {
+   "asterina-gibbosa": "L'étoile-coussin n'a pas de disque séparé des bras."
+  }
+ },
+ {
+  "id": "octopus-vulgaris",
+  "latin": "Octopus vulgaris",
+  "nom": "Poulpe",
+  "statut": "comestible",
+  "groupe": "autre",
+  "zone": 4,
+  "maree": "Grandes marées, coef > 95",
+  "taille_min": "Voir arrêtés locaux",
+  "rang": "principal",
+  "precaution": "Réglementation variable selon les régions (poids minimal, périodes). Un bec peut mordre.",
+  "toxicite": null,
+  "autres_noms": [
+   "Pieuvre"
+  ],
+  "criteres": [
+   "Huit bras à deux rangées de ventouses",
+   "Change de couleur et de texture",
+   "Entrée du terrier entourée de coquilles vides",
+   "Très discret le jour"
+  ],
+  "confusions": [
+   "aplysia-punctata"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "50 cm à 1 m, bras compris",
+  "habitat": "Trous de rochers, bas de l'estran",
+  "region": "Atlantique, Méditerranée, Manche ouest",
+  "usages": "Comestible et apprécié. Respectez les petits individus.",
+  "distinguer": {
+   "aplysia-punctata": "Le lièvre de mer est une limace sans bras."
+  }
+ },
+ {
+  "id": "actinia-equina",
+  "latin": "Actinia equina",
+  "nom": "Anémone tomate",
+  "statut": "sans-interet",
+  "groupe": "autre",
+  "zone": 1,
+  "maree": "Haut de plage, toujours",
+  "taille_min": null,
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Tomate de mer",
+   "Actinie"
+  ],
+  "criteres": [
+   "Boule rouge luisante à marée basse",
+   "Tentacules rouges sortis sous l'eau",
+   "Petites perles bleues sous les tentacules",
+   "Collée à la roche"
+  ],
+  "confusions": [
+   "anemonia-viridis"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "3 à 6 cm",
+  "habitat": "Rochers du haut et du milieu de l'estran",
+  "region": "Manche, Atlantique, Méditerranée",
+  "usages": "Sans intérêt culinaire. Ne l'arrachez pas : elle en meurt.",
+  "distinguer": {
+   "anemonia-viridis": "L'anémone verte garde ses longs tentacules verts sortis."
+  }
+ },
+ {
+  "id": "anemonia-viridis",
+  "latin": "Anemonia viridis",
+  "nom": "Anémone verte",
+  "statut": "sans-interet",
+  "groupe": "autre",
+  "zone": 2,
+  "maree": "Mi-marée, coef < 70",
+  "taille_min": null,
+  "rang": "principal",
+  "precaution": "Urticante : évitez de la toucher, surtout avec le visage ou les bras.",
+  "toxicite": null,
+  "autres_noms": [
+   "Ortie de mer",
+   "Anémone de mer"
+  ],
+  "criteres": [
+   "Longs tentacules verts ou gris à bout violet",
+   "Ne rentre jamais ses tentacules",
+   "Collée à la roche",
+   "Collante au toucher"
+  ],
+  "confusions": [
+   "actinia-equina"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "5 à 10 cm",
+  "habitat": "Rochers éclairés et flaques",
+  "region": "Manche, Atlantique, Méditerranée",
+  "usages": "Consommée en beignets en Espagne, mais urticante crue : sans intérêt ici.",
+  "distinguer": {
+   "actinia-equina": "L'anémone tomate est une boule rouge à marée basse."
+  }
+ },
+ {
+  "id": "lipophrys-pholis",
+  "latin": "Lipophrys pholis",
+  "nom": "Blennie",
+  "statut": "sans-interet",
+  "groupe": "autre",
+  "zone": 2,
+  "maree": "Mi-marée, coef < 70",
+  "taille_min": null,
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Cabot",
+   "Mordocet"
+  ],
+  "criteres": [
+   "Tête ronde, grosses lèvres",
+   "Pas d'écailles, peau gluante",
+   "Marbré de vert et de brun",
+   "Peut rester hors de l'eau à marée basse"
+  ],
+  "confusions": [
+   "echiichthys-vipera"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "10 à 16 cm",
+  "habitat": "Flaques et fissures des rochers",
+  "region": "Manche, Atlantique",
+  "usages": "Sans intérêt culinaire. Inoffensif.",
+  "distinguer": {
+   "echiichthys-vipera": "La vive vit enfouie dans le sable, avec une nageoire noire sur le dos."
+  }
+ },
+ {
+  "id": "echiichthys-vipera",
+  "latin": "Echiichthys vipera",
+  "nom": "Petite vive",
+  "statut": "mortel",
+  "groupe": "autre",
+  "zone": 2,
+  "maree": "Mi-marée, coef < 70",
+  "taille_min": null,
+  "rang": "principal",
+  "precaution": "Piqûre très douloureuse en marchant pieds nus. Portez des chaussures. En cas de piqûre : eau très chaude (40 à 45 °C, sans se brûler) pendant 30 minutes, et le 15 en cas de malaise.",
+  "toxicite": null,
+  "autres_noms": [
+   "Vive",
+   "Vive araignée"
+  ],
+  "criteres": [
+   "Petit poisson jaune-beige",
+   "Enfoui dans le sable, seuls les yeux dépassent",
+   "Nageoire du dos noire, à épines venimeuses",
+   "Yeux sur le dessus de la tête"
+  ],
+  "confusions": [
+   "trachinus-draco",
+   "lipophrys-pholis"
+  ],
+  "mois": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "10 à 15 cm",
+  "habitat": "Enfouie dans le sable, au bord de l'eau",
+  "region": "Manche, Atlantique, Méditerranée",
+  "usages": "Se fait piquer surtout en été, à marée basse, dans l'eau peu profonde.",
+  "distinguer": {
+   "trachinus-draco": "La grande vive est bien plus grande et vit plus au large.",
+   "lipophrys-pholis": "La blennie a une tête ronde et vit dans les flaques de rochers."
+  }
+ },
+ {
+  "id": "trachinus-draco",
+  "latin": "Trachinus draco",
+  "nom": "Grande vive",
+  "statut": "mortel",
+  "groupe": "autre",
+  "zone": 4,
+  "maree": "Grandes marées, coef > 95",
+  "taille_min": null,
+  "rang": "principal",
+  "precaution": "Piqûre très douloureuse, même poisson mort. Mêmes gestes que pour la petite vive.",
+  "toxicite": null,
+  "autres_noms": [
+   "Grande vive"
+  ],
+  "criteres": [
+   "Corps allongé jaune-gris rayé en biais",
+   "Nageoire du dos noire et épines sur les ouïes, venimeuses",
+   "Bouche relevée",
+   "S'enfouit dans le sable"
+  ],
+  "confusions": [
+   "echiichthys-vipera"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "25 à 40 cm",
+  "habitat": "Fonds de sable, au-delà des basses mers",
+  "region": "Manche, Atlantique, Méditerranée",
+  "usages": "Bonne à manger, mais à manipuler avec des gants épais : coupez les épines.",
+  "distinguer": {
+   "echiichthys-vipera": "La petite vive dépasse rarement 15 cm et vit au bord de l'eau."
+  }
+ },
+ {
+  "id": "physalia-physalis",
+  "latin": "Physalia physalis",
+  "nom": "Galère portugaise",
+  "statut": "mortel",
+  "groupe": "autre",
+  "zone": 1,
+  "maree": "Haut de plage, toujours",
+  "taille_min": null,
+  "rang": "principal",
+  "precaution": "Très dangereuse, même échouée et morte : ne la touchez jamais. En cas de piqûre : rincez à l'eau de mer (jamais d'eau douce), retirez les filaments avec une carte, sans frotter. Appelez le 15 en cas de malaise, de gêne respiratoire ou chez un enfant.",
+  "toxicite": null,
+  "autres_noms": [
+   "Physalie",
+   "Vessie de mer"
+  ],
+  "criteres": [
+   "Flotteur gonflé bleu-violet, comme un ballon",
+   "Crête rose sur le dessus",
+   "Filaments bleus très longs",
+   "Arrive en nombre après les tempêtes"
+  ],
+  "confusions": [
+   "pelagia-noctiluca"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "Flotteur de 10 à 30 cm, filaments de plusieurs mètres",
+  "habitat": "Échouée sur les plages après les vents d'ouest",
+  "region": "Atlantique, parfois Manche",
+  "usages": "Signalez sa présence au poste de secours.",
+  "distinguer": {
+   "pelagia-noctiluca": "La pélagie est une vraie méduse rose, sans flotteur."
+  }
+ },
+ {
+  "id": "pelagia-noctiluca",
+  "latin": "Pelagia noctiluca",
+  "nom": "Pélagie",
+  "statut": "mortel",
+  "groupe": "autre",
+  "zone": 1,
+  "maree": "Haut de plage, toujours",
+  "taille_min": null,
+  "rang": "principal",
+  "precaution": "Piqûre très douloureuse. En cas de piqûre : rincez à l'eau de mer (jamais d'eau douce), retirez les filaments avec une carte, sans frotter. Appelez le 15 en cas de malaise, de gêne respiratoire ou chez un enfant.",
+  "toxicite": null,
+  "autres_noms": [
+   "Méduse mauve"
+  ],
+  "criteres": [
+   "Ombrelle rose-mauve",
+   "Couverte de petites verrues",
+   "Huit filaments fins et quatre bras",
+   "Lumineuse la nuit"
+  ],
+  "confusions": [
+   "chrysaora-hysoscella",
+   "aurelia-aurita"
+  ],
+  "mois": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "5 à 10 cm",
+  "habitat": "Pleine eau, échouée sur les plages",
+  "region": "Méditerranée, Atlantique",
+  "usages": "Sans intérêt.",
+  "distinguer": {
+   "chrysaora-hysoscella": "La méduse rayonnée porte des rayures brunes en V.",
+   "aurelia-aurita": "L'aurélie est transparente, avec quatre anneaux."
+  }
+ },
+ {
+  "id": "cyanea-capillata",
+  "latin": "Cyanea capillata",
+  "nom": "Cyanée chevelue",
+  "statut": "mortel",
+  "groupe": "autre",
+  "zone": 1,
+  "maree": "Haut de plage, toujours",
+  "taille_min": null,
+  "rang": "principal",
+  "precaution": "Piqûre forte, même échouée. En cas de piqûre : rincez à l'eau de mer (jamais d'eau douce), retirez les filaments avec une carte, sans frotter. Appelez le 15 en cas de malaise, de gêne respiratoire ou chez un enfant.",
+  "toxicite": null,
+  "autres_noms": [
+   "Crinière de lion"
+  ],
+  "criteres": [
+   "Grande ombrelle brun-rouge à jaune",
+   "Masse de filaments très longs",
+   "Bras plissés comme des rideaux",
+   "Surtout en Manche"
+  ],
+  "confusions": [
+   "chrysaora-hysoscella"
+  ],
+  "mois": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "20 à 50 cm",
+  "habitat": "Pleine eau, échouée",
+  "region": "Manche, Atlantique nord",
+  "usages": "Sans intérêt.",
+  "distinguer": {
+   "chrysaora-hysoscella": "La méduse rayonnée a des rayures brunes nettes en V."
+  }
+ },
+ {
+  "id": "chrysaora-hysoscella",
+  "latin": "Chrysaora hysoscella",
+  "nom": "Méduse rayonnée",
+  "statut": "mortel",
+  "groupe": "autre",
+  "zone": 1,
+  "maree": "Haut de plage, toujours",
+  "taille_min": null,
+  "rang": "principal",
+  "precaution": "Piqûre douloureuse. En cas de piqûre : rincez à l'eau de mer (jamais d'eau douce), retirez les filaments avec une carte, sans frotter. Appelez le 15 en cas de malaise, de gêne respiratoire ou chez un enfant.",
+  "toxicite": null,
+  "autres_noms": [
+   "Méduse boussole"
+  ],
+  "criteres": [
+   "Ombrelle blanc-jaune",
+   "Seize rayures brunes en V, comme une boussole",
+   "Longs filaments fins",
+   "Bord brun"
+  ],
+  "confusions": [
+   "cyanea-capillata",
+   "pelagia-noctiluca"
+  ],
+  "mois": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "15 à 30 cm",
+  "habitat": "Pleine eau, échouée",
+  "region": "Manche, Atlantique, Méditerranée",
+  "usages": "Sans intérêt.",
+  "distinguer": {
+   "cyanea-capillata": "La cyanée est brun-rouge, sans rayures en V.",
+   "pelagia-noctiluca": "La pélagie est petite, rose et couverte de verrues."
+  }
+ },
+ {
+  "id": "rhizostoma-pulmo",
+  "latin": "Rhizostoma pulmo",
+  "nom": "Rhizostome",
+  "statut": "sans-interet",
+  "groupe": "autre",
+  "zone": 1,
+  "maree": "Haut de plage, toujours",
+  "taille_min": null,
+  "rang": "principal",
+  "precaution": "Peu urticante, mais évitez de la toucher (yeux, peau sensible).",
+  "toxicite": null,
+  "autres_noms": [
+   "Poumon de mer",
+   "Méduse chou-fleur"
+  ],
+  "criteres": [
+   "Grosse ombrelle blanche et ferme",
+   "Bord violet-bleu",
+   "Bras épais en chou-fleur, pas de filaments",
+   "Très grande"
+  ],
+  "confusions": [
+   "aurelia-aurita"
+  ],
+  "mois": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "30 à 60 cm",
+  "habitat": "Pleine eau, souvent échouée en été",
+  "region": "Manche, Atlantique, Méditerranée",
+  "usages": "Sans intérêt.",
+  "distinguer": {
+   "aurelia-aurita": "L'aurélie est fine, transparente, avec quatre anneaux."
+  }
+ },
+ {
+  "id": "aurelia-aurita",
+  "latin": "Aurelia aurita",
+  "nom": "Aurélie",
+  "statut": "sans-interet",
+  "groupe": "autre",
+  "zone": 1,
+  "maree": "Haut de plage, toujours",
+  "taille_min": null,
+  "rang": "principal",
+  "precaution": "Très peu urticante, mais ne la manipulez pas.",
+  "toxicite": null,
+  "autres_noms": [
+   "Méduse lune"
+  ],
+  "criteres": [
+   "Ombrelle plate et transparente",
+   "Quatre anneaux violets au centre",
+   "Courtes franges sur le bord",
+   "Souvent en grand nombre"
+  ],
+  "confusions": [
+   "rhizostoma-pulmo",
+   "pelagia-noctiluca"
+  ],
+  "mois": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "taille": "10 à 25 cm",
+  "habitat": "Pleine eau, échouée",
+  "region": "Toutes les côtes",
+  "usages": "Sans intérêt.",
+  "distinguer": {
+   "rhizostoma-pulmo": "Le rhizostome est épais, blanc, avec de gros bras.",
+   "pelagia-noctiluca": "La pélagie est rose et piquante."
+  }
+ },
+ {
+  "id": "palmaria-palmata",
+  "latin": "Palmaria palmata",
+  "nom": "Dulse",
+  "statut": "comestible",
+  "groupe": "algue",
+  "zone": 3,
+  "maree": "Bas d'estran, coef 70 à 95",
+  "taille_min": "Voir arrêtés locaux",
+  "rang": "principal",
+  "precaution": "Ne cueillez que dans une eau propre, loin des ports, des rejets et des algues vertes en décomposition. Coupez au-dessus du pied, sans arracher.",
+  "toxicite": null,
+  "autres_noms": [
+   "Goémon à vache",
+   "Dillisk"
+  ],
+  "criteres": [
+   "Lames plates et souples, rouge sombre",
+   "Se divisent en éventail, en lanières larges",
+   "Petites pousses sur les bords",
+   "Texture de cuir fin"
+  ],
+  "confusions": [
+   "chondrus-crispus",
+   "porphyra-umbilicalis"
+  ],
+  "mois": [
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "taille": "20 à 50 cm",
+  "habitat": "Sur les rochers et les pieds de laminaires, bas de l'estran",
+  "region": "Manche, Atlantique",
+  "usages": "Goût iodé et noisette. Se mange crue en salade, séchée en paillettes ou poêlée.",
+  "distinguer": {
+   "chondrus-crispus": "Le pioka forme de petites touffes frisées et dures.",
+   "porphyra-umbilicalis": "La nori est une membrane très fine et transparente."
+  }
+ },
+ {
+  "id": "ulva-lactuca",
+  "latin": "Ulva lactuca",
+  "nom": "Laitue de mer",
+  "statut": "comestible",
+  "groupe": "algue",
+  "zone": 2,
+  "maree": "Mi-marée, coef < 70",
+  "taille_min": "Voir arrêtés locaux",
+  "rang": "principal",
+  "precaution": "Ne cueillez que dans une eau propre, loin des ports, des rejets et des algues vertes en décomposition. Coupez au-dessus du pied, sans arracher. Ne ramassez jamais les ulves échouées en tas : en pourrissant, elles dégagent un gaz toxique (sulfure d'hydrogène).",
+  "toxicite": null,
+  "autres_noms": [
+   "Ulve",
+   "Salade de mer"
+  ],
+  "criteres": [
+   "Vert vif, translucide",
+   "Fine comme une feuille de salade froissée",
+   "Bords ondulés, souvent percés",
+   "Pousse aussi sur les cailloux et les coquilles"
+  ],
+  "confusions": [
+   "porphyra-umbilicalis"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "10 à 50 cm",
+  "habitat": "Rochers, flaques, vasières, du haut au bas de l'estran",
+  "region": "Toutes les côtes",
+  "usages": "Crue en salade, en tartare ou séchée. Ne prendre que des ulves fixées et fraîches.",
+  "distinguer": {
+   "porphyra-umbilicalis": "La nori est violacée à brune, jamais vert vif."
+  }
+ },
+ {
+  "id": "porphyra-umbilicalis",
+  "latin": "Porphyra umbilicalis",
+  "nom": "Nori",
+  "statut": "comestible",
+  "groupe": "algue",
+  "zone": 1,
+  "maree": "Haut de plage, toujours",
+  "taille_min": "Voir arrêtés locaux",
+  "rang": "principal",
+  "precaution": "Ne cueillez que dans une eau propre, loin des ports, des rejets et des algues vertes en décomposition. Coupez au-dessus du pied, sans arracher.",
+  "toxicite": null,
+  "autres_noms": [
+   "Porphyre",
+   "Laver"
+  ],
+  "criteres": [
+   "Membrane très fine et transparente",
+   "Violacée à brun-olive, verdit au soleil",
+   "Fixée en un seul point",
+   "Collée à la roche à marée basse comme du plastique"
+  ],
+  "confusions": [
+   "ulva-lactuca",
+   "palmaria-palmata"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   11,
+   12
+  ],
+  "taille": "10 à 30 cm",
+  "habitat": "Rochers du haut de l'estran, battus par les vagues",
+  "region": "Manche, Atlantique",
+  "usages": "C'est l'algue des makis une fois séchée et pressée. Grillée, elle se mange comme des chips.",
+  "distinguer": {
+   "ulva-lactuca": "L'ulve est vert vif.",
+   "palmaria-palmata": "La dulse est plus épaisse, rouge sombre, en éventail."
+  }
+ },
+ {
+  "id": "chondrus-crispus",
+  "latin": "Chondrus crispus",
+  "nom": "Pioka",
+  "statut": "comestible",
+  "groupe": "algue",
+  "zone": 3,
+  "maree": "Bas d'estran, coef 70 à 95",
+  "taille_min": "Voir arrêtés locaux",
+  "rang": "principal",
+  "precaution": "Ne cueillez que dans une eau propre, loin des ports, des rejets et des algues vertes en décomposition. Coupez au-dessus du pied, sans arracher.",
+  "toxicite": null,
+  "autres_noms": [
+   "Lichen carragheen",
+   "Mousse d'Irlande"
+  ],
+  "criteres": [
+   "Petite touffe frisée",
+   "Rouge-violet à brun, verdit au soleil",
+   "Reflets bleutés irisés sous l'eau",
+   "Ferme et cartilagineuse"
+  ],
+  "confusions": [
+   "palmaria-palmata",
+   "corallina-officinalis"
+  ],
+  "mois": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "taille": "5 à 15 cm",
+  "habitat": "Rochers du bas de l'estran",
+  "region": "Manche, Atlantique",
+  "usages": "Gélifiant naturel : bouillie dans du lait, elle donne des flans (le far au pioka breton).",
+  "distinguer": {
+   "palmaria-palmata": "La dulse forme de grandes lames plates et souples.",
+   "corallina-officinalis": "La coralline est rose, dure et calcaire."
+  }
+ },
+ {
+  "id": "himanthalia-elongata",
+  "latin": "Himanthalia elongata",
+  "nom": "Haricot de mer",
+  "statut": "comestible",
+  "groupe": "algue",
+  "zone": 3,
+  "maree": "Bas d'estran, coef 70 à 95",
+  "taille_min": "Voir arrêtés locaux",
+  "rang": "principal",
+  "precaution": "Ne cueillez que dans une eau propre, loin des ports, des rejets et des algues vertes en décomposition. Coupez au-dessus du pied, sans arracher.",
+  "toxicite": null,
+  "autres_noms": [
+   "Spaghetti de mer"
+  ],
+  "criteres": [
+   "Petit bouton en forme de champignon fixé à la roche",
+   "Très longues lanières plates qui en partent",
+   "Brun-olive",
+   "Pas de flotteurs"
+  ],
+  "confusions": [
+   "fucus-serratus",
+   "laminaria-digitata"
+  ],
+  "mois": [
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "taille": "1 à 3 m",
+  "habitat": "Rochers du bas de l'estran, eaux battues",
+  "region": "Manche, Atlantique",
+  "usages": "Cuite al dente comme des haricots verts ou des pâtes. Se récolte jeune, au printemps.",
+  "distinguer": {
+   "fucus-serratus": "Le fucus denté a des bords en scie et une nervure.",
+   "laminaria-digitata": "Le kombu est une grande lame découpée en doigts."
+  }
+ },
+ {
+  "id": "fucus-vesiculosus",
+  "latin": "Fucus vesiculosus",
+  "nom": "Fucus vésiculeux",
+  "statut": "comestible",
+  "groupe": "algue",
+  "zone": 1,
+  "maree": "Haut de plage, toujours",
+  "taille_min": "Voir arrêtés locaux",
+  "rang": "principal",
+  "precaution": "Ne cueillez que dans une eau propre, loin des ports, des rejets et des algues vertes en décomposition. Coupez au-dessus du pied, sans arracher.",
+  "toxicite": null,
+  "autres_noms": [
+   "Varech vésiculeux",
+   "Goémon noir"
+  ],
+  "criteres": [
+   "Brun-olive, se divise en deux à chaque branche",
+   "Nervure au milieu",
+   "Flotteurs ronds par paires",
+   "Bords lisses"
+  ],
+  "confusions": [
+   "fucus-serratus",
+   "ascophyllum-nodosum"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "30 à 90 cm",
+  "habitat": "Rochers du haut et du milieu de l'estran",
+  "region": "Manche, Atlantique",
+  "usages": "Comestible jeune, en petite quantité (riche en iode). Utilisé comme engrais.",
+  "distinguer": {
+   "fucus-serratus": "Le fucus denté a des bords en dents de scie et pas de flotteurs.",
+   "ascophyllum-nodosum": "L'ascophylle a de longues lanières sans nervure et des flotteurs un à un."
+  }
+ },
+ {
+  "id": "fucus-serratus",
+  "latin": "Fucus serratus",
+  "nom": "Fucus denté",
+  "statut": "sans-interet",
+  "groupe": "algue",
+  "zone": 2,
+  "maree": "Mi-marée, coef < 70",
+  "taille_min": null,
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Varech denté"
+  ],
+  "criteres": [
+   "Bords découpés en dents de scie",
+   "Nervure au milieu",
+   "Pas de flotteurs",
+   "Brun-orangé"
+  ],
+  "confusions": [
+   "fucus-vesiculosus"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "30 à 60 cm",
+  "habitat": "Bas de l'estran",
+  "region": "Manche, Atlantique",
+  "usages": "Peu consommé. Abrite beaucoup d'animaux : soulevez-le doucement.",
+  "distinguer": {
+   "fucus-vesiculosus": "Le fucus vésiculeux a des bords lisses et des flotteurs par paires."
+  }
+ },
+ {
+  "id": "ascophyllum-nodosum",
+  "latin": "Ascophyllum nodosum",
+  "nom": "Ascophylle",
+  "statut": "sans-interet",
+  "groupe": "algue",
+  "zone": 2,
+  "maree": "Mi-marée, coef < 70",
+  "taille_min": null,
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Goémon noir",
+   "Ascophylle noueuse"
+  ],
+  "criteres": [
+   "Longues lanières étroites sans nervure",
+   "Gros flotteurs ovales un à un, en chapelet",
+   "Brun-olive",
+   "Forme d'épais tapis sur les rochers"
+  ],
+  "confusions": [
+   "fucus-vesiculosus"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "0,5 à 2 m",
+  "habitat": "Rochers abrités, milieu de l'estran",
+  "region": "Manche, Atlantique",
+  "usages": "Récolté pour l'agriculture et les alginates. Glissant : marchez prudemment.",
+  "distinguer": {
+   "fucus-vesiculosus": "Le fucus vésiculeux a une nervure et des flotteurs par paires."
+  }
+ },
+ {
+  "id": "pelvetia-canaliculata",
+  "latin": "Pelvetia canaliculata",
+  "nom": "Pelvétie",
+  "statut": "sans-interet",
+  "groupe": "algue",
+  "zone": 1,
+  "maree": "Haut de plage, toujours",
+  "taille_min": null,
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Pelvétie"
+  ],
+  "criteres": [
+   "Petite touffe brune",
+   "Branches roulées en gouttière",
+   "Pas de nervure ni de flotteurs",
+   "Sèche et noire à marée basse"
+  ],
+  "confusions": [
+   "fucus-vesiculosus"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "5 à 15 cm",
+  "habitat": "Tout en haut des rochers, à peine mouillée aux marées hautes",
+  "region": "Manche, Atlantique",
+  "usages": "Sans intérêt culinaire. Marque la limite haute de l'estran.",
+  "distinguer": {
+   "fucus-vesiculosus": "Le fucus vésiculeux est plus grand, avec une nervure et des flotteurs."
+  }
+ },
+ {
+  "id": "undaria-pinnatifida",
+  "latin": "Undaria pinnatifida",
+  "nom": "Wakamé",
+  "statut": "comestible",
+  "groupe": "algue",
+  "zone": 4,
+  "maree": "Grandes marées, coef > 95",
+  "taille_min": "Voir arrêtés locaux",
+  "rang": "principal",
+  "precaution": "Ne cueillez que dans une eau propre, loin des ports, des rejets et des algues vertes en décomposition. Coupez au-dessus du pied, sans arracher.",
+  "toxicite": null,
+  "autres_noms": [
+   "Wakame"
+  ],
+  "criteres": [
+   "Grande lame brune avec une nervure au milieu",
+   "Lame découpée en ailes de chaque côté",
+   "Pied avec une collerette ondulée",
+   "Souvent près des ports"
+  ],
+  "confusions": [
+   "alaria-esculenta",
+   "saccharina-latissima"
+  ],
+  "mois": [
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "taille": "1 à 2 m",
+  "habitat": "Rochers, ports, parcs à huîtres, bas de l'estran",
+  "region": "Bretagne, Atlantique",
+  "usages": "Introduite d'Asie. Excellente en soupe miso ou en salade, cuite une minute.",
+  "distinguer": {
+   "alaria-esculenta": "Le wakamé atlantique a une lame entière, non découpée.",
+   "saccharina-latissima": "Le kombu royal n'a pas de nervure."
+  }
+ },
+ {
+  "id": "alaria-esculenta",
+  "latin": "Alaria esculenta",
+  "nom": "Wakamé atlantique",
+  "statut": "comestible",
+  "groupe": "algue",
+  "zone": 4,
+  "maree": "Grandes marées, coef > 95",
+  "taille_min": "Voir arrêtés locaux",
+  "rang": "principal",
+  "precaution": "Ne cueillez que dans une eau propre, loin des ports, des rejets et des algues vertes en décomposition. Coupez au-dessus du pied, sans arracher.",
+  "toxicite": null,
+  "autres_noms": [
+   "Alarie"
+  ],
+  "criteres": [
+   "Longue lame entière avec une nervure au milieu",
+   "Bords fins et ondulés, souvent déchirés",
+   "Petites lames en grappe sur le pied",
+   "Brun-olive"
+  ],
+  "confusions": [
+   "undaria-pinnatifida"
+  ],
+  "mois": [
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "taille": "1 à 2 m",
+  "habitat": "Rochers très battus, au plus bas des marées",
+  "region": "Manche, Atlantique nord",
+  "usages": "Se cuisine comme le wakamé.",
+  "distinguer": {
+   "undaria-pinnatifida": "Le wakamé a une lame découpée en ailes."
+  }
+ },
+ {
+  "id": "laminaria-digitata",
+  "latin": "Laminaria digitata",
+  "nom": "Kombu",
+  "statut": "comestible",
+  "groupe": "algue",
+  "zone": 4,
+  "maree": "Grandes marées, coef > 95",
+  "taille_min": "Voir arrêtés locaux",
+  "rang": "principal",
+  "precaution": "Ne cueillez que dans une eau propre, loin des ports, des rejets et des algues vertes en décomposition. Coupez au-dessus du pied, sans arracher.",
+  "toxicite": null,
+  "autres_noms": [
+   "Kombu breton",
+   "Laminaire digitée"
+  ],
+  "criteres": [
+   "Grande lame brune découpée en doigts",
+   "Pied souple et lisse",
+   "Crampons comme des racines",
+   "Forme des forêts visibles aux grandes marées"
+  ],
+  "confusions": [
+   "saccharina-latissima"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "1 à 2 m",
+  "habitat": "Au plus bas des grandes marées, en forêt",
+  "region": "Manche, Atlantique",
+  "usages": "Pour les bouillons (dashi) et la cuisson des légumineuses. Coupez la lame, jamais le pied.",
+  "distinguer": {
+   "saccharina-latissima": "Le kombu royal a une lame entière, ondulée sur les bords."
+  }
+ },
+ {
+  "id": "saccharina-latissima",
+  "latin": "Saccharina latissima",
+  "nom": "Kombu royal",
+  "statut": "comestible",
+  "groupe": "algue",
+  "zone": 4,
+  "maree": "Grandes marées, coef > 95",
+  "taille_min": "Voir arrêtés locaux",
+  "rang": "principal",
+  "precaution": "Ne cueillez que dans une eau propre, loin des ports, des rejets et des algues vertes en décomposition. Coupez au-dessus du pied, sans arracher.",
+  "toxicite": null,
+  "autres_noms": [
+   "Laminaire sucrée",
+   "Kombu royal"
+  ],
+  "criteres": [
+   "Longue lame entière et étroite",
+   "Bords très ondulés, centre gaufré",
+   "Pas de nervure",
+   "Couverte d'un fin dépôt sucré en séchant"
+  ],
+  "confusions": [
+   "laminaria-digitata",
+   "alaria-esculenta"
+  ],
+  "mois": [
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "taille": "1 à 3 m",
+  "habitat": "Au plus bas des grandes marées, fonds abrités",
+  "region": "Manche, Atlantique",
+  "usages": "Goût doux et sucré. En chips, en bouillon ou cuite avec les légumes.",
+  "distinguer": {
+   "laminaria-digitata": "Le kombu breton est découpé en doigts.",
+   "alaria-esculenta": "Le wakamé atlantique a une nervure au milieu."
+  }
+ },
+ {
+  "id": "sargassum-muticum",
+  "latin": "Sargassum muticum",
+  "nom": "Sargasse",
+  "statut": "sans-interet",
+  "groupe": "algue",
+  "zone": 3,
+  "maree": "Bas d'estran, coef 70 à 95",
+  "taille_min": null,
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Sargasse japonaise"
+  ],
+  "criteres": [
+   "Longues branches fines",
+   "Petites feuilles et petits flotteurs ronds comme des grains",
+   "Brun-doré",
+   "Flotte en surface en été"
+  ],
+  "confusions": [
+   "fucus-vesiculosus"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "0,5 à 2 m",
+  "habitat": "Flaques et bas de l'estran",
+  "region": "Manche, Atlantique, Méditerranée",
+  "usages": "Introduite et envahissante. Sans intérêt culinaire.",
+  "distinguer": {
+   "fucus-vesiculosus": "Le fucus a des lames plates à nervure et des flotteurs plus gros, par paires."
+  }
+ },
+ {
+  "id": "corallina-officinalis",
+  "latin": "Corallina officinalis",
+  "nom": "Coralline",
+  "statut": "sans-interet",
+  "groupe": "algue",
+  "zone": 2,
+  "maree": "Mi-marée, coef < 70",
+  "taille_min": null,
+  "rang": "principal",
+  "precaution": null,
+  "toxicite": null,
+  "autres_noms": [
+   "Coralline"
+  ],
+  "criteres": [
+   "Rose à violacée, blanchit morte",
+   "Dure et calcaire, craque sous les doigts",
+   "Petits articles comme des perles",
+   "En tapis dans les flaques"
+  ],
+  "confusions": [
+   "chondrus-crispus"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "3 à 10 cm",
+  "habitat": "Flaques du milieu et du bas de l'estran",
+  "region": "Manche, Atlantique, Méditerranée",
+  "usages": "Sans intérêt culinaire.",
+  "distinguer": {
+   "chondrus-crispus": "Le pioka est souple, pas calcaire."
+  }
+ },
+ {
+  "id": "salicornia-europaea",
+  "latin": "Salicornia europaea",
+  "nom": "Salicorne",
+  "statut": "comestible",
+  "groupe": "plante",
+  "zone": 1,
+  "maree": "Haut de plage, toujours",
+  "taille_min": "Voir arrêtés locaux",
+  "rang": "principal",
+  "precaution": "Cueillette réglementée dans de nombreux prés salés (réserves, arrêtés locaux) : renseignez-vous. Coupez les pointes, sans arracher.",
+  "toxicite": null,
+  "autres_noms": [
+   "Passe-pierre",
+   "Cornichon de mer"
+  ],
+  "criteres": [
+   "Plante sans feuilles visibles",
+   "Tiges charnues en petits segments emboîtés",
+   "Verte, rougit en automne",
+   "En tapis sur la vase"
+  ],
+  "confusions": [
+   "crithmum-maritimum"
+  ],
+  "mois": [
+   5,
+   6,
+   7,
+   8
+  ],
+  "taille": "10 à 30 cm",
+  "habitat": "Prés salés, vase inondée aux grandes marées",
+  "region": "Manche, Atlantique, Méditerranée",
+  "usages": "Croquante et salée, crue, en pickles ou juste blanchie.",
+  "distinguer": {
+   "crithmum-maritimum": "La criste-marine a de vraies feuilles charnues et pousse sur les falaises."
+  }
+ },
+ {
+  "id": "crithmum-maritimum",
+  "latin": "Crithmum maritimum",
+  "nom": "Criste-marine",
+  "statut": "comestible",
+  "groupe": "plante",
+  "zone": 1,
+  "maree": "Haut de plage, toujours",
+  "taille_min": "Voir arrêtés locaux",
+  "rang": "principal",
+  "precaution": "Protégée dans certaines régions : renseignez-vous avant de cueillir. Ne cueillez que les jeunes pousses, sans arracher.",
+  "toxicite": null,
+  "autres_noms": [
+   "Perce-pierre",
+   "Fenouil de mer"
+  ],
+  "criteres": [
+   "Feuilles charnues découpées en petites lanières",
+   "Odeur forte d'agrume et de carotte",
+   "Ombelles de petites fleurs jaune-vert en été",
+   "Pousse dans les fissures"
+  ],
+  "confusions": [
+   "salicornia-europaea"
+  ],
+  "mois": [
+   4,
+   5,
+   6,
+   7
+  ],
+  "taille": "20 à 50 cm",
+  "habitat": "Falaises, rochers, digues, galets",
+  "region": "Manche, Atlantique, Méditerranée",
+  "usages": "En condiment au vinaigre, comme les câpres.",
+  "distinguer": {
+   "salicornia-europaea": "La salicorne n'a pas de feuilles et vit sur la vase."
+  }
+ },
+ {
+  "id": "zostera-marina",
+  "latin": "Zostera marina",
+  "nom": "Zostère",
+  "statut": "toxique",
+  "groupe": "plante",
+  "zone": 4,
+  "maree": "Grandes marées, coef > 95",
+  "taille_min": null,
+  "rang": "principal",
+  "precaution": "Les herbiers de zostères sont protégés : ne marchez pas dedans, ne grattez pas, ne retournez pas le sable.",
+  "toxicite": null,
+  "autres_noms": [
+   "Herbe à bernaches"
+  ],
+  "criteres": [
+   "Longues feuilles en ruban vert",
+   "Pousse en prairies sous l'eau",
+   "Vraie plante à fleurs, avec racines",
+   "Échouée en longs rubans bruns"
+  ],
+  "confusions": [
+   "ulva-lactuca"
+  ],
+  "mois": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "taille": "30 cm à 1 m",
+  "habitat": "Sable et vase, au plus bas des marées, en herbiers",
+  "region": "Manche, Atlantique, Méditerranée",
+  "usages": "Interdite. C'est la nurserie de nombreux poissons et seiches.",
+  "distinguer": {
+   "ulva-lactuca": "L'ulve est une algue en feuilles larges, sans racines."
+  }
+ }
+]

@@ -1,0 +1,199 @@
+{
+ "couteaux": [
+  "Long et droit",
+  "Courbé",
+  "Bouts carrés"
+ ],
+ "peignes": [
+  "Grande",
+  "Oreillettes inégales",
+  "Oreillettes égales"
+ ],
+ "moules": [
+  "Manche, Atlantique",
+  "Méditerranée"
+ ],
+ "huitres": [
+  "Creuse",
+  "Ronde et plate"
+ ],
+ "bivalves-fixes": [
+  "Moule",
+  "Huître",
+  "Très grand",
+  "Dans la roche"
+ ],
+ "palourdes": [
+  "Croisillons nets",
+  "Motifs variables",
+  "Lisse et dorée"
+ ],
+ "bivalves-lisses": [
+  "Grand, brillant",
+  "Rond, marbré",
+  "Petit triangle",
+  "Blanc, épais",
+  "Fin et plat",
+  "Entrouvert"
+ ],
+ "bivalves-ronds": [
+  "Côtes en rayons",
+  "Lamelles rugueuses",
+  "Croisillons",
+  "Lisse"
+ ],
+ "bivalves": [
+  "Couteau",
+  "Éventail",
+  "Fixé",
+  "Arrondi, enfoui"
+ ],
+ "chapeaux": [
+  "Cône",
+  "Côtes en étoile",
+  "Oreille à trous",
+  "Sabot en chaîne"
+ ],
+ "gibbules": [
+  "Zigzag, une dent",
+  "Trou dessous"
+ ],
+ "petites-spirales": [
+  "Toupie nacrée",
+  "Gris-noir",
+  "Ronde, sur algues",
+  "Épaisse, blanche",
+  "Quadrillée"
+ ],
+ "grandes-spirales": [
+  "Spirale beige",
+  "Trapue, bandes",
+  "Longue pointe",
+  "Très grande"
+ ],
+ "gasteropodes": [
+  "Chapeau",
+  "Petite spirale",
+  "Grande spirale",
+  "Sans coquille"
+ ],
+ "crabes": [
+  "Brun-rouge, ovale",
+  "Épineux",
+  "Yeux rouges",
+  "Vert-olive",
+  "Petit"
+ ],
+ "petits-crabes": [
+  "Carré, rapide",
+  "Plat, poilu",
+  "Dans une coquille"
+ ],
+ "crustaces-longs": [
+  "Grosses pinces",
+  "Grandes antennes",
+  "Queue repliée",
+  "Crevette rayée",
+  "Crevette grise"
+ ],
+ "crustaces-fixes": [
+  "Petits cônes",
+  "Pied en griffe",
+  "Long pied"
+ ],
+ "crustaces-sauteurs": [
+  "Il saute",
+  "Gros cloporte"
+ ],
+ "crustaces": [
+  "Crabe",
+  "Avec une queue",
+  "Fixé",
+  "Haut de plage"
+ ],
+ "oursins": [
+  "Violet",
+  "Petit, vert",
+  "Noir",
+  "Très longs piquants"
+ ],
+ "etoiles": [
+  "Orangée",
+  "Épineuse",
+  "Coussin",
+  "Bras fins"
+ ],
+ "meduses": [
+  "Flotteur bleu",
+  "Rose, verrues",
+  "Brun-rouge",
+  "Rayures en V",
+  "Blanche, bord violet",
+  "Quatre anneaux"
+ ],
+ "anemones": [
+  "Boule rouge",
+  "Longs tentacules"
+ ],
+ "vives": [
+  "Petite",
+  "Grande"
+ ],
+ "poissons": [
+  "Nageoire noire",
+  "Tête ronde"
+ ],
+ "autres": [
+  "Oursin",
+  "Étoile",
+  "Méduse",
+  "Anémone",
+  "Poisson",
+  "Pieuvre"
+ ],
+ "plantes": [
+  "Tiges en segments",
+  "Feuilles charnues",
+  "Herbier"
+ ],
+ "brunes-flotteurs": [
+  "Par paires",
+  "En chapelet",
+  "Petits ronds"
+ ],
+ "brunes-lanieres": [
+  "Bord denté",
+  "En gouttière",
+  "Longues lanières"
+ ],
+ "brunes-lames": [
+  "En doigts",
+  "Ondulée",
+  "Nervure, découpée",
+  "Nervure, entière"
+ ],
+ "algues-brunes": [
+  "Flotteurs",
+  "Lanières",
+  "Grande lame"
+ ],
+ "algues-rouges": [
+  "Lames plates",
+  "Membrane fine",
+  "Touffe frisée",
+  "Calcaire"
+ ],
+ "algues": [
+  "Verte",
+  "Brune",
+  "Rouge",
+  "Plante"
+ ],
+ "racine": [
+  "Deux valves",
+  "Une pièce",
+  "Carapace",
+  "Autre animal",
+  "Algue, plante"
+ ]
+}

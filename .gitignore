@@ -22,3 +22,12 @@ __pycache__/
 
 # ⚠ Clé de signature de Sylve : ne JAMAIS la versionner
 sylve/signature/
+
+# ⚠ Clé de signature de Mue : ne JAMAIS la versionner
+mue/signature/
+
+# ⚠ Clé de signature de Sente : ne JAMAIS la versionner
+sente/signature/
+
+# ⚠ Clé de signature d'Estran : ne JAMAIS la versionner
+estran/signature/

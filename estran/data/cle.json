@@ -1,0 +1,886 @@
+{
+ "id": "racine",
+ "question": "Qu'avez-vous trouvé ?",
+ "aide": "Avant de ramasser, vérifiez que la zone de pêche est ouverte (biotoxines) et respectez les tailles minimales.",
+ "options": [
+  {
+   "reponse": "Coquillage à deux valves",
+   "suite": {
+    "id": "bivalves",
+    "question": "Forme du coquillage ?",
+    "groupe": "Coquillages à deux valves",
+    "options": [
+     {
+      "reponse": "Allongé comme un manche de couteau",
+      "suite": {
+       "id": "couteaux",
+       "question": "Forme du couteau ?",
+       "aide": "On le repère au trou en forme de serrure dans le sable : une pincée de sel le fait remonter.",
+       "options": [
+        {
+         "reponse": "Long (12 à 20 cm) et bien droit",
+         "suite": {
+          "espece": "ensis-siliqua"
+         }
+        },
+        {
+         "reponse": "Légèrement courbé, plus court",
+         "suite": {
+          "espece": "ensis-ensis"
+         }
+        },
+        {
+         "reponse": "Droit, bouts coupés carrés, un sillon le long d'un bord",
+         "suite": {
+          "espece": "solen-marginatus"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "reponse": "En éventail avec deux oreillettes",
+      "suite": {
+       "id": "peignes",
+       "question": "Taille et oreillettes ?",
+       "groupe": "Coquilles en éventail",
+       "options": [
+        {
+         "reponse": "Grande (plus de 10 cm), une valve plate et une bombée",
+         "suite": {
+          "espece": "pecten-maximus"
+         }
+        },
+        {
+         "reponse": "Petit, côtes rugueuses, oreillettes très inégales",
+         "suite": {
+          "espece": "mimachlamys-varia"
+         }
+        },
+        {
+         "reponse": "Petit, côtes lisses, oreillettes presque égales",
+         "suite": {
+          "espece": "aequipecten-opercularis"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "reponse": "Fixé à la roche ou de forme irrégulière",
+      "suite": {
+       "id": "bivalves-fixes",
+       "question": "À quoi ressemble-t-il ?",
+       "options": [
+        {
+         "reponse": "Bleu-noir, allongé, attaché par des fils",
+         "suite": {
+          "id": "moules",
+          "question": "Où êtes-vous ?",
+          "aide": "Les deux moules se ressemblent beaucoup et se croisent sur la côte atlantique : la mer suffit à les séparer.",
+          "options": [
+           {
+            "reponse": "Manche ou Atlantique",
+            "suite": {
+             "espece": "mytilus-edulis"
+            }
+           },
+           {
+            "reponse": "Méditerranée",
+            "suite": {
+             "espece": "mytilus-galloprovincialis"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "reponse": "Huître, collée à la roche",
+         "suite": {
+          "id": "huitres",
+          "question": "Forme de l'huître ?",
+          "options": [
+           {
+            "reponse": "Allongée, creuse et très irrégulière",
+            "suite": {
+             "espece": "magallana-gigas"
+            }
+           },
+           {
+            "reponse": "Ronde et plate, écailles fines",
+            "suite": {
+             "espece": "ostrea-edulis"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "reponse": "Très grand (jusqu'à 1 m) en jambon, planté dans le sable",
+         "suite": {
+          "espece": "pinna-nobilis"
+         }
+        },
+        {
+         "reponse": "Brun, en forme de datte, caché dans un trou de la roche",
+         "suite": {
+          "espece": "lithophaga-lithophaga"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "reponse": "Arrondi, enfoui dans le sable ou la vase",
+      "suite": {
+       "id": "bivalves-ronds",
+       "question": "Surface de la coquille ?",
+       "options": [
+        {
+         "reponse": "Côtes en rayons, profil en cœur",
+         "suite": {
+          "espece": "cerastoderma-edule"
+         }
+        },
+        {
+         "reponse": "Lamelles en cercles, rugueuses et épaisses",
+         "suite": {
+          "espece": "venus-verrucosa"
+         }
+        },
+        {
+         "reponse": "Fins croisillons ou dessin coloré",
+         "suite": {
+          "id": "palourdes",
+          "question": "Dessin de la coquille ?",
+          "aide": "Les deux palourdes se croisent : chez l'européenne, les deux siphons sont séparés jusqu'à la base.",
+          "options": [
+           {
+            "reponse": "Fins croisillons très nets, couleurs ternes",
+            "suite": {
+             "espece": "ruditapes-decussatus"
+            }
+           },
+           {
+            "reponse": "Croisillons, couleurs et motifs très variables",
+            "suite": {
+             "espece": "ruditapes-philippinarum"
+            }
+           },
+           {
+            "reponse": "Lisse et dorée, fines stries concentriques",
+            "suite": {
+             "espece": "polititapes-aureus"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "reponse": "Lisse ou presque",
+         "suite": {
+          "id": "bivalves-lisses",
+          "question": "Taille et forme ?",
+          "options": [
+           {
+            "reponse": "Grand (6 à 10 cm), ovale, brun-roux brillant",
+            "suite": {
+             "espece": "callista-chione"
+            }
+           },
+           {
+            "reponse": "Rond et épais, marbré en zigzag",
+            "suite": {
+             "espece": "glycymeris-glycymeris"
+            }
+           },
+           {
+            "reponse": "Petit triangle allongé, bord intérieur dentelé",
+            "suite": {
+             "espece": "donax-trunculus"
+            }
+           },
+           {
+            "reponse": "Épais, blanc-crème, en triangle arrondi",
+            "suite": {
+             "espece": "spisula-solida"
+            }
+           },
+           {
+            "reponse": "Fin, plat, blanc-gris, dans la vase",
+            "suite": {
+             "espece": "scrobicularia-plana"
+            }
+           },
+           {
+            "reponse": "Ovale, entrouvert d'où sort un gros siphon",
+            "suite": {
+             "espece": "mya-arenaria"
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "reponse": "Coquillage d'une seule pièce",
+   "suite": {
+    "id": "gasteropodes",
+    "question": "Forme ?",
+    "groupe": "Coquillages d'une pièce",
+    "options": [
+     {
+      "reponse": "En chapeau ou en oreille, sans spirale",
+      "suite": {
+       "id": "chapeaux",
+       "question": "Forme exacte ?",
+       "options": [
+        {
+         "reponse": "Cône pointu, collé au rocher",
+         "suite": {
+          "espece": "patella-vulgata"
+         }
+        },
+        {
+         "reponse": "Grand cône aux côtes très marquées, bord en étoile ; Méditerranée",
+         "suite": {
+          "espece": "patella-ferruginea"
+         }
+        },
+        {
+         "reponse": "Oreille plate et nacrée, rangée de petits trous",
+         "suite": {
+          "espece": "haliotis-tuberculata"
+         }
+        },
+        {
+         "reponse": "Petit sabot avec une cloison dedans, empilés en chaîne",
+         "suite": {
+          "espece": "crepidula-fornicata"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "reponse": "Spirale, petite (moins de 4 cm)",
+      "suite": {
+       "id": "petites-spirales",
+       "question": "Forme et couleur ?",
+       "options": [
+        {
+         "reponse": "Toupie à reflets nacrés",
+         "suite": {
+          "id": "gibbules",
+          "question": "Dessin et ouverture ?",
+          "options": [
+           {
+            "reponse": "Épaisse, lignes en zigzag, une dent dans l'ouverture",
+            "suite": {
+             "espece": "phorcus-lineatus"
+            }
+           },
+           {
+            "reponse": "Rayures obliques, trou bien ouvert sous la coquille",
+            "suite": {
+             "espece": "steromphala-umbilicalis"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "reponse": "Gris-noir, pointe courte, ouverture ronde",
+         "suite": {
+          "espece": "littorina-littorea"
+         }
+        },
+        {
+         "reponse": "Ronde et aplatie, jaune ou olive, sur les algues",
+         "suite": {
+          "espece": "littorina-obtusata"
+         }
+        },
+        {
+         "reponse": "Épaisse, blanche à jaune, ouverture avec un petit canal",
+         "suite": {
+          "espece": "nucella-lapillus"
+         }
+        },
+        {
+         "reponse": "Quadrillée en relief, pointue",
+         "suite": {
+          "espece": "tritia-reticulata"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "reponse": "Spirale, grande (plus de 5 cm)",
+      "suite": {
+       "id": "grandes-spirales",
+       "question": "Forme de la coquille ?",
+       "options": [
+        {
+         "reponse": "Spirale haute, beige, grande ouverture ; Manche et Atlantique",
+         "suite": {
+          "espece": "buccinum-undatum"
+         }
+        },
+        {
+         "reponse": "Trapue, bandes sombres, épines courtes ; Méditerranée",
+         "suite": {
+          "espece": "hexaplex-trunculus"
+         }
+        },
+        {
+         "reponse": "Longue pointe en bas et épines ; Méditerranée",
+         "suite": {
+          "espece": "bolinus-brandaris"
+         }
+        },
+        {
+         "reponse": "Très grande (plus de 20 cm) ; Méditerranée",
+         "suite": {
+          "espece": "charonia-lampas"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "reponse": "Animal mou sans coquille visible, qui lâche de l'encre violette",
+      "suite": {
+       "espece": "aplysia-punctata"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "reponse": "Crabe, crevette ou autre carapace",
+   "suite": {
+    "id": "crustaces",
+    "question": "Forme du corps ?",
+    "groupe": "Crustacés",
+    "options": [
+     {
+      "reponse": "Crabe (carapace large et pinces)",
+      "suite": {
+       "id": "crabes",
+       "question": "Carapace et pattes ?",
+       "groupe": "Crabes",
+       "options": [
+        {
+         "reponse": "Grand, ovale, brun-rouge, bord festonné, pinces à bouts noirs",
+         "suite": {
+          "espece": "cancer-pagurus"
+         }
+        },
+        {
+         "reponse": "Bombé et épineux, longues pattes fines",
+         "suite": {
+          "espece": "maja-brachydactyla"
+         }
+        },
+        {
+         "reponse": "Yeux rouges, poils, dernières pattes en palette",
+         "suite": {
+          "espece": "necora-puber"
+         }
+        },
+        {
+         "reponse": "Vert-olive, cinq dents de chaque côté des yeux",
+         "suite": {
+          "espece": "carcinus-maenas"
+         }
+        },
+        {
+         "reponse": "Petits crabes",
+         "suite": {
+          "id": "petits-crabes",
+          "question": "Où et comment ?",
+          "options": [
+           {
+            "reponse": "Carré et marbré, très rapide, en haut des rochers",
+            "suite": {
+             "espece": "pachygrapsus-marmoratus"
+            }
+           },
+           {
+            "reponse": "Plat, larges pinces poilues, sous les pierres",
+            "suite": {
+             "espece": "porcellana-platycheles"
+            }
+           },
+           {
+            "reponse": "Logé dans une coquille vide",
+            "suite": {
+             "espece": "pagurus-bernhardus"
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     },
+     {
+      "reponse": "Allongé avec une queue : homard, crevette…",
+      "suite": {
+       "id": "crustaces-longs",
+       "question": "Taille et pinces ?",
+       "options": [
+        {
+         "reponse": "Grand, grosses pinces, bleu foncé",
+         "suite": {
+          "espece": "homarus-gammarus"
+         }
+        },
+        {
+         "reponse": "Grand, antennes énormes, pas de grosses pinces",
+         "suite": {
+          "espece": "palinurus-elephas"
+         }
+        },
+        {
+         "reponse": "Petit, aplati, longues pinces, queue repliée dessous",
+         "suite": {
+          "espece": "galathea-squamifera"
+         }
+        },
+        {
+         "reponse": "Crevette transparente rayée, pointe dentelée sur la tête",
+         "suite": {
+          "espece": "palaemon-serratus"
+         }
+        },
+        {
+         "reponse": "Crevette grise couleur sable, sans pointe sur la tête",
+         "suite": {
+          "espece": "crangon-crangon"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "reponse": "Fixé à la roche ou au bois, dans une coquille",
+      "suite": {
+       "id": "crustaces-fixes",
+       "question": "Forme ?",
+       "options": [
+        {
+         "reponse": "Petits cônes blancs serrés sur la roche",
+         "suite": {
+          "espece": "semibalanus-balanoides"
+         }
+        },
+        {
+         "reponse": "Pied charnu en griffe, rochers battus par les vagues",
+         "suite": {
+          "espece": "pollicipes-pollicipes"
+         }
+        },
+        {
+         "reponse": "Long pied souple, sur du bois flotté échoué",
+         "suite": {
+          "espece": "lepas-anatifera"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "reponse": "Petit, en haut de la plage ou dans la laisse de mer",
+      "suite": {
+       "id": "crustaces-sauteurs",
+       "question": "Lequel ?",
+       "options": [
+        {
+         "reponse": "Petit, saute dans les algues échouées",
+         "suite": {
+          "espece": "talitrus-saltator"
+         }
+        },
+        {
+         "reponse": "Gros cloporte rapide sur les rochers",
+         "suite": {
+          "espece": "ligia-oceanica"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "reponse": "Autre animal : oursin, étoile, méduse, poisson…",
+   "suite": {
+    "id": "autres",
+    "question": "Quel genre d'animal ?",
+    "groupe": "Autres animaux",
+    "options": [
+     {
+      "reponse": "Oursin (boule à piquants)",
+      "suite": {
+       "id": "oursins",
+       "question": "Piquants et couleur ?",
+       "aide": "Seul l'oursin violet se récolte, et pas partout : vérifiez les dates d'ouverture de votre département.",
+       "options": [
+        {
+         "reponse": "Violets ou verts, creuse la roche",
+         "suite": {
+          "espece": "paracentrotus-lividus"
+         }
+        },
+        {
+         "reponse": "Petit, vert, piquants courts à bout violet",
+         "suite": {
+          "espece": "psammechinus-miliaris"
+         }
+        },
+        {
+         "reponse": "Noir mat ; Méditerranée",
+         "suite": {
+          "espece": "arbacia-lixula"
+         }
+        },
+        {
+         "reponse": "Piquants très longs et fins ; Méditerranée",
+         "suite": {
+          "espece": "centrostephanus-longispinus"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "reponse": "Étoile de mer",
+      "suite": {
+       "id": "etoiles",
+       "question": "Forme des bras ?",
+       "options": [
+        {
+         "reponse": "Cinq bras orangés, assez souples",
+         "suite": {
+          "espece": "asterias-rubens"
+         }
+        },
+        {
+         "reponse": "Grands bras gris-vert hérissés d'épines",
+         "suite": {
+          "espece": "marthasterias-glacialis"
+         }
+        },
+        {
+         "reponse": "Petite, presque pentagonale, comme un coussin",
+         "suite": {
+          "espece": "asterina-gibbosa"
+         }
+        },
+        {
+         "reponse": "Bras très fins et cassants autour d'un petit disque",
+         "suite": {
+          "espece": "ophiothrix-fragilis"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "reponse": "Méduse ou flotteur gélatineux",
+      "suite": {
+       "id": "meduses",
+       "question": "Aspect ?",
+       "aide": "Même échouée et morte, une méduse peut encore piquer : ne la touchez pas.",
+       "groupe": "Méduses",
+       "options": [
+        {
+         "reponse": "Flotteur bleu-violet gonflé comme un ballon",
+         "suite": {
+          "espece": "physalia-physalis"
+         }
+        },
+        {
+         "reponse": "Petite, rose-mauve, couverte de verrues",
+         "suite": {
+          "espece": "pelagia-noctiluca"
+         }
+        },
+        {
+         "reponse": "Grande, brun-rouge, nombreux longs filaments",
+         "suite": {
+          "espece": "cyanea-capillata"
+         }
+        },
+        {
+         "reponse": "Rayures brunes en V sur le dessus",
+         "suite": {
+          "espece": "chrysaora-hysoscella"
+         }
+        },
+        {
+         "reponse": "Grosse, blanche, bord violet, bras épais sans filaments",
+         "suite": {
+          "espece": "rhizostoma-pulmo"
+         }
+        },
+        {
+         "reponse": "Transparente, quatre anneaux au centre",
+         "suite": {
+          "espece": "aurelia-aurita"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "reponse": "Anémone (fleur molle collée à la roche)",
+      "suite": {
+       "id": "anemones",
+       "question": "Forme ?",
+       "options": [
+        {
+         "reponse": "Boule rouge luisante, tentacules rentrés à marée basse",
+         "suite": {
+          "espece": "actinia-equina"
+         }
+        },
+        {
+         "reponse": "Longs tentacules verts à bout violet, toujours sortis",
+         "suite": {
+          "espece": "anemonia-viridis"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "reponse": "Poisson",
+      "suite": {
+       "id": "poissons",
+       "question": "Lequel ?",
+       "options": [
+        {
+         "reponse": "Enfoui dans le sable, nageoire noire sur le dos",
+         "suite": {
+          "id": "vives",
+          "question": "Taille et lieu ?",
+          "aide": "Une piqûre de vive est très douloureuse : trempez le pied dans de l'eau très chaude (sans se brûler) et appelez le 15 si besoin.",
+          "options": [
+           {
+            "reponse": "Petite (10 à 15 cm), enfouie dans le sable du bord",
+            "suite": {
+             "espece": "echiichthys-vipera"
+            }
+           },
+           {
+            "reponse": "Grande (30 cm et plus), plus au large",
+            "suite": {
+             "espece": "trachinus-draco"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "reponse": "Tête ronde, sans écailles, dans les flaques",
+         "suite": {
+          "espece": "lipophrys-pholis"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "reponse": "Pieuvre à huit bras",
+      "suite": {
+       "espece": "octopus-vulgaris"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "reponse": "Algue ou plante",
+   "suite": {
+    "id": "algues",
+    "question": "Couleur ?",
+    "aide": "Coupez les algues au-dessus du pied sans les arracher : elles repoussent.",
+    "groupe": "Algues et plantes",
+    "options": [
+     {
+      "reponse": "Vert vif, fine comme une feuille de salade",
+      "suite": {
+       "espece": "ulva-lactuca"
+      }
+     },
+     {
+      "reponse": "Brune, olive ou dorée",
+      "suite": {
+       "id": "algues-brunes",
+       "question": "Forme ?",
+       "options": [
+        {
+         "reponse": "Avec des flotteurs (petites bulles)",
+         "suite": {
+          "id": "brunes-flotteurs",
+          "question": "Flotteurs ?",
+          "options": [
+           {
+            "reponse": "Par paires, de part et d'autre d'une nervure",
+            "suite": {
+             "espece": "fucus-vesiculosus"
+            }
+           },
+           {
+            "reponse": "Un à un en chapelet, longues lanières sans nervure",
+            "suite": {
+             "espece": "ascophyllum-nodosum"
+            }
+           },
+           {
+            "reponse": "Petits flotteurs ronds sur des branches fines",
+            "suite": {
+             "espece": "sargassum-muticum"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "reponse": "En lanières, sans flotteurs",
+         "suite": {
+          "id": "brunes-lanieres",
+          "question": "Forme ?",
+          "options": [
+           {
+            "reponse": "Bord en dents de scie",
+            "suite": {
+             "espece": "fucus-serratus"
+            }
+           },
+           {
+            "reponse": "Petite, en gouttière, tout en haut des rochers",
+            "suite": {
+             "espece": "pelvetia-canaliculata"
+            }
+           },
+           {
+            "reponse": "Très longues lanières plates partant d'un petit bouton",
+            "suite": {
+             "espece": "himanthalia-elongata"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "reponse": "Grande lame large",
+         "suite": {
+          "id": "brunes-lames",
+          "question": "Forme de la lame ?",
+          "options": [
+           {
+            "reponse": "Découpée en doigts",
+            "suite": {
+             "espece": "laminaria-digitata"
+            }
+           },
+           {
+            "reponse": "Entière, longue et ondulée sur les bords",
+            "suite": {
+             "espece": "saccharina-latissima"
+            }
+           },
+           {
+            "reponse": "Nervure au milieu, lame découpée en ailes",
+            "suite": {
+             "espece": "undaria-pinnatifida"
+            }
+           },
+           {
+            "reponse": "Nervure au milieu, lame entière",
+            "suite": {
+             "espece": "alaria-esculenta"
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     },
+     {
+      "reponse": "Rouge, rose ou violette",
+      "suite": {
+       "id": "algues-rouges",
+       "question": "Forme ?",
+       "options": [
+        {
+         "reponse": "Lames plates rouge sombre, en éventail",
+         "suite": {
+          "espece": "palmaria-palmata"
+         }
+        },
+        {
+         "reponse": "Fine membrane violacée et transparente",
+         "suite": {
+          "espece": "porphyra-umbilicalis"
+         }
+        },
+        {
+         "reponse": "Petite touffe frisée, reflets bleutés sous l'eau",
+         "suite": {
+          "espece": "chondrus-crispus"
+         }
+        },
+        {
+         "reponse": "Rose, dure et calcaire, en petits articles",
+         "suite": {
+          "espece": "corallina-officinalis"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "reponse": "Plante à tiges ou à feuilles (avec racines)",
+      "suite": {
+       "id": "plantes",
+       "question": "Aspect ?",
+       "options": [
+        {
+         "reponse": "Tiges charnues en petits segments, prés salés",
+         "suite": {
+          "espece": "salicornia-europaea"
+         }
+        },
+        {
+         "reponse": "Feuilles charnues découpées, odeur forte, falaises",
+         "suite": {
+          "espece": "crithmum-maritimum"
+         }
+        },
+        {
+         "reponse": "Longues herbes en ruban vert, en herbier sous l'eau",
+         "suite": {
+          "espece": "zostera-marina"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

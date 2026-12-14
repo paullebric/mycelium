@@ -44,6 +44,9 @@ android {
 
     buildTypes {
         release {
+            if (signature.getProperty("storeFile") == null && gradle.startParameter.taskNames.any { it.contains("bundle", ignoreCase = true) }) {
+                throw GradleException("Clé de signature absente (sylve/signature/keystore.properties).")
+            }
             signingConfig = if (signature.getProperty("storeFile") != null) signingConfigs.getByName("publication") else signingConfigs.getByName("debug")
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }

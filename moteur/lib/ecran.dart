@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 import 'carte.dart';
 import 'chemin_svg.dart';
 import 'etat.dart';
+import 'icones.dart';
 import 'modele.dart';
 import 'pack.dart';
 import 'config.dart';
@@ -32,6 +33,7 @@ class EcranCarte extends StatefulWidget {
   final String vueCourante;
   final Widget? superposition; // panneau ouvert, etc.
   final Widget? pastille; // pastille de saison dans l'en-tête (apps à deux clés)
+  final Widget? selecteurMode; // sélecteur des modes, centré sous l'en-tête (sente : animal / traces)
   final Future<bool> Function()? avantDemarrer; // false : le démarrage est repris ailleurs (changement de clé)
   const EcranCarte({
     super.key,
@@ -41,6 +43,7 @@ class EcranCarte extends StatefulWidget {
     this.vueCourante = 'carte',
     this.superposition,
     this.pastille,
+    this.selecteurMode,
     this.avantDemarrer,
   });
   @override
@@ -223,6 +226,21 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
         if (c.apercu != null) _apercu(c.apercu!.$1, c.apercu!.$2),
         // en-tête
         Positioned(left: 0, right: 0, top: 0, child: _barre(haut)),
+        // sélecteur des modes : visible avant de commencer (le fil des questions prend sa place ensuite)
+        if (widget.selecteurMode != null)
+          Positioned(
+            left: 0,
+            right: 0,
+            top: math.max(10, haut) + 46,
+            child: IgnorePointer(
+              ignoring: c.questionCourante != null || sel != null,
+              child: AnimatedOpacity(
+                opacity: c.questionCourante != null || sel != null ? 0 : 1,
+                duration: Duration(milliseconds: c.reduit ? 0 : 220),
+                child: Align(alignment: Alignment.centerRight, child: Padding(padding: const EdgeInsets.only(right: 60), child: widget.selecteurMode)),
+              ),
+            ),
+          ),
         if (_resultats.isNotEmpty || (_champ.text.isNotEmpty && _focusChamp.hasFocus))
           Positioned(left: 12, right: 12, top: 56 + haut, child: _listeResultats()),
       ],
@@ -1157,7 +1175,7 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
                     decoration: BoxDecoration(color: (nbM > 0 ? vermillon : ambre).withValues(alpha: .08), borderRadius: BorderRadius.circular(12)),
                     child: Row(
                       children: [
-                        IconeStatut(nbM > 0 ? 'mortel' : 'toxique', 18),
+                        nbM > 0 || signeDanger() == 'toxique' || iconeDe('toxique') == 'triangle' ? IconeStatut(nbM > 0 ? 'mortel' : 'toxique', 18) : const IconeAlerte(18),
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text.rich(
@@ -1584,44 +1602,50 @@ class _PeintreIcone extends CustomPainter {
   bool shouldRepaint(covariant _PeintreIcone old) => old.statut != statut;
 }
 
-final _cheminsPastille = {
-  'comestible': cheminSVG('M5.5 12.5l4.2 4.2 8.8-9.2'),
-  'sans-interet': cheminSVG('M6.5 12h11'),
-  'toxique': cheminSVG('M12 4.2L21 19.5H3z'),
-  'mortel': cheminSVG('M12 3.6c-4.4 0-7.6 3-7.6 7 0 2.4 1.1 4.1 2.9 5.1v3.1h2.2v-1.9h1.4v1.9h2.2v-1.9h1.4v1.9h2.2v-3.1c1.8-1 2.9-2.7 2.9-5.1 0-4-3.2-7-7.6-7z'),
-};
-
-/// Pastille d'un statut (disque de couleur et icône) dans une boîte 24 × 24.
+/// Pastille d'un statut (disque de couleur et icône choisie par l'app) dans une boîte 24 × 24.
 void peindrePastille(Canvas canvas, String statut) {
   final st = statuts[statut]!;
   canvas.drawCircle(const Offset(12, 12), 12, Paint()..color = st.couleur);
-  final trait = Paint()
-    ..style = PaintingStyle.stroke
-    ..strokeWidth = 3
-    ..strokeCap = StrokeCap.round
-    ..strokeJoin = StrokeJoin.round
-    ..color = nuit;
-  switch (statut) {
-    case 'comestible':
-    case 'sans-interet':
-      canvas.drawPath(_cheminsPastille[statut]!, trait);
-    case 'toxique':
-      canvas.drawPath(_cheminsPastille[statut]!, Paint()..color = nuit);
-      canvas.drawLine(
-        const Offset(12, 9.5),
-        const Offset(12, 14.5),
-        trait
-          ..color = st.couleur
-          ..strokeWidth = 2.2,
-      );
-      canvas.drawCircle(const Offset(12, 17.2), 1.25, Paint()..color = st.couleur);
-    case 'mortel':
-      canvas.drawPath(_cheminsPastille[statut]!, Paint()..color = nuit);
-      final r = Paint()..color = st.couleur;
-      canvas.drawCircle(const Offset(9.1, 10.8), 1.9, r);
-      canvas.drawCircle(const Offset(14.9, 10.8), 1.9, r);
-      canvas.drawPath(cheminSVG('M12 13.2l-1 2h2z'), r);
+  peindreGlyphe(canvas, iconeDe(statut), nuit, st.couleur);
+}
+
+/// Point d'exclamation sur un disque ambre : attention générale (sosies), quand aucune case de statut ne dit « attention ».
+class IconeAlerte extends StatelessWidget {
+  final double taille;
+  const IconeAlerte(this.taille, {super.key});
+  @override
+  Widget build(BuildContext context) => CustomPaint(size: Size.square(taille), painter: _PeintreAlerte());
+}
+
+class _PeintreAlerte extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.scale(size.width / 24);
+    canvas.drawCircle(const Offset(12, 12), 12, Paint()..color = ambre);
+    peindreGlyphe(canvas, 'point', nuit, ambre);
   }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter old) => false;
+}
+
+/// Signe « précaution » de l'app (point d'exclamation, œil ou règle), dans une boîte carrée.
+class IconePrecaution extends StatelessWidget {
+  final double taille;
+  const IconePrecaution(this.taille, {super.key});
+  @override
+  Widget build(BuildContext context) => CustomPaint(size: Size.square(taille), painter: _PeintrePrecaution());
+}
+
+class _PeintrePrecaution extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.translate(size.width / 2, size.height / 2);
+    peindrePrecaution(canvas, size.width / 2 - 1);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter old) => false;
 }
 
 /// Fourchette et couteau au trait (bouton « Mangé ! »).
@@ -1638,7 +1662,7 @@ class _PeintreCouverts extends CustomPainter {
   _PeintreCouverts(this.couleur);
   static final _couverts = [cheminSVG('M7 3v7M4.5 3v4.5a2.5 2.5 0 0 0 5 0V3M7 10v11'), cheminSVG('M17 21V3c-2.2 1.3-3.2 4-3.2 7.2 0 1.6.9 2.8 3.2 2.8')];
   static final _photo = [cheminSVG('M3.5 8.5h3.6l1.6-2.5h6.6l1.6 2.5h3.6v11h-17z'), cheminSVG('M12 16.6a3.3 3.3 0 1 0 0-6.6 3.3 3.3 0 0 0 0 6.6z')];
-  static List<Path> get _p => app.iconeMange == 'photo' ? _photo : _couverts;
+  static List<Path> get _p => app.iconeMange == 'photo' ? _photo : app.iconeMange == 'hamecon' ? cheminHamecon : _couverts;
   @override
   void paint(Canvas canvas, Size size) {
     canvas.scale(size.width / 24);

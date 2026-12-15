@@ -4,5 +4,5 @@ library;
 
 export 'application.dart' show lancer;
 export 'config.dart' show ConfigApp, Maree;
-export 'saisons.dart' show Saisons;
+export 'saisons.dart' show Saisons, ModesCle, ModeCle;
 export 'style.dart' show Palette;

@@ -12,6 +12,7 @@ import 'chemin_svg.dart';
 import 'disposition.dart';
 import 'modele.dart';
 import 'config.dart';
+import 'icones.dart';
 import 'style.dart';
 
 class Dessin {
@@ -28,7 +29,6 @@ class Dessin {
   Float32List? _cercleP;
   double _rc = 0;
   final Map<String, ui.Picture> _pics = {};
-  final Map<String, Path> _icones = {for (final e in _iconesSVG.entries) e.key: cheminSVG(e.value)};
   final Map<String, Path> _anneaux = {for (final s in statuts.values) s.id: s.tirets.isEmpty ? cercle(0, 0, 48) : pointilles(cercle(0, 0, 48), s.tirets)};
   final Path _etoile = cheminSVG('M0-7l2.1 4.4 4.8.6-3.5 3.3.9 4.8L0 3.7-4.3 6.1l.9-4.8-3.5-3.3 4.8-.6z');
   double? _titreA; // angle (lissé) du titre « Champignons principaux »
@@ -191,6 +191,31 @@ class Dessin {
         );
       }
     }
+    // la mer : liseré d'écume discret le long des laminaires, puis vaguelettes clairsemées (trois formes mêlées)
+    if (m.mer != null) {
+      for (final (dr, a) in const [(14.0, .10), (8.0, .22), (3.0, .40)]) {
+        c.drawCircle(Offset.zero, rb[4] + dr * u * .5, _maree(const Color(0xFFF5F9F9).withValues(alpha: a), dr * u));
+      }
+      final formes = [
+        cheminSVG('M-12 3 Q-4 -1 2 -5 Q4 -1 12 1'), // crête qui penche
+        cheminSVG('M-14 1 Q-9 1 -7 -4 Q-5 1 0 1 Q5 1 7 -4 Q9 1 14 1'), // deux petits pics
+        cheminSVG('M-10 0 Q0 -9 10 0'), // arc
+      ];
+      final vague = _maree(const Color(0xFFECF3F4), 2.2 / .9);
+      final cell = 64.0 * u, r0 = rb[4] + 10 * u, r1 = rb[4] * 3.2;
+      for (var gx = -r1; gx < r1; gx += cell) {
+        for (var gy = -r1; gy < r1; gy += cell) {
+          if (alea.nextDouble() > .6) continue;
+          final x = gx + alea.nextDouble() * cell * .7, y = gy + alea.nextDouble() * cell * .7, d = math.sqrt(x * x + y * y);
+          if (d < r0 || d > r1) continue;
+          c.save();
+          c.translate(x, y);
+          c.scale(u * .9 * (.8 + alea.nextDouble() * .45));
+          c.drawPath(formes[alea.nextInt(3)], vague);
+          c.restore();
+        }
+      }
+    }
     // limites claires entre les anneaux
     final lim = Paint()
       ..style = PaintingStyle.stroke
@@ -220,6 +245,13 @@ class Dessin {
       c.restore();
     }
   }
+
+  Paint _maree(Color c, double w) => Paint()
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = w
+    ..strokeCap = StrokeCap.round
+    ..strokeJoin = StrokeJoin.round
+    ..color = c;
 
   void _courbesDeNiveau(Disposition L) {
     _courbes = _maitresses = null;
@@ -270,7 +302,7 @@ class Dessin {
   void dessiner(Canvas canvas, Size size, CarteControleur c) {
     final L = c.courant, cam = c.cam, k = cam.k, loin = k < 0.08;
     final vis = c.vis, chem = c.chemin, sel = c.selection, arc = c.arcNd;
-    canvas.drawRect(Offset.zero & size, Paint()..color = nuit);
+    canvas.drawRect(Offset.zero & size, Paint()..color = _fondMaree != null && app.maree?.mer != null ? Color(app.maree!.mer!) : nuit);
     final mg = 40 / k;
     final vue = Rect.fromLTRB(-cam.x / k - mg, -cam.y / k - mg, (size.width - cam.x) / k + mg, (size.height - cam.y) / k + mg);
     bool dehors(double x, double y, double m) => x + m < vue.left || x - m > vue.right || y + m < vue.top || y - m > vue.bottom;
@@ -765,61 +797,12 @@ class Dessin {
     if (sp.precaution) {
       c.save();
       c.translate(-34, -34);
-      c.drawCircle(Offset.zero, 11, Paint()..color = nuit);
-      c.drawCircle(
-        Offset.zero,
-        11,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 2
-          ..color = ambre,
-      );
-      c.drawLine(
-        const Offset(0, -6),
-        const Offset(0, .5),
-        Paint()
-          ..strokeWidth = 2.6
-          ..strokeCap = StrokeCap.round
-          ..color = ambre,
-      );
-      c.drawCircle(const Offset(0, 5.2), 1.6, Paint()..color = ambre);
+      peindrePrecaution(c, 11);
       c.restore();
     }
   }
 
-  void _icone(Canvas c, String statut) {
-    final noir = Paint()..color = nuit;
-    Paint trait(Color col, double w) => Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = w
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round
-      ..color = col;
-    switch (statut) {
-      case 'comestible':
-        c.drawPath(_icones['comestible']!, trait(nuit, 3));
-      case 'sans-interet':
-        c.drawPath(_icones['sans-interet']!, trait(nuit, 3));
-      case 'toxique':
-        c.drawPath(_icones['toxique']!, noir);
-        c.drawLine(const Offset(12, 9.5), const Offset(12, 14.5), trait(const Color(0xFFFF9F1C), 2.2));
-        c.drawCircle(const Offset(12, 17.2), 1.25, Paint()..color = const Color(0xFFFF9F1C));
-      case 'mortel':
-        c.drawPath(_icones['mortel']!, noir);
-        final rouge = Paint()..color = vermillon;
-        c.drawCircle(const Offset(9.1, 10.8), 1.9, rouge);
-        c.drawCircle(const Offset(14.9, 10.8), 1.9, rouge);
-        c.drawPath(_icones['nez']!, rouge);
-    }
-  }
-
-  static const _iconesSVG = {
-    'comestible': 'M5.5 12.5l4.2 4.2 8.8-9.2',
-    'sans-interet': 'M6.5 12h11',
-    'toxique': 'M12 4.2L21 19.5H3z',
-    'mortel': 'M12 3.6c-4.4 0-7.6 3-7.6 7 0 2.4 1.1 4.1 2.9 5.1v3.1h2.2v-1.9h1.4v1.9h2.2v-1.9h1.4v1.9h2.2v-3.1c1.8-1 2.9-2.7 2.9-5.1 0-4-3.2-7-7.6-7z',
-    'nez': 'M12 13.2l-1 2h2z',
-  };
+  void _icone(Canvas c, String statut) => peindreGlyphe(c, iconeDe(statut), nuit, statuts[statut]!.couleur);
 
   // ---------- textes ----------
   ui.Paragraph _para(String s, ui.TextStyle st) {

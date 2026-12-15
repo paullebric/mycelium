@@ -272,6 +272,7 @@ class Recherche {
   final List<Resultat> index = [];
   Recherche(Donnees d) {
     for (final e in d.esp.values) {
+      if (d.parId['sp:${e.id}'] == null) continue; // absente de la clé affichée (ex. pas d'empreinte connue)
       final noms = [e.nom, e.latin, ...((e.j['autres_noms'] as List?) ?? const []).cast<String>()];
       index.add(Resultat('esp', e.id, e.nom, e.latin, e.statutId, normaliser(noms.join(' '))));
     }
@@ -332,6 +333,10 @@ class Reglages {
   bool get ecoDetecte => st.lire(cleEcoDetecte) == '1';
   set ecoDetecte(bool v) => st.ecrire(cleEcoDetecte, v ? '1' : null);
   bool get ecoActif => eco == 'oui' || (eco == 'auto' && ecoDetecte);
+
+  /// Mode choisi (apps à plusieurs clés sans saisons) : id du mode, null pour celui par défaut.
+  String? get mode => st.lire('${app.id}-mode');
+  set mode(String? v) => st.ecrire('${app.id}-mode', v);
 
   /// Saisons : 'auto' (selon la date), 'feuilles' ou 'hiver'.
   String get saison => const ['feuilles', 'hiver'].contains(st.lire(cleSaison)) ? st.lire(cleSaison)! : 'auto';

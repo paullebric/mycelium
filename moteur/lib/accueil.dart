@@ -6,10 +6,11 @@ import 'dart:math' as math;
 import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'ecran.dart' show IconeStatut;
+import 'ecran.dart' show IconeStatut, IconePrecaution;
 import 'don.dart';
 import 'panneaux.dart' show toucher, ouvrirLien, PanneauReglages;
 import 'config.dart';
+import 'icones.dart';
 import 'style.dart';
 
 // ======================= Avertissement =======================
@@ -82,7 +83,7 @@ class _AvertissementState extends State<Avertissement> {
                         children: [
                           Row(
                             children: [
-                              IconeStatut('mortel', 30),
+                              if (signeDanger() != null) IconeStatut(signeDanger()!, 30) else const IconePrecaution(30),
                               const SizedBox(width: 10),
                               Text('OUTIL PÉDAGOGIQUE', style: mono_(11, couleur: vermillon, poids: FontWeight.w700, espacement: .12)),
                             ],

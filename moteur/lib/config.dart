@@ -37,6 +37,9 @@ class ConfigApp {
   /// Deux clés selon la saison (avec feuilles / hiver), ou null pour une seule clé.
   final Saisons? saisons;
 
+  /// Plusieurs clés au choix, sans lien avec la date (sente : animal, empreintes, crottes).
+  final ModesCle? modes;
+
   /// Espèce proposée par le guide (« Prendre un exemple »).
   final String? exempleTuto;
 
@@ -73,8 +76,19 @@ class ConfigApp {
   /// Carte en anneaux de marée (Estran) : la distance au centre d'une espèce suit sa zone (1 à 4).
   final Maree? maree;
 
+  /// Icône de chaque case de statut (null : celles des champignons). Voir icones.dart :
+  /// check, tiret, triangle, crane, bouclier, cercle, fleche, sablier, croc, eclair, main.
+  final Map<String, String>? iconesStatuts;
+
+  /// Couleur de chaque case de statut (null : vert, gris, orange, rouge).
+  final Map<String, int>? couleursStatuts;
+
+  /// Signe « précaution » : 'point' (point d'exclamation), 'oeil' (à vérifier) ou 'regle' (taille minimale).
+  final String iconePrecaution;
+
   const ConfigApp({
     this.saisons,
+    this.modes,
     this.exempleTuto,
     this.casFiche,
     this.repriseCapacitor = false,
@@ -87,6 +101,9 @@ class ConfigApp {
     this.legendePrecaution = 'Comestible seulement avec précautions',
     this.ongletManges,
     this.maree,
+    this.iconesStatuts,
+    this.couleursStatuts,
+    this.iconePrecaution = 'point',
     required this.id,
     required this.nom,
     required this.statuts,
@@ -129,5 +146,8 @@ class Maree {
 
   /// Coefficient de marée minimal pour atteindre chaque anneau (pour le filtre du coefficient du jour).
   final List<int> coefMin;
-  const Maree({required this.noms, required this.couleurs, required this.coefMin});
+
+  /// Couleur de la mer autour de l'estran (fond de la carte), avec ses vaguelettes blanches ; null : fond de l'app.
+  final int? mer;
+  const Maree({required this.noms, required this.couleurs, required this.coefMin, this.mer});
 }

@@ -73,11 +73,13 @@ class _AppOmbelleState extends State<AppOmbelle> with SingleTickerProviderStateM
 
   // transition entre deux clés
   late final AnimationController _trans = AnimationController(vsync: this, duration: const Duration(milliseconds: 1500));
-  ChuteFeuilles? _chute;
+  CustomPainter? _chute;
 
   Donnees donnees(bool avec) => _d['$avec|$cle'] ??= Donnees.depuisTexte(widget.texte, avecPack: avec, cle: cle);
 
   String? _cleVoulue() {
+    final m = app.modes;
+    if (m != null) return m.mode(_reglages.mode ?? m.modes.first.id).id;
     final s = _saisons;
     if (s == null) return null;
     final mode = _reglages.saison;
@@ -115,6 +117,12 @@ class _AppOmbelleState extends State<AppOmbelle> with SingleTickerProviderStateM
     super.dispose();
   }
 
+  /// Nouveau mode choisi dans la pastille des modes (sente : 'animal', 'empreintes', 'crottes').
+  void choisirMode(String id) {
+    _reglages.mode = id == app.modes!.modes.first.id ? null : id;
+    _allerVers(id);
+  }
+
   /// Nouveau mode choisi dans la pastille ('auto', 'feuilles', 'hiver').
   void choisirSaison(String mode) {
     _reglages.saison = mode;
@@ -144,6 +152,29 @@ class _AppOmbelleState extends State<AppOmbelle> with SingleTickerProviderStateM
       _appliquerPalette();
     });
     if (reduit) return basculer();
+    final m = app.modes;
+    if (m != null) {
+      // piste de pas entre deux groupes (animal ↔ traces), simple bascule dans un même groupe
+      final piste = m.mode(nouvelle).groupe != m.mode(cle!).groupe;
+      _trans.duration = Duration(milliseconds: piste ? 1300 : 450);
+      _chute = PistePas(_trans, aller: m.mode(nouvelle).groupe != null, piste: piste, couleur: palette.accent, voile: palette.fond);
+      var fait = false;
+      void suivre() {
+        if (!fait && _trans.value >= .5) {
+          fait = true;
+          basculer();
+        }
+      }
+
+      _trans.addListener(suivre);
+      setState(() {});
+      _trans.forward(from: 0).whenComplete(() {
+        _trans.removeListener(suivre);
+        if (mounted) setState(() => _chute = null);
+      });
+      return;
+    }
+    _trans.duration = const Duration(milliseconds: 1500);
     final vers = nouvelle == 'hiver' ? _saisons!.paletteHiver : _paletteBase;
     final depuis = palette;
     _chute = ChuteFeuilles(
@@ -193,6 +224,8 @@ class _AppOmbelleState extends State<AppOmbelle> with SingleTickerProviderStateM
           d: d,
           st: st,
           pack: widget.pack,
+          pastilleMode: app.modes == null ? null : SelecteurMode(m: app.modes!, cle: cle!, choisir: choisirMode),
+          sousMode: app.modes == null ? null : SelecteurMode(m: app.modes!, cle: cle!, choisir: choisirMode, niveau: 2),
           saisons: _saisons == null
               ? null
               : ControleSaison(
@@ -238,7 +271,10 @@ class Accueil extends StatefulWidget {
   final Stockage st;
   final Pack pack;
   final ControleSaison? saisons;
-  const Accueil({super.key, required this.d, required this.st, required this.pack, this.saisons});
+
+  /// Pastille des modes (apps à plusieurs clés sans saisons), à la place de celle des saisons.
+  final Widget? pastilleMode, sousMode;
+  const Accueil({super.key, required this.d, required this.st, required this.pack, this.saisons, this.pastilleMode, this.sousMode});
   @override
   State<Accueil> createState() => AccueilState();
 }
@@ -604,8 +640,9 @@ class AccueilState extends State<Accueil> with TickerProviderStateMixin {
             c: c,
             recherche: recherche,
             vueCourante: vue,
+            selecteurMode: widget.sousMode,
             pastille: widget.saisons == null
-                ? null
+                ? widget.pastilleMode
                 : PastilleSaison(s: app.saisons!, cle: widget.saisons!.cle, mode: widget.saisons!.mode, choisir: widget.saisons!.choisir),
             avantDemarrer: widget.saisons == null ? null : _avantDemarrer,
             superposition: Stack(

@@ -14,6 +14,7 @@ import 'disposition.dart';
 import 'don.dart';
 import 'ecran.dart';
 import 'etat.dart';
+import 'icones.dart';
 import 'modele.dart';
 import 'pack.dart';
 import 'config.dart';
@@ -573,10 +574,16 @@ class PanneauLegende extends StatelessWidget {
         ligne(CustomPaint(size: const Size(40, 10), painter: _TraitLegende()), 'Sosies de l\'espèce sélectionnée'),
         if (app.legendePrecaution != null) ligne(CustomPaint(size: const Size(22, 22), painter: _PrecLegende()), app.legendePrecaution!),
         ligne(CustomPaint(size: const Size(22, 22), painter: _CarnetLegende()), 'Espèce de mon carnet (trouvée)'),
-        ligne(
-          CustomPaint(size: const Size(40, 22), painter: _CourbesLegende()),
-          'Courbes de niveau : plus elles se resserrent et s\'écartent, plus la branche compte d\'espèces',
-        ),
+        if (app.maree != null)
+          ligne(
+            CustomPaint(size: const Size(40, 22), painter: _AnneauxLegende()),
+            'Anneaux de marée : plus une espèce est loin du centre, plus il faut un fort coefficient pour l\'atteindre',
+          )
+        else
+          ligne(
+            CustomPaint(size: const Size(40, 22), painter: _CourbesLegende()),
+            'Courbes de niveau : plus elles se resserrent et s\'écartent, plus la branche compte d\'espèces',
+          ),
         Theme(
           data: Theme.of(context).copyWith(dividerColor: const Color(0x00000000)),
           child: ExpansionTile(
@@ -661,24 +668,22 @@ class _PrecLegende extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     canvas.translate(11, 11);
-    canvas.drawCircle(Offset.zero, 9, Paint()..color = nuit);
-    canvas.drawCircle(
-      Offset.zero,
-      9,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2
-        ..color = ambre,
-    );
-    canvas.drawLine(
-      const Offset(0, -5),
-      Offset.zero,
-      Paint()
-        ..strokeWidth = 2.4
-        ..strokeCap = StrokeCap.round
-        ..color = ambre,
-    );
-    canvas.drawCircle(const Offset(0, 4.2), 1.4, Paint()..color = ambre);
+    peindrePrecaution(canvas, 9);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter old) => false;
+}
+
+/// Quatre arcs aux couleurs des anneaux de marée (plage au centre, laminaires au bord).
+class _AnneauxLegende extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final m = app.maree!;
+    canvas.clipRect(Offset.zero & size);
+    for (var i = 3; i >= 0; i--) {
+      canvas.drawCircle(Offset(2, size.height - 1), 6.0 + i * 5, Paint()..color = Color(m.couleurs[i]));
+    }
   }
 
   @override
@@ -1929,7 +1934,7 @@ class _FicheState extends State<Fiche> {
         children: [
           Row(
             children: [
-              if (icone != null) ...[IconeStatut(icone, 18), const SizedBox(width: 8)],
+              if (icone != null) ...[icone == 'precaution' ? const IconePrecaution(20) : IconeStatut(icone, 18), const SizedBox(width: 8)],
               Text(
                 titre,
                 style: mono_(12, couleur: titreCoul ?? coul, poids: FontWeight.w700, espacement: .08),
@@ -2142,7 +2147,7 @@ class _FicheState extends State<Fiche> {
           ambre.withAlpha(0x12),
           palette.clair ? texte : const Color(0xFFFFE2B3),
           titreCoul: ambre,
-          icone: 'toxique',
+          icone: 'precaution',
         ),
       if (app.casFiche != null) ...[
         const SizedBox(height: 14),

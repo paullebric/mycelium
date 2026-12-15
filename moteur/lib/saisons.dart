@@ -326,3 +326,194 @@ class ChuteFeuilles extends CustomPainter {
   @override
   bool shouldRepaint(ChuteFeuilles o) => false;
 }
+
+// ======================= Modes (plusieurs clés sans lien avec la date : sente) =======================
+
+/// Un mode de la carte : une clé à part entière (« animal », « empreintes », « crottes »).
+class ModeCle {
+  final String id, lib, menu;
+
+  /// Groupe du menu (null : au premier niveau). Les modes d'un même groupe se suivent sous son titre.
+  final String? groupe;
+  const ModeCle(this.id, this.lib, this.menu, {this.groupe});
+}
+
+/// Modes de l'app (dans ConfigApp) : le premier est celui par défaut. La pastille se place comme celle des saisons.
+class ModesCle {
+  final List<ModeCle> modes;
+  final String titreMenu;
+  const ModesCle(this.modes, {this.titreMenu = 'CE QUE VOUS OBSERVEZ'});
+  ModeCle mode(String id) => modes.firstWhere((m) => m.id == id, orElse: () => modes.first);
+}
+
+/// Empreinte de patte (coussinet et quatre doigts) centrée sur [c], doigts vers le haut, à l'échelle [k].
+void dessinerPatte(Canvas canvas, Offset c, double k, Paint p) {
+  canvas.drawOval(Rect.fromCenter(center: c + Offset(0, 2.6 * k), width: 7.6 * k, height: 6.4 * k), p);
+  for (final (dx, dy) in const [(-4.4, -2.2), (-1.5, -4.6), (1.5, -4.6), (4.4, -2.2)]) {
+    canvas.drawOval(Rect.fromCenter(center: c + Offset(dx * k, dy * k), width: 2.9 * k, height: 3.7 * k), p);
+  }
+}
+
+/// Sélecteur des modes, centré sous l'en-tête : « Animal | Traces » (surbrillance qui glisse), et sous « Traces »
+/// un second choix souligné « Empreintes | Crottes ». Le premier niveau montre chaque mode sans groupe et chaque
+/// groupe ; toucher un groupe ouvre son premier mode.
+class SelecteurMode extends StatelessWidget {
+  final ModesCle m;
+  final String cle;
+  final void Function(String id) choisir;
+
+  /// 1 : « Animal | Traces » (dans l'en-tête, à la place de la pastille de sylve) ; 2 : le sous-choix, dessous.
+  final int niveau;
+  const SelecteurMode({super.key, required this.m, required this.cle, required this.choisir, this.niveau = 1});
+
+  @override
+  Widget build(BuildContext context) {
+    final actuel = m.mode(cle);
+    // premier niveau : (libellé, id du mode à ouvrir, actif)
+    final haut = <(String, String, bool)>[];
+    for (final mo in m.modes) {
+      if (mo.groupe == null) {
+        haut.add((mo.lib, mo.id, mo.id == cle));
+      } else if (!haut.any((h) => h.$1 == mo.groupe)) {
+        haut.add((mo.groupe!, mo.id, actuel.groupe == mo.groupe));
+      }
+    }
+    final sous = actuel.groupe == null ? <ModeCle>[] : m.modes.where((mo) => mo.groupe == actuel.groupe).toList();
+    const larg = 156.0;
+    final iHaut = haut.indexWhere((h) => h.$3), iSous = sous.indexWhere((mo) => mo.id == cle);
+    final w = larg / haut.length;
+    if (niveau == 2) return _sous(sous, iSous, larg);
+    return Container(
+          width: larg,
+          height: 32,
+          decoration: BoxDecoration(color: fondBouton, borderRadius: BorderRadius.circular(16), border: Border.all(color: menthe.withValues(alpha: .5))),
+          child: Stack(
+            children: [
+              AnimatedPositioned(
+                duration: const Duration(milliseconds: 260),
+                curve: Curves.easeOutCubic,
+                left: iHaut * w + 3,
+                top: 3,
+                width: w - 6,
+                height: 24,
+                child: Container(decoration: BoxDecoration(color: menthe, borderRadius: BorderRadius.circular(12))),
+              ),
+              Row(
+                children: [
+                  for (final (lib, id, actif) in haut)
+                    Expanded(
+                      child: Semantics(
+                        button: true,
+                        selected: actif,
+                        child: GestureDetector(
+                          behavior: HitTestBehavior.opaque,
+                          onTap: actif ? null : () => choisir(id),
+                          child: Center(child: Text(lib, style: mono_(11.5, couleur: actif ? nuit : texte, poids: FontWeight.w700))),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ],
+          ),
+        );
+  }
+
+  Widget _sous(List<ModeCle> sous, int iSous, double larg) => AnimatedSize(
+    duration: const Duration(milliseconds: 220),
+    curve: Curves.easeOutCubic,
+    child: sous.isEmpty
+        ? SizedBox(width: larg)
+        : Padding(
+                  padding: const EdgeInsets.only(top: 6),
+                  child: Container(
+                    width: larg,
+                    height: 30,
+                    decoration: BoxDecoration(color: panneau.withValues(alpha: .92), borderRadius: BorderRadius.circular(15), border: Border.all(color: texte.withValues(alpha: .22))),
+                    child: Stack(
+                      children: [
+                        AnimatedPositioned(
+                          duration: const Duration(milliseconds: 260),
+                          curve: Curves.easeOutCubic,
+                          left: iSous * (larg / sous.length) + 14,
+                          bottom: 3,
+                          width: larg / sous.length - 28,
+                          height: 2.5,
+                          child: Container(decoration: BoxDecoration(color: menthe, borderRadius: BorderRadius.circular(2))),
+                        ),
+                        Row(
+                          children: [
+                            for (final mo in sous)
+                              Expanded(
+                                child: Semantics(
+                                  button: true,
+                                  selected: mo.id == cle,
+                                  child: GestureDetector(
+                                    behavior: HitTestBehavior.opaque,
+                                    onTap: mo.id == cle ? null : () => choisir(mo.id),
+                                    child: Center(
+                                      child: Text(
+                                        mo.lib,
+                                        style: mono_(11.5, couleur: mo.id == cle ? menthe : gris, poids: mo.id == cle ? FontWeight.w700 : FontWeight.w500),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+  );
+}
+
+/// Changement de mode. Entre deux groupes (animal ↔ traces) : une piste de pas traverse l'écran en diagonale,
+/// chaque empreinte orientée dans le sens de la marche, du bas à gauche vers le haut à droite (en sens inverse
+/// au retour). Dans un même groupe (empreintes ↔ crottes) : simple bascule par un voile, plus courte.
+class PistePas extends CustomPainter {
+  final Animation<double> t;
+  final bool aller, piste;
+  final Color couleur, voile;
+  PistePas(this.t, {required this.aller, required this.piste, required this.couleur, required this.voile}) : super(repaint: t);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final v = t.value;
+    final a = (v < .5 ? Curves.easeIn.transform(v / .5) : 1 - Curves.easeOut.transform((v - .5) / .5)) * (piste ? .85 : .95);
+    canvas.drawRect(Offset.zero & size, Paint()..color = voile.withValues(alpha: a));
+    if (!piste) return;
+    // trajet : du coin bas-gauche au coin haut-droit (ou l'inverse), en légère courbe
+    final debut = aller ? Offset(-size.width * .1, size.height * .92) : Offset(size.width * 1.1, size.height * .12);
+    final fin = aller ? Offset(size.width * 1.1, size.height * .12) : Offset(-size.width * .1, size.height * .92);
+    Offset point(double s) {
+      final base = Offset.lerp(debut, fin, s)!;
+      final n = Offset(-(fin.dy - debut.dy), fin.dx - debut.dx) / (fin - debut).distance;
+      return base + n * math.sin(s * math.pi) * size.width * .12;
+    }
+
+    const nb = 14;
+    final k = size.width / 150;
+    for (var i = 0; i < nb; i++) {
+      final s = (i + .5) / nb;
+      final apparition = s * .75; // le pas s'imprime quand la piste arrive à lui
+      final age = v - apparition;
+      if (age < 0) continue;
+      final op = (1 - age / .55).clamp(0.0, 1.0) * (age / .04).clamp(0.0, 1.0);
+      if (op <= 0) continue;
+      final p0 = point(s - .02), p1 = point(s + .02);
+      final dir = math.atan2(p1.dy - p0.dy, p1.dx - p0.dx); // sens de la marche
+      final cote = (i.isEven ? 1 : -1) * 5.0 * k; // pied gauche, pied droit
+      final p = point(s) + Offset(-math.sin(dir), math.cos(dir)) * cote;
+      canvas.save();
+      canvas.translate(p.dx, p.dy);
+      canvas.rotate(dir + math.pi / 2); // doigts vers l'avant
+      dessinerPatte(canvas, Offset.zero, k * .9, Paint()..color = couleur.withValues(alpha: op));
+      canvas.restore();
+    }
+  }
+
+  @override
+  bool shouldRepaint(PistePas o) => false;
+}

@@ -23,7 +23,10 @@ const _couleursStatuts = <String, (Color, Color, List<double>)>{
 /// Statuts : couleurs communes à toute la gamme, libellés propres à chaque app (config.dart).
 final statuts = <String, Statut>{
   for (final MapEntry(key: id, value: (c, cl, t)) in _couleursStatuts.entries)
-    id: Statut(id, app.statuts[id]!.$1, app.statuts[id]!.$2, app.statuts[id]!.$3, c, cl, t),
+    id: app.couleursStatuts?[id] == null
+        ? Statut(id, app.statuts[id]!.$1, app.statuts[id]!.$2, app.statuts[id]!.$3, c, cl, t)
+        : Statut(id, app.statuts[id]!.$1, app.statuts[id]!.$2, app.statuts[id]!.$3, Color(app.couleursStatuts![id]!),
+            Color.lerp(Color(app.couleursStatuts![id]!), const Color(0xFF15181C), .82)!, t),
 };
 
 class Espece {
@@ -120,10 +123,10 @@ class Donnees {
     final vu = <String>{};
     for (final e in j['especes'] as List) {
       final id = e['id'] as String;
-      if (!esp.containsKey(id)) continue;
+      if (!esp.containsKey(id) || !parId.containsKey('sp:$id')) continue; // pas dans la clé affichée
       for (final c in ((e['confusions'] as List?) ?? const [])) {
         final k = id.compareTo(c) < 0 ? '$id|$c' : '$c|$id';
-        if (vu.contains(k) || !esp.containsKey(c)) continue;
+        if (vu.contains(k) || !esp.containsKey(c) || !parId.containsKey('sp:$c')) continue;
         vu.add(k);
         paires.add(Paire(k, id, c));
       }

@@ -14,6 +14,7 @@ const configMycelium = ConfigApp(
     'mortel': ('Mortel', 'Mortels', 'MORTEL'),
   },
   iconePrecaution: 'oeil',
+  poussees: true,
   legendeStatuts: {
     'mortel': 'peut tuer · double cercle, tête de mort',
     'toxique': 'intoxication · cercle tireté, triangle',

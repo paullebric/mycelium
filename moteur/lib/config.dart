@@ -83,6 +83,9 @@ class ConfigApp {
   /// Couleur de chaque case de statut (null : vert, gris, orange, rouge).
   final Map<String, int>? couleursStatuts;
 
+  /// Poussées du moment : à l'ouverture, la carte est filtrée sur le mois en cours et une notification l'annonce.
+  final bool poussees;
+
   /// Signe « précaution » : 'point' (point d'exclamation), 'oeil' (à vérifier) ou 'regle' (taille minimale).
   final String iconePrecaution;
 
@@ -104,6 +107,7 @@ class ConfigApp {
     this.iconesStatuts,
     this.couleursStatuts,
     this.iconePrecaution = 'point',
+    this.poussees = false,
     required this.id,
     required this.nom,
     required this.statuts,

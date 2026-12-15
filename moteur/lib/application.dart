@@ -304,7 +304,21 @@ class AccueilState extends State<Accueil> with TickerProviderStateMixin {
   Espece? fiche;
   Noeud? aide;
   final tuto = Tuto();
-  static bool _dejaOuverte = false; // l'avertissement et le guide ne s'affichent qu'au lancement
+  static bool _dejaOuverte = false;
+
+  /// Notification « Poussées de décembre · 240 espèces » : descend du haut, puis repart après quelques secondes.
+  String? _notif;
+  bool _notifVisible = false;
+  void _annoncerPoussees() {
+    final m = filtres.mois;
+    _notif = 'Poussées de ${moisLongs[m - 1]} · ${c.vis.nb} espèces';
+    Future.delayed(const Duration(milliseconds: 700), () {
+      if (mounted) setState(() => _notifVisible = true);
+    });
+    Future.delayed(const Duration(milliseconds: 4700), () {
+      if (mounted) setState(() => _notifVisible = false);
+    });
+  } // l'avertissement et le guide ne s'affichent qu'au lancement
   bool avert = false;
   final ecran = GlobalKey<EcranCarteState>();
   final cleFicheTrouve = GlobalKey(), cleFicheMange = GlobalKey();
@@ -316,6 +330,8 @@ class AccueilState extends State<Accueil> with TickerProviderStateMixin {
   @override
   void initState() {
     super.initState();
+    // poussées du moment : la carte s'ouvre sur le mois en cours (une fois par lancement)
+    if (app.poussees && !_dejaOuverte) filtres.mois = DateTime.now().month;
     final vueF = ui.PlatformDispatcher.instance.views.first;
     final telephone = vueF.physicalSize.width / vueF.devicePixelRatio <= 820;
     final reduit = ui.PlatformDispatcher.instance.accessibilityFeatures.disableAnimations;
@@ -353,6 +369,7 @@ class AccueilState extends State<Accueil> with TickerProviderStateMixin {
   /// Après l'avertissement (ou directement) : le mycélium pousse, puis le guide s'ouvre la première fois.
   void _apresAccueil() {
     ecran.currentState?.lancerPousse();
+    if (app.poussees && filtres.mois != 0) _annoncerPoussees();
     if (!reglages.tutoVu) {
       Future.delayed(Duration(milliseconds: c.reduit ? 300 : 1800), () {
         if (!mounted) return;
@@ -660,6 +677,39 @@ class AccueilState extends State<Accueil> with TickerProviderStateMixin {
             superposition: Stack(
               children: [
                 ?panneau,
+                if (_notif != null)
+                  AnimatedPositioned(
+                    duration: Duration(milliseconds: c.reduit ? 0 : 420),
+                    curve: _notifVisible ? Curves.easeOutBack : Curves.easeInCubic,
+                    left: 0,
+                    right: 0,
+                    top: _notifVisible ? MediaQuery.of(context).padding.top + 62 : -90,
+                    child: Center(
+                      child: IgnorePointer(
+                        ignoring: !_notifVisible,
+                        child: GestureDetector(
+                          onTap: () => setState(() => _notifVisible = false),
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 11),
+                            decoration: BoxDecoration(
+                              color: palette.panneau,
+                              borderRadius: BorderRadius.circular(22),
+                              border: Border.all(color: ambre.withValues(alpha: .7)),
+                              boxShadow: const [BoxShadow(color: Color(0x55000000), blurRadius: 18, offset: Offset(0, 6))],
+                            ),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(_notif!, style: mono_(12.5, couleur: ambre, poids: FontWeight.w700)),
+                                const SizedBox(height: 2),
+                                Text('Filtres › Mois pour tout afficher', style: mono_(10.5, couleur: gris)),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
                 if (mesureVisible)
                   Positioned(
                     left: 12,

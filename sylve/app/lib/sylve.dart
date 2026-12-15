@@ -64,6 +64,7 @@ const configSylve = ConfigApp(
     'toxique': ('Toxique', 'Toxiques', 'TOXIQUE'),
     'mortel': ('Mortel', 'Mortels', 'MORTEL'),
   },
+  iconePrecaution: 'oeil',
   legendeStatuts: {
     'mortel': 'peut tuer · double cercle, tête de mort',
     'toxique': 'intoxication · cercle tireté, triangle',

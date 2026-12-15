@@ -2515,7 +2515,7 @@ class _FicheState extends State<Fiche> {
                           top: math.max(14, mq.padding.top),
                           child: Row(
                             children: [
-                              _boutonHaut('←', widget.fermer, rond: true),
+                              BoutonRetour(widget.fermer),
                               const SizedBox(width: 8),
                               if (g.length > 1)
                                 Expanded(
@@ -2573,7 +2573,7 @@ class _FicheState extends State<Fiche> {
                   ),
                   child: Row(
                     children: [
-                      _boutonHaut('←', widget.fermer, rond: true),
+                      BoutonRetour(widget.fermer),
                       const SizedBox(width: 12),
                       Expanded(
                         child: Text(sp.nom, maxLines: 1, overflow: TextOverflow.ellipsis, style: serif_(18, italique: false)),

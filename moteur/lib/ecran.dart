@@ -615,22 +615,60 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
       morceaux.add(w);
     }
 
-    if (sel?.parent != null) ajoute(_puce('←', () => c.activerNoeud(sel!.parent!), largeur: 34));
-    if (ch.isNotEmpty) ajoute(_puce('⌂', () => c.activerNoeud(ch.first), largeur: 34, coul: ch.length == 1 ? menthe : null));
-    final milieu = ch.length > 1 ? ch.sublist(1) : <Noeud>[];
-    final cache = !_arianeComplete && milieu.length > 2;
-    if (cache) ajoute(_puce('…', () => setState(() => _arianeComplete = true), largeur: 34));
-    for (final n in cache ? milieu.sublist(milieu.length - 2) : milieu) {
-      final dernier = n == ch.last;
-      final lib = n.sp != null ? n.sp!.nom : (n.groupe ?? couper(n.question, 26).first);
+    if (sel?.parent != null) ajoute(BoutonRetour(() => c.activerNoeud(sel!.parent!), taille: 34));
+    if (ch.isNotEmpty) {
+      final milieu = ch.length > 1 ? ch.sublist(1) : <Noeud>[];
+      final cache = !_arianeComplete && milieu.length > 2;
+      final fil = <Widget>[];
+      Widget chevron() => Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 1),
+        child: Text('›', style: mono_(13, couleur: gris.withValues(alpha: .7))),
+      );
+      Widget etape(Widget enfant, VoidCallback f) => _bouton(
+        onTap: f,
+        child: Container(height: 32, padding: const EdgeInsets.symmetric(horizontal: 6), alignment: Alignment.center, child: enfant),
+      );
+      fil.add(
+        Semantics(
+          label: 'Première question',
+          child: etape(IconeFil('racine', 17, ch.length == 1 ? menthe : gris), () => c.activerNoeud(ch.first)),
+        ),
+      );
+      if (cache) {
+        fil
+          ..add(chevron())
+          ..add(etape(Text('…', style: mono_(12, couleur: gris, poids: FontWeight.w600)), () => setState(() => _arianeComplete = true)));
+      }
+      for (final n in cache ? milieu.sublist(milieu.length - 2) : milieu) {
+        final dernier = n == ch.last;
+        final lib = n.sp != null ? n.sp!.nom : (n.groupe ?? couper(n.question, 26).first);
+        fil
+          ..add(chevron())
+          ..add(
+            etape(
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 190),
+                child: Text(
+                  lib,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: n.sp != null ? serif_(13.5, couleur: dernier ? menthe : gris, hauteur: 1.2) : mono_(11.5, couleur: dernier ? menthe : gris, poids: dernier ? FontWeight.w600 : FontWeight.w500),
+                ),
+              ),
+              () => c.activerNoeud(n),
+            ),
+          );
+      }
       ajoute(
-        _puce(
-          lib,
-          () => c.activerNoeud(n),
-          serifNom: n.sp != null,
-          coul: dernier ? menthe : gris,
-          fond: dernier ? teinte.withAlpha(0xF0) : null,
-          bord: dernier ? ligne2 : null,
+        Container(
+          height: 32,
+          padding: const EdgeInsets.only(left: 2, right: 6),
+          decoration: BoxDecoration(
+            color: fondBouton,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: ligne),
+          ),
+          child: Row(mainAxisSize: MainAxisSize.min, children: fil),
         ),
       );
     }
@@ -1814,4 +1852,73 @@ class _Onde extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _Onde old) => old.r != r || old.a != a;
+}
+
+/// Icônes au trait de la navigation : 'retour' (chevron) et 'racine' (début de la clé).
+class IconeFil extends StatelessWidget {
+  final String nom;
+  final double taille;
+  final Color couleur;
+  final double epaisseur;
+  const IconeFil(this.nom, this.taille, this.couleur, {super.key, this.epaisseur = 1.8});
+  @override
+  Widget build(BuildContext context) => CustomPaint(size: Size.square(taille), painter: _PeintreNav(nom, couleur, epaisseur));
+}
+
+class _PeintreNav extends CustomPainter {
+  final String nom;
+  final Color couleur;
+  final double ep;
+  _PeintreNav(this.nom, this.couleur, this.ep);
+  static final _retour = cheminSVG('M14.5 5.5 8 12l6.5 6.5');
+  static final _racine = cheminSVG('M8.8 12h3.2M12 12c2.6 0 3-4.6 6.4-4.6M12 12c2.6 0 3 4.6 6.4 4.6');
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.scale(size.width / 24);
+    final trait = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = ep
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round
+      ..color = couleur;
+    if (nom == 'retour') {
+      canvas.drawPath(_retour, trait);
+    } else {
+      final plein = Paint()..color = couleur;
+      canvas.drawCircle(const Offset(6, 12), 2.7, plein);
+      canvas.drawPath(_racine, trait);
+      canvas.drawCircle(const Offset(19, 7.4), 1.4, plein);
+      canvas.drawCircle(const Offset(19, 16.6), 1.4, plein);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _PeintreNav old) => old.couleur != couleur || old.nom != nom;
+}
+
+/// Bouton retour : rond, plein à la couleur de l'app, chevron dessiné.
+class BoutonRetour extends StatelessWidget {
+  final VoidCallback onTap;
+  final double taille;
+  const BoutonRetour(this.onTap, {super.key, this.taille = 40});
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    label: 'Retour',
+    child: GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap,
+      child: Container(
+        width: taille,
+        height: taille,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: menthe,
+          shape: BoxShape.circle,
+          boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: .18), blurRadius: 6, offset: const Offset(0, 2))],
+        ),
+        child: IconeFil('retour', taille * .55, surAccent, epaisseur: 2.3),
+      ),
+    ),
+  );
 }

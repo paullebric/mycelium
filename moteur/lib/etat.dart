@@ -5,6 +5,7 @@ import 'config.dart';
 import 'dart:convert';
 
 import 'modele.dart';
+import 'saisons.dart';
 
 // ======================= Stockage =======================
 
@@ -203,6 +204,14 @@ class Filtres {
     st.ecrire(cleOptCarnet, carnetVisible ? '1' : '0');
   }
 
+  /// Mode de la carte (mue : jour / nuit) : l'espèce est-elle active à ce moment ?
+  bool actifMaintenant(Espece sp) {
+    final f = modeActif == null ? null : app.modes?.mode(modeActif!).filtre;
+    if (f == null) return true;
+    final a = sp.j[f];
+    return a == null || a == modeActif || a == 'les-deux';
+  }
+
   bool enSaison(Espece sp) {
     final m = sp.j['mois'] as List?;
     return mois == 0 || m == null || m.isEmpty || m.contains(mois);
@@ -221,7 +230,7 @@ class Filtres {
             : nd.sec
             ? !secondaires
             : !principales;
-        v[nd.id] = !mq[nd.id]! && statuts.contains(nd.sp!.statutId) && enSaison(nd.sp!);
+        v[nd.id] = !mq[nd.id]! && statuts.contains(nd.sp!.statutId) && enSaison(nd.sp!) && actifMaintenant(nd.sp!);
         if (v[nd.id]!) nb++;
       } else {
         mq[nd.id] = nd.enfants.every((c) => mq[c.id]!);

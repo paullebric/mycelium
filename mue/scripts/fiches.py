@@ -4,11 +4,13 @@ import glob, importlib.util, json, os
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(ICI, '..', 'data')
+import sys; sys.path.insert(0, DATA)
+from activite import activite
 liste = {}
 for l in open(os.path.join(DATA, 'liste.tsv'), encoding='utf8'):
     if not l.strip() or l.startswith('#'): continue
     c = l.rstrip('\n').split('\t')
-    liste[c[0]] = {'id': c[0], 'latin': c[1], 'nom': c[2], 'statut': c[3], 'groupe': c[4]}
+    liste[c[0]] = {'id': c[0], 'latin': c[1], 'nom': c[2], 'statut': c[3], 'groupe': c[4], 'activite': activite(c[0], c[4])}
 fiches = {}
 for f in sorted(glob.glob(os.path.join(DATA, 'fiches', 'lot*.py'))):
     spec = importlib.util.spec_from_file_location(os.path.basename(f)[:-3], f)

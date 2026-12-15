@@ -79,7 +79,7 @@ class _AppOmbelleState extends State<AppOmbelle> with SingleTickerProviderStateM
 
   String? _cleVoulue() {
     final m = app.modes;
-    if (m != null) return m.mode(_reglages.mode ?? m.modes.first.id).id;
+    if (m != null) return m.mode((m.retenir ? _reglages.mode : null) ?? m.parDefaut()).id;
     final s = _saisons;
     if (s == null) return null;
     final mode = _reglages.saison;
@@ -88,7 +88,13 @@ class _AppOmbelleState extends State<AppOmbelle> with SingleTickerProviderStateM
   }
 
   void _appliquerPalette() {
-    palette = cle == 'hiver' && _saisons != null ? _saisons!.paletteHiver : _paletteBase;
+    final m = app.modes;
+    if (m != null) modeActif = cle;
+    palette = m != null
+        ? (m.mode(cle!).palette ?? _paletteBase)
+        : cle == 'hiver' && _saisons != null
+        ? _saisons!.paletteHiver
+        : _paletteBase;
     SystemChrome.setSystemUIOverlayStyle(
       SystemUiOverlayStyle(
         statusBarColor: const Color(0x00000000),
@@ -119,7 +125,7 @@ class _AppOmbelleState extends State<AppOmbelle> with SingleTickerProviderStateM
 
   /// Nouveau mode choisi dans la pastille des modes (sente : 'animal', 'empreintes', 'crottes').
   void choisirMode(String id) {
-    _reglages.mode = id == app.modes!.modes.first.id ? null : id;
+    if (app.modes!.retenir) _reglages.mode = id == app.modes!.modes.first.id ? null : id;
     _allerVers(id);
   }
 
@@ -155,9 +161,15 @@ class _AppOmbelleState extends State<AppOmbelle> with SingleTickerProviderStateM
     final m = app.modes;
     if (m != null) {
       // piste de pas entre deux groupes (animal ↔ traces), simple bascule dans un même groupe
-      final piste = m.mode(nouvelle).groupe != m.mode(cle!).groupe;
-      _trans.duration = Duration(milliseconds: piste ? 1300 : 450);
-      _chute = PistePas(_trans, aller: m.mode(nouvelle).groupe != null, piste: piste, couleur: palette.accent, voile: palette.fond);
+      final vers = m.mode(nouvelle).palette ?? _paletteBase;
+      if (m.transition == 'ciel') {
+        _trans.duration = const Duration(milliseconds: 1500);
+        _chute = TransitionCiel(_trans, versNuit: nouvelle == m.modeNuit, voile: vers.fond, astre: (nouvelle == m.modeNuit ? vers : palette).accent2);
+      } else {
+        final piste = m.mode(nouvelle).groupe != m.mode(cle!).groupe;
+        _trans.duration = Duration(milliseconds: piste ? 1300 : 450);
+        _chute = PistePas(_trans, aller: m.mode(nouvelle).groupe != null, piste: piste, couleur: palette.accent, voile: vers.fond);
+      }
       var fait = false;
       void suivre() {
         if (!fait && _trans.value >= .5) {

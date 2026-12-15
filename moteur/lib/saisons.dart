@@ -335,14 +335,39 @@ class ModeCle {
 
   /// Groupe du menu (null : au premier niveau). Les modes d'un même groupe se suivent sous son titre.
   final String? groupe;
-  const ModeCle(this.id, this.lib, this.menu, {this.groupe});
+
+  /// Palette propre au mode (null : celle de l'app).
+  final Palette? palette;
+
+  /// Attribut des fiches qui filtre la carte (ex. 'activite') : les espèces dont l'attribut ne vaut ni l'id du mode
+  /// ni 'les-deux' sont estompées. Null : toutes les espèces restent pleines.
+  final String? filtre;
+  const ModeCle(this.id, this.lib, this.menu, {this.groupe, this.palette, this.filtre});
 }
+
+/// Mode affiché en ce moment (null : app sans modes) ; lu par les filtres de la carte.
+String? modeActif;
 
 /// Modes de l'app (dans ConfigApp) : le premier est celui par défaut. La pastille se place comme celle des saisons.
 class ModesCle {
   final List<ModeCle> modes;
   final String titreMenu;
-  const ModesCle(this.modes, {this.titreMenu = 'CE QUE VOUS OBSERVEZ'});
+
+  /// Changement de mode animé : 'pas' (piste de pas entre groupes, sente) ou 'ciel' (soleil et lune, mue).
+  final String transition;
+
+  /// Retenir le mode choisi d'une ouverture à l'autre (sinon : mode par défaut à chaque ouverture).
+  final bool retenir;
+
+  /// Mode pris automatiquement la nuit (20 h – 7 h) quand rien n'est retenu.
+  final String? modeNuit;
+  const ModesCle(this.modes, {this.titreMenu = 'CE QUE VOUS OBSERVEZ', this.transition = 'pas', this.retenir = true, this.modeNuit});
+
+  /// Mode par défaut à l'ouverture.
+  String parDefaut() {
+    final h = DateTime.now().hour;
+    return modeNuit != null && (h >= 20 || h < 7) ? modeNuit! : modes.first.id;
+  }
   ModeCle mode(String id) => modes.firstWhere((m) => m.id == id, orElse: () => modes.first);
 }
 
@@ -516,4 +541,59 @@ class PistePas extends CustomPainter {
 
   @override
   bool shouldRepaint(PistePas o) => false;
+}
+
+
+/// Passage du jour à la nuit (ou l'inverse) : un astre décrit un arc d'un bord à l'autre de l'écran, le voile prend
+/// la couleur du nouveau fond, et des étoiles s'allument (vers la nuit) ou s'éteignent (vers le jour).
+class TransitionCiel extends CustomPainter {
+  final Animation<double> t;
+  final bool versNuit;
+  final Color voile, astre;
+  final List<Offset> _etoiles;
+  TransitionCiel(this.t, {required this.versNuit, required this.voile, required this.astre})
+    : _etoiles = List.generate(60, (i) {
+        final r = math.Random(i * 31 + 7);
+        return Offset(r.nextDouble(), r.nextDouble() * .75);
+      }),
+      super(repaint: t);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final v = t.value;
+    final a = (v < .5 ? Curves.easeIn.transform(v / .5) : 1 - Curves.easeOut.transform((v - .5) / .5)) * .92;
+    canvas.drawRect(Offset.zero & size, Paint()..color = voile.withValues(alpha: a));
+    // étoiles : présentes au milieu de la transition, elles restent un peu plus longtemps vers la nuit
+    final et = (math.sin(v * math.pi) * (versNuit ? 1.0 : .7)).clamp(0.0, 1.0);
+    for (final (i, e) in _etoiles.indexed) {
+      final scint = .5 + .5 * math.sin(v * 20 + i);
+      canvas.drawCircle(Offset(e.dx * size.width, e.dy * size.height), 1 + (i % 3) * .5, Paint()..color = astre.withValues(alpha: et * scint * .8));
+    }
+    // l'astre qui part (soleil vers la nuit, lune vers le jour) descend à droite, l'autre se lève à gauche
+    final rArc = size.width * .75, c = Offset(size.width / 2, size.height * .62);
+    Offset sur(double ang) => c + Offset(math.cos(ang), -math.sin(ang)) * rArc;
+    final depart = sur(math.pi * (.5 - .45 * Curves.easeIn.transform(v)));
+    final arrivee = sur(math.pi * (.95 - .45 * Curves.easeOut.transform(v)));
+    void soleil(Offset o, double op) {
+      canvas.drawCircle(o, 34, Paint()..color = const Color(0xFFF2C14E).withValues(alpha: op * .25));
+      canvas.drawCircle(o, 22, Paint()..color = const Color(0xFFF2C14E).withValues(alpha: op));
+    }
+
+    void lune(Offset o, double op) {
+      canvas.drawCircle(o, 20, Paint()..color = astre.withValues(alpha: op));
+      canvas.drawCircle(o + const Offset(8, -6), 17, Paint()..color = voile.withValues(alpha: op));
+    }
+
+    final opDepart = (1 - v * 1.3).clamp(0.0, 1.0), opArrivee = ((v - .25) * 1.6).clamp(0.0, 1.0);
+    if (versNuit) {
+      soleil(depart, opDepart);
+      lune(arrivee, opArrivee);
+    } else {
+      lune(depart, opDepart);
+      soleil(arrivee, opArrivee);
+    }
+  }
+
+  @override
+  bool shouldRepaint(TransitionCiel o) => false;
 }

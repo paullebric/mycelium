@@ -28,6 +28,30 @@ const paletteMue = Palette(
   clair: true,
 );
 
+/// Palette de nuit « mare au clair de lune » : bleu nuit, jade clair, jaune lune.
+const paletteMueNuit = Palette(
+  fond: Color(0xFF0F1622),
+  panneau: Color(0xFF162132),
+  panneau2: Color(0xFF1C2A3E),
+  texte: Color(0xFFE4ECF2),
+  accent: Color(0xFF5FD0A8),
+  accent2: Color(0xFFE9C96E),
+  gris: Color(0xFF8E9BAA),
+  gris2: Color(0xFF66748A),
+  gris3: Color(0xFFB9C4D0),
+  surAccent: Color(0xFF0F1622),
+  creux: Color(0xFF131C2B),
+  panneau3: Color(0xFF1A2537),
+  eteint: Color(0xFF2C3A50),
+  eteint2: Color(0xFF26344A),
+  eteint3: Color(0xFF1F2B3F),
+  teinte: Color(0xFF173332),
+  teinte2: Color(0xFF2E2C22),
+  accentClair: Color(0xFF8FE3C4),
+  danger: Color(0xFFFF5A3C),
+  comestible: Color(0xFF46D17D),
+);
+
 const configMue = ConfigApp(
   id: 'mue',
   nom: 'mue',
@@ -40,6 +64,15 @@ const configMue = ConfigApp(
   urgenceCas: 'En cas de morsure ou d\'intoxication',
   noteMois: 'Mois où l\'on voit l\'espèce dehors : l\'hiver, la plupart hibernent.',
   legendePrecaution: null,
+  modes: ModesCle(
+    [
+      ModeCle('jour', 'Jour', 'Le jour', filtre: 'activite'),
+      ModeCle('nuit', 'Nuit', 'La nuit', filtre: 'activite', palette: paletteMueNuit),
+    ],
+    transition: 'ciel',
+    retenir: false,
+    modeNuit: 'nuit',
+  ),
   ongletManges: 'Photos',
   statuts: {
     'comestible': ('Inoffensif', 'Inoffensifs', 'INOFFENSIF'),

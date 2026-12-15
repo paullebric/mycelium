@@ -1,5 +1,6 @@
 # Publie une app de la gamme Ombelle sur Google Play, à la demande (onglet Actions → « Publier sur Google Play »).
 # Construit l'AAB signé avec la clé d'envoi de l'app, puis l'envoie sur la piste choisie avec la note de version.
+# La note vient du champ « notes » s'il est rempli, sinon du fichier notes-version/<app>/<versionCode>.txt du dépôt.
 #
 # Secrets du dépôt (Settings → Secrets and variables → Actions), jamais dans le code :
 #   PLAY_SERVICE_ACCOUNT_JSON      clé JSON du compte de service Google Play (accès « Publier des versions »)
@@ -21,9 +22,9 @@ on:
         default: internal
         options: [internal, alpha, beta, production]
       notes:
-        description: Note de version (fr-FR, 500 caractères au plus)
+        description: Note de version (vide = fichier notes-version/<app>/<versionCode>.txt)
         type: string
-        required: true
+        required: false
       brouillon:
         description: Envoyer en brouillon (à valider dans la Play Console)
         type: boolean
@@ -86,11 +87,20 @@ jobs:
           flutter pub get
           flutter build appbundle --release --build-name="$NOM" --build-number="$CODE"
           echo "version=$NOM ($CODE)" >> "$GITHUB_OUTPUT"
+          echo "code=$CODE" >> "$GITHUB_OUTPUT"
 
       - name: Note de version
+        env:
+          NOTES: ${{ inputs.notes }}
+          FICHIER: notes-version/${{ inputs.app }}/${{ steps.aab.outputs.code }}.txt
         run: |
           mkdir -p whatsnew
-          printf '%s' "${{ inputs.notes }}" > whatsnew/whatsnew-fr-FR
+          if [ -n "$NOTES" ]; then printf '%s' "$NOTES" > whatsnew/whatsnew-fr-FR
+          elif [ -f "$FICHIER" ]; then cp "$FICHIER" whatsnew/whatsnew-fr-FR
+          else echo "Pas de note : champ « notes » vide et $FICHIER absent"; exit 1; fi
+          n=$(python3 -c "print(len(open('whatsnew/whatsnew-fr-FR',encoding='utf-8').read().strip()))")
+          [ "$n" -le 500 ] || { echo "Note trop longue : $n caractères (500 au plus)"; exit 1; }
+          { echo "#### Note de version"; cat whatsnew/whatsnew-fr-FR; } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Envoyer sur Google Play
         uses: r0adkll/upload-google-play@v1

@@ -36,8 +36,9 @@ Encoder une clé en base64 : `base64 -w0 sente-upload.jks` (Linux) ou `base64 -i
 
 ## 4. Publier une version
 
-1. Monter la version dans `version.json` (mycélium) ou `<app>/data/version.json` (les autres), et pousser.
-2. **Actions → Publier sur Google Play → Run workflow** : choisir l'app, la piste (`internal` pour tester),
-   écrire la note de version, et lancer.
+1. Monter la version dans `version.json` (mycélium) ou `<app>/data/version.json` (les autres),
+   écrire la note dans `notes-version/<app>/<versionCode>.txt` (500 caractères au plus), et pousser.
+2. **Actions → Publier sur Google Play → Run workflow** : choisir l'app et la piste (`internal` pour tester),
+   laisser « notes » vide pour prendre le fichier (ou y taper une note, qui passe alors avant), et lancer.
 3. Le résumé de l'exécution indique la version envoyée. Pour passer en production, relancer avec la piste
    `production`, ou promouvoir la version dans la Play Console.

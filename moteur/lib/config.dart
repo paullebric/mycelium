@@ -52,8 +52,14 @@ class ConfigApp {
   /// Bouton « mangé » (vocabulaire app.mange) proposé pour toutes les espèces, pas seulement les comestibles.
   final bool mangeTous;
 
-  /// Icône du bouton « mangé » : 'couverts' ou 'photo'.
+  /// Icône du bouton « mangé » : 'couverts', 'photo', 'hamecon' ou 'baies'.
   final String iconeMange;
+
+  /// Effet à l'appui sur « Trouvé » : 'mycelium', 'feuilles', 'ecailles', 'piste' ou 'bulles'.
+  final String effetTrouve;
+
+  /// Effet à l'appui sur le 2e bouton : 'chapeaux', 'baies', 'photo', 'lune' ou 'coquillages'.
+  final String effetMange;
 
   /// Titre de la rubrique « usages » de la fiche.
   final String rubriqueUsages;
@@ -97,6 +103,8 @@ class ConfigApp {
     this.repriseCapacitor = false,
     this.mangeTous = false,
     this.iconeMange = 'couverts',
+    this.effetTrouve = 'mycelium',
+    this.effetMange = 'chapeaux',
     this.rubriqueUsages = 'USAGES',
     this.urgence = 'Intoxication',
     this.urgenceCas = 'En cas d\'intoxication',

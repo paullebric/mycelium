@@ -59,6 +59,8 @@ const configMue = ConfigApp(
   casFiche: [('Taille', 'taille'), ('Région', 'region'), ('Milieu', 'habitat')],
   mangeTous: true,
   iconeMange: 'photo',
+  effetTrouve: 'ecailles',
+  effetMange: 'photo',
   rubriqueUsages: 'À SAVOIR',
   urgence: 'Morsure ou intoxication',
   urgenceCas: 'En cas de morsure ou d\'intoxication',

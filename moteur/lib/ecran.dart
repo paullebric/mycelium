@@ -12,6 +12,7 @@ import 'etat.dart';
 import 'icones.dart';
 import 'modele.dart';
 import 'pack.dart';
+import 'effets.dart';
 import 'config.dart';
 import 'style.dart';
 
@@ -1140,25 +1141,33 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
                   ),
                 ),
                 const SizedBox(width: 8),
-                action(
+                _bouton(
                   key: cleTrouve,
                   onTap: () => widget.actions.carnet('trouve', sp, rectDe(cleTrouve)),
-                  coul: ambre,
-                  presse: trouve,
-                  enfant: Text(
-                    trouve ? '★ Trouvé' : '☆ Trouvé',
-                    style: mono_(13, couleur: trouve ? nuit : ambre, poids: FontWeight.w600),
+                  child: BoutonCarnet(
+                    presse: trouve,
+                    coul: ambre,
+                    anime: !c.reduit,
+                    retard: retardRemplissage('trouve'),
+                    enfant: (encre) => Text(
+                      encre == nuit ? '★ Trouvé' : '☆ Trouvé',
+                      style: mono_(13, couleur: encre, poids: FontWeight.w600),
+                    ),
                   ),
                 ),
                 if (comest) ...[
                   const SizedBox(width: 8),
-                  action(
+                  _bouton(
                     key: cleMange,
                     onTap: () => widget.actions.carnet('mange', sp, rectDe(cleMange)),
-                    coul: comestible,
-                    presse: mange,
-                    largeur: 46,
-                    enfant: IconeCouverts(22, mange ? nuit : comestible),
+                    child: BoutonCarnet(
+                      presse: mange,
+                      coul: comestible,
+                      largeur: 46,
+                      anime: !c.reduit,
+                      balancer: app.iconeMange == 'hamecon',
+                      enfant: (encre) => IconeCouverts(22, encre),
+                    ),
                   ),
                 ],
               ],
@@ -1662,7 +1671,17 @@ class _PeintreCouverts extends CustomPainter {
   _PeintreCouverts(this.couleur);
   static final _couverts = [cheminSVG('M7 3v7M4.5 3v4.5a2.5 2.5 0 0 0 5 0V3M7 10v11'), cheminSVG('M17 21V3c-2.2 1.3-3.2 4-3.2 7.2 0 1.6.9 2.8 3.2 2.8')];
   static final _photo = [cheminSVG('M3.5 8.5h3.6l1.6-2.5h6.6l1.6 2.5h3.6v11h-17z'), cheminSVG('M12 16.6a3.3 3.3 0 1 0 0-6.6 3.3 3.3 0 0 0 0 6.6z')];
-  static List<Path> get _p => app.iconeMange == 'photo' ? _photo : app.iconeMange == 'hamecon' ? cheminHamecon : _couverts;
+  static final _baies = [
+    cheminSVG('M13.5 3.5c-1.8 2.4-4 5.6-5.4 9.8M13.5 3.5c.4 3.4 1.3 6.6 2.7 10.2M13.5 3.5c2-.9 4.4-.8 6.2.6-1.9 1.4-4.2 1.3-6.2-.6z'),
+    Path()..addOval(Rect.fromCircle(center: const Offset(7.6, 16.6), radius: 3.7)),
+    Path()..addOval(Rect.fromCircle(center: const Offset(16.6, 17.2), radius: 3.7)),
+  ];
+  static List<Path> get _p => switch (app.iconeMange) {
+    'photo' => _photo,
+    'hamecon' => cheminHamecon,
+    'baies' => _baies,
+    _ => _couverts,
+  };
   @override
   void paint(Canvas canvas, Size size) {
     canvas.scale(size.width / 24);

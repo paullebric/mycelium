@@ -34,6 +34,8 @@ const configSente = ConfigApp(
   casFiche: [('Taille', 'taille'), ('Région', 'region'), ('Milieu', 'habitat')],
   mangeTous: true,
   iconeMange: 'photo',
+  effetTrouve: 'piste',
+  effetMange: 'lune',
   rubriqueUsages: 'À SAVOIR',
   urgence: 'Morsure',
   urgenceCas: 'En cas de morsure ou de griffure',

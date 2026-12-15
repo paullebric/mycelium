@@ -53,6 +53,9 @@ const paletteSylveHiver = Palette(
 );
 
 const configSylve = ConfigApp(
+  iconeMange: 'baies',
+  effetTrouve: 'feuilles',
+  effetMange: 'baies',
   id: 'sylve',
   nom: 'sylve',
   saisons: Saisons(paletteHiver: paletteSylveHiver),

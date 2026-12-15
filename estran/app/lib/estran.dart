@@ -56,6 +56,8 @@ const configEstran = ConfigApp(
   couleursStatuts: {'toxique': 0xFF3B8FE0, 'mortel': 0xFFFF9F1C},
   iconePrecaution: 'regle',
   iconeMange: 'hamecon',
+  effetTrouve: 'bulles',
+  effetMange: 'coquillages',
   legendeStatuts: {
     'mortel': 'pique ou brûle : ne pas toucher · double cercle, éclair',
     'toxique': 'protégé ou pêche interdite · cercle tireté, bouclier',

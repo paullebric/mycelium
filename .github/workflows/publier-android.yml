@@ -51,7 +51,7 @@ jobs:
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21' # le lint d'Android plante avec Java 17
 
       - uses: actions/setup-node@v5
         with:
@@ -60,6 +60,7 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+          flutter-version: 3.50.1
           cache: true
 
       - name: Clé de signature (depuis les secrets)

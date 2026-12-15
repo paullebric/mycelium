@@ -192,6 +192,7 @@ class Filtres {
   final Stockage st;
   final Set<String> statuts = {'mortel', 'toxique', 'sans-interet', 'comestible'};
   int mois = 0; // 0 = toute l'année
+  int coef = 0; // carte de marée : coefficient du jour (0 = toutes les zones)
   // rareté (cercles) : courantes (1er cercle), plus rares (2e), pack « plus » (3e)
   bool principales = true, secondaires = true, pack = true;
   bool carnetVisible; // cercles des espèces trouvées
@@ -212,12 +213,19 @@ class Filtres {
     return a == null || a == modeActif || a == 'les-deux';
   }
 
+  /// Carte de marée : la zone de l'espèce est-elle découverte au coefficient choisi ?
+  bool accessible(Espece sp) {
+    final m = app.maree;
+    if (m == null || coef == 0) return true;
+    return m.coefMin[((sp.zone ?? 1) - 1).clamp(0, m.coefMin.length - 1)] <= coef;
+  }
+
   bool enSaison(Espece sp) {
     final m = sp.j['mois'] as List?;
     return mois == 0 || m == null || m.isEmpty || m.contains(mois);
   }
 
-  bool get toutVisible => mois == 0 && principales && secondaires && pack && statuts.length == 4;
+  bool get toutVisible => mois == 0 && coef == 0 && principales && secondaires && pack && statuts.length == 4;
 
   /// visible : à afficher normalement (sinon estompé) ; masque : retiré de la carte (secondaires cachées).
   Visibilite calculer() {
@@ -230,7 +238,7 @@ class Filtres {
             : nd.sec
             ? !secondaires
             : !principales;
-        v[nd.id] = !mq[nd.id]! && statuts.contains(nd.sp!.statutId) && enSaison(nd.sp!) && actifMaintenant(nd.sp!);
+        v[nd.id] = !mq[nd.id]! && statuts.contains(nd.sp!.statutId) && enSaison(nd.sp!) && actifMaintenant(nd.sp!) && accessible(nd.sp!);
         if (v[nd.id]!) nb++;
       } else {
         mq[nd.id] = nd.enfants.every((c) => mq[c.id]!);
@@ -243,7 +251,7 @@ class Filtres {
   /// « TOUT · 378 », « NOV · 120 »…
   String pastille(int nb) => '${mois == 0 ? 'TOUT' : moisCourts[mois - 1]} · $nb';
   String compte(int nb) =>
-      '$nb espèce${nb > 1 ? 's' : ''} visible${nb > 1 ? 's' : ''} sur ${d.feuilles.length}${mois == 0 ? '' : ' en ${moisLongs[mois - 1]}'}';
+      '$nb espèce${nb > 1 ? 's' : ''} visible${nb > 1 ? 's' : ''} sur ${d.feuilles.length}${mois == 0 ? '' : ' en ${moisLongs[mois - 1]}'}${coef == 0 ? '' : ' à coef $coef'}';
 }
 
 class Visibilite {

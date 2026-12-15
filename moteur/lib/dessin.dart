@@ -330,7 +330,21 @@ class Dessin {
     canvas.scale(k);
 
     // carte de marée : plage, sable mouillé, rochers, laminaires
-    if (_fondMaree != null) canvas.drawPicture(_fondMaree!);
+    if (_fondMaree != null) {
+      canvas.drawPicture(_fondMaree!);
+      // coefficient du jour : les anneaux que la mer ne découvre pas s'assombrissent
+      final rb = L.anneaux, m = app.maree, coef = c.filtres.coef;
+      if (rb != null && m != null && coef > 0) {
+        for (var i = 0; i < 4; i++) {
+          if (m.coefMin[i] <= coef) continue;
+          final p = Path()
+            ..fillType = PathFillType.evenOdd
+            ..addOval(Rect.fromCircle(center: Offset.zero, radius: rb[i + 1]))
+            ..addOval(Rect.fromCircle(center: Offset.zero, radius: rb[i]));
+          canvas.drawPath(p, Paint()..color = (m.mer != null ? Color(m.mer!) : nuit).withValues(alpha: .62));
+        }
+      }
+    }
 
     // courbes de niveau (épaisseur constante à l'écran)
     if (_courbes != null) {

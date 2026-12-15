@@ -284,7 +284,7 @@ class PanneauFiltres extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final f = c.filtres, v = c.vis, d = c.d;
+    final f = c.filtres, d = c.d;
     final compte = {for (final s in ordreStatuts) s: d.esp.values.where((e) => e.statutId == s).length};
     void maj(VoidCallback x) {
       x();
@@ -334,6 +334,7 @@ class PanneauFiltres extends StatelessWidget {
                 : toucher(
                     () => maj(() {
                       f.mois = 0;
+                      f.coef = 0;
                       f.principales = f.secondaires = f.pack = true;
                       for (final st in ordreStatuts) {
                         if (!f.statuts.contains(st)) f.statuts.add(st);
@@ -354,10 +355,10 @@ class PanneauFiltres extends StatelessWidget {
                   style: mono_(11, couleur: gris),
                   children: [
                     TextSpan(
-                      text: '${v.nb}',
+                      text: '${c.vis.nb}',
                       style: mono_(11, poids: FontWeight.w500),
                     ),
-                    TextSpan(text: f.compte(v.nb).substring('${v.nb}'.length)),
+                    TextSpan(text: f.compte(c.vis.nb).substring('${c.vis.nb}'.length)),
                   ],
                 ),
               ),
@@ -375,6 +376,61 @@ class PanneauFiltres extends StatelessWidget {
             padding: const EdgeInsets.symmetric(vertical: 6),
             child: Text(app.noteMois, style: mono_(11, couleur: gris2)),
           ),
+          if (app.maree != null) ...[
+            rubrique('COEFFICIENT DU JOUR', haut: 14),
+            Row(
+              children: [
+                Expanded(
+                  child: Slider(
+                    value: (f.coef == 0 ? 120 : f.coef).toDouble(),
+                    min: 20,
+                    max: 120,
+                    divisions: 100,
+                    activeColor: f.coef == 0 ? menthe : ambre,
+                    inactiveColor: ligne2,
+                    onChanged: (x) => maj(() => f.coef = x.round() >= 120 ? 0 : x.round()),
+                  ),
+                ),
+                SizedBox(
+                  width: 52,
+                  child: Text(f.coef == 0 ? 'Tout' : '${f.coef}', textAlign: TextAlign.right, style: mono_(16, couleur: f.coef == 0 ? menthe : ambre, poids: FontWeight.w700)),
+                ),
+              ],
+            ),
+            SizedBox(
+              height: 36,
+              child: ListView(
+                scrollDirection: Axis.horizontal,
+                children: [
+                  for (final (k, lib) in const [(0, 'Tout'), (40, 'Morte-eau'), (70, 'Moyenne'), (95, 'Vive-eau'), (115, 'Équinoxe')])
+                    Padding(
+                      padding: const EdgeInsets.only(right: 6),
+                      child: toucher(
+                        () => maj(() => f.coef = k),
+                        AnimatedContainer(
+                          duration: const Duration(milliseconds: 180),
+                          height: 36,
+                          padding: const EdgeInsets.symmetric(horizontal: 12),
+                          decoration: BoxDecoration(
+                            color: f.coef == k && k != 0 ? ambre : null,
+                            borderRadius: BorderRadius.circular(18),
+                            border: Border.all(color: f.coef == k ? (k == 0 ? menthe : ambre) : ligne2),
+                          ),
+                          child: Center(
+                            widthFactor: 1,
+                            child: Text(lib, style: mono_(12, couleur: f.coef == k ? (k == 0 ? menthe : nuit) : texte, poids: f.coef == k ? FontWeight.w600 : FontWeight.w500)),
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 6),
+              child: Text('Les anneaux hors d\'atteinte s\'assombrissent. Coefficients : horaires des marées locales.', style: mono_(11, couleur: gris2)),
+            ),
+          ],
           rubrique('STATUT', haut: 14),
           for (final s in ['comestible', 'sans-interet', 'toxique', 'mortel']) ...[
             _filtreStatut(s, compte[s]!, f.statuts.contains(s), s == 'mortel' ? null : () => maj(() => f.basculerStatut(s))),

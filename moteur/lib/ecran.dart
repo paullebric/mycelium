@@ -505,7 +505,7 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
                           border: Border.all(color: tout ? ligne2 : ambre),
                         ),
                         child: Text(
-                          f.mois == 0 ? '${v.nb}' : '${moisCourts[f.mois - 1]} ${v.nb}',
+                          f.coef != 0 ? 'C${f.coef} ${v.nb}' : f.mois == 0 ? '${v.nb}' : '${moisCourts[f.mois - 1]} ${v.nb}',
                           style: mono_(10, couleur: tout ? gris : nuit, poids: FontWeight.w700),
                         ),
                       ),

@@ -43,7 +43,7 @@ const configEstran = ConfigApp(
   maree: Maree(
     noms: ['Plage · toujours', 'Sable mouillé · coef < 70', 'Rochers · coef 70 à 95', 'Laminaires · coef > 95'],
     couleurs: [0xFFF3E9CF, 0xFFE4DFC9, 0xFFCBD7CF, 0xFF9FBCC2],
-    coefMin: [0, 45, 70, 95],
+    coefMin: [0, 0, 70, 95],
     mer: 0xFF7E9FAE,
   ),
   statuts: {

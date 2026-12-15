@@ -1,0 +1,4 @@
+• Mode Jour / Nuit : la nuit, la carte passe en clair de lune et met en avant les espèces nocturnes
+• Nouveaux symboles de statut (inoffensif, ne pas toucher, venimeux, introduite)
+• Nouvelles animations pour Trouvé et Photographié
+• Navigation plus claire : vrai bouton retour et chemin d'identification en un seul fil

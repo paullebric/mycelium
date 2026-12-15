@@ -1,0 +1,4 @@
+• Poussées du moment : à l'ouverture, la carte montre les champignons du mois, une petite notification le rappelle
+• Signe de précaution redessiné (un œil : à vérifier)
+• Nouvelles animations quand vous cochez Trouvé ou Mangé
+• Navigation plus claire : vrai bouton retour et chemin d'identification en un seul fil

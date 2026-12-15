@@ -1,0 +1,4 @@
+• Nouvelles animations : feuilles qui s'envolent pour Trouvé, baies qui rebondissent pour Goûté
+• Bouton Goûté avec une nouvelle icône
+• Signe de précaution redessiné (un œil : à vérifier)
+• Navigation plus claire : vrai bouton retour et chemin d'identification en un seul fil

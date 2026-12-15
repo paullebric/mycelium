@@ -1,0 +1,5 @@
+• Coefficient du jour : choisissez la marée et voyez ce qui est accessible
+• La carte est entourée par la mer
+• Nouveaux symboles : protégé, dangereux, taille minimale de capture
+• Nouvelles animations pour Trouvé et Pêché
+• Navigation plus claire : vrai bouton retour et chemin d'identification en un seul fil

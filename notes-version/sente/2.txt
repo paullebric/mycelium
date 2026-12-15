@@ -1,0 +1,4 @@
+• Nouveau mode Traces : identifiez un mammifère à ses empreintes ou à ses crottes, avec photos
+• Statuts plus lisibles : protégé en bleu, menacé en violet, introduit en rose
+• Nouvelles animations pour Trouvé et Photographié
+• Navigation plus claire : vrai bouton retour et chemin d'identification en un seul fil

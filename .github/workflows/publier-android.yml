@@ -1,0 +1,106 @@
+# Publie une app de la gamme Ombelle sur Google Play, à la demande (onglet Actions → « Publier sur Google Play »).
+# Construit l'AAB signé avec la clé d'envoi de l'app, puis l'envoie sur la piste choisie avec la note de version.
+#
+# Secrets du dépôt (Settings → Secrets and variables → Actions), jamais dans le code :
+#   PLAY_SERVICE_ACCOUNT_JSON      clé JSON du compte de service Google Play (accès « Publier des versions »)
+#   KEYSTORE_<APP>                 la clé d'envoi (.jks) encodée en base64, ex. KEYSTORE_SENTE
+#   KEYSTORE_PROPS_<APP>           le contenu du fichier keystore.properties de l'app, ex. KEYSTORE_PROPS_SENTE
+# avec <APP> = MYCELIUM, SYLVE, MUE, SENTE ou ESTRAN.
+name: Publier sur Google Play
+
+on:
+  workflow_dispatch:
+    inputs:
+      app:
+        description: App à publier
+        type: choice
+        options: [mycelium, sylve, mue, sente, estran]
+      piste:
+        description: Piste Google Play
+        type: choice
+        default: internal
+        options: [internal, alpha, beta, production]
+      notes:
+        description: Note de version (fr-FR, 500 caractères au plus)
+        type: string
+        required: true
+      brouillon:
+        description: Envoyer en brouillon (à valider dans la Play Console)
+        type: boolean
+        default: false
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Chemins de l'app
+        id: app
+        run: |
+          case "${{ inputs.app }}" in
+            mycelium) echo "projet=app-flutter" >> "$GITHUB_OUTPUT"; echo "signature=app-android/signature" >> "$GITHUB_OUTPUT"
+                      echo "paquet=fr.mycelium.carte" >> "$GITHUB_OUTPUT"; echo "version=version.json" >> "$GITHUB_OUTPUT" ;;
+            *)        a="${{ inputs.app }}"
+                      echo "projet=$a/app" >> "$GITHUB_OUTPUT"; echo "signature=$a/signature" >> "$GITHUB_OUTPUT"
+                      echo "paquet=fr.ombelle.$a" >> "$GITHUB_OUTPUT"; echo "version=$a/data/version.json" >> "$GITHUB_OUTPUT" ;;
+          esac
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Clé de signature (depuis les secrets)
+        env:
+          JKS: ${{ secrets[format('KEYSTORE_{0}', inputs.app)] }}
+          PROPS: ${{ secrets[format('KEYSTORE_PROPS_{0}', inputs.app)] }}
+        run: |
+          test -n "$JKS" && test -n "$PROPS" || { echo "Secrets de signature manquants pour ${{ inputs.app }}"; exit 1; }
+          mkdir -p "${{ steps.app.outputs.signature }}"
+          printf '%s\n' "$PROPS" > "${{ steps.app.outputs.signature }}/keystore.properties"
+          fichier=$(grep '^storeFile=' "${{ steps.app.outputs.signature }}/keystore.properties" | cut -d= -f2- | xargs basename)
+          printf '%s' "$JKS" | base64 -d > "${{ steps.app.outputs.signature }}/$fichier"
+
+      - name: Données de l'app
+        run: |
+          if [ "${{ inputs.app }}" = mycelium ]; then node app-flutter/donnees.js; else python3 "${{ inputs.app }}/scripts/donnees.py"; fi
+
+      - name: Construire l'AAB
+        id: aab
+        working-directory: ${{ steps.app.outputs.projet }}
+        run: |
+          V="$GITHUB_WORKSPACE/${{ steps.app.outputs.version }}"
+          NOM=$(python3 -c "import json;print(json.load(open('$V'))['version'])")
+          CODE=$(python3 -c "import json;print(json.load(open('$V'))['versionCode'])")
+          flutter pub get
+          flutter build appbundle --release --build-name="$NOM" --build-number="$CODE"
+          echo "version=$NOM ($CODE)" >> "$GITHUB_OUTPUT"
+
+      - name: Note de version
+        run: |
+          mkdir -p whatsnew
+          printf '%s' "${{ inputs.notes }}" > whatsnew/whatsnew-fr-FR
+
+      - name: Envoyer sur Google Play
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: ${{ steps.app.outputs.paquet }}
+          releaseFiles: ${{ steps.app.outputs.projet }}/build/app/outputs/bundle/release/app-release.aab
+          track: ${{ inputs.piste }}
+          status: ${{ inputs.brouillon && 'draft' || 'completed' }}
+          whatsNewDirectory: whatsnew
+
+      - name: Résumé
+        run: echo "### ${{ inputs.app }} ${{ steps.aab.outputs.version }} envoyée sur la piste ${{ inputs.piste }}" >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,139 @@
+{
+ "id": "c-racine",
+ "question": "À quoi ressemblent les crottes ?",
+ "aide": "Ne touchez jamais une crotte à mains nues : regardez-la avec un bâton.",
+ "options": [
+  {
+   "reponse": "Billes ou petites crottes en tas",
+   "suite": {
+    "id": "c-billes",
+    "question": "Taille et forme ?",
+    "aide": "Les billes des ongulés sont lisses ; celles du lapin et du lièvre sont faites de fibres végétales.",
+    "options": [
+     {
+      "reponse": "Grosses billes (2 cm), une pointe et un creux",
+      "suite": {
+       "espece": "cervus-elaphus"
+      }
+     },
+     {
+      "reponse": "Petites billes (1 cm), en grappe",
+      "suite": {
+       "espece": "capreolus-capreolus"
+      }
+     },
+     {
+      "reponse": "Petites billes en tas, sur des rochers de montagne",
+      "suite": {
+       "espece": "rupicapra-rupicapra"
+      }
+     },
+     {
+      "reponse": "Billes rondes et sèches de fibres, en tas (latrines)",
+      "suite": {
+       "espece": "oryctolagus-cuniculus"
+      }
+     },
+     {
+      "reponse": "Billes plus grosses et plates, dispersées",
+      "suite": {
+       "espece": "lepus-europaeus"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "reponse": "Gros boudins en tronçons, souvent dans la boue",
+   "suite": {
+    "espece": "sus-scrofa"
+   }
+  },
+  {
+   "reponse": "Cordons torsadés, avec poils, os ou plumes",
+   "suite": {
+    "id": "c-cordons",
+    "question": "Où et à quoi ressemblent-elles ?",
+    "groupe": "Carnivores",
+    "options": [
+     {
+      "reponse": "Bout en pointe torsadée, poils et os, posée en évidence sur une pierre ou une touffe",
+      "suite": {
+       "espece": "vulpes-vulpes"
+      }
+     },
+     {
+      "reponse": "Très grosse (3 cm de diamètre), pleine de poils et d'os",
+      "suite": {
+       "espece": "canis-lupus"
+      }
+     },
+     {
+      "reponse": "Fine et torsadée, souvent avec des noyaux de fruits, sur un muret ou dans un grenier",
+      "suite": {
+       "espece": "martes-foina"
+      }
+     },
+     {
+      "reponse": "Molles, dans de petits trous creusés exprès (latrines)",
+      "suite": {
+       "espece": "meles-meles"
+      }
+     },
+     {
+      "reponse": "Sur un rocher au bord de l'eau, pleines d'arêtes et d'écailles, odeur de miel",
+      "suite": {
+       "espece": "lutra-lutra"
+      }
+     },
+     {
+      "reponse": "Noires et luisantes, pleines de morceaux brillants d'insectes",
+      "suite": {
+       "espece": "erinaceus-europaeus"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "reponse": "Petits grains allongés, comme du riz",
+   "suite": {
+    "id": "c-rongeurs-crottes",
+    "question": "Taille et lieu ?",
+    "aide": "Les crottes de rat et de souris peuvent transmettre des maladies : ne les touchez pas, nettoyez avec des gants.",
+    "options": [
+     {
+      "reponse": "Grosses (5 cm), striées, au bord de l'eau",
+      "suite": {
+       "espece": "myocastor-coypus"
+      }
+     },
+     {
+      "reponse": "2 cm, en fuseau, le long des murs",
+      "suite": {
+       "espece": "rattus-norvegicus"
+      }
+     },
+     {
+      "reponse": "Petits grains (5 mm) dans un placard ou un grenier",
+      "suite": {
+       "espece": "mus-musculus"
+      }
+     },
+     {
+      "reponse": "En tas dans des latrines, en montagne",
+      "suite": {
+       "espece": "marmota-marmota"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "reponse": "Grains noirs qui s'effritent en paillettes brillantes, sous un toit ou un pont",
+   "suite": {
+    "espece": "pipistrellus-pipistrellus"
+   }
+  }
+ ]
+}

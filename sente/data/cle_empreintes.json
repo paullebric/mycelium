@@ -1,0 +1,270 @@
+{
+ "id": "e-racine",
+ "question": "Comment est l'empreinte ?",
+ "aide": "Cherchez les empreintes dans la boue, le sable ou la neige fraîche, et comptez les doigts sur plusieurs traces.",
+ "options": [
+  {
+   "reponse": "Deux sabots (doigts en pointe)",
+   "suite": {
+    "id": "e-sabots",
+    "question": "Forme et taille des sabots ?",
+    "aide": "Dans la boue ou la neige profonde, les gardes du cerf et du chevreuil peuvent aussi marquer : regardez d'abord la taille.",
+    "groupe": "Ongulés",
+    "options": [
+     {
+      "reponse": "Deux gardes (ergots) marquées en arrière, plus écartées que le sabot, bout arrondi",
+      "suite": {
+       "espece": "sus-scrofa"
+      }
+     },
+     {
+      "reponse": "Grande (8 à 9 cm), pointes arrondies",
+      "suite": {
+       "espece": "cervus-elaphus"
+      }
+     },
+     {
+      "reponse": "Moyenne (6 à 7 cm), étroite et pointue",
+      "suite": {
+       "espece": "dama-dama"
+      }
+     },
+     {
+      "reponse": "Petite (4 à 5 cm), très pointue",
+      "suite": {
+       "espece": "capreolus-capreolus"
+      }
+     },
+     {
+      "reponse": "En montagne, sur la roche ou la neige",
+      "suite": {
+       "id": "e-montagne",
+       "question": "Taille et forme ?",
+       "aide": "Isard (Pyrénées) et chamois (Alpes, Jura) laissent la même empreinte que le chamois.",
+       "options": [
+        {
+         "reponse": "5 à 6 cm, deux doigts très écartés en V",
+         "suite": {
+          "espece": "rupicapra-rupicapra"
+         }
+        },
+        {
+         "reponse": "7 à 8 cm, presque carrée, bords nets",
+         "suite": {
+          "espece": "capra-ibex"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "reponse": "Coussinets avec 4 doigts",
+   "suite": {
+    "id": "e-quatre-doigts",
+    "question": "Griffes et forme ?",
+    "aide": "Le lièvre et le lapin laissent les mêmes groupes en Y ; le lapin fait des bonds plus courts, près des terriers.",
+    "options": [
+     {
+      "reponse": "Griffes marquées, forme ovale",
+      "suite": {
+       "id": "e-canides",
+       "question": "Taille et forme ?",
+       "aide": "Une empreinte de chien est souvent plus large, avec des doigts écartés et une piste qui zigzague.",
+       "options": [
+        {
+         "reponse": "Petite (5 cm), ovale étroit ; on peut tracer un X entre les coussinets",
+         "suite": {
+          "espece": "vulpes-vulpes"
+         }
+        },
+        {
+         "reponse": "Grande (8 à 11 cm), trace en ligne droite sur des kilomètres",
+         "suite": {
+          "espece": "canis-lupus"
+         }
+        },
+        {
+         "reponse": "Petite et ronde, doigts écartés ; près de l'eau",
+         "suite": {
+          "espece": "nyctereutes-procyonoides"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "reponse": "Pas de griffes, forme ronde",
+      "suite": {
+       "id": "e-felins",
+       "question": "Taille ?",
+       "aide": "Un chat domestique laisse la même empreinte que le chat forestier.",
+       "options": [
+        {
+         "reponse": "Grande (7 à 9 cm), ronde",
+         "suite": {
+          "espece": "lynx-lynx"
+         }
+        },
+        {
+         "reponse": "Petite (4 cm), ronde",
+         "suite": {
+          "espece": "felis-silvestris"
+         }
+        },
+        {
+         "reponse": "Toute petite (3 cm), ronde, coussinets serrés",
+         "suite": {
+          "espece": "genetta-genetta"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "reponse": "Traces groupées par quatre en Y, sans coussinet net (pattes poilues)",
+      "suite": {
+       "espece": "lepus-europaeus"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "reponse": "Coussinets avec 5 doigts",
+   "suite": {
+    "id": "e-cinq-doigts",
+    "question": "Forme ?",
+    "options": [
+     {
+      "reponse": "Très grande (plus de 15 cm), griffes",
+      "suite": {
+       "espece": "ursus-arctos"
+      }
+     },
+     {
+      "reponse": "Large, griffes très longues à l'avant",
+      "suite": {
+       "espece": "meles-meles"
+      }
+     },
+     {
+      "reponse": "Comme une petite main humaine, doigts longs et écartés",
+      "suite": {
+       "espece": "procyon-lotor"
+      }
+     },
+     {
+      "reponse": "Doigts reliés par une palmure",
+      "suite": {
+       "id": "e-palmees",
+       "question": "Taille et forme ?",
+       "options": [
+        {
+         "reponse": "Ronde (6 à 7 cm), cinq doigts palmés, au bord de l'eau",
+         "suite": {
+          "espece": "lutra-lutra"
+         }
+        },
+        {
+         "reponse": "Très grande patte arrière (15 cm), palmée ; bois rongé tout près",
+         "suite": {
+          "espece": "castor-fiber"
+         }
+        },
+        {
+         "reponse": "Grande patte arrière (12 cm), quatre doigts palmés sur cinq",
+         "suite": {
+          "espece": "myocastor-coypus"
+         }
+        },
+        {
+         "reponse": "Petite (3 cm), doigts frangés de poils",
+         "suite": {
+          "espece": "ondatra-zibethicus"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "reponse": "Petite (2 à 5 cm), griffes, coussinets en arc",
+      "suite": {
+       "id": "e-mustelides",
+       "question": "Taille ?",
+       "aide": "Martre et fouine laissent la même empreinte : la martre plutôt en forêt, la fouine près des maisons. Belette et hermine aussi.",
+       "options": [
+        {
+         "reponse": "4 à 5 cm, griffes fines ; forêt ou village",
+         "suite": {
+          "espece": "martes-foina"
+         }
+        },
+        {
+         "reponse": "3 à 4 cm, près des fermes ou de l'eau",
+         "suite": {
+          "espece": "mustela-putorius"
+         }
+        },
+        {
+         "reponse": "Toute petite (1 à 2 cm), bonds par paires",
+         "suite": {
+          "espece": "mustela-nivalis"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "reponse": "Petite main (2,5 cm), doigts fins ; jardin",
+      "suite": {
+       "espece": "erinaceus-europaeus"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "reponse": "Toute petite (moins de 3 cm) ou de rongeur",
+   "suite": {
+    "id": "e-minuscules",
+    "question": "Forme ?",
+    "aide": "Mulots, souris et campagnols laissent des traces presque identiques : on ne peut pas aller jusqu'à l'espèce.",
+    "options": [
+     {
+      "reponse": "4 doigts à l'avant, 5 à l'arrière, longs ; pistes d'arbre en arbre",
+      "suite": {
+       "espece": "sciurus-vulgaris"
+      }
+     },
+     {
+      "reponse": "4 doigts à l'avant, 5 à l'arrière ; 5 à 6 cm, en montagne",
+      "suite": {
+       "espece": "marmota-marmota"
+      }
+     },
+     {
+      "reponse": "2 à 3 cm, avec une trace de queue",
+      "suite": {
+       "espece": "rattus-norvegicus"
+      }
+     },
+     {
+      "reponse": "1 à 2 cm, par petits bonds",
+      "suite": {
+       "espece": "apodemus-sylvaticus"
+      }
+     },
+     {
+      "reponse": "Minuscule, 5 doigts, pas pressés",
+      "suite": {
+       "espece": "crocidura-russula"
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

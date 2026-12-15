@@ -1,0 +1,242 @@
+[
+ {
+  "dossier": "empreinte",
+  "id": "canis-lupus",
+  "n": 5,
+  "cle": "canis-lupus--empreinte"
+ },
+ {
+  "dossier": "empreinte",
+  "id": "capra-ibex",
+  "n": 5,
+  "cle": "capra-ibex--empreinte"
+ },
+ {
+  "dossier": "empreinte",
+  "id": "capreolus-capreolus",
+  "n": 1,
+  "cle": "capreolus-capreolus--empreinte"
+ },
+ {
+  "dossier": "empreinte",
+  "id": "castor-fiber",
+  "n": 1,
+  "cle": "castor-fiber--empreinte"
+ },
+ {
+  "dossier": "empreinte",
+  "id": "cervus-elaphus",
+  "n": 1,
+  "cle": "cervus-elaphus--empreinte"
+ },
+ {
+  "dossier": "empreinte",
+  "id": "dama-dama",
+  "n": 4,
+  "cle": "dama-dama--empreinte"
+ },
+ {
+  "dossier": "empreinte",
+  "id": "erinaceus-europaeus",
+  "n": 3,
+  "cle": "erinaceus-europaeus--empreinte"
+ },
+ {
+  "dossier": "empreinte",
+  "id": "felis-silvestris",
+  "n": 1,
+  "cle": "felis-silvestris--empreinte"
+ },
+ {
+  "dossier": "empreinte",
+  "id": "genetta-genetta",
+  "n": 5,
+  "cle": "genetta-genetta--empreinte"
+ },
+ {
+  "dossier": "empreinte",
+  "id": "lepus-europaeus",
+  "n": 1,
+  "cle": "lepus-europaeus--empreinte"
+ },
+ {
+  "dossier": "empreinte",
+  "id": "lutra-lutra",
+  "n": 0,
+  "cle": "lutra-lutra--empreinte"
+ },
+ {
+  "dossier": "empreinte",
+  "id": "lynx-lynx",
+  "n": 2,
+  "cle": "lynx-lynx--empreinte"
+ },
+ {
+  "dossier": "empreinte",
+  "id": "marmota-marmota",
+  "n": 1,
+  "cle": "marmota-marmota--empreinte"
+ },
+ {
+  "dossier": "empreinte",
+  "id": "meles-meles",
+  "n": 1,
+  "cle": "meles-meles--empreinte"
+ },
+ {
+  "dossier": "empreinte",
+  "id": "mustela-nivalis",
+  "n": 2,
+  "cle": "mustela-nivalis--empreinte"
+ },
+ {
+  "dossier": "empreinte",
+  "id": "mustela-putorius",
+  "n": 5,
+  "cle": "mustela-putorius--empreinte"
+ },
+ {
+  "dossier": "empreinte",
+  "id": "myocastor-coypus",
+  "n": 0,
+  "cle": "myocastor-coypus--empreinte"
+ },
+ {
+  "dossier": "empreinte",
+  "id": "nyctereutes-procyonoides",
+  "n": 1,
+  "cle": "nyctereutes-procyonoides--empreinte"
+ },
+ {
+  "dossier": "empreinte",
+  "id": "ondatra-zibethicus",
+  "n": 1,
+  "cle": "ondatra-zibethicus--empreinte"
+ },
+ {
+  "dossier": "empreinte",
+  "id": "procyon-lotor",
+  "n": 1,
+  "cle": "procyon-lotor--empreinte"
+ },
+ {
+  "dossier": "empreinte",
+  "id": "rattus-norvegicus",
+  "n": 3,
+  "cle": "rattus-norvegicus--empreinte"
+ },
+ {
+  "dossier": "empreinte",
+  "id": "rupicapra-rupicapra",
+  "n": 1,
+  "cle": "rupicapra-rupicapra--empreinte"
+ },
+ {
+  "dossier": "empreinte",
+  "id": "sciurus-vulgaris",
+  "n": 3,
+  "cle": "sciurus-vulgaris--empreinte"
+ },
+ {
+  "dossier": "empreinte",
+  "id": "sus-scrofa",
+  "n": 0,
+  "cle": "sus-scrofa--empreinte"
+ },
+ {
+  "dossier": "empreinte",
+  "id": "ursus-arctos",
+  "n": 3,
+  "cle": "ursus-arctos--empreinte"
+ },
+ {
+  "dossier": "empreinte",
+  "id": "vulpes-vulpes",
+  "n": 1,
+  "cle": "vulpes-vulpes--empreinte"
+ },
+ {
+  "dossier": "crotte",
+  "id": "canis-lupus",
+  "n": 5,
+  "cle": "canis-lupus--crotte"
+ },
+ {
+  "dossier": "crotte",
+  "id": "capreolus-capreolus",
+  "n": 2,
+  "cle": "capreolus-capreolus--crotte"
+ },
+ {
+  "dossier": "crotte",
+  "id": "cervus-elaphus",
+  "n": 0,
+  "cle": "cervus-elaphus--crotte"
+ },
+ {
+  "dossier": "crotte",
+  "id": "erinaceus-europaeus",
+  "n": 5,
+  "cle": "erinaceus-europaeus--crotte"
+ },
+ {
+  "dossier": "crotte",
+  "id": "lepus-europaeus",
+  "n": 3,
+  "cle": "lepus-europaeus--crotte"
+ },
+ {
+  "dossier": "crotte",
+  "id": "lutra-lutra",
+  "n": 2,
+  "cle": "lutra-lutra--crotte"
+ },
+ {
+  "dossier": "crotte",
+  "id": "meles-meles",
+  "n": 3,
+  "cle": "meles-meles--crotte"
+ },
+ {
+  "dossier": "crotte",
+  "id": "mus-musculus",
+  "n": 3,
+  "cle": "mus-musculus--crotte"
+ },
+ {
+  "dossier": "crotte",
+  "id": "myocastor-coypus",
+  "n": 3,
+  "cle": "myocastor-coypus--crotte"
+ },
+ {
+  "dossier": "crotte",
+  "id": "oryctolagus-cuniculus",
+  "n": 0,
+  "cle": "oryctolagus-cuniculus--crotte"
+ },
+ {
+  "dossier": "crotte",
+  "id": "rattus-norvegicus",
+  "n": 0,
+  "cle": "rattus-norvegicus--crotte"
+ },
+ {
+  "dossier": "crotte",
+  "id": "rupicapra-rupicapra",
+  "n": 1,
+  "cle": "rupicapra-rupicapra--crotte"
+ },
+ {
+  "dossier": "crotte",
+  "id": "sus-scrofa",
+  "n": 0,
+  "cle": "sus-scrofa--crotte"
+ },
+ {
+  "dossier": "crotte",
+  "id": "vulpes-vulpes",
+  "n": 4,
+  "cle": "vulpes-vulpes--crotte"
+ }
+]

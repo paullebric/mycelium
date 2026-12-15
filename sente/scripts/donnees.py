@@ -19,6 +19,8 @@ def avec_courtes(n, courtes):
 
 
 cle = avec_courtes(lire('cle.json'), lire('reponses_courtes.json'))
+# trois clés : l'animal, ses empreintes, ses crottes (sente/scripts/cle.py et cle_traces.py)
+cles = {'animal': cle, **{n: avec_courtes(lire(f'cle_{n}.json'), lire(f'reponses_courtes_{n}.json')) for n in ('empreintes', 'crottes')}}
 especes = lire('especes.json')
 credits = lire('photos.json') if os.path.exists(os.path.join(DATA, 'photos.json')) else {}
 version = lire('version.json') if os.path.exists(os.path.join(DATA, 'version.json')) else {'version': '0.1', 'versionCode': 1}
@@ -38,7 +40,15 @@ for c, p in credits.items():
     if os.path.exists(h):
         shutil.copyfile(h, os.path.join(APP, 'photos-hd', c + '.webp'))
         photos[c]['hd'] = c + '.webp'
-json.dump({'cle': cle, 'especes': especes, 'photos': photos, 'aide': {}, 'version': version, 'packs': {}},
+# photo de carte selon le mode (l'animal, son empreinte, sa crotte) et galerie de la fiche
+for e in especes:
+    sid = e['id']
+    if sid not in photos: continue
+    emp, cro = sid + '--empreinte', sid + '--crotte'
+    e['photoCarte'] = {'animal': sid, 'empreintes': emp if emp in photos else sid, 'crottes': cro if cro in photos else sid}
+    gal = [[sid, 'Animal']] + ([[emp, 'Empreinte']] if emp in photos else []) + ([[cro, 'Crotte']] if cro in photos else [])
+    if len(gal) > 1: e['galerie'] = gal
+json.dump({'cles': cles, 'especes': especes, 'photos': photos, 'aide': {}, 'version': version, 'packs': {}},
           open(os.path.join(APP, 'donnees', 'donnees.json'), 'w', encoding='utf8'), ensure_ascii=False)
 pub = os.path.join(ICI, '..', 'app', 'pubspec.yaml')
 texte = re.sub(r'^version: .*$', f"version: {version['version']}.0+{version['versionCode']}", open(pub, encoding='utf8').read(), flags=re.M)

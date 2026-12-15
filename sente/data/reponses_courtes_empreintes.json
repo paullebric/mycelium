@@ -1,0 +1,60 @@
+{
+ "e-montagne": [
+  "Écartés en V",
+  "Grande, carrée"
+ ],
+ "e-sabots": [
+  "Gardes marquées",
+  "Grande",
+  "Moyenne",
+  "Petite",
+  "En montagne"
+ ],
+ "e-canides": [
+  "Ovale, en X",
+  "Grande",
+  "Ronde, écartée"
+ ],
+ "e-felins": [
+  "Grande",
+  "Petite",
+  "Toute petite"
+ ],
+ "e-quatre-doigts": [
+  "Griffes, ovale",
+  "Ronde, sans griffes",
+  "Groupées en Y"
+ ],
+ "e-palmees": [
+  "Ronde",
+  "Très grande",
+  "Grande",
+  "Petite"
+ ],
+ "e-mustelides": [
+  "Moyenne",
+  "Plus petite",
+  "Toute petite"
+ ],
+ "e-cinq-doigts": [
+  "Très grande",
+  "Griffes longues",
+  "Petite main",
+  "Palmée",
+  "Petite, griffes",
+  "Petite main"
+ ],
+ "e-minuscules": [
+  "D'arbre en arbre",
+  "Montagne",
+  "Avec la queue",
+  "Petits bonds",
+  "Minuscule"
+ ],
+ "e-racine": [
+  "Sabots",
+  "4 doigts",
+  "5 doigts",
+  "Toute petite"
+ ]
+}

@@ -51,6 +51,7 @@ for sid in ids:
     q = {'taxon_id': tid, 'quality_grade': 'research', 'photos': 'true', 'per_page': 30, 'order_by': 'votes',
          'photo_license': ','.join(OK)}
     if sorte == 'adulte': q.update(term_id=1, term_value_id=2)
+    if sorte in ('empreinte', 'crotte'): q.update(term_id=22, term_value_id=26 if sorte == 'empreinte' else 25)  # « Evidence of Presence » : Track / Scat
     if sorte in ('feuille', 'hiver'): q.update(term_id=36, term_value_id=38 if sorte == 'feuille' else 40)
     if sorte in ('fruit', 'fleur'): q.update(term_id=12, term_value_id=14 if sorte == 'fruit' else 13)
     if sorte == 'hiver': q['month'] = '12,1,2,3'

@@ -1,0 +1,30 @@
+{
+ "c-billes": [
+  "Grosses billes",
+  "Petites billes",
+  "En montagne",
+  "Fibres, en tas",
+  "Plates, dispersées"
+ ],
+ "c-cordons": [
+  "Pointe torsadée",
+  "Très grosse",
+  "Fine, noyaux",
+  "Dans des trous",
+  "Arêtes, bord de l'eau",
+  "Insectes brillants"
+ ],
+ "c-rongeurs-crottes": [
+  "Grosses, striées",
+  "En fuseau",
+  "Petits grains",
+  "Latrines, montagne"
+ ],
+ "c-racine": [
+  "Billes",
+  "Gros boudins",
+  "Cordons torsadés",
+  "Grains de riz",
+  "S'effritent"
+ ]
+}

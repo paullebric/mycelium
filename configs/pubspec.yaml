@@ -1,0 +1,13 @@
+name: ombelle_configs
+description: "Configurations et palettes des apps de la gamme Ombelle (mycélium, sylve, mue, sente, estran), partagées par les apps séparées et par l'app ombelle."
+publish_to: 'none'
+version: 1.0.0
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  ombelle_moteur:
+    path: ../moteur

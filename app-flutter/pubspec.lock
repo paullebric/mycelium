@@ -413,6 +413,13 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "9.6.4"
+  ombelle_configs:
+    dependency: "direct main"
+    description:
+      path: "../configs"
+      relative: true
+    source: path
+    version: "1.0.0"
   ombelle_moteur:
     dependency: "direct main"
     description:

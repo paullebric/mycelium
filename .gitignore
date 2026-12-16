@@ -31,3 +31,9 @@ sente/signature/
 
 # ⚠ Clé de signature d'Estran : ne JAMAIS la versionner
 estran/signature/
+
+# ⚠ Clé de signature d'ombelle : ne JAMAIS la versionner
+ombelle/signature/
+
+# ombelle : packs des apps, copiés par ombelle/preparer_packs.sh
+ombelle/app/android/pack_*/src/main/assets/

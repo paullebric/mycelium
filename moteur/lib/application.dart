@@ -21,6 +21,7 @@ import 'etat.dart';
 import 'migration.dart';
 import 'modele.dart';
 import 'pack.dart';
+import 'ressources.dart';
 import 'panneaux.dart';
 import 'perf.dart';
 import 'saisons.dart';
@@ -29,10 +30,21 @@ import 'config.dart';
 import 'style.dart';
 
 Future<void> lancer(ConfigApp config, Palette couleurs) async {
-  app = config;
-  palette = couleurs;
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+  final st = await StockagePrefs.ouvrir();
+  runApp(await preparerApp(config, couleurs, st));
+}
+
+/// Prépare une app de la gamme (config, palette, données) et renvoie son widget.
+/// L'app ombelle l'appelle à chaque app ouverte, avec les ressources du pack téléchargé.
+Future<Widget> preparerApp(ConfigApp config, Palette couleurs, Stockage st, {Ressources res = const RessourcesApp(), bool packInclus = false, Key? key}) async {
+  app = config;
+  palette = couleurs;
+  ressources = res;
+  modeActif = null;
+  SourcesPhotos.pack.clear();
+  SourcesPhotos.cheminPack = null;
   SystemChrome.setSystemUIOverlayStyle(
     SystemUiOverlayStyle(
       statusBarColor: Color(0x00000000),
@@ -41,11 +53,10 @@ Future<void> lancer(ConfigApp config, Palette couleurs) async {
       systemNavigationBarIconBrightness: palette.clair ? Brightness.dark : Brightness.light,
     ),
   );
-  final st = await StockagePrefs.ouvrir();
-  final texte = await rootBundle.loadString('assets/donnees/donnees.json');
-  final pack = Pack(st);
+  final texte = await ressources.texte('donnees/donnees.json');
+  final pack = Pack(st, inclus: packInclus);
   await pack.actualiser();
-  runApp(AppOmbelle(texte: texte, st: st, pack: pack));
+  return AppOmbelle(key: key, texte: texte, st: st, pack: pack);
 }
 
 /// L'application : recharge la clé (avec ou sans le pack d'espèces) quand le pack est installé ou masqué.
@@ -69,7 +80,9 @@ class _AppOmbelleState extends State<AppOmbelle> with SingleTickerProviderStateM
   String? cle;
 
   /// Réponse à la question du démarrage (mois incertains, mode automatique), pour toute la session.
-  static String? _cleSession;
+  static final Map<String, String?> _clesSession = {};
+  static String? get _cleSession => _clesSession[app.id];
+  static set _cleSession(String? v) => _clesSession[app.id] = v;
   bool _demarrerApres = false;
 
   // transition entre deux clés
@@ -112,7 +125,7 @@ class _AppOmbelleState extends State<AppOmbelle> with SingleTickerProviderStateM
     cle = _cleVoulue();
     _appliquerPalette();
     final d = donnees(avecPack);
-    SourcesPhotos.pack.addAll(d.photos.entries.where((e) => e.value['pack'] == true).map((e) => e.key));
+    if (!widget.pack.inclus) SourcesPhotos.pack.addAll(d.photos.entries.where((e) => e.value['pack'] == true).map((e) => e.key));
     widget.pack.addListener(() {
       if (widget.pack.affiche != avecPack && mounted) setState(() => avecPack = widget.pack.affiche);
     });

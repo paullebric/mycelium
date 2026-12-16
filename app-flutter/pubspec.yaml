@@ -12,6 +12,8 @@ dependencies:
   material_ui: ^1.1.0
   ombelle_moteur:
     path: ../moteur
+  ombelle_configs:
+    path: ../configs
 
 dev_dependencies:
   flutter_test:

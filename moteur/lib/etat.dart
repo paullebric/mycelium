@@ -25,14 +25,14 @@ class StockageMemoire implements Stockage {
 }
 
 // Clés : les mêmes que le site
-final cleCarnet = '${app.id}-carnet-v1',
-    cleOptCarnet = '${app.id}-opt-carnet',
-    cleDispo = 'cc-dispo2',
-    cleAvert = '${app.id}-avert-off',
-    cleTuto = '${app.id}-tuto-vu',
-    cleEco = '${app.id}-eco', // 'auto' (défaut), 'oui', 'non'
-    cleEcoDetecte = '${app.id}-eco-detecte',
-    cleSaison = '${app.id}-saison'; // clé choisie : 'auto' (défaut), 'feuilles', 'hiver' // téléphone lent repéré (mode auto)
+String get cleCarnet => '${app.id}-carnet-v1';
+String get cleOptCarnet => '${app.id}-opt-carnet';
+const cleDispo = 'cc-dispo2';
+String get cleAvert => '${app.id}-avert-off';
+String get cleTuto => '${app.id}-tuto-vu';
+String get cleEco => '${app.id}-eco'; // 'auto' (défaut), 'oui', 'non'
+String get cleEcoDetecte => '${app.id}-eco-detecte'; // téléphone lent repéré (mode auto)
+String get cleSaison => '${app.id}-saison'; // clé choisie : 'auto' (défaut), 'feuilles', 'hiver'
 
 // ======================= Dates =======================
 

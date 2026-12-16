@@ -10,6 +10,7 @@ import 'carte.dart';
 import 'chemin_svg.dart';
 import 'etat.dart';
 import 'icones.dart';
+import 'logo_ombelle.dart';
 import 'modele.dart';
 import 'pack.dart';
 import 'effets.dart';
@@ -353,6 +354,19 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
     });
   }
 
+  Widget _nomApp() => Text.rich(
+                          TextSpan(
+                            text: app.nom,
+                            style: serif_(21.8, hauteur: 1),
+                            children: [
+                              TextSpan(
+                                text: '.',
+                                style: serif_(21.8, couleur: menthe, hauteur: 1),
+                              ),
+                            ],
+                          ),
+                        );
+
   Widget _barre(double haut) {
     final v = c.vis, f = c.filtres;
     final tout = f.mois == 0 && v.nb == c.d.feuilles.length;
@@ -383,18 +397,10 @@ class EcranCarteState extends State<EcranCarte> with TickerProviderStateMixin {
                       child: AnimatedOpacity(
                         opacity: ouverte ? 0 : 1,
                         duration: duree,
-                        child: Text.rich(
-                          TextSpan(
-                            text: app.nom,
-                            style: serif_(21.8, hauteur: 1),
-                            children: [
-                              TextSpan(
-                                text: '.',
-                                style: serif_(21.8, couleur: menthe, hauteur: 1),
-                              ),
-                            ],
-                          ),
-                        ),
+                        child: retourGamme == null ? _nomApp() : _bouton(onTap: retourGamme!, child: Row(mainAxisSize: MainAxisSize.min, children: [
+                          Semantics(label: 'Retour à ombelle', child: LogoOmbelle(26, texte)),
+                          if (widget.pastille == null) ...[const SizedBox(width: 8), _nomApp()],
+                        ])),
                       ),
                     ),
                     if (widget.pastille != null)

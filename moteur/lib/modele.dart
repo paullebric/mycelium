@@ -21,7 +21,17 @@ const _couleursStatuts = <String, (Color, Color, List<double>)>{
 };
 
 /// Statuts : couleurs communes à toute la gamme, libellés propres à chaque app (config.dart).
-final statuts = <String, Statut>{
+Map<String, Statut> get statuts {
+  if (!identical(_statutsDe, app)) {
+    _statutsDe = app;
+    _statuts = _calculerStatuts();
+  }
+  return _statuts!;
+}
+
+ConfigApp? _statutsDe;
+Map<String, Statut>? _statuts;
+Map<String, Statut> _calculerStatuts() => <String, Statut>{
   for (final MapEntry(key: id, value: (c, cl, t)) in _couleursStatuts.entries)
     id: app.couleursStatuts?[id] == null
         ? Statut(id, app.statuts[id]!.$1, app.statuts[id]!.$2, app.statuts[id]!.$3, c, cl, t)

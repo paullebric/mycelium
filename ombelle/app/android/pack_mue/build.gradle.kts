@@ -1,0 +1,12 @@
+// mue dans ombelle : données, photos et schémas, livrés à la demande par Google Play.
+// Le contenu (src/main/assets/mue/) est copié par ombelle/preparer_packs.sh (jamais versionné).
+plugins {
+    id("com.android.asset-pack")
+}
+
+assetPack {
+    packName.set("pack_mue")
+    dynamicDelivery {
+        deliveryType.set("on-demand")
+    }
+}

@@ -6,7 +6,7 @@
 #   PLAY_SERVICE_ACCOUNT_JSON      clé JSON du compte de service Google Play (accès « Publier des versions »)
 #   KEYSTORE_<APP>                 la clé d'envoi (.jks) encodée en base64, ex. KEYSTORE_SENTE
 #   KEYSTORE_PROPS_<APP>           le contenu du fichier keystore.properties de l'app, ex. KEYSTORE_PROPS_SENTE
-# avec <APP> = MYCELIUM, SYLVE, MUE, SENTE ou ESTRAN.
+# avec <APP> = MYCELIUM, SYLVE, MUE, SENTE, ESTRAN ou OMBELLE.
 name: Publier sur Google Play
 
 on:
@@ -15,7 +15,7 @@ on:
       app:
         description: App à publier
         type: choice
-        options: [mycelium, sylve, mue, sente, estran]
+        options: [mycelium, sylve, mue, sente, estran, ombelle]
       piste:
         description: Piste Google Play
         type: choice
@@ -43,6 +43,8 @@ jobs:
           case "${{ inputs.app }}" in
             mycelium) echo "projet=app-flutter" >> "$GITHUB_OUTPUT"; echo "signature=app-android/signature" >> "$GITHUB_OUTPUT"
                       echo "paquet=fr.mycelium.carte" >> "$GITHUB_OUTPUT"; echo "version=version.json" >> "$GITHUB_OUTPUT" ;;
+            ombelle)  echo "projet=ombelle/app" >> "$GITHUB_OUTPUT"; echo "signature=ombelle/signature" >> "$GITHUB_OUTPUT"
+                      echo "paquet=fr.ombelle.ombelle" >> "$GITHUB_OUTPUT"; echo "version=ombelle/data/version.json" >> "$GITHUB_OUTPUT" ;;
             *)        a="${{ inputs.app }}"
                       echo "projet=$a/app" >> "$GITHUB_OUTPUT"; echo "signature=$a/signature" >> "$GITHUB_OUTPUT"
                       echo "paquet=fr.ombelle.$a" >> "$GITHUB_OUTPUT"; echo "version=$a/data/version.json" >> "$GITHUB_OUTPUT" ;;
@@ -76,7 +78,14 @@ jobs:
 
       - name: Données de l'app
         run: |
-          if [ "${{ inputs.app }}" = mycelium ]; then node app-flutter/donnees.js; else python3 "${{ inputs.app }}/scripts/donnees.py"; fi
+          case "${{ inputs.app }}" in
+            mycelium) node app-flutter/donnees.js ;;
+            ombelle)  # toutes les apps de la gamme, puis leurs packs à télécharger depuis ombelle
+                      node app-flutter/donnees.js
+                      for a in sylve mue sente estran; do python3 "$a/scripts/donnees.py"; done
+                      bash ombelle/preparer_packs.sh ;;
+            *)        python3 "${{ inputs.app }}/scripts/donnees.py" ;;
+          esac
 
       - name: Construire l'AAB
         id: aab

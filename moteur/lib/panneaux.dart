@@ -3,7 +3,6 @@
 // Reprend src/app.js (montrerVue, rendreCarnet, statsCarnet, ouvrirFiche, ouvrirAide, rendreVisionneuse) et src/page.css.
 import 'dart:math' as math;
 
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:in_app_purchase/in_app_purchase.dart' show ProductDetails;
 import 'package:url_launcher/url_launcher.dart';
@@ -16,7 +15,9 @@ import 'ecran.dart';
 import 'etat.dart';
 import 'icones.dart';
 import 'modele.dart';
+import 'logo_ombelle.dart';
 import 'pack.dart';
+import 'ressources.dart';
 import 'config.dart';
 import 'saisons.dart';
 import 'style.dart';
@@ -134,7 +135,7 @@ class SchemaEspece extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     color: fond,
-    child: SvgPicture.asset('assets/schemas/$id.svg', fit: BoxFit.contain),
+    child: ressources.svg('schemas/$id.svg', fit: BoxFit.contain),
   );
 }
 
@@ -930,7 +931,7 @@ class PanneauReglages extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               ligneOpt(titre, etatOuiNon(pack.affiche), onTap: () => pack.affiche = !pack.affiche),
-              Align(
+              if (!pack.inclus) Align(
                 alignment: Alignment.centerRight,
                 child: TextButton(
                   onPressed: pack.supprimer,
@@ -1089,6 +1090,14 @@ class PanneauReglages extends StatelessWidget {
               ),
             ],
           ),
+          if (retourGamme == null) ...[
+            const SizedBox(height: 8),
+            ligneOpt(
+              Row(children: [LogoOmbelle(18, menthe), const SizedBox(width: 8), Text('Envoyer mon carnet vers ombelle', style: mono_(12))]),
+              Text('→', style: mono_(14, couleur: menthe)),
+              onTap: exporter,
+            ),
+          ],
           Padding(
             padding: const EdgeInsets.only(top: 6),
             child: Text(
@@ -2703,8 +2712,8 @@ List<ExempleAide> exemplesAide(Donnees d, Noeud nd) {
 
 /// Schéma « ce qu'il faut repérer » d'une réponse (ou le schéma de l'espèce d'exemple).
 Widget schemaAide(ExempleAide e) => e.sch != null
-    ? SvgPicture.asset('assets/schemas/aide-${e.sch}.svg', fit: BoxFit.contain)
-    : SvgPicture.asset('assets/schemas/${e.sp.id}.svg', fit: BoxFit.contain, alignment: Alignment.centerLeft);
+    ? ressources.svg('schemas/aide-${e.sch}.svg', fit: BoxFit.contain)
+    : ressources.svg('schemas/${e.sp.id}.svg', fit: BoxFit.contain, alignment: Alignment.centerLeft);
 
 /// Alignement Flutter d'une « object-position » CSS en pourcentages (« 80% 45% »).
 Alignment alignementCss(String? pos) {

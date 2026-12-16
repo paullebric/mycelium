@@ -16,7 +16,7 @@ import 'etat.dart';
 import 'modele.dart';
 
 const cleMigration = 'mycelium-reprise-capacitor';
-final _clesReglages = [cleAvert, cleTuto, cleOptCarnet, cleDispo];
+List<String> get _clesReglages => [cleAvert, cleTuto, cleOptCarnet, cleDispo];
 
 bool reprisePossible(Stockage st) => app.repriseCapacitor && !kIsWeb && Platform.isAndroid && st.lire(cleMigration) == null;
 

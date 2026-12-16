@@ -11,8 +11,9 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'etat.dart';
+import 'ressources.dart';
 
-final clePackAffiche = '${app.id}-pack-plus'; // '0' : pack installé mais masqué
+String get clePackAffiche => '${app.id}-pack-plus'; // '0' : pack installé mais masqué
 
 /// Où lire les photos : dans l'app, ou dans le dossier du pack téléchargé.
 class SourcesPhotos {
@@ -26,24 +27,26 @@ class SourcesPhotos {
   /// Miniature 240 px (octets JPEG).
   static Future<Uint8List> mini(String id) async {
     if (dansPack(id)) return _fichier('photos/$id.jpg').readAsBytes();
-    return (await rootBundle.load('assets/photos/$id.jpg')).buffer.asUint8List();
+    return ressources.octets('photos/$id.jpg');
   }
 
   /// Image d'une espèce : HD (fichier [hd] si connu) ou miniature.
   static ImageProvider image(String id, {String? hd}) {
     if (dansPack(id)) return FileImage(_fichier(hd != null ? 'photos-hd/$hd' : 'photos/$id.jpg'));
-    return AssetImage(hd != null ? 'assets/photos-hd/$hd' : 'assets/photos/$id.jpg');
+    return ressources.image(hd != null ? 'photos-hd/$hd' : 'photos/$id.jpg');
   }
 }
 
 class Pack extends ChangeNotifier {
-  static final _canal = MethodChannel('${app.id}/pack');
+  static MethodChannel get _canal => MethodChannel('${app.id}/pack');
   final Stockage st;
   String statut = 'inconnu'; // absent, telechargement, confirmation, installe, echec, indisponible
   int octets = 0, total = 0;
   String? erreur;
   Timer? _suivi;
-  Pack(this.st);
+  /// Pack livré avec l'app (app ombelle : ses photos sont rangées avec les autres).
+  final bool inclus;
+  Pack(this.st, {this.inclus = false});
 
   bool get installe => statut == 'installe';
   bool get affiche => installe && st.lire(clePackAffiche) != '0';
@@ -54,6 +57,11 @@ class Pack extends ChangeNotifier {
 
   /// Lit l'état auprès de Google Play (au démarrage, puis pendant un téléchargement).
   Future<void> actualiser() async {
+    if (inclus) {
+      statut = 'installe';
+      notifyListeners();
+      return;
+    }
     if (kIsWeb || !Platform.isAndroid) {
       statut = 'indisponible';
       notifyListeners();

@@ -148,6 +148,9 @@ class ConfigApp {
 /// Configuration de l'app en cours, fixée par lancer() avant le premier écran.
 late ConfigApp app;
 
+/// Dans l'app ombelle : retour à l'accueil de la gamme (null dans une app séparée).
+void Function()? retourGamme;
+
 /// Anneaux de marée : du haut de plage (zone 1) aux grandes marées (zone 4).
 class Maree {
   /// Nom de chaque anneau, du centre vers le bord (ex. « Plage · toujours »).

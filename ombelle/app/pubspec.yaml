@@ -1,7 +1,7 @@
 name: ombelle
 description: "ombelle : toute la gamme Ombelle (mycélium, sylve, mue, sente, estran) dans une seule app."
 publish_to: 'none'
-version: 0.1.0+1
+version: 0.1.1+2
 
 environment:
   sdk: ^3.14.0

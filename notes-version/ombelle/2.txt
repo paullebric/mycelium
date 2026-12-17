@@ -1,0 +1,5 @@
+Première version d'ombelle : toute la gamme dans une seule app.
+• mycélium, sylve, mue, sente et estran réunis autour d'une ombelle
+• chaque app se télécharge à la demande
+• un carnet commun, des stats, et l'import du carnet des apps séparées
+• correction du plantage au démarrage

@@ -51,6 +51,8 @@ android {
                 throw GradleException("Clé de signature absente (ombelle/signature/keystore.properties) : l'AAB serait signé avec la clé de debug.")
             }
             signingConfig = if (signature.getProperty("storeFile") != null) signingConfigs.getByName("publication") else signingConfigs.getByName("debug")
+            // règles R8 de WorkManager (embarqué par Play Asset Delivery) : sans elles, l'app plante au démarrage
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }
 }
